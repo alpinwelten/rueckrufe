@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-02T02:54:02.189Z",
+    "generatedAt": "2026-12-03T07:42:14.213Z",
     "total": 102,
     "rawTotal": 140,
     "scope": "eu-relevant",
@@ -11,7 +11,7 @@
         "label": "US CPSC",
         "count": 55,
         "ok": true,
-        "ms": 14937,
+        "ms": 13894,
         "fetched": 91
       },
       {
@@ -19,7 +19,7 @@
         "label": "Hersteller-Seiten",
         "count": 47,
         "ok": true,
-        "ms": 33335,
+        "ms": 53199,
         "fetched": 49
       },
       {
@@ -27,7 +27,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 10555,
+        "ms": 11821,
         "fetched": 0
       }
     ],
