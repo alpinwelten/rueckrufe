@@ -1,25 +1,25 @@
 {
   "meta": {
-    "generatedAt": "2026-12-04T08:00:56.374Z",
+    "generatedAt": "2026-12-04T20:57:59.564Z",
     "total": 102,
-    "rawTotal": 140,
+    "rawTotal": 141,
     "scope": "eu-relevant",
-    "droppedUsOnly": 36,
+    "droppedUsOnly": 37,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 55,
         "ok": true,
-        "ms": 14796,
-        "fetched": 91
+        "ms": 14959,
+        "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 47,
         "ok": true,
-        "ms": 50515,
+        "ms": 38210,
         "fetched": 49
       },
       {
@@ -27,7 +27,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 9876,
+        "ms": 10051,
         "fetched": 0
       }
     ],
