@@ -25,10 +25,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main # wartende Läufe nehmen den neuesten Datenstand, nicht den beim Auslösen
 
       - name: Node einrichten
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
 
@@ -51,18 +53,17 @@ jobs:
           git add data/recalls.json
           git commit -m "data: Rückrufe aktualisiert ($(date -u +'%Y-%m-%dT%H:%MZ'))"
           # Robuster Push: Wenn ein paralleler Lauf (Cron/Push) den Remote bewegt,
-          # wird die frisch generierte Datei auf den neuen Stand neu aufgesetzt
-          # (generierte Datei = Quelle der Wahrheit) und erneut gepusht.
+          # wird auf dem neuen Stand neu gebaut. Die alte Datei darüberzukopieren würde dort
+          # ergänzte oder von Hand gelöschte Rückrufe überschreiben.
           for attempt in 1 2 3; do
             if git push; then
               echo "✓ Rückrufdaten aktualisiert und gepusht (Versuch $attempt)."
               exit 0
             fi
             echo "Push abgelehnt – Remote hat sich bewegt, setze neu auf (Versuch $attempt)…"
-            cp data/recalls.json "$RUNNER_TEMP/recalls.json"
             git fetch origin main
             git reset --hard origin/main
-            cp "$RUNNER_TEMP/recalls.json" data/recalls.json
+            node scripts/build.js
             if [[ -z "$(git status --porcelain data/recalls.json)" ]]; then
               echo "Daten nach Reset bereits aktuell – nichts zu tun."
               exit 0

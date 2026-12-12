@@ -562,6 +562,11 @@ function renderKarte(r) {
   // Titel
   main.append(erstelle('h3', 'card-title', r.title || 'Ohne Titel'));
 
+  // Aus einem früheren Lauf übernommen: die Quelle führt die Meldung derzeit nicht
+  if (typeof r.fehltSeit === 'string') {
+    main.append(erstelle('p', 'card-meta', `Seit ${formatDatum(r.fehltSeit.slice(0, 10))} nicht mehr von der Quelle geliefert. Bitte dort prüfen, ob die Meldung noch gilt.`));
+  }
+
   // Zusammenfassung (einklappbar, wenn lang)
   if (typeof r.summary === 'string' && r.summary.trim()) {
     main.append(renderZusammenfassung(r.summary.trim()));

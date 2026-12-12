@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T13:44:21.902Z",
-    "total": 105,
+    "generatedAt": "2026-12-12T14:13:43.395Z",
+    "total": 107,
     "rawTotal": 143,
     "scope": "eu-relevant",
     "droppedUsOnly": 37,
@@ -12,15 +12,15 @@
         "label": "US CPSC",
         "count": 55,
         "ok": true,
-        "ms": 16941,
+        "ms": 9796,
         "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
-        "count": 50,
+        "count": 52,
         "ok": true,
-        "ms": 29384,
+        "ms": 10843,
         "fetched": 51
       },
       {
@@ -28,7 +28,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 6020,
+        "ms": 1133,
         "fetched": 0
       }
     ],
@@ -38,7 +38,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 137
       },
       {
@@ -46,7 +46,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 16
       },
       {
@@ -54,7 +54,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 2
       },
       {
@@ -62,7 +62,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 9
       },
       {
@@ -70,7 +70,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 13
       },
       {
@@ -78,7 +78,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 8
       },
       {
@@ -86,7 +86,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 2
       },
       {
@@ -94,7 +94,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 7
       },
       {
@@ -102,7 +102,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 1
       },
       {
@@ -110,7 +110,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 2
       },
       {
@@ -118,17 +118,17 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 18,
-        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastOk": "2026-12-12T14:13:43.395Z",
         "lastFound": 18
       }
     ],
     "bySource": {
       "CPSC": 55,
       "Petzl": 2,
-      "Skylotec": 1,
+      "Skylotec": 2,
       "BlackDiamond": 8,
       "ClimbingTechnology": 13,
-      "DMM": 6,
+      "DMM": 7,
       "Beal": 2,
       "Edelrid": 16,
       "Mammut": 1,
@@ -136,13 +136,13 @@
     },
     "byCategory": {
       "PSAgA": 31,
-      "Bergsport": 67,
+      "Bergsport": 69,
       "Arbeitssicherheit": 4,
       "Sonstiges": 3
     },
     "bySeverity": {
       "high": 32,
-      "medium": 72,
+      "medium": 74,
       "info": 1
     },
     "disclaimer": "EU-relevante Auswahl: Rückrufe in Europa verkaufter Marken (Hersteller-Rückrufseiten, EU Safety Gate sowie US-CPSC-Meldungen dieser Marken). Best-Effort-Aggregation öffentlicher Quellen, keine Gewähr für Vollständigkeit oder Aktualität – im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen."
@@ -176,6 +176,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:10774",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
@@ -210,6 +211,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:10775",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
@@ -245,6 +247,7 @@
       "brandKey": "ocun",
       "sources": [
         {
+          "id": "CPSC:10684",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
@@ -281,6 +284,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:10677",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death"
@@ -310,9 +314,40 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html",
           "source": "Petzl",
           "sourceLabel": "Petzl",
           "url": "https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
+        }
+      ]
+    },
+    {
+      "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/20/ee/6d/1770101580/Product_recall_BREASEY_20260130_DE_EN.pdf?ts=1770101580",
+      "source": "Skylotec",
+      "sourceLabel": "SKYLOTEC",
+      "date": "2026-01-30",
+      "manufacturer": "SKYLOTEC",
+      "title": "Produktrückruf BREASEY",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://cdn-dotcom-prod.skylotec.com/media/20/ee/6d/1770101580/Product_recall_BREASEY_20260130_DE_EN.pdf?ts=1770101580",
+      "images": [],
+      "manufacturerName": "SKYLOTEC",
+      "manufacturerUrl": "https://www.skylotec.com/int_de/Retouren-und-Rueckrufe/",
+      "manufacturerHome": "https://www.skylotec.com",
+      "brandKey": "skylotec",
+      "sources": [
+        {
+          "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/20/ee/6d/1770101580/Product_recall_BREASEY_20260130_DE_EN.pdf?ts=1770101580",
+          "source": "Skylotec",
+          "sourceLabel": "SKYLOTEC",
+          "url": "https://cdn-dotcom-prod.skylotec.com/media/20/ee/6d/1770101580/Product_recall_BREASEY_20260130_DE_EN.pdf?ts=1770101580"
         }
       ]
     },
@@ -339,6 +374,7 @@
       "brandKey": "skylotec",
       "sources": [
         {
+          "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/3b/b3/a5/1768490926/Product_recall_BREASEY_20260115_DE_EN.pdf?ts=1768490926",
           "source": "Skylotec",
           "sourceLabel": "SKYLOTEC",
           "url": "https://cdn-dotcom-prod.skylotec.com/media/3b/b3/a5/1768490926/Product_recall_BREASEY_20260115_DE_EN.pdf?ts=1768490926"
@@ -375,6 +411,7 @@
       "brandKey": "camp",
       "sources": [
         {
+          "id": "CPSC:10389",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/CAMP-Recalls-Nimbus-Lock-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall"
@@ -411,6 +448,7 @@
       "brandKey": "mammut",
       "sources": [
         {
+          "id": "CPSC:10308",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
@@ -445,6 +483,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:10200",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Vision-Climbing-Harnesses-Due-to-Fall-Hazard-Risk-of-Serious-Injury-and-Death"
@@ -480,6 +519,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:10189",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Recon-LT-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-Risk-of-Serious-Injury-or-Death"
@@ -509,6 +549,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html",
           "source": "Petzl",
           "sourceLabel": "Petzl",
           "url": "https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
@@ -544,6 +585,7 @@
       "brandKey": "arva",
       "sources": [
         {
+          "id": "CPSC:10185",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death"
@@ -573,6 +615,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/recon-lt-recall-2025",
           "source": "BlackDiamond",
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/recon-lt-recall-2025"
@@ -608,6 +651,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:10116",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-PIEPS-Pro-IPS-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications"
@@ -644,6 +688,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:10045",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2024/Petzl-America-Recalls-GYM-PANDION-and-PANJI-Climbing-Harnesses-Due-to-Fall-Hazard"
@@ -678,6 +723,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:9969",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2024/Black-Diamond-Equipment-Recalls-Neve-Strap-Crampons-and-Accessory-Kits-Due-to-Fall-Hazard"
@@ -712,6 +758,7 @@
       "brandKey": "salewa",
       "sources": [
         {
+          "id": "CPSC:9967",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2024/Salewa-USA-Recalls-Wild-Country-Ropeman-1-Ascenders-Due-to-a-Failure-to-Ascend"
@@ -741,6 +788,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
           "source": "BlackDiamond",
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall"
@@ -774,6 +822,7 @@
       "brandKey": "salewa",
       "sources": [
         {
+          "id": "CPSC:9670",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2023/Salewa-USA-Recalls-Wild-Country-Superlight-Rocks-Cable-Wire-Chocks-Used-for-Climbing-Due-to-Fall-Hazard"
@@ -803,6 +852,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/24-may-2023-gryphon",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/24-may-2023-gryphon"
@@ -837,6 +887,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:9604",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2023/Black-Diamond-Equipment-Recalls-Recon-LT-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communication"
@@ -873,6 +924,7 @@
       "brandKey": "mammut",
       "sources": [
         {
+          "id": "CPSC:9586",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2023/Mammut-Sports-Group-Recalls-Alugator-Ride-3-0-Hoe-and-Alugator-Ride-SE-Avalanche-Shovels-Due-to-Risk-of-Injury-or-Death"
@@ -902,6 +954,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/04-august-2022-anchor-cam",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/04-august-2022-anchor-cam"
@@ -938,6 +991,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:9363",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2022/Black-Diamond-Equipment-Recalls-PIEPS-and-Black-Diamond-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications"
@@ -963,7 +1017,7 @@
       ],
       "sourceUrl": "https://www.cpsc.gov/Recalls/2022/Elevate-Outdoor-Collective-Recalls-Backcountry-Access-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications",
       "images": [
-        "https://www.cpsc.gov/s3fs-public/Recalled Backcountry Access Tracker4 Avalanche Transceiver.jpg"
+        "https://www.cpsc.gov/s3fs-public/Recalled%20Backcountry%20Access%20Tracker4%20Avalanche%20Transceiver.jpg"
       ],
       "manufacturerName": "Backcountry Access",
       "manufacturerUrl": "https://backcountryaccess.com",
@@ -971,6 +1025,7 @@
       "brandKey": "bca",
       "sources": [
         {
+          "id": "CPSC:9317",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2022/Elevate-Outdoor-Collective-Recalls-Backcountry-Access-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications"
@@ -1004,6 +1059,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:9253",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2022/Petzl-Recalls-PIRANA-Descender-Canyoneering-Devices-Due-to-Drowning-Risk"
@@ -1037,6 +1093,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:9224",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2022/Petzl-Recalls-Lanyards-with-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death"
@@ -1066,6 +1123,7 @@
       "brandKey": "dmm",
       "sources": [
         {
+          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units",
           "source": "DMM",
           "sourceLabel": "DMM",
           "url": "https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units"
@@ -1095,6 +1153,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/02-november-2021-rollnlock",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/02-november-2021-rollnlock"
@@ -1124,6 +1183,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/04-may-2021-easy-speed",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/04-may-2021-easy-speed"
@@ -1160,6 +1220,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:9036",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2021/Black-Diamond-Recalls-PIEPS-DSP-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-One-Death-Reported"
@@ -1189,6 +1250,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/07-april-2021-q-link-08",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/07-april-2021-q-link-08"
@@ -1222,6 +1284,7 @@
       "brandKey": "beal",
       "sources": [
         {
+          "id": "CPSC:9024",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2021/Birdie-Belay-Devices-Recalled-Due-to-Risk-of-Injury-Made-by-Beal-Sas"
@@ -1251,6 +1314,7 @@
       "brandKey": "beal",
       "sources": [
         {
+          "id": "Beal:https://www.beal-planet.com/cdn/shop/files/AFFICHETTE-RAPPEL-TRACT-UP-FR.pdf?v=1111414723612789296",
           "source": "Beal",
           "sourceLabel": "Beal",
           "url": "https://www.beal-planet.com/cdn/shop/files/AFFICHETTE-RAPPEL-TRACT-UP-FR.pdf?v=1111414723612789296"
@@ -1280,6 +1344,7 @@
       "brandKey": "beal",
       "sources": [
         {
+          "id": "Beal:https://www.beal-planet.com/cdn/shop/files/Inspection-BIRDIE-2021-FR-2_d46b3223-ff80-4084-babb-b67f1a35308f.pdf?v=163408369011342614",
           "source": "Beal",
           "sourceLabel": "Beal",
           "url": "https://www.beal-planet.com/cdn/shop/files/Inspection-BIRDIE-2021-FR-2_d46b3223-ff80-4084-babb-b67f1a35308f.pdf?v=163408369011342614"
@@ -1316,6 +1381,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:8913",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2020/Petzl-Recalls-Safety-Ropes-Due-to-Fall-and-Injury-Hazard"
@@ -1345,6 +1411,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/17-september-2020-finch"
@@ -1374,6 +1441,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/15-gennaio-2020-orbiter-m",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/15-gennaio-2020-orbiter-m"
@@ -1403,6 +1471,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/12-september-2019-dual",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/12-september-2019-dual"
@@ -1432,6 +1501,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/09-september-2019-up-lock",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/09-september-2019-up-lock"
@@ -1466,6 +1536,7 @@
       "brandKey": "smc",
       "sources": [
         {
+          "id": "CPSC:8632",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2019/Seattle-Manufacturing-Corporation-Recalls-Ice-Axes-Due-to-Serious-Injury-and-Fall-Hazards"
@@ -1495,6 +1566,7 @@
       "brandKey": "dmm",
       "sources": [
         {
+          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
           "source": "DMM",
           "sourceLabel": "DMM",
           "url": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
@@ -1530,6 +1602,7 @@
       "brandKey": "ortovox",
       "sources": [
         {
+          "id": "CPSC:8355",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2018/ORTOVOX-Recalls-Avalanche-Transceivers-Due-to-Loss-of-Emergency-Communications-Capability"
@@ -1555,9 +1628,9 @@
       ],
       "sourceUrl": "https://www.cpsc.gov/Recalls/2018/Omega-Pacific-Recalls-Carabiners-Due-to-Risk-of-Injury-or-Death",
       "images": [
-        "https://www.cpsc.gov/s3fs-public/Front side of the recalled G-FIRST series carabiners.jpg",
-        "https://www.cpsc.gov/s3fs-public/Back side of the recalled G-FIRST series carabiners.jpg",
-        "https://www.cpsc.gov/s3fs-public/Location for Lot Code on carabiner spine.jpg"
+        "https://www.cpsc.gov/s3fs-public/Front%20side%20of%20the%20recalled%20G-FIRST%20series%20carabiners.jpg",
+        "https://www.cpsc.gov/s3fs-public/Back%20side%20of%20the%20recalled%20G-FIRST%20series%20carabiners.jpg",
+        "https://www.cpsc.gov/s3fs-public/Location%20for%20Lot%20Code%20on%20carabiner%20spine.jpg"
       ],
       "manufacturerName": "Omega Pacific",
       "manufacturerUrl": "https://www.omegapacific.com",
@@ -1565,6 +1638,7 @@
       "brandKey": "omegapacific",
       "sources": [
         {
+          "id": "CPSC:8187",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2018/Omega-Pacific-Recalls-Carabiners-Due-to-Risk-of-Injury-or-Death"
@@ -1599,6 +1673,7 @@
       "brandKey": "salewa",
       "sources": [
         {
+          "id": "CPSC:7843",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Salewa-North-America-Recalls-Wild-Country-Climbing-Harnesses"
@@ -1633,6 +1708,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:6738",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Camming-Climbing-Devices"
@@ -1668,6 +1744,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:6737",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Climbing-Ascenders"
@@ -1703,6 +1780,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:6739",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment"
@@ -1739,6 +1817,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:6687",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-to-Inspect-Carabiners"
@@ -1775,6 +1854,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:6689",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Nylon-Runners"
@@ -1809,6 +1889,7 @@
       "brandKey": "camp",
       "sources": [
         {
+          "id": "CPSC:6490",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2015/CAMP-USA-Recalls-Blade-Runner-Crampons"
@@ -1843,6 +1924,7 @@
       "brandKey": "camp",
       "sources": [
         {
+          "id": "CPSC:6491",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2015/CAMP-USA-Recalls-Tour-Nanotech-Crampons"
@@ -1879,6 +1961,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:6439",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2015/JetForce-Avalanche-Airbag-Packs-Recalled-by-Black-Diamond"
@@ -1913,6 +1996,7 @@
       "brandKey": "ortovox",
       "sources": [
         {
+          "id": "CPSC:6409",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2015/ORTOVOX-Recalls-S1-Avalanche-Transceiver"
@@ -1942,6 +2026,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/february-2015-ice-crampons",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/february-2015-ice-crampons"
@@ -1971,6 +2056,7 @@
       "brandKey": "dmm",
       "sources": [
         {
+          "id": "DMM:https://dmmwales.com/pages/dmm-product-recall",
           "source": "DMM",
           "sourceLabel": "DMM",
           "url": "https://dmmwales.com/pages/dmm-product-recall"
@@ -2007,6 +2093,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:1862",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2015/Black-Diamond-Equipment-Recalls-Whippet-Ski-Poles"
@@ -2040,6 +2127,7 @@
       "brandKey": "mammut",
       "sources": [
         {
+          "id": "CPSC:1632",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2014/Mammut-Recalls-Crevasse-Rescue-Devices"
@@ -2076,6 +2164,7 @@
       "brandKey": "sterling",
       "sources": [
         {
+          "id": "CPSC:1624",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2014/Sterling-Rope-Company-Recalls-Sewn-Cords"
@@ -2105,6 +2194,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2014-whippet-recall",
           "source": "BlackDiamond",
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/2014-whippet-recall"
@@ -2139,6 +2229,7 @@
       "brandKey": "bca",
       "sources": [
         {
+          "id": "CPSC:1554",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2014/Avalanche-Airbags-Recalled-by-Backcountry-Access"
@@ -2172,6 +2263,7 @@
       "brandKey": "singingrock",
       "sources": [
         {
+          "id": "CPSC:1324",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2013/Liberty-Mountain-Recalls-Mountain-Climbing-Lanyards"
@@ -2201,6 +2293,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/august-2012-via-ferrata",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/august-2012-via-ferrata"
@@ -2230,6 +2323,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/klettersteigsets-edelrid-2012",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/klettersteigsets-edelrid-2012"
@@ -2263,6 +2357,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:752",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2011/Petzl-America-Recalls-Belay-Devices-Due-to-Fall-Hazard"
@@ -2298,6 +2393,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:720",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2011/Petzl-America-Recalls-Scorpio-and-Absorbica-Safety-Lanyards-due-to-Fall-Hazard"
@@ -2334,6 +2430,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:549",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2011/Avalung-Backpacks-Recalled-by-Black-Diamond-Equipment-Due-to-Suffocation-Hazard"
@@ -2363,9 +2460,40 @@
       "brandKey": "dmm",
       "sources": [
         {
+          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
           "source": "DMM",
           "sourceLabel": "DMM",
           "url": "https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011"
+        }
+      ]
+    },
+    {
+      "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
+      "source": "DMM",
+      "sourceLabel": "DMM",
+      "date": "2011-01-01",
+      "manufacturer": "DMM",
+      "title": "Dragon 6 recall update - 24/01/2011",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
+          "source": "DMM",
+          "sourceLabel": "DMM",
+          "url": "https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011"
         }
       ]
     },
@@ -2397,6 +2525,7 @@
       "brandKey": "camp",
       "sources": [
         {
+          "id": "CPSC:517",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2010/LLBean-Recalls-Folding-Camp-Rockers-Due-to-Fall-Hazard"
@@ -2426,6 +2555,7 @@
       "brandKey": "dmm",
       "sources": [
         {
+          "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-09-2010",
           "source": "DMM",
           "sourceLabel": "DMM",
           "url": "https://dmmwales.com/pages/dragon-6-recall-update-24-09-2010"
@@ -2455,6 +2585,7 @@
       "brandKey": "dmm",
       "sources": [
         {
+          "id": "DMM:https://dmmwales.com/pages/recall-on-the-dragon-camming-device-size-6-23-07-2010",
           "source": "DMM",
           "sourceLabel": "DMM",
           "url": "https://dmmwales.com/pages/recall-on-the-dragon-camming-device-size-6-23-07-2010"
@@ -2491,6 +2622,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:4457",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2008/Safety-Alert-Petzl-America-Warns-of-Burn-Hazard-from-Headlamps-Product-Should-Only-Be-Used-with-Non-Rechargeable-Batteries"
@@ -2526,6 +2658,7 @@
       "brandKey": "kong",
       "sources": [
         {
+          "id": "CPSC:4051",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2008/Kong-Maxx-Ladder-Stands-Sold-at-Gander-Mountain-Recalled-Due-to-Fall-Hazard"
@@ -2560,6 +2693,7 @@
       "brandKey": "petzl",
       "sources": [
         {
+          "id": "CPSC:3466",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2007/Petzl-America-Recalls-Climbing-Equipment-Due-to-Fall-Hazard"
@@ -2594,6 +2728,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:3387",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2006/CPSC-Black-Diamond-Equipment-Announce-Recall-of-Scarpa-T2X-Telemark-Ski-Boots"
@@ -2628,6 +2763,7 @@
       "brandKey": "ortovox",
       "sources": [
         {
+          "id": "CPSC:3017",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Ortovox-USA-Announce-Recall-of-Avalanche-Transceivers"
@@ -2662,6 +2798,7 @@
       "brandKey": "msa",
       "sources": [
         {
+          "id": "CPSC:3104",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2005/CPSC-MSA-Announce-Recall-of-Climbing-Wall-Descenders-"
@@ -2695,6 +2832,7 @@
       "brandKey": "mammut",
       "sources": [
         {
+          "id": "CPSC:3054",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Climb-High-Inc-Announce-Recall-of-Avalanche-Transceivers-"
@@ -2728,6 +2866,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:2818",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Black-Diamond-Equipment-Announce-Recall-of-Headlamp-Batteries-"
@@ -2761,6 +2900,7 @@
       "brandKey": "dmm",
       "sources": [
         {
+          "id": "CPSC:2688",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2004/CPSC-Wild-Country-Ltd-Announce-Recall-of-Helium-Carabiners-"
@@ -2794,6 +2934,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "CPSC:2492",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2003/CPSC-Black-Diamond-Equipment-Announce-Recall-of-Bionic-Crampons"
@@ -2823,6 +2964,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/allgemeiner-sicherheitshinweis-ohm-ohmega-fuse",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/allgemeiner-sicherheitshinweis-ohm-ohmega-fuse"
@@ -2852,6 +2994,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-hms-bulletproof-triple-triple-fg",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-hms-bulletproof-triple-triple-fg"
@@ -2881,6 +3024,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn"
@@ -2910,6 +3054,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-ueberpruefung-conecto",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-ueberpruefung-conecto"
@@ -2939,6 +3084,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zum-austausch-talon",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zum-austausch-talon"
@@ -2968,6 +3114,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-baumpflegegurten",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-baumpflegegurten"
@@ -2997,6 +3144,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-screw-d-ring-schrauben",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-screw-d-ring-schrauben"
@@ -3056,6 +3204,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-cable-comfort-tri",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-cable-comfort-tri"
@@ -3085,6 +3234,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul"
@@ -3114,6 +3264,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpr%C3%BCfung-von-steigeisen-mit-auto-bindung",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpr%C3%BCfung-von-steigeisen-mit-auto-bindung"
@@ -3143,6 +3294,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/beacon-recall",
           "source": "BlackDiamond",
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/beacon-recall"
@@ -3172,6 +3324,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/finch-instructions-for-use",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/finch-instructions-for-use"
@@ -3201,6 +3354,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/hinweis-aufruf-zur-sicherheitsueberpruefung-der-firma-peguet-maillon-rapide-sas",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/hinweis-aufruf-zur-sicherheitsueberpruefung-der-firma-peguet-maillon-rapide-sas"
@@ -3230,6 +3384,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/jetforce-recall",
           "source": "BlackDiamond",
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/jetforce-recall"
@@ -3259,6 +3414,7 @@
       "brandKey": "climbingtechnology",
       "sources": [
         {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/mag-fluid-safety-recall",
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/mag-fluid-safety-recall"
@@ -3288,6 +3444,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/neve-strap-recall",
           "source": "BlackDiamond",
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/neve-strap-recall"
@@ -3317,6 +3474,7 @@
       "brandKey": "sterling",
       "sources": [
         {
+          "id": "Sterling:https://sterlingrope.com/sterling-solid/notice-to-inspect-6-8mm-accessory-cord-spools",
           "source": "Sterling",
           "sourceLabel": "Sterling Rope",
           "url": "https://sterlingrope.com/sterling-solid/notice-to-inspect-6-8mm-accessory-cord-spools"
@@ -3346,6 +3504,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/dsp-recall",
           "source": "BlackDiamond",
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/dsp-recall"
@@ -3375,6 +3534,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation"
@@ -3404,6 +3564,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahmen-triple-lock-schnalle",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/stellungnahmen-triple-lock-schnalle"
@@ -3433,6 +3594,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung"
@@ -3462,6 +3624,7 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
+          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/vision-harness-recall",
           "source": "BlackDiamond",
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/vision-harness-recall"
@@ -3491,6 +3654,7 @@
       "brandKey": "edelrid",
       "sources": [
         {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse"

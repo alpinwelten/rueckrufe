@@ -4,6 +4,7 @@
 //   ProductName=<Kategorie> -> Treffer per Produktbegriff ("harness" …)
 // Wir kombinieren beides und deduplizieren über RecallID.
 import { fetchJson, sleep } from './http.js';
+import { einzeilig } from './log.js';
 import { classifyCategory, classifySeverity, summarize, attachManufacturer, isRelevant, SOURCE_LABELS } from './taxonomy.js';
 
 const BASE = 'https://www.saferproducts.gov/RestWebServices/Recall?format=json';
@@ -35,21 +36,31 @@ function brandFromTitle(title) {
   return m ? m[1].trim() : '';
 }
 
-function normalize(raw) {
-  const title = raw.Title || '';
-  const desc = raw.Description || '';
+// Links und Bilder nur von der Behörde selbst, sonst null.
+function nurCpsc(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && /(^|\.)cpsc\.gov$/.test(u.hostname) ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+export function normalizeCpsc(raw) {
+  const title = String(raw.Title || '').slice(0, 500);
+  const desc = String(raw.Description || '').slice(0, 10000);
   const products = pick(raw.Products, 'Name').filter((n) => n && n.length > 1);
   const manufacturer = pick(raw.Manufacturers, 'Name')[0] || brandFromTitle(title) || 'Unbekannt';
   const hazards = pick(raw.Hazards, 'Name', 'HazardType');
   const countries = pick(raw.ManufacturerCountries, 'Country');
-  const images = pick(raw.Images, 'URL');
+  const images = pick(raw.Images, 'URL').map(nurCpsc).filter(Boolean);
   const text = [title, desc, products.join(' '), hazards.join(' ')].join(' ');
 
   const rec = {
     id: `CPSC:${raw.RecallID}`,
     source: 'CPSC',
     sourceLabel: SOURCE_LABELS.CPSC,
-    date: (raw.RecallDate || raw.LastPublishDate || '').slice(0, 10) || null,
+    date: String(raw.RecallDate || raw.LastPublishDate || '').slice(0, 10) || null,
     manufacturer,
     title,
     summary: summarize(desc || title),
@@ -58,7 +69,7 @@ function normalize(raw) {
     category: classifyCategory(text),
     products: [...new Set(products)].slice(0, 12),
     countries: countries.length ? [...new Set(countries)] : ['US'],
-    sourceUrl: raw.URL || null,
+    sourceUrl: nurCpsc(raw.URL),
     images: images.slice(0, 4),
   };
   return attachManufacturer(rec);
@@ -74,19 +85,26 @@ export async function fetchCpsc() {
   for (const qs of queries) {
     try {
       const arr = await fetchJson(BASE + qs, { timeout: 30000, retries: 1 });
-      if (Array.isArray(arr)) {
-        for (const r of arr) if (r?.RecallID && !seen.has(r.RecallID)) seen.set(r.RecallID, r);
-      }
+      if (!Array.isArray(arr)) throw new Error('Antwort ist keine Liste');
+      for (const r of arr) if (r?.RecallID && !seen.has(r.RecallID)) seen.set(r.RecallID, r);
     } catch (e) {
-      console.warn(`[cpsc] query failed ${qs}: ${e.message}`);
+      console.warn(`[cpsc] query failed ${qs}: ${einzeilig(e.message)}`);
       errors.push(e.message);
     }
     await sleep(250); // höflich bleiben
   }
 
   const out = [];
+  let defekt = 0;
   for (const raw of seen.values()) {
-    const rec = normalize(raw);
+    let rec;
+    try {
+      rec = normalizeCpsc(raw);
+    } catch (e) {
+      defekt++; // ein kaputter Datensatz darf die übrigen nicht aufhalten
+      console.warn(`[cpsc] Datensatz ${einzeilig(raw.RecallID)} unlesbar: ${einzeilig(e.message)}`);
+      continue;
+    }
     if (!rec.date) continue;
     // Domänen-Filter: eindeutiger Domänenbegriff ODER bekannte Marke.
     const text = [rec.title, rec.summary, rec.products.join(' ')].join(' ');
@@ -101,7 +119,8 @@ export async function fetchCpsc() {
       label: SOURCE_LABELS.CPSC,
       found: seen.size,
       minAnteil: 0.9, // amtlicher Bestand schrumpft nicht; die API liefert zeitweise nur Teile
-      error: errors.length ? `${errors.length} von ${queries.length} Abfragen fehlgeschlagen: ${errors[0]}` : undefined,
+      error: errors.length ? `${errors.length} von ${queries.length} Abfragen fehlgeschlagen: ${errors[0]}`
+        : defekt ? `${defekt} Datensätze unlesbar` : undefined,
     }],
   };
 }

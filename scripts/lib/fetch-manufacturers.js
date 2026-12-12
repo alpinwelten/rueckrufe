@@ -4,6 +4,7 @@
 // (Petzl, Mammut, Skylotec) über den r.jina.ai-Proxy als Markdown. Bricht bei
 // Seitenumbau sauber ab (leeres Ergebnis), ohne den Gesamt-Build zu gefährden.
 import { fetchText, fetchViaProxy, sleep } from './http.js';
+import { einzeilig } from './log.js';
 import { extractAllLinks, titleFromSlug, absUrl } from './html.js';
 import { classifyCategory, classifySeverity, attachKnownBrand } from './taxonomy.js';
 
@@ -22,7 +23,7 @@ export const HUBS = [
     // dem Link (/safety-alerts/<slug>/<id>.html), vorher im Pfad (/safety-alerts/JJJJ-MM-TT/…).
     source: 'Petzl', sourceLabel: 'Petzl', brandKey: 'petzl', via: 'proxy', base: 'https://www.petzl.com',
     url: 'https://www.petzl.com/INT/en/Professional/safety-alerts', hostMust: 'petzl.com',
-    linkRe: /\/safety-alerts\/(?:\d{4}-\d{1,2}-\d{1,2}\/[a-z0-9-]{4,}|[a-z0-9-]{8,}\/[^/?#]+\.html)/i,
+    linkRe: /\/safety-alerts\/(?:\d{4}-\d{1,2}-\d{1,2}\/[a-z0-9-]{4,}|[^/?#]+\/[^/?#]+\.html)/i,
     dateFromUrl: /\/(\d{4})-(\d{1,2})-(\d{1,2})\//, dateAfterLink: true,
   },
   {
@@ -30,7 +31,9 @@ export const HUBS = [
     source: 'Mammut', sourceLabel: 'Mammut', brandKey: 'mammut', via: 'proxy', base: 'https://pr.mammut.com',
     url: 'https://pr.mammut.com/', hostMust: 'mammut.com',
     linkRe: /pr\.mammut\.com\/[a-z0-9-]{8,}/i,
-    linksZaehlen: true, // Pressebereich: meist steht dort kein Rückruf, das ist kein Ausfall
+    // Pressebereich: meist steht dort kein Rückruf, das ist kein Ausfall. Gezählt werden die
+    // Meldungen (Überschrift mit Link), nicht Menü oder Fußzeile.
+    meldungRe: /^#{2,4} \[[^\]\n]{1,300}\]\(https:\/\/pr\.mammut\.com\/[^)\s]{8,2000}\)/gm,
     slugMust: /rueckruf|recall|aufruf|selbstkontrolle|kontrollaufruf|sicherheit|safety|ueberpruefung|barryvox|skywalker|warnung/i,
   },
   {
@@ -108,7 +111,8 @@ function dateAfterLink(content, url) {
   const i = content.lastIndexOf(url);
   if (i < 0) return null;
   const m = content.slice(i + url.length, i + url.length + 80).match(/^\)\s+([A-Z][a-z]+) (\d{1,2}), (20\d\d)\b/);
-  const month = m && MONTHS[m[1].toLowerCase()];
+  const name = m && m[1].toLowerCase();
+  const month = name && Object.hasOwn(MONTHS, name) && MONTHS[name];
   return month ? `${m[3]}-${pad(month)}-${pad(m[2])}` : null;
 }
 
@@ -156,18 +160,22 @@ function recordFrom(hub, url, title, date) {
 }
 
 // Prüft, ob die URL zur erwarteten Hub-Domain gehört (gegen Fremdmarken-Bleed).
-// hostMust darf String oder Array von erlaubten Host-Teilstrings sein.
+// Nur https; hostMust darf String oder Array sein und gilt samt Subdomains.
 function hostOk(hub, url) {
-  if (!hub.hostMust) return true;
   let host;
   try {
-    host = new URL(url).host;
+    const u = new URL(url);
+    if (u.protocol !== 'https:') return false;
+    host = u.hostname;
   } catch {
     return false;
   }
   const list = Array.isArray(hub.hostMust) ? hub.hostMust : [hub.hostMust];
   return list.some((h) => host === h || host.endsWith('.' + h));
 }
+
+// Kein Hersteller führt auch nur annähernd so viele Rückrufe (Höchststand 12/2026: 16).
+const MAX_JE_HUB = 200;
 
 // Link-basierte Hubs (Edelrid, Petzl, Mammut, Climbing Technology).
 function scrapeLinks(hub, content) {
@@ -194,6 +202,7 @@ function scrapeLinks(hub, content) {
     if (!hub.linkRe.test(url)) continue;
     if (hub.slugMust && !hub.slugMust.test(url)) continue;
     if (hub.slugDeny && hub.slugDeny.test(url)) continue;
+    if (out.length >= MAX_JE_HUB) throw new Error(`zu viele Einträge (über ${MAX_JE_HUB}), Seite verworfen`);
     let date = null;
     if (hub.dateFromUrl) {
       const m = url.match(hub.dateFromUrl);
@@ -226,6 +235,7 @@ function scrapeSkylotec(hub, content) {
     } else {
       continue;
     }
+    if (out.length >= MAX_JE_HUB) throw new Error(`zu viele Einträge (über ${MAX_JE_HUB}), Seite verworfen`);
     seen.add(url);
     out.push(recordFrom(hub, url, title, date));
   }
@@ -235,9 +245,7 @@ function scrapeSkylotec(hub, content) {
 /** Wertet einen Hub-Inhalt aus. found = gelesene Einträge (0 = Ausfall/Seitenumbau). */
 export function parseHub(hub, content) {
   const records = hub.mode === 'skylotec' ? scrapeSkylotec(hub, content) : scrapeLinks(hub, content);
-  const found = hub.linksZaehlen
-    ? extractAllLinks(content).filter((l) => hub.linkRe.test(l.href)).length
-    : records.length;
+  const found = hub.meldungRe ? (content.match(hub.meldungRe) || []).length : records.length;
   return { records, found };
 }
 
@@ -251,7 +259,7 @@ async function scrapeHub(hub) {
     console.log(`[hersteller] ${hub.source}: ${records.length} Einträge (${hub.via})`);
     return { records, check: { ...check, found } };
   } catch (e) {
-    console.warn(`[hersteller] ${hub.source} fehlgeschlagen (${hub.url}): ${e.message}`);
+    console.warn(`[hersteller] ${hub.source} fehlgeschlagen (${hub.url}): ${einzeilig(e.message)}`);
     return { records: [], check: { ...check, error: e.message } };
   }
 }

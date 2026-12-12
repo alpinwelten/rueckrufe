@@ -1,41 +1,79 @@
 // gesundheit.js — erkennt ausgefallene Quellen und hält bekannte Rückrufe fest.
 // Reine Funktionen ohne Netz und Dateizugriff (siehe test/quellen.test.js).
-import { dedupeKey } from './taxonomy.js';
+import { dedupe, kennung } from './taxonomy.js';
 
 // Einzelne Ausfälle (Proxy sperrt kurz, Seite antwortet nicht) heilen meist beim
 // nächsten Lauf. Alarm gibt es erst, wenn eine Quelle länger als 48 h ausfällt.
 export const ALARM_NACH_H = 48;
 
+// EU-Relevanz: alle Hersteller- und Safety-Gate-Einträge, CPSC nur mit bekannter,
+// in Europa verkaufter Marke (verwirft US-Baumsitz-Gurte, No-Name-Ware usw.).
+const isEuRelevant = (r) => r.source !== 'CPSC' || !!r.brandKey;
+
+/** Gültiges JJJJ-MM-TT, das nicht in der Zukunft liegt (ein Tag Spielraum für Zeitzonen), sonst null. */
+export function gueltigesDatum(d, jetzt) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return null;
+  const t = Date.parse(`${d}T00:00:00Z`);
+  if (Number.isNaN(t) || new Date(t).toISOString().slice(0, 10) !== d) return null;
+  return t <= Date.parse(jetzt) + 24 * 3600e3 ? d : null;
+}
+
 /**
  * Rückrufe aus dem letzten Stand, die der aktuelle Abruf nicht mehr enthält.
  * Sie bleiben in der Liste und tragen fehltSeit; ein Rückruf wird nie still entfernt.
+ * Verglichen wird nur die Kennung, nie der Titel: ähnliche Namen sind oft verschiedene Rückrufe.
  */
 export function uebernehmeFehlende(aktuell, vorher, jetzt) {
-  const ids = new Set(aktuell.map((r) => r.id));
-  const keys = new Set(aktuell.map(dedupeKey));
+  const da = new Set(aktuell.flatMap((r) => [r.id, ...(r.sources || []).map((s) => s.id)]).filter(Boolean).map(kennung));
   return vorher
-    .filter((r) => !ids.has(r.id) && !keys.has(dedupeKey(r)))
+    .filter((r) => !da.has(kennung(r.id)))
     .map((r) => ({ ...r, fehltSeit: r.fehltSeit || jetzt }));
+}
+
+/** Frisch gelesene und bekannte Rückrufe zu einer Liste verbinden. */
+export function fuehreZusammen(raw, vorher, jetzt) {
+  // Erst filtern, dann übernehmen: Was der Filter verwirft, darf nicht als „vorhanden“ gelten.
+  const alle = dedupe(raw.map((r) => ({ ...r, date: gueltigesDatum(r.date, jetzt) })));
+  const frisch = alle.filter(isEuRelevant);
+  const uebernommen = uebernehmeFehlende(frisch, vorher, jetzt);
+  const alt = new Map(vorher.map((r) => [kennung(r.id), r.title]));
+  const titelGeaendert = frisch
+    .filter((r) => alt.has(kennung(r.id)) && alt.get(kennung(r.id)) !== r.title)
+    .map((r) => ({ id: r.id, alt: alt.get(kennung(r.id)), neu: r.title }));
+  return { records: [...frisch, ...uebernommen], uebernommen: uebernommen.length, verworfen: alle.length - frisch.length, titelGeaendert };
 }
 
 /**
  * Bewertet jede Abrufstelle. `found` zählt gelesene Einträge vor dem Themenfilter:
  * 0 heißt Ausfall oder Seitenumbau, auch wenn der Abruf technisch gelang.
- * Fällt found unter minAnteil des letzten guten Werts, gilt der Abruf als lückenhaft.
+ * Maßstab ist der höchste gute Wert (lastFound), damit ein schleichender Rückgang auffällt.
+ * Ein sprunghafter Anstieg gilt als präparierte oder falsch gelesene Seite (verworfen).
+ * Ist die neue Menge gewollt, quittiert man sie (scripts/quittiere-quelle.js).
  */
 export function bewerteQuellen(checks, vorher, jetzt) {
   const alt = new Map((vorher || []).map((c) => [c.key, c]));
   return checks.map(({ key, label, found, error, minAnteil = 0.5 }) => {
     const v = alt.get(key) || {};
+    const ref = v.lastFound || 0;
+    const sprung = ref > 0 && found > ref * 3 + 20;
     let grund = error || null;
     if (!grund && found === 0) grund = 'keine Einträge gelesen (Seite umgebaut oder gesperrt)';
-    if (!grund && v.lastFound && found < v.lastFound * minAnteil) {
-      grund = `nur ${found} statt zuletzt ${v.lastFound} Einträge gelesen`;
-    }
-    return grund
-      ? { key, label, ok: false, found, error: grund, lastOk: v.lastOk || null, lastFound: v.lastFound || null, failSince: v.failSince || jetzt }
-      : { key, label, ok: true, found, lastOk: jetzt, lastFound: found };
+    const technisch = !!grund;
+    if (!grund && (sprung || (found < ref && found <= ref * minAnteil))) grund = `${found} statt zuletzt ${ref} Einträge gelesen`;
+    if (!grund) return { key, label, ok: true, found, lastOk: jetzt, lastFound: Math.max(ref, found) };
+    return {
+      key, label, ok: false, found, error: grund, lastOk: v.lastOk || null, lastFound: v.lastFound || null, failSince: v.failSince || jetzt,
+      ...(technisch ? {} : { nurMenge: true }), ...(sprung ? { verworfen: true } : {}),
+    };
   });
+}
+
+/** Neue Menge einer Quelle von Hand als richtig bestätigen. Geht nur, wenn der Abruf selbst gelang. */
+export function quittiere(checks, key, jetzt) {
+  const c = (checks || []).find((x) => x.key === key);
+  if (!c) throw new Error(`Quelle ${key} unbekannt. Vorhanden: ${(checks || []).map((x) => x.key).join(', ')}`);
+  if (c.ok || !c.nurMenge) throw new Error(`${key}: nichts zu quittieren (${c.ok ? 'Quelle ist in Ordnung' : c.error})`);
+  return checks.map((x) => (x === c ? { key, label: c.label, ok: true, found: c.found, lastOk: jetzt, lastFound: c.found } : x));
 }
 
 /** Quellen, deren letzter Erfolg (oder erster Fehler) zu lange her ist. */

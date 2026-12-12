@@ -8,8 +8,8 @@ import { dirname, join } from 'node:path';
 import { fetchCpsc } from './lib/fetch-cpsc.js';
 import { fetchManufacturers } from './lib/fetch-manufacturers.js';
 import { fetchSafetyGate } from './lib/fetch-safetygate.js';
-import { dedupe } from './lib/taxonomy.js';
-import { uebernehmeFehlende, bewerteQuellen } from './lib/gesundheit.js';
+import { einzeilig } from './lib/log.js';
+import { fuehreZusammen, bewerteQuellen } from './lib/gesundheit.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, '..', 'data', 'recalls.json');
@@ -63,7 +63,7 @@ async function main() {
       roheChecks.push(...checks);
       sourceStats.push({ key: s.key, label: s.label, count: recs.length, ok: true, ms: Date.now() - t0 });
     } catch (e) {
-      console.error(`[build] Quelle ${s.key} fehlgeschlagen: ${e.stack || e.message}`);
+      console.error(`[build] Quelle ${s.key} fehlgeschlagen: ${einzeilig(e.stack || e.message)}`);
       sourceStats.push({ key: s.key, label: s.label, count: 0, ok: false, error: String(e.message) });
       roheChecks.push({ key: s.key, label: s.label, found: 0, error: String(e.message) });
     }
@@ -78,17 +78,11 @@ async function main() {
     }
   }
 
-  const frisch = dedupe(raw);
-  const uebernommen = uebernehmeFehlende(frisch, vorher.recalls, jetzt);
-  const deduped = [...frisch, ...uebernommen];
-
-  // EU-Relevanz-Filter: behalte alle Nicht-CPSC-Einträge (Hersteller-Hubs &
-  // EU Safety Gate sind EU/global) sowie CPSC-Einträge mit BEKANNTER, in Europa
-  // verkaufter Marke (gleiche Produkte gelten in der EU). Verwirf US-/markenlose
-  // CPSC-Treffer (z. B. Jagd-Baumsitz-Gurte, No-Name-Amazon).
-  const isEuRelevant = (r) => r.source !== 'CPSC' || !!r.brandKey;
-  const records = deduped.filter(isEuRelevant).sort(sortRecords);
-  const droppedUsOnly = deduped.length - records.length;
+  // Quellen mit sprunghaftem Anstieg tragen in diesem Lauf nichts bei (präparierte Seite).
+  const gesperrt = new Set(checks.filter((c) => c.verworfen).map((c) => c.key));
+  const { records, uebernommen, verworfen: droppedUsOnly, titelGeaendert } =
+    fuehreZusammen(raw.filter((r) => !gesperrt.has(r.source)), vorher.recalls, jetzt);
+  records.sort(sortRecords);
 
   // Quellen-Zähler auf das TATSÄCHLICH angezeigte (gefilterte) Ergebnis ausrichten,
   // damit das Quellen-Status-Panel zu den Karten passt; Roh-Abrufzahl als .fetched.
@@ -106,7 +100,7 @@ async function main() {
       rawTotal: raw.length,
       scope: 'eu-relevant',
       droppedUsOnly,
-      uebernommen: uebernommen.length,
+      uebernommen,
       sources: sourceStats,
       checks,
       bySource: tally(records, 'source'),
@@ -133,8 +127,9 @@ async function main() {
   console.log(`\n[build] ${records.length} Rückrufe -> ${OUT}`);
   console.log(`[build] Quellen:`, sourceStats.map((s) => `${s.key}=${s.count}${s.ok ? '' : '(FEHLER)'}`).join('  '));
   console.log(`[build] Kategorien:`, data.meta.byCategory);
-  for (const c of checks) if (!c.ok) console.warn(`[build] Ausfall ${c.label}: ${c.error}`);
-  if (uebernommen.length) console.log(`[build] ${uebernommen.length} bekannte Rückrufe aus dem letzten Stand übernommen`);
+  for (const c of checks) if (!c.ok) console.warn(`[build] Ausfall ${c.label}: ${einzeilig(c.error)}`);
+  for (const g of titelGeaendert) console.warn(`[build] Titel geändert: ${einzeilig(`${g.alt} -> ${g.neu}`)}`);
+  if (uebernommen) console.log(`[build] ${uebernommen} bekannte Rückrufe aus dem letzten Stand übernommen`);
 }
 
 main().catch((e) => {
