@@ -697,7 +697,7 @@ a:hover { color: var(--teal-dk); text-decoration: underline; }
 /* ---------- Responsive ---------- */
 
 /* Kleine Höhe oder Breite: die klebende Leiste würde die Treffer verdecken */
-@media (max-width: 559px), (max-height: 700px) {
+@media (max-width: 719px), (max-height: 700px) {
   .filters { position: static; }
 }
 
