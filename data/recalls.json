@@ -1,35 +1,36 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T18:50:33.885Z",
+    "generatedAt": "2026-12-12T20:59:46.917Z",
     "total": 222,
     "meldungen": 267,
-    "rawTotal": 297,
+    "rawTotal": 295,
     "scope": "eu-relevant",
     "droppedUsOnly": 31,
-    "uebernommen": 1,
+    "uebernommen": 3,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 14251,
+        "ms": 15565,
         "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 52,
-        "ok": true,
-        "ms": 35317,
-        "fetched": 51
+        "ok": false,
+        "ms": 78501,
+        "error": "Petzl",
+        "fetched": 49
       },
       {
         "key": "DAV",
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 24089,
+        "ms": 7807,
         "fetched": 98
       },
       {
@@ -37,15 +38,16 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 7913,
+        "ms": 7515,
         "fetched": 56
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
         "count": 0,
-        "ok": true,
-        "ms": 9761,
+        "ok": false,
+        "ms": 10406,
+        "error": "EU Safety Gate",
         "fetched": 0
       }
     ],
@@ -55,7 +57,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 137
       },
       {
@@ -63,23 +65,25 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 16
       },
       {
         "key": "Petzl",
         "label": "Petzl",
-        "ok": true,
-        "found": 2,
+        "ok": false,
+        "found": 0,
+        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
         "lastOk": "2026-12-12T18:50:33.885Z",
-        "lastFound": 2
+        "lastFound": 2,
+        "failSince": "2026-12-12T20:59:46.917Z"
       },
       {
         "key": "Mammut",
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 9
       },
       {
@@ -87,7 +91,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 13
       },
       {
@@ -95,7 +99,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 8
       },
       {
@@ -103,7 +107,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 2
       },
       {
@@ -111,7 +115,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 7
       },
       {
@@ -119,7 +123,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 1
       },
       {
@@ -127,7 +131,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 2
       },
       {
@@ -135,7 +139,7 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 98
       },
       {
@@ -143,16 +147,18 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 56,
-        "lastOk": "2026-12-12T18:50:33.885Z",
+        "lastOk": "2026-12-12T20:59:46.917Z",
         "lastFound": 56
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
-        "ok": true,
+        "ok": false,
         "found": 9,
+        "error": "keine Meldungen auf Seite 0",
         "lastOk": "2026-12-12T18:50:33.885Z",
-        "lastFound": 9
+        "lastFound": 9,
+        "failSince": "2026-12-12T20:59:46.917Z"
       }
     ],
     "bySource": {
@@ -248,7 +254,7 @@
         "Totem"
       ]
     },
-    "disclaimer": "EU-relevante Auswahl: Rückrufe in Europa verkaufter Marken (Hersteller-Rückrufseiten, Sammlungen von DAV und produktwarnung.eu, EU Safety Gate sowie US-CPSC-Meldungen dieser Marken). Best-Effort-Aggregation öffentlicher Quellen, keine Gewähr für Vollständigkeit oder Aktualität – im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen."
+    "disclaimer": "Auswahl für Europa: Rückrufe von Marken, die in Europa verkauft werden, aus den Rückrufseiten der Hersteller, den Sammlungen von DAV und produktwarnung.eu, dem EU Safety Gate und den Meldungen der US-Behörde CPSC zu diesen Marken. Zusammenstellung öffentlicher Quellen, keine Gewähr für Vollständigkeit oder Aktualität. Im Zweifel gilt die Meldung des Herstellers oder der Behörde."
   },
   "recalls": [
     {
@@ -919,7 +925,8 @@
           "sourceLabel": "Petzl",
           "url": "https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
         }
-      ]
+      ],
+      "fehltSeit": "2026-12-12T20:59:46.917Z"
     },
     {
       "id": "DAV:0061dfad-5623-4f30-8080-4b8b23a079df",
@@ -1556,7 +1563,8 @@
           "sourceLabel": "Petzl",
           "url": "https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
         }
-      ]
+      ],
+      "fehltSeit": "2026-12-12T20:59:46.917Z"
     },
     {
       "id": "DAV:328e8e71-a497-42bb-a9bf-3f94532fd3ef",
