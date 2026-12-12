@@ -107,19 +107,19 @@ export function matchBrand(...texts) {
   return null;
 }
 
-/** Marke, die im Text zuerst genannt ist. Nur für reine Bergsportquellen: mehrdeutige Namen gelten hier. */
-export function ersteMarke(text) {
+/** Alle im Text genannten Marken, in der Reihenfolge der Nennung. Nur für reine Bergsportquellen: mehrdeutige Namen gelten hier. */
+export function markenIn(text) {
   const hay = ` ${normalizeBrandText(text)} `;
-  let beste = null;
+  const funde = [];
   for (const b of BRANDS) {
     if (b.denies?.some((d) => hay.includes(` ${normalizeBrandText(d)} `))) continue;
-    for (const a of b.aliases) {
-      const i = hay.indexOf(` ${a} `);
-      if (i >= 0 && (!beste || i < beste.i)) beste = { b, i };
-    }
+    const stellen = b.aliases.map((a) => hay.indexOf(` ${a} `)).filter((i) => i >= 0);
+    if (stellen.length) funde.push({ b, i: Math.min(...stellen) });
   }
-  return beste?.b || null;
+  return funde.sort((x, y) => x.i - y.i).map((f) => f.b);
 }
+
+export const ersteMarke = (text) => markenIn(text)[0] || null;
 
 // ---------------------------------------------------------------------------
 // Kategorisierung: PSAgA (PSA gegen Absturz) | Bergsport | Arbeitssicherheit | Sonstiges

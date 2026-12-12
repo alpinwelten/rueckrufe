@@ -629,6 +629,16 @@ a:hover { color: var(--teal-dk); text-decoration: underline; }
   background: var(--surface-2);
 }
 
+/* Auch gemeldet bei: weitere Quellen zum selben Rückruf */
+.card-auch {
+  font-size: 0.84rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.card-auch-titel { font-weight: 600; color: var(--ink); }
+.card-auch ul { list-style: none; margin: 2px 0 0; padding: 0; }
+.card-auch li { padding: 2px 0; }
+
 /* Aktionszeile */
 .card-actions {
   display: flex;

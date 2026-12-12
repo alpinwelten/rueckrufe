@@ -236,3 +236,10 @@ test('DAV: Suchworte aus der Adresse, ohne Kennung', () => {
   const [r] = parseDav(davArtikel('rueckruf-karabiner-ocun-condor-hms-triple', '2026.03.03', 'Defekte Verschlüsse an OCUN Karabinern')).records;
   assert.equal(r.suchworte, 'rueckruf karabiner ocun condor hms triple');
 });
+
+test('Abdeckung: auch eine nur mitgenannte Marke gilt als gemeldet', () => {
+  const a = abdeckung([{ source: 'DAV', brandKey: 'atomic', title: 'Skitourenbindungen von Atomic, Salomon,…' }]);
+  assert.ok(a.sammel.includes('Salomon') && a.sammel.includes('Atomic'));
+  // Mehrdeutige Namen gelten nur in den Bergsportlisten, nicht bei CPSC
+  assert.ok(abdeckung([{ source: 'CPSC', brandKey: 'petzl', title: 'Petzl Marker Recall' }]).ohne.includes('Marker'));
+});

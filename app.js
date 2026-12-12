@@ -9,7 +9,7 @@
    http/https geprüft (sicherUrl).
    ============================================================ */
 
-'use strict';
+import { bildeKarten, formatDatum, passtZurQuelle, passtZurSuche, sortierDatum } from './karten.js';
 
 /* ---------- Konfiguration / Konstanten ---------- */
 
@@ -33,7 +33,8 @@ const SUMMARY_CLAMP_LEN = 220;
 /* ---------- Zustand (State) ---------- */
 
 const state = {
-  recalls: [],          // alle Rückrufe (Rohliste)
+  recalls: [],          // alle Meldungen (Rohliste)
+  karten: [],           // Meldungen zu Karten zusammengefasst (siehe karten.js)
   meta: null,           // meta-Objekt aus der JSON
   fromCache: false,     // wurde aus Offline-Cache geladen?
   geladen: false,       // erste Anzeige fertig? (vorher nicht scrollen)
@@ -94,15 +95,6 @@ function sicherUrl(url) {
   }
 }
 
-/** Datum (ISO YYYY-MM-DD oder null) -> "14. Juni 2026" bzw. Fallback-Text. */
-function formatDatum(iso, nurJahr) {
-  if (!iso) return 'Datum unbekannt';
-  if (nurJahr) return iso.slice(0, 4);
-  const d = new Date(iso + 'T00:00:00');
-  if (Number.isNaN(d.getTime())) return 'Datum unbekannt';
-  return d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-
 /** ISO-Zeitstempel -> "14. Juni 2026, 15:42" (de-DE). */
 function formatZeitstempel(iso) {
   if (!iso) return '–';
@@ -112,13 +104,6 @@ function formatZeitstempel(iso) {
     day: 'numeric', month: 'long', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
   });
-}
-
-/** Vergleichswert für die Sortierung (null-Datum -> ganz ans Ende). */
-function datumWert(r) {
-  if (!r.date) return -Infinity;
-  const t = new Date(r.date + 'T00:00:00').getTime();
-  return Number.isNaN(t) ? -Infinity : t;
 }
 
 /** Hersteller-Anzeigename: bevorzugt manufacturerName, sonst manufacturer. */
@@ -199,6 +184,7 @@ async function ladeDaten() {
     }
 
     state.recalls = data.recalls;
+    state.karten = bildeKarten(data.recalls);
     state.meta = data.meta || {};
 
     initNachLaden();
@@ -237,7 +223,7 @@ function renderKopf() {
 
 function renderStatistik() {
   const m = state.meta;
-  const total = typeof m.total === 'number' ? m.total : state.recalls.length;
+  const total = typeof m.total === 'number' ? m.total : state.karten.length;
   el.statTotal.textContent = String(total);
 
   const byCat = m.byCategory || {};
@@ -298,9 +284,9 @@ function renderQuellenStatus() {
     el.sourceHealthBody.append(row);
   }
 
-  // Hersteller-Aufschlüsselung je Marke (aus bySource, ohne CPSC/SafetyGate)
+  // Hersteller-Aufschlüsselung je Marke (aus bySource, ohne die übrigen Quellen)
   const by = m.bySource || {};
-  const brandKeys = Object.keys(by).filter((k) => k !== 'CPSC' && k !== 'SafetyGate');
+  const brandKeys = Object.keys(by).filter((k) => !['CPSC', 'SafetyGate', 'DAV', 'Produktwarnung'].includes(k));
   if (brandKeys.length) {
     const sub = erstelle('div', 'sh-brands');
     sub.append(erstelle('span', 'sh-brands-label', 'Hersteller-Hubs: '));
@@ -309,6 +295,21 @@ function renderQuellenStatus() {
       .map((k) => `${labelMap[k] || k} (${by[k]})`);
     sub.append(document.createTextNode(parts.join(' · ')));
     el.sourceHealthBody.append(sub);
+  }
+
+  // Abdeckung: welche Marken der Radar wie weit sieht
+  const ab = m.abdeckung || {};
+  const gruppen = [
+    ['Direkt beim Hersteller abgefragt', ab.direkt],
+    ['Nur über Sammelquellen und Behörden', ab.sammel],
+    ['Bisher ohne Meldung, ein Rückruf kann fehlen', ab.ohne],
+  ];
+  for (const [titel, liste] of gruppen) {
+    const marken = alsStringListe(liste);
+    if (!marken.length) continue;
+    const zeile = erstelle('div', 'sh-brands');
+    zeile.append(erstelle('span', 'sh-brands-label', `${titel} (${marken.length}): `), document.createTextNode(marken.join(' · ')));
+    el.sourceHealthBody.append(zeile);
   }
 
   // Ausgefallene Abrufstellen mit letztem Erfolg nennen
@@ -468,42 +469,25 @@ function baueQuelleOptionen() {
 /** Liefert die gefilterte und sortierte Trefferliste. */
 function gefilterteRecalls() {
   const f = state.filter;
-  const suchworte = f.suche.toLowerCase().split(/\s+/).filter(Boolean);
-
-  const treffer = state.recalls.filter((r) => {
+  const treffer = state.karten.filter((r) => {
     // Kategorie (leere Menge = alle)
     if (f.kategorien.size && !f.kategorien.has(r.category)) return false;
     // Schweregrad
     if (f.schweregrade.size && !f.schweregrade.has(r.severity)) return false;
     // Hersteller (Vergleich über konsolidierten Schlüssel)
     if (f.hersteller && herstellerKey(r) !== f.hersteller) return false;
-    // Quelle
-    if (f.quelle && r.sourceLabel !== f.quelle) return false;
-    // Volltextsuche über Titel, Hersteller, Produkte, Zusammenfassung
-    // Jedes Wort muss vorkommen, die Reihenfolge ist egal („Petzl Newton“)
-    if (suchworte.length) {
-      const heuhaufen = [
-        r.title,
-        herstellerName(r),
-        r.summary,
-        ...alsStringListe(r.products),
-      ].join(' ').toLowerCase();
-      // Zahlen nur als ganze Zahl: „Dragon 4“ soll nicht „24/01/2011“ treffen
-      const zahlen = heuhaufen.match(/\d+/g) || [];
-      if (!suchworte.every((w) => (/^\d+$/.test(w) ? zahlen.includes(w) : heuhaufen.includes(w)))) return false;
-    }
-    return true;
+    // Quelle und Suche treffen auch zugeordnete Meldungen („Auch gemeldet bei“)
+    return passtZurQuelle(r, f.quelle) && passtZurSuche(r, f.suche);
   });
 
-  // Sortierung nach Datum absteigend; null-Datum (-Infinity) ans Ende
-  treffer.sort((a, b) => datumWert(b) - datumWert(a));
-  return treffer;
+  // Nach Datum absteigend (ISO-Text), ohne Datum ans Ende
+  return treffer.sort((a, b) => (sortierDatum(b) || '').localeCompare(sortierDatum(a) || ''));
 }
 
 /** Filter anwenden -> Liste rendern + Trefferzähler aktualisieren. */
 function anwenden() {
   const treffer = gefilterteRecalls();
-  const gesamt = state.recalls.length;
+  const gesamt = state.karten.length;
 
   el.resultCount.textContent = `${treffer.length} von ${gesamt} Rückrufen`;
 
@@ -563,7 +547,9 @@ function renderKarte(r) {
   if (typeof r.category === 'string' && r.category) {
     top.append(erstelle('span', 'tag', r.category));
   }
-  top.append(erstelle('span', 'card-date', formatDatum(r.date, r.nurJahr)));
+  // Ohne eigenes Datum: das der frühesten zugeordneten Meldung, als solches benannt
+  const gemeldet = !r.date && sortierDatum(r);
+  top.append(erstelle('span', 'card-date', gemeldet ? `gemeldet ${formatDatum({ date: gemeldet })}` : formatDatum(r)));
   card.append(top);
 
   /* --- Hauptteil: Text links, optionales Bild rechts --- */
@@ -583,7 +569,7 @@ function renderKarte(r) {
 
   // Aus einem früheren Lauf übernommen: die Quelle führt die Meldung derzeit nicht
   if (typeof r.fehltSeit === 'string') {
-    main.append(erstelle('p', 'card-hinweis', `Seit ${formatDatum(r.fehltSeit.slice(0, 10))} nicht mehr in der Übersicht der Quelle. Der Rückruf kann weiter gelten, bitte über „Details“ prüfen.`));
+    main.append(erstelle('p', 'card-hinweis', `Seit ${formatDatum({ date: r.fehltSeit.slice(0, 10) })} nicht mehr in der Übersicht der Quelle. Der Rückruf kann weiter gelten, bitte über „Details“ prüfen.`));
   }
 
   // Zusammenfassung (einklappbar, wenn lang)
@@ -623,6 +609,7 @@ function renderKarte(r) {
   }
 
   card.append(body);
+  if (r.auch.length) card.append(renderAuch(r.auch));
 
   /* --- Aktionszeile --- */
   card.append(renderAktionen(r));
@@ -665,6 +652,20 @@ function renderProduktChips(produkte) {
   if (rest > 0) {
     box.append(erstelle('span', 'product-chip product-more', `+${rest} weitere`));
   }
+  return box;
+}
+
+/** „Auch gemeldet bei“: weitere Meldungen zum selben Rückruf, älteste zuerst. */
+function renderAuch(meldungen) {
+  const box = erstelle('div', 'card-auch');
+  box.append(erstelle('p', 'card-auch-titel', 'Auch gemeldet bei'));
+  const liste = erstelle('ul');
+  for (const m of [...meldungen].sort((a, b) => (a.date || '').localeCompare(b.date || ''))) {
+    const li = erstelle('li', null, `${m.sourceLabel || m.source}, ${formatDatum(m)}: `);
+    li.append(externLink(m.sourceUrl, `${m.title} ↗`) || document.createTextNode(m.title));
+    liste.append(li);
+  }
+  box.append(liste);
   return box;
 }
 
