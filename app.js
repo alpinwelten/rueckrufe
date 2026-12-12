@@ -36,6 +36,7 @@ const state = {
   recalls: [],          // alle Rückrufe (Rohliste)
   meta: null,           // meta-Objekt aus der JSON
   fromCache: false,     // wurde aus Offline-Cache geladen?
+  geladen: false,       // erste Anzeige fertig? (vorher nicht scrollen)
   filter: {
     kategorien: new Set(),   // leere Menge = alle
     schweregrade: new Set(), // leere Menge = alle
@@ -65,6 +66,7 @@ const el = {
   sourceSelect: $('#sourceSelect'),
   resetBtn: $('#resetBtn'),
   resultCount: $('#resultCount'),
+  content: $('#content'),
   stateLoading: $('#stateLoading'),
   stateError: $('#stateError'),
   errorDetail: $('#errorDetail'),
@@ -216,6 +218,7 @@ function initNachLaden() {
   baueQuelleOptionen();
   renderDisclaimer();
   anwenden();
+  state.geladen = true;
 }
 
 /* ============================================================
@@ -506,10 +509,19 @@ function anwenden() {
 
   if (treffer.length === 0) {
     zeigeZustand('empty');
-    return;
+  } else {
+    zeigeZustand('list');
+    renderListe(treffer);
   }
-  zeigeZustand('list');
-  renderListe(treffer);
+  zeigeListenanfang();
+}
+
+/** Nach einer Filteränderung weit unten: Liste unter die klebende Filterleiste holen. */
+function zeigeListenanfang() {
+  const klebt = getComputedStyle(el.filters).position === 'sticky';
+  const unterkante = klebt ? el.filters.offsetHeight : 0;
+  const oben = el.content.getBoundingClientRect().top;
+  if (state.geladen && oben < unterkante) window.scrollBy(0, oben - unterkante - 12);
 }
 
 /** Setzt alle Filter zurück. */

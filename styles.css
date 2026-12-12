@@ -49,6 +49,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+/* Ohne diese Regel hebt jedes display (Karten, Filterleiste) das hidden-Attribut auf. */
+[hidden] { display: none !important; }
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
