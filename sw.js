@@ -4,6 +4,8 @@
 // Cache-Name mit Version. Bei Änderungen der App-Shell die Versionsnummer hochzählen,
 // damit alte Caches im activate-Schritt entfernt werden.
 const CACHE = 'rueckrufe-v5';
+// Daran erkennt der Service Worker seine eigenen Caches (auch ältere Versionen).
+const VORSILBE = 'rueckrufe-';
 
 // App-Shell: Dateien, die für den Offline-Betrieb beim Installieren vorgecacht werden.
 const APP_SHELL = [
@@ -17,6 +19,7 @@ const APP_SHELL = [
   './fonts/sofia-sans-condensed/sofia-sans-condensed-latin-wght-normal.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png'
 ];
@@ -29,7 +32,8 @@ self.addEventListener('install', (event) => {
       // die gesamte Installation scheitern lässt (cache.addAll wäre "alles-oder-nichts").
       return Promise.all(
         APP_SHELL.map((url) =>
-          cache.add(url).catch((err) => {
+          // Am HTTP-Cache vorbei: sonst könnten alte und neue Dateien gemischt im neuen Cache landen.
+          cache.add(new Request(url, { cache: 'reload' })).catch((err) => {
             // Fehlende Ressource nur protokollieren, Installation fortsetzen.
             console.warn('[SW] Vorcachen fehlgeschlagen:', url, err);
           })
@@ -55,11 +59,14 @@ async function nimmDatenMit(keys) {
 // --- Activate: alte Caches entfernen ------------------------------------------
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(async (keys) => {
+    caches.keys().then(async (alle) => {
+      // Nur eigene Caches anfassen: Cache Storage gilt für die ganze Adresse, also auch für
+      // andere Apps unter derselben Domain.
+      const keys = alle.filter((key) => key.startsWith(VORSILBE));
       await nimmDatenMit(keys).catch(() => {});
       return Promise.all(
         keys
-          // Alle Caches mit anderem Namen (ältere Versionen) löschen.
+          // Eigene Caches mit anderem Namen (ältere Versionen) löschen.
           .filter((key) => key !== CACHE)
           .map((key) => caches.delete(key))
       );

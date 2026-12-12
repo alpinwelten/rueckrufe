@@ -23,7 +23,7 @@ Die Oberfläche in Kürze (Einzelheiten in `docs/spec.md`, Abschnitt Frontend):
 
 - **Liste nach Jahren**, je Rückruf eine aufklappbare Zeile. Eine **Randspalte** neben dem Datum zeigt die Gefahrenstufe (Sicherheitsprüfung nur Linien, Rückruf grau, akute Gefahr rot), dazu das Wort und eine Treppe aus drei Stufen.
 - **Markenregister** im Filterfeld: die 8 häufigsten Marken, alle Marken von A bis Z hinter einem Knopf, mehrere gleichzeitig wählbar. Gewählte Filter stehen als Leiste „Gewählt:“ über der Liste und lassen sich einzeln lösen.
-- **Neu seit dem letzten Besuch:** Die App merkt sich im Gerät, wann sie zuletzt geöffnet war (ein Eintrag in `localStorage`, Schlüssel `rueckrufRadar.besuch`, zwei Zeitstempel, sonst nichts), und markiert, was seitdem dazugekommen ist. Der Eintrag verlässt das Gerät nicht.
+- **Neu seit dem letzten Besuch:** Die App merkt sich im Gerät, welchen Stand der Daten sie beim letzten Besuch gezeigt hat (ein Eintrag in `localStorage`, Schlüssel `rueckrufRadar.besuch`, drei Zeitstempel: letztes Laden, Bezug für „neu“, zuletzt gesehener Datenstand; sonst nichts), und markiert, was seit diesem Stand dazugekommen ist. Deshalb heißt es über der Liste „… neu seit deinem letzten Besuch (Stand 1. Mai 2026)“: Der Tag ist der des Datenstands, nicht der des Besuchs. Gespeichert wird erst, wenn die Rückrufe geladen sind; ein fehlgeschlagener Abruf zählt nicht als Besuch. Der Eintrag verlässt das Gerät nicht.
 - **Schriften liegen im Repo** (`fonts/`, SIL Open Font License). Die App lädt nichts von fremden Servern außer den Produktbildern beim Aufklappen einer Zeile.
 
 Die App zeigt einen ausklappbaren **Quellen-Status** (welche Quelle zuletzt lief, Trefferzahl, Fehler, Aufschlüsselung je Hersteller-Hub, „Stand …") für volle Transparenz. Dort steht auch, welche Marken direkt abgefragt werden, welche nur über Sammelquellen und Behörden kommen und zu welchen es bisher keine Meldung gibt.
@@ -81,7 +81,7 @@ python3 -m http.server 8099
 open http://localhost:8099
 ```
 
-Für die Markierung „neu“ beim Ansehen `?seit=JJJJ-MM-TT` an die Adresse hängen (speichert nichts). Der Service Worker ist an: Nach Änderungen an statischen Dateien die Cache-Version in `sw.js` hochzählen und lokal mit frischem Browserprofil prüfen. Icons neu erzeugen: `python3 scripts/make-icons.py` (braucht Pillow).
+Für die Markierung „neu“ beim Ansehen `?seit=JJJJ-MM-TT` an die Adresse hängen (speichert nichts; ein Tag, den es nicht gibt, etwa der 31. Februar, wird übergangen). Der Service Worker ist an: Nach Änderungen an statischen Dateien die Cache-Version in `sw.js` hochzählen und lokal mit frischem Browserprofil prüfen. Icons neu erzeugen: `python3 scripts/make-icons.py` (braucht Pillow).
 
 Der Build ist isoliert pro Quelle: schlägt z. B. der Hersteller-Scraper fehl, entstehen trotzdem Daten aus CPSC und Safety Gate.
 

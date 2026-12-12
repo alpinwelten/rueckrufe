@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BESUCH_PAUSE_MS, adressHinweis, bildeKarten, formatDatum, istNeu, neuDatum, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurSuche, passtZurStufe, registerBuchstabe, schreibeBesuchFort, sortierDatum, zaehle, zaehleMarken } from '../karten.js';
+import { BESUCH_PAUSE_MS, adressHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, neuDatum, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurSuche, passtZurStufe, registerBuchstabe, schreibeBesuchFort, sortierDatum, zaehle, zaehleMarken } from '../karten.js';
 
 const h = { id: 'h', source: 'Petzl', sourceLabel: 'Petzl', title: 'RECALL OF NEWTON HARNESSES', date: '2025-03-04', manufacturerName: 'Petzl', products: [] };
 const d = { id: 'd', zuId: 'h', source: 'DAV', sourceLabel: 'DAV', title: 'Gurte Fast und Easyfit', date: '2025-03-13', suchworte: 'rueckruf petzl gurtreihe', products: [] };
@@ -145,34 +145,96 @@ test('Neu: nur Jahr, nur Monat oder kein Datum gilt nie als neu; der Tag des Bes
   assert.ok(!istNeu(heute, null));
 });
 
-test('Besuch: erster Besuch ohne Bezug, Neuladen behält den Bezug, nach der Pause zählt der letzte Besuch', () => {
+test('Besuch: erster Besuch ohne Bezug, Neuladen behält den Bezug, danach zählt der zuletzt gesehene Datenstand', () => {
   const t = (s) => new Date(s);
-  const erster = schreibeBesuchFort(null, t('2026-12-01T08:00:00Z'));
+  const erster = schreibeBesuchFort(null, t('2026-12-01T08:00:00Z'), t('2026-12-01T06:50:00Z'));
   assert.equal(erster.seit, null);
   // Neuladen kurz danach: weiter erster Besuch, nichts wird fälschlich neu
-  const neuGeladen = schreibeBesuchFort(erster.speichern, t('2026-12-01T08:05:00Z'));
+  const neuGeladen = schreibeBesuchFort(erster.speichern, t('2026-12-01T08:05:00Z'), t('2026-12-01T06:50:00Z'));
   assert.equal(neuGeladen.seit, null);
-  // Nächster Tag: Bezug ist das letzte Laden vom Vortag
-  const zweiter = schreibeBesuchFort(neuGeladen.speichern, t('2026-12-02T07:00:00Z'));
-  assert.equal(zweiter.seit, '2026-12-01T08:05:00.000Z');
+  // Nächster Tag: Bezug ist der Stand der Daten, die am Vortag zu sehen waren, nicht die Uhrzeit des Besuchs
+  const zweiter = schreibeBesuchFort(neuGeladen.speichern, t('2026-12-02T07:00:00Z'), t('2026-12-02T06:50:00Z'));
+  assert.equal(zweiter.seit, '2026-12-01T06:50:00.000Z');
   // Neuladen im selben Besuch: Markierung bleibt, der Bezug wandert nicht auf „gerade eben“
-  const wieder = schreibeBesuchFort(zweiter.speichern, t('2026-12-02T07:20:00Z'));
-  assert.equal(wieder.seit, '2026-12-01T08:05:00.000Z');
+  const wieder = schreibeBesuchFort(zweiter.speichern, t('2026-12-02T07:20:00Z'), t('2026-12-02T06:50:00Z'));
+  assert.equal(wieder.seit, '2026-12-01T06:50:00.000Z');
   // Nach der Pause beginnt ein neuer Besuch
-  const dritter = schreibeBesuchFort(wieder.speichern, new Date(t('2026-12-02T07:20:00Z').getTime() + BESUCH_PAUSE_MS));
-  assert.equal(dritter.seit, '2026-12-02T07:20:00.000Z');
+  const dritter = schreibeBesuchFort(wieder.speichern, new Date(t('2026-12-02T07:20:00Z').getTime() + BESUCH_PAUSE_MS), t('2026-12-02T06:50:00Z'));
+  assert.equal(dritter.seit, '2026-12-02T06:50:00.000Z');
+});
+
+test('Besuch ohne Netz mit altem Datenstand: was dazwischen dazukam, bleibt beim nächsten Besuch neu', () => {
+  const t = (s) => new Date(s);
+  const online = schreibeBesuchFort(null, t('2026-12-01T08:00:00Z'), t('2026-12-01T06:50:00Z'));
+  // 10.12. ohne Netz: zu sehen ist weiter der Stand vom 1.12.
+  const offline = schreibeBesuchFort(online.speichern, t('2026-12-10T08:00:00Z'), t('2026-12-01T06:50:00Z'));
+  assert.equal(offline.seit, '2026-12-01T06:50:00.000Z');
+  // 12.12. wieder mit Netz: Bezug bleibt der 1.12., nicht der Besuch vom 10.12.
+  const wieder = schreibeBesuchFort(offline.speichern, t('2026-12-12T08:00:00Z'), t('2026-12-12T06:50:00Z'));
+  assert.equal(wieder.seit, '2026-12-01T06:50:00.000Z');
+  assert.equal(JSON.parse(wieder.speichern).stand, '2026-12-12T06:50:00.000Z');
+  // Ein älterer Stand (Cache) setzt den schon gesehenen Stand nicht zurück
+  const alt = schreibeBesuchFort(wieder.speichern, t('2026-12-13T08:00:00Z'), t('2026-12-05T06:50:00Z'));
+  assert.equal(JSON.parse(alt.speichern).stand, '2026-12-12T06:50:00.000Z');
 });
 
 test('Besuch: kaputter Speicherinhalt und verstellte Uhr brechen nichts', () => {
   const jetzt = new Date('2026-12-12T10:00:00Z');
+  const stand = new Date('2026-12-12T07:00:00Z');
   for (const kaputt of ['', 'kein json', '{"letzter":"gestern"}', '[]', '42', '{"letzter":17}']) {
-    const e = schreibeBesuchFort(kaputt, jetzt);
+    const e = schreibeBesuchFort(kaputt, jetzt, stand);
     assert.equal(e.seit, null, kaputt);
-    assert.deepEqual(JSON.parse(e.speichern), { letzter: '2026-12-12T10:00:00.000Z', seit: null }, kaputt);
+    assert.deepEqual(JSON.parse(e.speichern), { letzter: '2026-12-12T10:00:00.000Z', seit: null, stand: '2026-12-12T07:00:00.000Z' }, kaputt);
   }
   // Letzter Besuch liegt in der Zukunft (Uhr zurückgestellt): Bezug höchstens jetzt, nie später
-  const zukunft = schreibeBesuchFort(JSON.stringify({ letzter: '2027-01-01T00:00:00.000Z', seit: null }), jetzt);
+  const zukunft = schreibeBesuchFort(JSON.stringify({ letzter: '2027-01-01T00:00:00.000Z', seit: null }), jetzt, stand);
   assert.equal(zukunft.seit, '2026-12-12T10:00:00.000Z');
+  // Laufender Besuch mit Bezug oder Stand in der Zukunft (Eintrag beschädigt): beides höchstens jetzt
+  const kaputterBezug = schreibeBesuchFort(JSON.stringify({ letzter: '2026-12-12T09:55:00Z', seit: '2027-01-01T00:00:00Z', stand: '2027-01-01T00:00:00Z' }), jetzt, stand);
+  assert.equal(kaputterBezug.seit, '2026-12-12T10:00:00.000Z');
+  assert.equal(JSON.parse(kaputterBezug.speichern).stand, '2026-12-12T10:00:00.000Z');
+  // Stand der Daten fehlt, ist unlesbar oder liegt in der Zukunft: es gilt die Uhrzeit des Besuchs
+  for (const s of [undefined, null, new Date('unsinn'), new Date('2027-01-01T00:00:00Z')]) {
+    assert.equal(JSON.parse(schreibeBesuchFort(null, jetzt, s).speichern).stand, '2026-12-12T10:00:00.000Z');
+  }
+  // Eintrag ohne Stand: Bezug ist das letzte Laden
+  assert.equal(schreibeBesuchFort(JSON.stringify({ letzter: '2026-12-01T08:00:00.000Z', seit: null }), jetzt, stand).seit, '2026-12-01T08:00:00.000Z');
+});
+
+test('Tag aus der Adresszeile: nur echte Kalendertage', () => {
+  assert.ok(gueltigerTag('2026-05-01'));
+  assert.ok(gueltigerTag('2024-02-29'));
+  for (const s of ['2026-02-31', '2026-13-01', '2026-5-1', '01.05.2026', '', null, undefined, '2026-05-01T10:00']) assert.ok(!gueltigerTag(s), String(s));
+});
+
+test('Service Worker: hält die Icons des Manifests vor und räumt nur eigene Caches auf', async () => {
+  const quelltext = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+  for (const icon of manifest.icons) assert.ok(quelltext.includes(`'${icon.src}'`), `${icon.src} fehlt in APP_SHELL`);
+
+  // Aktivierung nachstellen: Cache Storage gilt für die ganze Adresse, also auch für andere Apps dort
+  const lager = new Map([
+    ['rueckrufe-v4', new Map([['./data/recalls.json', 'alte daten'], ['./app.js', 'alt']])],
+    ['andere-app', new Map([['./index.html', 'fremd'], ['./data/recalls.json', 'fremde daten']])],
+  ]);
+  const caches = {
+    keys: async () => [...lager.keys()],
+    open: async (name) => {
+      if (!lager.has(name)) lager.set(name, new Map());
+      const c = lager.get(name);
+      return { match: async (k) => c.get(k), put: async (k, v) => { c.set(k, v); }, add: async () => {} };
+    },
+    delete: async (name) => lager.delete(name),
+  };
+  const lauscher = {};
+  const self = { addEventListener: (art, fn) => { lauscher[art] = fn; }, skipWaiting() {}, clients: { claim: async () => {} }, location: { origin: 'https://beispiel.invalid' } };
+  new Function('self', 'caches', quelltext)(self, caches);
+  let fertig;
+  lauscher.activate({ waitUntil: (p) => { fertig = p; } });
+  await fertig;
+  const name = quelltext.match(/const CACHE = '([^']+)'/)[1];
+  assert.deepEqual([...lager.keys()].sort(), ['andere-app', name].sort());
+  assert.equal(lager.get(name).get('./data/recalls.json'), 'alte daten');
 });
 
 test('Karte mit bloßer Jahreszahl: sortiert nach der frühesten Meldung', () => {

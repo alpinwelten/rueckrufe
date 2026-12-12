@@ -127,30 +127,45 @@ export function istNeu(karte, seitTag) {
   return Boolean(seitTag && d && d >= seitTag);
 }
 
+/** Echter Kalendertag in der Form JJJJ-MM-TT (für ?seit=); „2026-02-31“ fällt durch. */
+export function gueltigerTag(text) {
+  if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const d = new Date(text + 'T00:00:00Z');
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === text;
+}
+
 /** So lange gilt wiederholtes Laden als derselbe Besuch (Neuladen, kurz die App gewechselt). */
 export const BESUCH_PAUSE_MS = 30 * 60 * 1000;
 
 /**
- * Schreibt den Besuch fort. gespeichert: Text aus dem Gerät (JSON mit zwei Zeitstempeln) oder null; jetzt: Date.
+ * Schreibt den Besuch fort. gespeichert: Text aus dem Gerät (JSON mit drei Zeitstempeln) oder null; jetzt: Date;
+ * stand: Date, Stand der Daten, die gerade zu sehen sind (meta.generatedAt).
  * Liefert { seit, speichern }: seit ist der Bezug für „neu“ (ISO-Zeit, null beim ersten Besuch), speichern der
  * neue Text fürs Gerät. Innerhalb eines Besuchs bleibt der Bezug stehen, sonst wäre die Markierung nach dem
- * Neuladen weg; nach der Pause wird das letzte Laden zum Bezug.
+ * Neuladen weg. Nach der Pause wird der zuletzt gesehene Datenstand zum Bezug, nicht die Uhrzeit des Besuchs:
+ * Wer ohne Netz einen alten Stand sah, hat nichts Neueres gesehen.
  */
-export function schreibeBesuchFort(gespeichert, jetzt, pauseMs = BESUCH_PAUSE_MS) {
+export function schreibeBesuchFort(gespeichert, jetzt, stand, pauseMs = BESUCH_PAUSE_MS) {
   let alt = null;
   try { alt = JSON.parse(gespeichert); } catch { /* unlesbar: wie erster Besuch */ }
+  if (!alt || typeof alt !== 'object') alt = {};
+  const jetztMs = jetzt.getTime();
+  // Zeit aus dem Gerät lesen; nie in der Zukunft (Uhr verstellt, Eintrag beschädigt)
   const zeit = (s) => {
     const t = typeof s === 'string' ? Date.parse(s) : NaN;
-    return Number.isFinite(t) ? t : null;
+    return Number.isFinite(t) ? Math.min(t, jetztMs) : null;
   };
-  const jetztMs = jetzt.getTime();
-  const letzter = alt && typeof alt === 'object' ? zeit(alt.letzter) : null;
+  const letzter = zeit(alt.letzter);
+  const gesehen = zeit(alt.stand);
   let seit = null;
   if (letzter !== null) {
-    const laeuft = jetztMs >= letzter && jetztMs - letzter < pauseMs;
-    // Bezug nie in der Zukunft (Uhr des Geräts verstellt)
-    seit = laeuft ? zeit(alt.seit) : Math.min(letzter, jetztMs);
+    const laeuft = Date.parse(alt.letzter) <= jetztMs && jetztMs - letzter < pauseMs;
+    seit = laeuft ? zeit(alt.seit) : (gesehen ?? letzter);
   }
-  const iso = seit === null ? null : new Date(seit).toISOString();
-  return { seit: iso, speichern: JSON.stringify({ letzter: jetzt.toISOString(), seit: iso }) };
+  const standMs = stand instanceof Date && Number.isFinite(stand.getTime()) ? Math.min(stand.getTime(), jetztMs) : jetztMs;
+  const iso = (ms) => (ms === null ? null : new Date(ms).toISOString());
+  return {
+    seit: iso(seit),
+    speichern: JSON.stringify({ letzter: jetzt.toISOString(), seit: iso(seit), stand: iso(Math.max(gesehen ?? 0, standMs)) }),
+  };
 }

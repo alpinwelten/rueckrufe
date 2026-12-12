@@ -46,12 +46,14 @@ def draw_icon(ziel, pad_ratio=0.0, randlos=False):
     d.polygon(pts, fill=WHITE)
 
     # Ausrufezeichen (rot) im Schild
-    bar_w = inner * 0.075
-    bar_top = top + (bot - top) * 0.26
-    bar_bot = top + (bot - top) * 0.60
+    # Unter 64 px kräftiger und mit größerer Lücke, sonst verschmelzen Strich und Punkt
+    klein = ziel < 64
+    bar_w = inner * (0.11 if klein else 0.075)
+    bar_top = top + (bot - top) * (0.22 if klein else 0.26)
+    bar_bot = top + (bot - top) * (0.52 if klein else 0.60)
     rounded(d, [cx - bar_w / 2, bar_top, cx + bar_w / 2, bar_bot], int(bar_w / 2), ROT)
-    dot_r = bar_w * 0.72
-    dot_cy = top + (bot - top) * 0.70
+    dot_r = bar_w * (0.62 if klein else 0.72)
+    dot_cy = top + (bot - top) * (0.71 if klein else 0.70)
     d.ellipse([cx - dot_r, dot_cy - dot_r, cx + dot_r, dot_cy + dot_r], fill=ROT)
     return img.resize((ziel, ziel), Image.LANCZOS)
 

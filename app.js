@@ -10,7 +10,7 @@
    http/https geprüft (sicherUrl).
    ============================================================ */
 
-import { adressHinweis, bildeKarten, formatDatum, istNeu, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, zaehle, zaehleMarken } from './karten.js';
+import { adressHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, zaehle, zaehleMarken } from './karten.js';
 
 /* ---------- Konfiguration / Konstanten ---------- */
 
@@ -26,7 +26,8 @@ const SCHWEREGRADE = {
   info:   { label: 'Sicherheitsprüfung', stufe: 1 },
 };
 
-// Das Gerät merkt sich nur das: wann die App zuletzt geladen wurde und seit wann etwas als neu gilt
+// Das Gerät merkt sich nur das: wann die App zuletzt geladen wurde, welcher Datenstand dabei zu sehen war
+// und seit wann etwas als neu gilt
 const SPEICHER_BESUCH = 'rueckrufRadar.besuch';
 
 // So viele Marken zeigt das Register, bevor man es ganz aufklappt
@@ -42,8 +43,9 @@ const state = {
   marken: [],           // [{ key, label, anzahl }] fürs Register, nach Name sortiert
   meta: null,           // meta-Objekt aus der JSON
   fromCache: false,     // wurde aus Offline-Cache geladen?
+  datenDa: false,       // Rückrufe geladen? (vorher zeigen Suche und Filter nichts an)
   geladen: false,       // erste Anzeige fertig? (vorher nicht scrollen)
-  seitTag: null,        // 'JJJJ-MM-TT' des letzten Besuchs, null = erster Besuch
+  seitTag: null,        // 'JJJJ-MM-TT': Datenstand beim letzten Besuch, null = erster Besuch
   neu: new Set(),       // Karten, die seit dem letzten Besuch dazukamen
   filter: {
     kategorien: new Set(),   // leere Menge = alle
@@ -207,22 +209,26 @@ function treppe() {
 const rueckrufe = (n) => `${n} ${n === 1 ? 'Rückruf' : 'Rückrufe'}`;
 
 /* ============================================================
-   Letzter Besuch (nur ein Zeitstempel im Gerät)
+   Letzter Besuch (ein Eintrag im Gerät)
    ============================================================ */
 
 /**
  * Liest den letzten Besuch und schreibt ihn fort (Regel in karten.js: schreibeBesuchFort).
+ * Läuft erst, wenn die Rückrufe geladen sind: Ein Besuch ohne Liste zählt nicht, und der Bezug
+ * für „neu“ ist der Stand der Daten, die zu sehen waren.
  * ?seit=JJJJ-MM-TT überschreibt zum Ansehen und speichert nichts.
  */
 function merkeBesuch() {
   const ausUrl = new URLSearchParams(window.location.search).get('seit');
-  if (ausUrl && /^\d{4}-\d{2}-\d{2}$/.test(ausUrl) && !Number.isNaN(new Date(ausUrl + 'T00:00:00').getTime())) {
+  if (gueltigerTag(ausUrl)) {
     state.seitTag = ausUrl;
     return;
   }
   let seit = null;
   try {
-    const besuch = schreibeBesuchFort(localStorage.getItem(SPEICHER_BESUCH), new Date());
+    const erzeugt = state.meta && state.meta.generatedAt;
+    const stand = typeof erzeugt === 'string' ? new Date(erzeugt) : null;
+    const besuch = schreibeBesuchFort(localStorage.getItem(SPEICHER_BESUCH), new Date(), stand);
     localStorage.setItem(SPEICHER_BESUCH, besuch.speichern);
     seit = besuch.seit;
   } catch {
@@ -243,13 +249,14 @@ function renderNeuZeile() {
     el.neuZeile.dataset.art = 'erst';
     el.nurNeuKnopf.hidden = true;
   } else if (n === 0) {
-    el.neuText.textContent = `Nichts Neues seit deinem letzten Besuch am ${seit}.`;
+    // Vorsichtig gesagt: Maßstab ist das Datum der Meldung, spät gefundene Meldungen fallen nicht auf.
+    el.neuText.textContent = `Seit deinem letzten Besuch (Stand ${seit}) gibt es keine Meldung mit neuerem Datum.`;
     el.neuZeile.dataset.art = 'leer';
     el.nurNeuKnopf.hidden = true;
   } else {
     el.neuText.replaceChildren(
       erstelle('strong', null, `${n} neu`),
-      document.createTextNode(` seit deinem letzten Besuch am ${seit}`),
+      document.createTextNode(` seit deinem letzten Besuch (Stand ${seit})`),
     );
     el.neuZeile.dataset.art = 'neu';
     el.nurNeuKnopf.hidden = false;
@@ -267,7 +274,7 @@ async function ladeDaten() {
     // cache:'no-cache' -> immer revalidieren; ein Service Worker kann
     // bei Offline-Betrieb dennoch eine zwischengespeicherte Antwort liefern.
     const res = await fetch(DATA_URL, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) throw new Error(`Der Server meldet Fehler ${res.status}.`);
 
     // Der Service Worker liefert bei Offline-Betrieb eine 503-Antwort
     // ({error:'offline'}); diese fangen wir als Fehlerfall ab.
@@ -275,7 +282,7 @@ async function ladeDaten() {
     if (!data || !Array.isArray(data.recalls)) {
       if (data && data.error === 'offline') {
         state.fromCache = true;
-        throw new Error('Offline – keine zwischengespeicherten Daten verfügbar.');
+        throw new Error('');
       }
       throw new Error('Unerwartetes Datenformat.');
     }
@@ -283,6 +290,7 @@ async function ladeDaten() {
     state.recalls = data.recalls;
     state.karten = bildeKarten(data.recalls);
     state.meta = data.meta || {};
+    state.datenDa = true;
 
     initNachLaden();
   } catch (err) {
@@ -292,6 +300,7 @@ async function ladeDaten() {
 
 /** Einmalige Initialisierung nach erfolgreichem Laden. */
 function initNachLaden() {
+  merkeBesuch();
   bestimmeNeue();
   renderKopf();
   renderNeuZeile();
@@ -462,7 +471,6 @@ function syncSchalter() {
   el.severityChips.querySelectorAll('.schalter').forEach((b) => {
     b.setAttribute('aria-pressed', String(state.filter.schweregrade.has(b.dataset.sev)));
   });
-  el.nurNeuKnopf.setAttribute('aria-pressed', String(state.filter.nurNeu));
   el.nurNeuKnopf.textContent = state.filter.nurNeu ? 'Alle zeigen' : 'Nur neue zeigen';
 }
 
@@ -620,10 +628,12 @@ function aktiveFilterTeile() {
 function renderAktiveFilter(teile) {
   // Fokus nicht verlieren, wenn der gerade gedrückte Knopf verschwindet
   const fokusDrin = el.aktiveFilter.contains(document.activeElement);
+  // Ersatzziel ohne Texteingabe: Im Suchfeld spränge am Handy die Tastatur auf.
+  const ersatz = () => (el.filterKnopf.offsetParent ? el.filterKnopf : el.liste);
   el.aktiveFilter.replaceChildren();
   el.aktiveFilter.hidden = teile.length === 0;
   if (!teile.length) {
-    if (fokusDrin) el.searchInput.focus({ preventScroll: true });
+    if (fokusDrin) ersatz().focus({ preventScroll: true });
     return;
   }
   el.aktiveFilter.append(erstelle('span', 'gewaehlt-wort', 'Gewählt:'));
@@ -643,11 +653,13 @@ function renderAktiveFilter(teile) {
     alle.addEventListener('click', filterZuruecksetzen);
     el.aktiveFilter.append(alle);
   }
-  if (fokusDrin) (el.aktiveFilter.querySelector('button') || el.searchInput).focus({ preventScroll: true });
+  if (fokusDrin) (el.aktiveFilter.querySelector('button') || ersatz()).focus({ preventScroll: true });
 }
 
 /** Filter anwenden -> Liste rendern + Trefferzahl und Filteranzeige aktualisieren. */
 function anwenden() {
+  // Ohne geladene Rückrufe nichts anzeigen: „Kein Rückruf gefunden“ wäre dann eine falsche Entwarnung.
+  if (!state.datenDa) return;
   syncSchalter();
   const { treffer, ohneMarkenwahl } = gefilterteRecalls();
   syncRegister(ohneMarkenwahl);
@@ -862,7 +874,7 @@ function renderAuch(meldungen) {
   return box;
 }
 
-/** Links: Herstellerseite zuerst (sie entscheidet), dann die Meldung(en). */
+/** Links: Rückrufseite des Herstellers zuerst (sie entscheidet), dann die Meldung(en). */
 function renderAktionen(r) {
   const actions = erstelle('div', 'z-links');
   const name = herstellerName(r);
@@ -870,12 +882,13 @@ function renderAktionen(r) {
   const home = sicherUrl(r.manufacturerHome);
   const mfr = sicherUrl(r.manufacturerUrl);
   const nurStart = home && mfr && home === mfr;
-  const herstellerLink = externLink(r.manufacturerUrl, nurStart ? `Startseite von ${name} öffnen` : `Rückrufseite von ${name} öffnen`, 'knopf knopf-voll');
-  if (herstellerLink) actions.append(herstellerLink);
-
   const quelle = r.sourceLabel || 'der Quelle';
-  const quelleLink = externLink(r.sourceUrl, `Meldung bei ${quelle} lesen`, 'knopf knopf-rand');
-  if (quelleLink && sicherUrl(r.sourceUrl) !== mfr) actions.append(quelleLink);
+  const zeigeQuelle = Boolean(sicherUrl(r.sourceUrl)) && sicherUrl(r.sourceUrl) !== mfr;
+  // Führt der Herstellerlink nur zur Startseite, ist die Meldung der wichtigere Knopf.
+  const meldungZuerst = nurStart && zeigeQuelle;
+  const herstellerLink = externLink(r.manufacturerUrl, nurStart ? `Startseite von ${name} öffnen` : `Rückrufseite von ${name} öffnen`, meldungZuerst ? 'knopf knopf-rand' : 'knopf knopf-voll');
+  const quelleLink = zeigeQuelle ? externLink(r.sourceUrl, `Meldung bei ${quelle} lesen`, meldungZuerst ? 'knopf knopf-voll' : 'knopf knopf-rand') : null;
+  for (const link of meldungZuerst ? [quelleLink, herstellerLink] : [herstellerLink, quelleLink]) if (link) actions.append(link);
 
   // Weitere Quellen derselben Meldung (falls abweichend)
   const weitere = Array.isArray(r.sources) ? r.sources : [];
@@ -907,7 +920,7 @@ function zeigeZustand(modus) {
 
 function zeigeFehler(err) {
   zeigeZustand('error');
-  el.updatedAt.textContent = 'Kein Stand';
+  el.updatedAt.textContent = 'Stand unbekannt';
   const offline = state.fromCache || (typeof navigator !== 'undefined' && navigator.onLine === false);
   const text = offline
     ? 'Das Gerät ist offline, und es liegt keine gespeicherte Liste vor. Mit Netz erneut laden.'
@@ -961,7 +974,8 @@ function verdrahteEvents() {
   // Handy: Filterfeld schließen und zur Liste springen (nach der Auswahl im langen Register)
   el.filterZurListe.addEventListener('click', () => {
     setzeFilterOffen(false);
-    el.liste.scrollIntoView({ block: 'start' });
+    // Bis zur Zeile mit „Filter (2)“ rollen: So bleiben Trefferzahl und die Leiste „Gewählt:“ im Blick.
+    el.filterKnopf.parentElement.scrollIntoView({ block: 'start' });
     el.liste.focus({ preventScroll: true });
   });
 
@@ -989,7 +1003,6 @@ function registriereServiceWorker() {
    Start
    ============================================================ */
 
-merkeBesuch();
 verdrahteEvents();
 registriereServiceWorker();
 ladeDaten();

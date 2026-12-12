@@ -36,7 +36,7 @@
   --stufe-3: #C4161C;
   --stufe-3-text: #A3121A;
   --stufe-3-hell: #FBEDEC;
-  --rand-grau: #E0E5EA;   /* Randspalte bei „Rückruf“ */
+  --rand-grau: #B8C2CC;   /* Randspalte bei „Rückruf“ */
 
   /* Schrift */
   --schmal: "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -311,7 +311,10 @@ a:hover { text-decoration-thickness: 2px; }
   text-align: left;
   cursor: pointer;
 }
-.reg-feld:hover { background: var(--kartenblau-hell); }
+/* Mauszeiger: nur unterstreichen; der hellblaue Grund heißt allein „gewählt“ */
+@media (hover: hover) {
+  .reg-feld:hover .reg-name { text-decoration: underline; text-decoration-color: var(--moraene); text-underline-offset: 0.2em; }
+}
 .reg-name { min-width: 0; overflow-wrap: anywhere; }
 .reg-zahl {
   flex: none;
@@ -442,7 +445,7 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--kartenblau-hell);
 }
 .neu-zeile p { margin: 6px 0; font-size: 0.9375rem; }
-.neu-zeile .knopf-text { min-height: 40px; }
+.neu-zeile .knopf-text { min-height: 44px; }
 .neu-zeile strong { color: var(--kartenblau); }
 .neu-zeile[data-art="erst"],
 .neu-zeile[data-art="leer"] { margin-top: 6px; padding: 0; background: none; border-left: 0; }
@@ -502,7 +505,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .zeile.stufe-1::before {
   background: transparent;
-  box-shadow: inset 1px 0 0 var(--harsch), inset -1px 0 0 var(--harsch);
+  box-shadow: inset 1px 0 0 var(--moraene), inset -1px 0 0 var(--moraene);
 }
 .zeile.stufe-3::before { background: var(--stufe-3); }
 
@@ -559,12 +562,14 @@ a:hover { text-decoration-thickness: 2px; }
 .zeile.stufe-3 .z-rand .treppe i { background: var(--weiss); border-color: var(--weiss); }
 
 .z-text {
-  grid-column: 3;
+  /* bis unter das Aufklapp-Zeichen, damit die Trennlinie die ganze Zeile fasst */
+  grid-column: 3 / -1;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  padding: 11px 0 13px 10px;
+  padding: 11px 22px 13px 10px;
   border-top: 1px solid var(--harsch);
 }
 .zeilen > .zeile:first-child .z-text { border-top-color: transparent; }
@@ -598,19 +603,19 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .z-titel {
-  max-width: 68ch;
+  max-width: 60ch;
   font-size: 1rem;
   line-height: 1.38;
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
   overflow: hidden;
 }
 .z-details[open] .z-titel { display: block; -webkit-line-clamp: unset; line-clamp: none; font-weight: 600; }
 
-.z-auch-hinweis { font-size: 0.8125rem; color: var(--moraene); }
+.z-auch-hinweis { font-size: 0.875rem; color: var(--moraene); }
 
 @media (hover: hover) {
   .z-details:not([open]) > .z-kopf:hover .z-titel { text-decoration: underline; text-decoration-color: var(--moraene); text-underline-offset: 0.2em; }
@@ -623,7 +628,8 @@ a:hover { text-decoration-thickness: 2px; }
 .z-einzel {
   margin-left: calc(var(--datum-breite) + var(--band-breite));
   padding: 0 14px 18px 10px;
-  max-width: calc(68ch + 24px);
+  /* schmaler als der Titel: der Text hier ist kleiner gesetzt, sonst laufen Zeilen über 80 Zeichen */
+  max-width: calc(54ch + 24px);
 }
 
 .z-angaben {
@@ -653,7 +659,7 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: 0.9375rem;
 }
 
-.z-klein { margin: 4px 0 10px; font-size: 0.8125rem; color: var(--moraene); }
+.z-klein { margin: 4px 0 10px; max-width: 62ch; font-size: 0.8125rem; color: var(--moraene); }
 
 .z-unter {
   margin: 14px 0 4px;
@@ -710,9 +716,9 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: 1.1;
 }
 .unten-unter { margin: 22px 0 6px; font-family: var(--schmal); font-weight: 700; font-size: 1.0625rem; }
-.unten-text { margin: 0 0 14px; max-width: 68ch; color: var(--schiefer); }
+.unten-text { margin: 0 0 14px; max-width: 60ch; color: var(--schiefer); }
 
-.aufklapper { border-top: 1px solid var(--harsch); max-width: 72ch; }
+.aufklapper { border-top: 1px solid var(--harsch); max-width: 64ch; }
 .aufklapper:last-of-type { border-bottom: 1px solid var(--harsch); }
 .aufklapper > summary {
   display: flex;
@@ -747,14 +753,14 @@ a:hover { text-decoration-thickness: 2px; }
 
 .haftung {
   margin: 20px 0 0;
-  max-width: 72ch;
+  max-width: 64ch;
   padding: 12px 14px;
   background: var(--weiss);
   border: 1px solid var(--harsch);
   border-radius: 6px;
 }
 
-.quellen { margin: 0 0 14px; padding-left: 1.1em; max-width: 68ch; }
+.quellen { margin: 0 0 14px; padding-left: 1.1em; max-width: 60ch; }
 .quellen li { margin: 4px 0; }
 
 /* ---------- Bewegung nur auf Handlung ---------- */
