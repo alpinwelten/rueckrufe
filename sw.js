@@ -3,7 +3,7 @@
 
 // Cache-Name mit Version. Bei Änderungen der App-Shell die Versionsnummer hochzählen,
 // damit alte Caches im activate-Schritt entfernt werden.
-const CACHE = 'rueckrufe-v2';
+const CACHE = 'rueckrufe-v3';
 
 // App-Shell: Dateien, die für den Offline-Betrieb beim Installieren vorgecacht werden.
 const APP_SHELL = [

@@ -485,7 +485,9 @@ function gefilterteRecalls() {
         r.summary,
         ...alsStringListe(r.products),
       ].join(' ').toLowerCase();
-      if (!suchworte.every((w) => heuhaufen.includes(w))) return false;
+      // Zahlen nur als ganze Zahl: „Dragon 4“ soll nicht „24/01/2011“ treffen
+      const zahlen = heuhaufen.match(/\d+/g) || [];
+      if (!suchworte.every((w) => (/^\d+$/.test(w) ? zahlen.includes(w) : heuhaufen.includes(w)))) return false;
     }
     return true;
   });
