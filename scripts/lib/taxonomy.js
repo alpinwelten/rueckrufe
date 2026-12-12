@@ -34,7 +34,7 @@ export const BRANDS = [
   { key: 'metolius', name: 'Metolius', home: 'https://www.metoliusclimbing.com', recall: 'https://www.metoliusclimbing.com', aliases: ['metolius'] },
   { key: 'ortovox', name: 'ORTOVOX', home: 'https://www.ortovox.com', recall: 'https://www.ortovox.com', aliases: ['ortovox'] },
   { key: 'arva', name: 'Arva', home: 'https://www.arva-equipment.com', recall: 'https://www.arva-equipment.com', aliases: ['arva'] },
-  { key: 'bca', name: 'Backcountry Access', home: 'https://backcountryaccess.com', recall: 'https://backcountryaccess.com', aliases: ['backcountry access'] },
+  { key: 'bca', name: 'Backcountry Access', home: 'https://backcountryaccess.com', recall: 'https://backcountryaccess.com', aliases: ['backcountry access', 'bca'] },
   { key: 'omegapacific', name: 'Omega Pacific', home: 'https://www.omegapacific.com', recall: 'https://www.omegapacific.com', aliases: ['omega pacific'] },
   { key: 'smc', name: 'SMC (Seattle Manufacturing)', home: 'https://www.smcgear.net', recall: 'https://www.smcgear.net', aliases: ['seattle manufacturing', 'smc gear'] },
   { key: 'madrock', name: 'Mad Rock', home: 'https://www.madrock.com', recall: 'https://www.madrock.com', aliases: ['mad rock', 'madrock'] },
@@ -162,8 +162,11 @@ const WEAK = {
 };
 const ORDER = ['PSAgA', 'Bergsport', 'Arbeitssicherheit'];
 
+// Kürzel nur als ganzes Wort: „ppe“ steckt sonst in „Topper“, „Whippet“ und „rappel“.
+const trifft = (t, k) => (k === 'ppe' ? /\bppe\b/.test(t) : t.includes(k));
+
 function hitsIn(t, set) {
-  for (const cat of ORDER) if (set[cat].some((k) => t.includes(k))) return cat;
+  for (const cat of ORDER) if (set[cat].some((k) => trifft(t, k))) return cat;
   return null;
 }
 

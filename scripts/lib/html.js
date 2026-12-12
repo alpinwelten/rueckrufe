@@ -15,7 +15,8 @@ export function decodeEntities(s) {
 }
 
 export function stripTags(s) {
-  return decodeEntities(String(s || '').replace(/<[^<>]{1,2000}>/g, ' ')).replace(/\s+/g, ' ').trim();
+  // NFC: manche Seiten liefern Umlaute zerlegt (u + Trema), dann greifen Wortlisten und Suche nicht.
+  return decodeEntities(String(s || '').replace(/<[^<>]{1,2000}>/g, ' ')).normalize('NFC').replace(/\s+/g, ' ').trim();
 }
 
 // Liefert [{ href, text }] aller <a>-Tags. Längen sind begrenzt und das Tag-Ende wird per

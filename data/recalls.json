@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T15:00:24.364Z",
-    "total": 233,
+    "generatedAt": "2026-12-12T15:20:24.351Z",
+    "total": 221,
     "meldungen": 267,
     "rawTotal": 297,
     "scope": "eu-relevant",
@@ -13,7 +13,7 @@
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 14326,
+        "ms": 9651,
         "fetched": 92
       },
       {
@@ -21,7 +21,7 @@
         "label": "Hersteller-Seiten",
         "count": 52,
         "ok": true,
-        "ms": 28674,
+        "ms": 24022,
         "fetched": 51
       },
       {
@@ -29,7 +29,7 @@
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 15228,
+        "ms": 18769,
         "fetched": 98
       },
       {
@@ -37,7 +37,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 6817,
+        "ms": 7991,
         "fetched": 56
       },
       {
@@ -45,7 +45,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 1057,
+        "ms": 1093,
         "fetched": 0
       }
     ],
@@ -55,7 +55,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 137
       },
       {
@@ -63,7 +63,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 16
       },
       {
@@ -71,7 +71,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 2
       },
       {
@@ -79,7 +79,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 9
       },
       {
@@ -87,7 +87,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 13
       },
       {
@@ -95,7 +95,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 8
       },
       {
@@ -103,7 +103,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 2
       },
       {
@@ -111,7 +111,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 7
       },
       {
@@ -119,7 +119,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 1
       },
       {
@@ -127,7 +127,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 2
       },
       {
@@ -135,7 +135,7 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 98
       },
       {
@@ -143,7 +143,7 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 56,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 56
       },
       {
@@ -151,7 +151,7 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T15:00:24.364Z",
+        "lastOk": "2026-12-12T15:20:24.351Z",
         "lastFound": 9
       }
     ],
@@ -170,14 +170,14 @@
       "Sterling": 1
     },
     "byCategory": {
-      "Bergsport": 183,
-      "PSAgA": 40,
-      "Arbeitssicherheit": 7,
-      "Sonstiges": 3
+      "Bergsport": 177,
+      "PSAgA": 38,
+      "Arbeitssicherheit": 2,
+      "Sonstiges": 4
     },
     "bySeverity": {
-      "info": 39,
-      "medium": 157,
+      "info": 30,
+      "medium": 154,
       "high": 37
     },
     "abdeckung": {
@@ -272,6 +272,7 @@
       "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
+      "suchworte": "sicherheitshinweis softwareupdate pieps mini ips",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitshinweis-softwareupdate-pieps-mini-ips_12d9d94b-351e-49fc-858c-cc1b754f5e65",
@@ -302,6 +303,7 @@
       "manufacturerUrl": "https://www.namahropes.com",
       "manufacturerHome": "https://www.namahropes.com",
       "brandKey": "namah",
+      "suchworte": "sicherheitswarnung namah lynx genius seile",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-namah-lynx-genius-seile_ecb7f53c-216b-4f3e-896b-6f6e56d8cf5a",
@@ -332,6 +334,7 @@
       "manufacturerUrl": "https://www.camp.it/en/safety-notice",
       "manufacturerHome": "https://www.camp.it",
       "brandKey": "camp",
+      "suchworte": "sicherheitswarnung camp eisgeraete rueckruf schraubverbindung",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-camp-eisgeraete-rueckruf-schraubverbindung_175b8b83-e80b-405e-8e44-9188cbb5e470",
@@ -362,6 +365,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": "simond",
+      "suchworte": "rueckruf karabiner simond alpinism vertika",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-karabiner-simond-alpinism-vertika_71663c03-fe16-4836-9247-3e8afc0b9c19",
@@ -422,6 +426,7 @@
       "manufacturerUrl": "https://www.grivel.com",
       "manufacturerHome": "https://www.grivel.com",
       "brandKey": "grivel",
+      "suchworte": "sicherheitswarnung grivel steigeisen",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-grivel-steigeisen_c29c557f-020f-4148-8614-37df6df1ceee",
@@ -529,7 +534,8 @@
           "sourceLabel": "produktwarnung.eu",
           "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
         }
-      ]
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/allgemeiner-sicherheitshinweis-ohm-ohmega-fuse"
     },
     {
       "id": "DAV:https://www.alpenverein.de/artikel/gefahr-durch-unbeabsichtigtes-oeffnen_8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
@@ -552,6 +558,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "gefahr durch unbeabsichtigtes oeffnen",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/gefahr-durch-unbeabsichtigtes-oeffnen_8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
@@ -559,7 +566,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/gefahr-durch-unbeabsichtigtes-oeffnen_8ac6168a-b42d-4923-b5c6-fd7bf44b102f"
         }
-      ]
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/allgemeiner-sicherheitshinweis-ohm-ohmega-fuse"
     },
     {
       "id": "DAV:https://www.alpenverein.de/artikel/risiko-verschluesse-von-bergsportausruestung-ohmega-bremsassistenten_a4c9acec-bb22-4c3f-8a5a-709e83b76990",
@@ -582,6 +590,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "risiko verschluesse von bergsportausruestung ohmega bremsassistenten",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/risiko-verschluesse-von-bergsportausruestung-ohmega-bremsassistenten_a4c9acec-bb22-4c3f-8a5a-709e83b76990",
@@ -648,6 +657,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": null,
+      "suchworte": "risiko versagen von bohrhaken in maritimen klettergebieten",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317",
@@ -777,6 +787,7 @@
       "manufacturerUrl": "https://www.ocun.com",
       "manufacturerHome": "https://www.ocun.com",
       "brandKey": "ocun",
+      "suchworte": "rueckruf karabiner ocun condor hms triple",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-karabiner-ocun-condor-hms-triple_339636fc-46e4-4b3f-8571-7e8048dd34b5",
@@ -808,6 +819,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "sicherheitswarnung petzl gurte simba swan rueckruf",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-gurte-simba-swan-rueckruf_f56edf3a-4907-460a-9ead-e14143fdf8fd",
@@ -838,6 +850,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "sicherheitswarnung petzl eisgeraete nomic ergonomic rueckruf",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-eisgeraete-nomic-ergonomic-rueckruf_c3a41e88-d6f4-40ab-9733-15862d38c4ac",
@@ -869,6 +882,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "sicherheitswarnung petzl gurte routenbaucanyoning",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-gurte-routenbaucanyoning_44a518a5-e6e3-4952-8af1-30d33e7ac71b",
@@ -929,6 +943,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": "simond",
+      "suchworte": "decathlon ruft lawinensonde zurueck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-lawinensonde-zurueck_0061dfad-5623-4f30-8080-4b8b23a079df",
@@ -1049,6 +1064,7 @@
       "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
+      "suchworte": "mammut ruft zur ueberpruefung des skywalker pro via ferrata set auf",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/mammut-ruft-zur-ueberpruefung-des-skywalker-pro-via-ferrata-set-auf_25a4766d-cdd5-4f96-823c-45e1223927e5",
@@ -1079,6 +1095,7 @@
       "manufacturerUrl": "https://www.beal-planet.com",
       "manufacturerHome": "https://www.beal-planet.com",
       "brandKey": "beal",
+      "suchworte": "sicherheitsmaengel beim beal sunrise 92 kletterseil",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsmaengel-beim-beal-sunrise-92-kletterseil_3efc869b-81ed-46a3-ab12-42a466ca2cf7",
@@ -1109,6 +1126,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": "lappas",
+      "suchworte": "brueche bei ringen von lappas",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/brueche-bei-ringen-von-lappas_2a629bf7-343e-44b5-b026-4e1cc8b32238",
@@ -1176,6 +1194,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "petzl longlife erste generation",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/petzl-longlife-erste-generation_0933115a-d8b3-47ff-a0c5-33e066eaacf6",
@@ -1237,6 +1256,7 @@
       "manufacturerUrl": "https://www.deuter.com",
       "manufacturerHome": "https://www.deuter.com",
       "brandKey": "deuter",
+      "suchworte": "deuter rueckruf kinderschlafsack",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/deuter-rueckruf-kinderschlafsack_bdf27bc4-8f02-4efb-bf61-6de5df8ada33",
@@ -1304,6 +1324,7 @@
       "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
+      "suchworte": "rueckruf mammut skywalker pro via ferrata set",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-mammut-skywalker-pro-via-ferrata-set_68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
@@ -1341,7 +1362,8 @@
           "sourceLabel": "produktwarnung.eu",
           "url": "https://www.produktwarnung.eu/2025/03/28/rueckruf-mammut-ruft-klettersteigsets-skywalker-pro-via-ferrata-zurueck/33893"
         }
-      ]
+      ],
+      "zuId": "DAV:https://www.alpenverein.de/artikel/rueckruf-mammut-skywalker-pro-via-ferrata-set_68ca104b-6cf7-49d0-bfba-07f5fa797fa9"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/14/rueckruf-petzl-ruft-bestimmte-chargen-der-gurtreihe-swan-easyfit-zurueck/33804",
@@ -1460,6 +1482,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "rueckruf der petzl gurtreihe newton",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071",
@@ -1557,6 +1580,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "suchworte": "black diamond ruft klettergurt zurueck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/black-diamond-ruft-klettergurt-zurueck_328e8e71-a497-42bb-a9bf-3f94532fd3ef",
@@ -1691,6 +1715,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "edelrid aufruf zur ueberpruefung des klettersteigsets cable comfort tri",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871",
@@ -1721,6 +1746,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "suchworte": "rueckruf lvs geraet recon lt von black diamond",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-geraet-recon-lt-von-black-diamond_06558d0b-3974-44ac-adde-6ccfe63043e5",
@@ -1728,7 +1754,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-lvs-geraet-recon-lt-von-black-diamond_06558d0b-3974-44ac-adde-6ccfe63043e5"
         }
-      ]
+      ],
+      "zuId": "CPSC:10189"
     },
     {
       "id": "DAV:https://www.alpenverein.de/artikel/arva-ruft-lvs-geraet-neo-bt-pro-zurueck_ed7a952c-0631-438f-a51c-f27e9520ca8d",
@@ -1751,6 +1778,7 @@
       "manufacturerUrl": "https://www.arva-equipment.com",
       "manufacturerHome": "https://www.arva-equipment.com",
       "brandKey": "arva",
+      "suchworte": "arva ruft lvs geraet neo bt pro zurueck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/arva-ruft-lvs-geraet-neo-bt-pro-zurueck_ed7a952c-0631-438f-a51c-f27e9520ca8d",
@@ -1782,6 +1810,7 @@
       "manufacturerUrl": "https://www.blueice.com",
       "manufacturerHome": "https://www.blueice.com",
       "brandKey": "blueice",
+      "suchworte": "rueckruf von blue ice eisschrauben",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-von-blue-ice-eisschrauben_14fb5bb0-80a8-4aa1-b445-c3337441b962",
@@ -1879,6 +1908,7 @@
       "manufacturerUrl": "https://www.headrushtech.com",
       "manufacturerHome": "https://www.headrushtech.com",
       "brandKey": "trublue",
+      "suchworte": "true blue iq selbstsicherungsautomat headrush",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/true-blue-iq-selbstsicherungsautomat-headrush_1b6695f3-c422-4c8f-b738-c53c078e6809",
@@ -1909,6 +1939,7 @@
       "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
+      "suchworte": "rueckruf lvs pieps pro ips",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-pieps-pro-ips_082c840c-cb3f-4fa2-a343-20611b59749b",
@@ -2000,6 +2031,7 @@
       "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
+      "suchworte": "rueckruf lvs mammut barryvox 2 barryvox s2",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-mammut-barryvox-2-barryvox-s2_7598cc37-5307-4d83-a814-832979e09326",
@@ -2241,6 +2273,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "suchworte": "rueckruf der steigeisen neve strap von black diamond",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-steigeisen-neve-strap-von-black-diamond_b8c4b431-a2e9-4098-aeed-a614f6506110",
@@ -2334,6 +2367,7 @@
       "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
+      "suchworte": "wichtiges firmwareupdate jetforce bt pieps black diamond",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/wichtiges-firmwareupdate-jetforce-bt-pieps-black-diamond_09f0e89a-666c-40e7-80c8-961346811c38",
@@ -2371,7 +2405,8 @@
           "sourceLabel": "produktwarnung.eu",
           "url": "https://www.produktwarnung.eu/2023/11/27/warnung-edelrid-ruft-zur-ueberpruefung-bestimmter-mega-jul-sicherungs-und-abseilgeraete-auf/30079"
         }
-      ]
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2023/11/20/sicherheitsmangel-kletterausruester-petzl-warnt-vor-bestimmten-astro-und-canyon-guide-gurten/30044",
@@ -2425,6 +2460,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "aufruf zur ueberpruefung des edelrid mega jul",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-des-edelrid-mega-jul_54b16d70-0f45-4d54-bf57-9d64e34ec1a6",
@@ -2432,7 +2468,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-des-edelrid-mega-jul_54b16d70-0f45-4d54-bf57-9d64e34ec1a6"
         }
-      ]
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul"
     },
     {
       "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-der-petzl-gurte-astro-und-canyon-guide_e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
@@ -2455,6 +2492,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "ueberpruefungsaufruf der petzl gurte astro und canyon guide",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-der-petzl-gurte-astro-und-canyon-guide_e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
@@ -2575,6 +2613,7 @@
       "manufacturerUrl": "https://www.atomic.com/de-de/pages/policies/safety-notice",
       "manufacturerHome": "https://www.atomic.com",
       "brandKey": "atomic",
+      "suchworte": "rueckruf skitourenbindungen atomic salomon armada",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-skitourenbindungen-atomic-salomon-armada_db273bbd-b692-4004-89aa-8db0dc224a1a",
@@ -2766,6 +2805,7 @@
       "manufacturerUrl": "https://www.mytendon.com",
       "manufacturerHome": "https://www.mytendon.com",
       "brandKey": "tendon",
+      "suchworte": "ruckruf kletterseil tendon master pro 92",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/ruckruf-kletterseil-tendon-master-pro-92_253299ca-afed-42f9-9ed1-3f9fc34dde33",
@@ -2833,6 +2873,7 @@
       "manufacturerUrl": "https://www.wildcountry.com",
       "manufacturerHome": "https://www.wildcountry.com",
       "brandKey": "wildcountry",
+      "suchworte": "wild country freiweilliger ruckruf von superlight rocks nr 1 6 klemmkeile",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/wild-country-freiweilliger-ruckruf-von-superlight-rocks-nr-1-6-klemmkeile_882f323d-62b1-421d-b6ce-f89e1d660bc7",
@@ -2863,6 +2904,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "suchworte": "freiwilliger ruckruf black diamond recon lt",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/freiwilliger-ruckruf-black-diamond-recon-lt_7a4fad04-d5d4-4838-918c-715e49fff16e",
@@ -2894,6 +2936,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "edelrid uberprufungsaufruf von steigeisen",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/edelrid-uberprufungsaufruf-von-steigeisen_c0248998-a992-480a-bce7-3aac985a3f7f",
@@ -2924,6 +2967,7 @@
       "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
+      "suchworte": "mammut ueberpruefungsaufruf lawinenschaufel",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/mammut-ueberpruefungsaufruf-lawinenschaufel_a0529ee4-19fe-48a6-bc34-d46d2ce24949",
@@ -3015,6 +3059,7 @@
       "manufacturerUrl": "https://www.austrialpin.at",
       "manufacturerHome": "https://www.austrialpin.at",
       "brandKey": "austrialpin",
+      "suchworte": "warnung vor gefaelschter austrialpin schnalle cobra",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/warnung-vor-gefaelschter-austrialpin-schnalle-cobra_52899254-d0c2-48b1-9d7a-460c71a8755d",
@@ -3045,6 +3090,7 @@
       "manufacturerUrl": "https://www.ortovox.com",
       "manufacturerHome": "https://www.ortovox.com",
       "brandKey": "ortovox",
+      "suchworte": "litric ortovox freiwilliger rueckruf rucksaecke mit elektronischem airbagsystem",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/litric-ortovox-freiwilliger-rueckruf-rucksaecke-mit-elektronischem-airbagsystem_959c0e6a-c640-4939-99d9-b155be32745a",
@@ -3075,6 +3121,7 @@
       "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
+      "suchworte": "sicherheitshinweis pieps micro serie",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitshinweis-pieps-micro-serie_8894309f-26ed-42bd-ad6d-6cf7fe7fa946",
@@ -3135,6 +3182,7 @@
       "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
       "manufacturerHome": "https://dmmwales.com",
       "brandKey": "dmm",
+      "suchworte": "rueckruf dmm swivel units verbindungsmittel mit drehgelenk",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-dmm-swivel-units-verbindungsmittel-mit-drehgelenk_e4f052d2-bf74-42f6-9bd0-7d1a0b302365",
@@ -3226,6 +3274,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "suchworte": "freiwilliger rueckruf nordamerika lvs geraete black diamond pieps",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/freiwilliger-rueckruf-nordamerika-lvs-geraete-black-diamond-pieps_62d4f0d7-81d1-44c2-9d3f-aa64d25512a4",
@@ -3293,6 +3342,7 @@
       "manufacturerUrl": "https://www.ocun.com",
       "manufacturerHome": "https://www.ocun.com",
       "brandKey": "ocun",
+      "suchworte": "rueckruf klettersteigset ocun captur",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-ocun-captur_83b71d8e-ff67-4941-b221-0362ca32b79e",
@@ -3341,7 +3391,7 @@
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-05-31",
-      "manufacturer": "Verschiedene Hersteller",
+      "manufacturer": "Backcountry Access",
       "title": "LVS-Geräte Tracker4 von BCA – Freiwilliger Rückruf",
       "summary": "",
       "hazard": null,
@@ -3353,10 +3403,11 @@
       ],
       "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-lvs-geraete-tracker4-bca_4bb1701c-1f55-482c-9144-79e8a54d8426",
       "images": [],
-      "manufacturerName": "Verschiedene Hersteller",
-      "manufacturerUrl": null,
-      "manufacturerHome": null,
-      "brandKey": null,
+      "manufacturerName": "Backcountry Access",
+      "manufacturerUrl": "https://backcountryaccess.com",
+      "manufacturerHome": "https://backcountryaccess.com",
+      "brandKey": "bca",
+      "suchworte": "rueckruf lvs geraete tracker4 bca",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-geraete-tracker4-bca_4bb1701c-1f55-482c-9144-79e8a54d8426",
@@ -3364,7 +3415,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-lvs-geraete-tracker4-bca_4bb1701c-1f55-482c-9144-79e8a54d8426"
         }
-      ]
+      ],
+      "zuId": "CPSC:9317"
     },
     {
       "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-petzl-trac-club-seilrollen_83492699-ec0c-47cc-9243-87e4a6abdba0",
@@ -3387,6 +3439,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "rueckruf petzl trac club seilrollen",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-petzl-trac-club-seilrollen_83492699-ec0c-47cc-9243-87e4a6abdba0",
@@ -3516,6 +3569,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "edelrid aufruf zur nachruestung von screw d ring schrauben",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/edelrid-aufruf-zur-nachruestung-von-screw-d-ring-schrauben_cadd3da7-a9f7-4b9e-a0ae-5ee2de42c34f",
@@ -3523,7 +3577,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-nachruestung-von-screw-d-ring-schrauben_cadd3da7-a9f7-4b9e-a0ae-5ee2de42c34f"
         }
-      ]
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-screw-d-ring-schrauben"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2022/01/27/rueckruf-petzl-ruft-bestimmte-pirana-abseilgeraete-zurueck/25328",
@@ -3577,6 +3632,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "rueckruf der petzl pirana abseilgeraete",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-petzl-pirana-abseilgeraete_5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
@@ -3638,6 +3694,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "rueckruf petzl scorpio eashook verbindungsmittel klettersteigset",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-petzl-scorpio-eashook-verbindungsmittel-klettersteigset_5d6c0258-3bea-4865-b372-81bf19c00dfb",
@@ -3758,6 +3815,7 @@
       "manufacturerUrl": "https://www.climbingtechnology.com/en/alerts",
       "manufacturerHome": "https://www.climbingtechnology.com",
       "brandKey": "climbingtechnology",
+      "suchworte": "rueckruf easy speed climbing technology",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-easy-speed-climbing-technology_825d8675-2b68-4f18-9b1e-b8f17e8ce357",
@@ -3789,6 +3847,7 @@
       "manufacturerUrl": "https://www.peguet.com",
       "manufacturerHome": "https://www.peguet.com",
       "brandKey": "peguet",
+      "suchworte": "sicherheitsueberpruefung schraubglieder peguet edelrid",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsueberpruefung-schraubglieder-peguet-edelrid_7180a7ce-fcdd-4397-81b2-bcc806aee528",
@@ -3920,6 +3979,7 @@
       "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
+      "suchworte": "pieps dsp serie freiwilliger austausch des tragesystems",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198",
@@ -3950,6 +4010,7 @@
       "manufacturerUrl": "https://www.salewa.com",
       "manufacturerHome": "https://www.salewa.com",
       "brandKey": "salewa",
+      "suchworte": "rueckruf von salewa ringhaken",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-von-salewa-ringhaken_8920f813-7228-4dc7-b9e1-906193c0f14e",
@@ -3980,6 +4041,7 @@
       "manufacturerUrl": "https://www.ortovox.com",
       "manufacturerHome": "https://www.ortovox.com",
       "brandKey": "ortovox",
+      "suchworte": "ortovox sicherheitshinweis avabag kartusche carbon",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/ortovox-sicherheitshinweis-avabag-kartusche-carbon_90573745-cd4f-41d7-b0b3-fbe58e59506f",
@@ -3999,7 +4061,7 @@
       "summary": "",
       "hazard": null,
       "severity": "medium",
-      "category": "Arbeitssicherheit",
+      "category": "Bergsport",
       "products": [],
       "countries": [
         "EU"
@@ -4030,7 +4092,7 @@
       "summary": "",
       "hazard": null,
       "severity": "high",
-      "category": "Arbeitssicherheit",
+      "category": "Bergsport",
       "products": [],
       "countries": [
         "EU"
@@ -4072,6 +4134,7 @@
       "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
+      "suchworte": "kontrollaufruf airbag 30 mammut",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/kontrollaufruf-airbag-30-mammut_09ce68fa-16ff-4365-b05d-b30fdd51f587",
@@ -4133,6 +4196,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": "simond",
+      "suchworte": "decathlon ruft klettersteigset vitalink von simond zurueck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-klettersteigset-vitalink-von-simond-zurueck_d4e4328a-ad38-424c-81a5-2ff86da952a1",
@@ -4200,6 +4264,7 @@
       "manufacturerUrl": "https://www.skylotec.com/int_de/Retouren-und-Rueckrufe/",
       "manufacturerHome": "https://www.skylotec.com",
       "brandKey": "skylotec",
+      "suchworte": "skylotec vorsorglicher ueberpruefungsaufruf klettergurt sam 20",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/skylotec-vorsorglicher-ueberpruefungsaufruf-klettergurt-sam-20_8bcee458-91e2-4817-a6c1-ccbf789792db",
@@ -4260,6 +4325,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": null,
+      "suchworte": "vorsicht bei verwendung von koerbchen steigeisen mit skischuhen",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/vorsicht-bei-verwendung-von-koerbchen-steigeisen-mit-skischuhen_c04a816c-81a8-4461-ac07-cf82c183c402",
@@ -4290,6 +4356,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "edelrid ueberpruefungsaufruf steigeisen softbindung",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/edelrid-ueberpruefungsaufruf-steigeisen-softbindung_927514e9-a839-423e-a966-9da31e61f02b",
@@ -4297,7 +4364,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/edelrid-ueberpruefungsaufruf-steigeisen-softbindung_927514e9-a839-423e-a966-9da31e61f02b"
         }
-      ]
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung"
     },
     {
       "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-halbstatische-petzl-seile_d542345d-1158-4abd-ba86-3987dc99062c",
@@ -4320,6 +4388,7 @@
       "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
       "manufacturerHome": "https://www.petzl.com",
       "brandKey": "petzl",
+      "suchworte": "aufruf zur ueberpruefung halbstatische petzl seile",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-halbstatische-petzl-seile_d542345d-1158-4abd-ba86-3987dc99062c",
@@ -4350,6 +4419,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": null,
+      "suchworte": "uiaa warnt vor starkem verschleiss bei canyoning gurten",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/uiaa-warnt-vor-starkem-verschleiss-bei-canyoning-gurten_0a8e63dd-b2ac-4139-a9af-ce5374fa85e4",
@@ -4445,6 +4515,7 @@
       "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
       "manufacturerHome": "https://dmmwales.com",
       "brandKey": "dmm",
+      "suchworte": "rueckruf dmm nexus",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-dmm-nexus_9839a545-4c53-49da-9583-4bf5c64c2ed8",
@@ -4506,6 +4577,7 @@
       "manufacturerUrl": "https://perfectdescent.com",
       "manufacturerHome": "https://perfectdescent.com",
       "brandKey": "perfectdescent",
+      "suchworte": "rueckrufaktion perfect descent",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckrufaktion-perfect-descent_0262e33b-c8f3-4335-a331-9037bbe802e3",
@@ -4696,6 +4768,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": "simond",
+      "suchworte": "decathlon rueckruf sicherungsgeraet toucan light simond",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/decathlon-rueckruf-sicherungsgeraet-toucan-light-simond_d6ad336d-4f15-46a5-8b73-074593d446d8",
@@ -4726,6 +4799,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": "simond",
+      "suchworte": "decathlon ruft schraubkarabiner rocky der marke simond zurueck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-schraubkarabiner-rocky-der-marke-simond-zurueck_5617698e-52fa-4ffb-b429-3226ff6ea1d0",
@@ -4868,7 +4942,7 @@
       "summary": "",
       "hazard": null,
       "severity": "info",
-      "category": "Arbeitssicherheit",
+      "category": "Bergsport",
       "products": [],
       "countries": [
         "EU"
@@ -4879,6 +4953,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "aufruf zur ueberpruefung edelrid topper",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-edelrid-topper_a180b794-2fbb-4508-9d62-6673e9497d16",
@@ -4909,6 +4984,7 @@
       "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
+      "suchworte": "kontrollaufruf airbag 30 von mammut",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/kontrollaufruf-airbag-30-von-mammut_0de44e26-8cc3-4312-bd03-9f449376ca0f",
@@ -4946,7 +5022,8 @@
           "sourceLabel": "produktwarnung.eu",
           "url": "https://www.produktwarnung.eu/2019/03/27/achtung-bergsteiger-edelrid-veroeffentlicht-sicherheitshinweis-zu-umlenkrolle-turn/13213"
         }
-      ]
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn"
     },
     {
       "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsueberpruefung-seilrolle-turn-edelrid_48e12e90-6231-4f3a-a2be-d683723b33cc",
@@ -4969,6 +5046,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "sicherheitsueberpruefung seilrolle turn edelrid",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsueberpruefung-seilrolle-turn-edelrid_48e12e90-6231-4f3a-a2be-d683723b33cc",
@@ -4976,7 +5054,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitsueberpruefung-seilrolle-turn-edelrid_48e12e90-6231-4f3a-a2be-d683723b33cc"
         }
-      ]
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/03/13/rueckruf-rp-climbing-ruft-ocun-via-ferrata-torq-2-klettersteig-set-zurueck/13101",
@@ -5030,6 +5109,7 @@
       "manufacturerUrl": "https://www.ocun.com",
       "manufacturerHome": "https://www.ocun.com",
       "brandKey": "ocun",
+      "suchworte": "rueckruf klettersteigset torq 2 von ocun",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-torq-2-von-ocun_4285e099-8063-4b5e-afad-12daa1f5e7d4",
@@ -5120,6 +5200,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": null,
+      "suchworte": "warnung nicht normkonforme kletterausruestung im online handel",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/warnung-nicht-normkonforme-kletterausruestung-im-online-handel_0f46ac43-f676-44dc-850e-ef7e0a0dd037",
@@ -5211,6 +5292,7 @@
       "manufacturerUrl": "https://www.omegapacific.com",
       "manufacturerHome": "https://www.omegapacific.com",
       "brandKey": "omegapacific",
+      "suchworte": "omega pacific ruft expressschlinge dura draw zurueck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/omega-pacific-ruft-expressschlinge-dura-draw-zurueck_da2e1461-8c80-43ba-8c6c-296367e6012c",
@@ -5241,6 +5323,7 @@
       "manufacturerUrl": "https://www.rockempire.cz",
       "manufacturerHome": "https://www.rockempire.cz",
       "brandKey": "rockempire",
+      "suchworte": "rueckruf klettersteigset dynamax von rock empire",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-dynamax-von-rock-empire_394622c9-7059-4b4d-81b8-ae22bca3b13a",
@@ -5271,6 +5354,7 @@
       "manufacturerUrl": "https://www.fixeclimbing.com",
       "manufacturerHome": "https://www.fixeclimbing.com",
       "brandKey": "fixe",
+      "suchworte": "update zum sicherheitsproblem bei umlenkketten von fixe",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/update-zum-sicherheitsproblem-bei-umlenkketten-von-fixe_17ea7ce2-0dd6-46d3-af95-5871c5a73ead",
@@ -5301,6 +5385,7 @@
       "manufacturerUrl": "https://www.fixeclimbing.com",
       "manufacturerHome": "https://www.fixeclimbing.com",
       "brandKey": "fixe",
+      "suchworte": "erneutes sicherheitsproblem bei umlenkketten von fixe",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/erneutes-sicherheitsproblem-bei-umlenkketten-von-fixe_1879913f-8c7b-48cc-9a20-9c758d67f129",
@@ -5331,6 +5416,7 @@
       "manufacturerUrl": "https://markerbindings.com/de-de/recall",
       "manufacturerHome": "https://markerbindings.com",
       "brandKey": "marker",
+      "suchworte": "freiwilliger sicherheitsrueckruf marker skibindung",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/freiwilliger-sicherheitsrueckruf-marker-skibindung_1eb91000-e139-4195-b238-28672316dc5f",
@@ -5391,6 +5477,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "aufruf zur sicherheitsueberpruefung edelrid karabiner",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-sicherheitsueberpruefung-edelrid-karabiner_186137b4-3db7-43ab-a8d8-6ebf12e952da",
@@ -5428,7 +5515,8 @@
           "sourceLabel": "produktwarnung.eu",
           "url": "https://www.produktwarnung.eu/2018/07/17/sicherheitsueberpruefung-fuer-edelrid-hms-bulletproof-triple-triple-fg-karabiner/9977"
         }
-      ]
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-hms-bulletproof-triple-triple-fg"
     },
     {
       "id": "CPSC:8355",
@@ -5517,6 +5605,7 @@
       "manufacturerUrl": "https://www.skylotec.com/int_de/Retouren-und-Rueckrufe/",
       "manufacturerHome": "https://www.skylotec.com",
       "brandKey": "skylotec",
+      "suchworte": "vorsorglicher ueberpruefungsaufruf skylotec klettersteigsets",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-ueberpruefungsaufruf-skylotec-klettersteigsets_444d0f0a-ff9d-485f-939f-f09c379d0415",
@@ -5577,6 +5666,7 @@
       "manufacturerUrl": "https://www.ortovox.com",
       "manufacturerHome": "https://www.ortovox.com",
       "brandKey": "ortovox",
+      "suchworte": "rueckruf lvs geraet ortovox 3",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-geraet-ortovox-3_93d82dc2-5632-4c75-819c-3fc3b2650131",
@@ -5607,6 +5697,7 @@
       "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
+      "suchworte": "pieps jetforce lawinenairbag achtung bei update aelterer modelle",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/pieps-jetforce-lawinenairbag-achtung-bei-update-aelterer-modelle_53b23674-559a-4a96-b2b4-8e7e2afb198c",
@@ -5637,6 +5728,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": null,
+      "suchworte": "lvs test angaben bei barryvox und barryvox s korrigiert",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/lvs-test-angaben-bei-barryvox-und-barryvox-s-korrigiert_5ad72a39-1a55-4793-9bf9-2b922292aae2",
@@ -5667,6 +5759,7 @@
       "manufacturerUrl": "https://arcteryx.com",
       "manufacturerHome": "https://arcteryx.com",
       "brandKey": "arcteryx",
+      "suchworte": "arcteryx ruft skitouren boot zurueck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/arcteryx-ruft-skitouren-boot-zurueck_13ad1a6d-7769-45bc-b99b-27e55b1ce568",
@@ -5697,6 +5790,7 @@
       "manufacturerUrl": "https://www.omegapacific.com",
       "manufacturerHome": "https://www.omegapacific.com",
       "brandKey": "omegapacific",
+      "suchworte": "omega pacific ruft karabiner zuruck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/omega-pacific-ruft-karabiner-zuruck_4be268b5-1735-4d65-96de-b5e83263115b",
@@ -5763,6 +5857,7 @@
       "manufacturerUrl": "https://www.fixeclimbing.com",
       "manufacturerHome": "https://www.fixeclimbing.com",
       "brandKey": "fixe",
+      "suchworte": "rueckruf fixe bohrhakenlaschen",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-fixe-bohrhakenlaschen_cb3dfead-dde1-46f3-8b8c-4f069bf0bc86",
@@ -5793,6 +5888,7 @@
       "manufacturerUrl": "https://trango.com",
       "manufacturerHome": "https://trango.com",
       "brandKey": "trango",
+      "suchworte": "trango ruft sicherungsgeraet vergo zurueck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/trango-ruft-sicherungsgeraet-vergo-zurueck_ccce8c08-8f67-4ea3-96e4-b1f0c8ff8200",
@@ -5823,6 +5919,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": null,
+      "suchworte": "sicherheitsproblem mit dav ringen der zweiten generation",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsproblem-mit-dav-ringen-der-zweiten-generation_4dc3ccfd-5f3d-4c07-bd2b-7090f4ab2743",
@@ -5888,6 +5985,7 @@
       "manufacturerUrl": "https://www.lupinelights.com",
       "manufacturerHome": "https://www.lupinelights.com",
       "brandKey": "lupine",
+      "suchworte": "rueckruf lupine ladegeraet wiesel v4",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lupine-ladegeraet-wiesel-v4_ed34ef71-51c5-4dd7-b072-f3828c0a9884",
@@ -5984,6 +6082,7 @@
       "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
       "manufacturerHome": "https://dmmwales.com",
       "brandKey": "dmm",
+      "suchworte": "dmm ueberpruefungsaufruf klettergurte",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/dmm-ueberpruefungsaufruf-klettergurte_1698f1c7-6ad0-4467-95a0-be6452cd9d90",
@@ -6044,6 +6143,7 @@
       "manufacturerUrl": "https://www.stubai.com",
       "manufacturerHome": "https://www.stubai.com",
       "brandKey": "stubai",
+      "suchworte": "stubai tour lite telescope pickel vorsorglicher ueberpruefungsaufruf",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/stubai-tour-lite-telescope-pickel-vorsorglicher-ueberpruefungsaufruf_a7483b74-41ba-4c0c-83b5-dac441c26817",
@@ -6136,6 +6236,7 @@
       "manufacturerUrl": "https://www.wildcountry.com",
       "manufacturerHome": "https://www.wildcountry.com",
       "brandKey": "wildcountry",
+      "suchworte": "vorsorglicher rueckruf wild country syncro",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-rueckruf-wild-country-syncro_f86e4782-5615-4c6e-aafc-fe04e2a42cdc",
@@ -6166,6 +6267,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": null,
+      "suchworte": "sicherheit schraubglieder als gefahrenquelle",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheit-schraubglieder-als-gefahrenquelle_55dcbdd9-dcc8-420a-83d7-2207f21cc0f0",
@@ -6303,6 +6405,7 @@
       "manufacturerUrl": "https://www.osprey.com",
       "manufacturerHome": "https://www.osprey.com",
       "brandKey": "osprey",
+      "suchworte": "ueberpruefungsaufruf kindertrage osprey",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-kindertrage-osprey_52d42462-c1da-43ac-9dd7-d61459f9f465",
@@ -6333,6 +6436,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "suchworte": "ueberpruefungsaufruf bei black diamond",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-bei-black-diamond_d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
@@ -6528,6 +6632,7 @@
       "manufacturerUrl": "https://www.austrialpin.at",
       "manufacturerHome": "https://www.austrialpin.at",
       "brandKey": "austrialpin",
+      "suchworte": "austrialpin und skylotec aufruf zu sichtpruefung von cobra schnallen",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/austrialpin-und-skylotec-aufruf-zu-sichtpruefung-von-cobra-schnallen_48d56258-1a9c-40ca-84eb-7c32f89b2945",
@@ -6589,6 +6694,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "suchworte": "black diamond ruft karabiner und bandschlingen zurueck",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/black-diamond-ruft-karabiner-und-bandschlingen-zurueck_32b3a13b-95e6-4600-ac1e-465f0c4b5772",
@@ -6604,7 +6710,7 @@
       "sourceLabel": "produktwarnung.eu",
       "date": "2016-02-05",
       "manufacturer": "Black Diamond",
-      "title": "Rückruf: Black Diamond Equipment startet Sicherheitsüberprüfung von Karabinern und Express-Sets",
+      "title": "Rückruf: Black Diamond Equipment startet Sicherheitsüberprüfung von Karabinern und Express-Sets",
       "summary": "",
       "hazard": null,
       "severity": "medium",
@@ -6634,7 +6740,7 @@
       "sourceLabel": "produktwarnung.eu",
       "date": "2016-02-05",
       "manufacturer": "Black Diamond",
-      "title": "Rückruf: Black Diamond Equipment startet Sicherheitsüberprüfung für Nylon Schlingen",
+      "title": "Rückruf: Black Diamond Equipment startet Sicherheitsüberprüfung für Nylon Schlingen",
       "summary": "",
       "hazard": null,
       "severity": "medium",
@@ -6679,6 +6785,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "suchworte": "gurt austin ii naehte ueberpruefen",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/gurt-austin-ii-naehte-ueberpruefen_ecb4c041-4322-4062-a4b4-6f44b477ee82",
@@ -6709,6 +6816,7 @@
       "manufacturerUrl": null,
       "manufacturerHome": null,
       "brandKey": null,
+      "suchworte": "uiaa informationen zu spannungsrisskorrosion",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/uiaa-informationen-zu-spannungsrisskorrosion_3f53578e-ee0d-47ef-9159-316b862d27ba",
@@ -6739,6 +6847,7 @@
       "manufacturerUrl": "https://www.fixeclimbing.com",
       "manufacturerHome": "https://www.fixeclimbing.com",
       "brandKey": "fixe",
+      "suchworte": "sicherheitsproblem bei umlenkketten von fixe",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsproblem-bei-umlenkketten-von-fixe_673c6757-946a-4614-8cc4-01302a8fa004",
@@ -6799,6 +6908,7 @@
       "manufacturerUrl": "https://www.ortovox.com",
       "manufacturerHome": "https://www.ortovox.com",
       "brandKey": "ortovox",
+      "suchworte": "vorsorglicher rueckruf lvs gerat ortovox s1",
       "sources": [
         {
           "id": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-rueckruf-lvs-gerat-ortovox-s1_7d15ee73-2d25-42c5-a2fe-4fae420ff4be",
@@ -7051,7 +7161,7 @@
       "summary": "This recall includes Black Diamond Whippet and Whippet Carbon ski poles manufactured May 2013 through January 2014. The Whippet is gray with two telescoping shafts and the Carbon Whippet is black with three telescoping shafts. The upper shaft of both models is made of aluminum and has a black and orange rubber…",
       "hazard": "The stainless steel pick in the handgrip can break and fail to slow or stop users from sliding downhill on a snow or ice covered slope, posing a risk of injury.",
       "severity": "medium",
-      "category": "Arbeitssicherheit",
+      "category": "Sonstiges",
       "products": [
         "Ski poles"
       ],
@@ -7159,7 +7269,7 @@
       "summary": "",
       "hazard": null,
       "severity": "medium",
-      "category": "Arbeitssicherheit",
+      "category": "Bergsport",
       "products": [],
       "countries": [
         "EU"

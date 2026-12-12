@@ -2,7 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseDav, parseProduktwarnung, fetchDav, fetchProduktwarnung } from '../scripts/lib/fetch-sammlungen.js';
-import { ordneZu } from '../scripts/lib/zuordnung.js';
+import { modell, ordneZu } from '../scripts/lib/zuordnung.js';
+import { classifyCategory, ersteMarke } from '../scripts/lib/taxonomy.js';
+import { stripTags } from '../scripts/lib/html.js';
 import { abdeckung } from '../scripts/lib/abdeckung.js';
 import { HUBS, parseHub, fetchHub } from '../scripts/lib/fetch-manufacturers.js';
 
@@ -176,4 +178,61 @@ test('Abdeckung: jede Marke steht in genau einer Gruppe', () => {
   assert.ok(a.ohne.includes('Fritschi'));
   const alle = [...a.direkt, ...a.sammel, ...a.ohne];
   assert.equal(new Set(alle).size, alle.length);
+});
+
+const davRec = (title, slug, date, brandKey) => ({
+  ...rec('DAV', title, date, { brandKey }),
+  sourceUrl: `https://www.alpenverein.de/artikel/${slug}_ed7a952c-0631-438f-a51c-f27e9520ca8d`,
+});
+
+test('Zuordnung: beim DAV genügt das Modell in der Adresse, auch wenn der Titel andere Wörter hat', () => {
+  const p = rec('Produktwarnung', 'Rückruf: Mammut ruft Klettersteigsets Skywalker Pro Via Ferrata zurück', '2025-03-28', { brandKey: 'mammut' });
+  const d = davRec('Rückruf: Klettersteigset von Mammut – Bolzen locker', 'rueckruf-mammut-skywalker-pro-via-ferrata-set', '2025-04-02', 'mammut');
+  assert.equal(ziel([p, d], p.title), d.id);
+  const c = rec('CPSC', 'Black Diamond Equipment Recalls BD Recon LT Avalanche Transceivers', '2025-03-06', { brandKey: 'blackdiamond', products: ['Recon LT'] });
+  const l = davRec('Rückruf: LVS-Gerät von Black Diamond – Mögliche Fehlfunktion', 'rueckruf-lvs-geraet-recon-lt-von-black-diamond', '2025-02-14', 'blackdiamond');
+  assert.equal(ziel([c, l], l.title), c.id);
+});
+
+test('Zuordnung: Füllwörter sind kein Modell, zerlegte Umlaute zählen wie ganze', () => {
+  for (const t of ['Sicherheitsmangel entdeckt', 'Mögliche Fehlfunktion', 'Aufruf zur Überprüfung der Firma', 'Achtung Klettersportler, Kletterer und Kletterausrüster', 'Sicherheitsüberprüfung nicht im Gerät', 'Sicherheitshinweis zu Verschlüssen vom Hersteller']) {
+    assert.deepEqual([...modell(t, 'petzl')], [], t);
+    assert.deepEqual([...modell(t.normalize('NFD'), 'petzl')], [], `${t} (zerlegt)`);
+  }
+});
+
+test('Zuordnung: Herstellerkarte ohne Datum nur, wenn zum Modell ein einziger Vorgang bekannt ist', () => {
+  const h = rec('Edelrid', 'Aufruf Zur Ueberpruefung Mega Jul', null, { brandKey: 'edelrid' });
+  const d = rec('DAV', 'EDELRID Mega Jul: Aufruf zur Überprüfung', '2023-11-14', { brandKey: 'edelrid' });
+  const p = rec('Produktwarnung', 'Warnung: EDELRID ruft zur Überprüfung bestimmter MEGA JUL Sicherungsgeräte auf', '2023-11-27', { brandKey: 'edelrid' });
+  assert.equal(ziel([h, d, p], d.title), h.id);
+  assert.equal(ziel([h, d, p], p.title), h.id);
+  // Zwei Vorgänge zum selben Modell: unklar, welcher gemeint ist
+  const alt = rec('DAV', 'Mega Jul: Rückruf', '2021-01-10', { brandKey: 'edelrid' });
+  for (const r of [d, p, alt]) assert.notEqual(ziel([h, d, p, alt], r.title), h.id, r.title);
+});
+
+test('Zuordnung: eine Karte mit passendem Datum geht vor', () => {
+  const ohne = rec('BlackDiamond', 'Neve Strap Crampons', null, { brandKey: 'blackdiamond' });
+  const c = rec('CPSC', 'Black Diamond Equipment Recalls Neve Strap Crampons', '2024-06-13', { brandKey: 'blackdiamond' });
+  const d = rec('DAV', 'Steigeisen Neve Strap von Black Diamond – Rückruf', '2024-05-27', { brandKey: 'blackdiamond' });
+  assert.equal(ziel([ohne, c, d], d.title), c.id);
+});
+
+test('Marke BCA wird am Kürzel erkannt', () => {
+  assert.equal(ersteMarke('LVS-Geräte Tracker4 von BCA – Freiwilliger Rückruf')?.key, 'bca');
+});
+
+test('Kategorie: „ppe“ zählt nur als ganzes Wort', () => {
+  for (const t of ['Edelrid Topper', 'Whippet Recall', 'TRACT UP rappel du produit']) assert.notEqual(classifyCategory(t), 'Arbeitssicherheit', t);
+  assert.equal(classifyCategory('PPE inspection'), 'Arbeitssicherheit');
+});
+
+test('Titel kommen mit ganzen Umlauten an', () => {
+  assert.equal(stripTags('<b>Überprüfung</b>'.normalize('NFD')), 'Überprüfung');
+});
+
+test('DAV: Suchworte aus der Adresse, ohne Kennung', () => {
+  const [r] = parseDav(davArtikel('rueckruf-karabiner-ocun-condor-hms-triple', '2026.03.03', 'Defekte Verschlüsse an OCUN Karabinern')).records;
+  assert.equal(r.suchworte, 'rueckruf karabiner ocun condor hms triple');
 });

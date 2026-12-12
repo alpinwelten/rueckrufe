@@ -67,7 +67,7 @@ export function parseDav(html) {
     const iso = d && `${d[1]}-${d[2]}-${d[3]}`;
     const gueltig = iso && !Number.isNaN(Date.parse(iso)) && new Date(iso).toISOString().startsWith(iso);
     const voll = unter && !titel.toLowerCase().includes(unter.toLowerCase()) ? `${titel} – ${unter}` : titel;
-    records.push(eintrag('DAV', url, voll, gueltig ? iso : null, adressWorte(url)));
+    records.push({ ...eintrag('DAV', url, voll, gueltig ? iso : null, adressWorte(url)), suchworte: adressWorte(url) });
   }
   return { records, found: records.length };
 }
