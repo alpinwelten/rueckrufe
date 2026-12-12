@@ -154,7 +154,7 @@ a:hover { color: var(--teal-dk); text-decoration: underline; }
 }
 .brand-subtitle {
   font-size: 0.9rem;
-  color: var(--teal-light);
+  color: var(--teal-200);
 }
 .header-meta { text-align: right; }
 .updated {
@@ -163,7 +163,7 @@ a:hover { color: var(--teal-dk); text-decoration: underline; }
 }
 .sources-count {
   font-size: 0.78rem;
-  color: var(--teal-light);
+  color: var(--teal-200);
 }
 
 /* ---------- Statistik-Leiste ---------- */
@@ -507,7 +507,7 @@ a:hover { color: var(--teal-dk); text-decoration: underline; }
 }
 .badge.sev-high   { color: var(--sev-high);   background: var(--sev-high-bg); }
 .badge.sev-medium { color: var(--sev-medium); background: var(--sev-medium-bg); }
-.badge.sev-info   { color: var(--sev-info);   background: var(--sev-info-bg); }
+.badge.sev-info   { color: #7A4F0E;   background: var(--sev-info-bg); }
 
 .tag {
   font-size: 0.76rem;
@@ -569,6 +569,18 @@ a:hover { color: var(--teal-dk); text-decoration: underline; }
   margin-top: 2px;
 }
 .more-btn:hover { color: var(--teal-dk); text-decoration: underline; }
+
+/* Hinweis: Meldung fehlt in der Übersicht der Quelle (schwächer als der Gefahrhinweis) */
+.card-hinweis {
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--sev-info-bg);
+  border-left: 3px solid var(--sev-info);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  margin: 4px 0 6px;
+  text-wrap: pretty;
+}
 
 /* Gefahrhinweis */
 .hazard {
@@ -683,6 +695,11 @@ a:hover { color: var(--teal-dk); text-decoration: underline; }
 }
 
 /* ---------- Responsive ---------- */
+
+/* Kleine Höhe oder Breite: die klebende Leiste würde die Treffer verdecken */
+@media (max-width: 559px), (max-height: 700px) {
+  .filters { position: static; }
+}
 
 /* Telefon (schmal): Filter-Steuerungen je eine Zeile, Kopf-Meta links, größere Tap-Ziele */
 @media (max-width: 559px) {

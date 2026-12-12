@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T14:30:51.487Z",
+    "generatedAt": "2026-12-12T14:37:59.021Z",
     "total": 107,
     "rawTotal": 143,
     "scope": "eu-relevant",
@@ -12,7 +12,7 @@
         "label": "US CPSC",
         "count": 55,
         "ok": true,
-        "ms": 15347,
+        "ms": 9774,
         "fetched": 92
       },
       {
@@ -20,7 +20,7 @@
         "label": "Hersteller-Seiten",
         "count": 52,
         "ok": true,
-        "ms": 11131,
+        "ms": 10647,
         "fetched": 51
       },
       {
@@ -28,7 +28,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 794,
+        "ms": 865,
         "fetched": 0
       }
     ],
@@ -38,7 +38,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 137
       },
       {
@@ -46,7 +46,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 16
       },
       {
@@ -54,7 +54,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 2
       },
       {
@@ -62,7 +62,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 9
       },
       {
@@ -70,7 +70,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 13
       },
       {
@@ -78,7 +78,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 8
       },
       {
@@ -86,7 +86,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 2
       },
       {
@@ -94,7 +94,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 7
       },
       {
@@ -102,7 +102,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 1
       },
       {
@@ -110,7 +110,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 2
       },
       {
@@ -118,7 +118,7 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T14:30:51.487Z",
+        "lastOk": "2026-12-12T14:37:59.021Z",
         "lastFound": 9
       }
     ],
@@ -443,7 +443,7 @@
         "https://www.cpsc.gov/s3fs-public/Mammut-4.jpg"
       ],
       "manufacturerName": "Mammut",
-      "manufacturerUrl": "https://www.mammut.com/de/de/service/produktsicherheit",
+      "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
       "sources": [
@@ -613,6 +613,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "nurJahr": true,
       "sources": [
         {
           "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/recon-lt-recall-2025",
@@ -786,6 +787,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "nurJahr": true,
       "sources": [
         {
           "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
@@ -919,7 +921,7 @@
         "https://www.cpsc.gov/s3fs-public/production-lot-number.png"
       ],
       "manufacturerName": "Mammut",
-      "manufacturerUrl": "https://www.mammut.com/de/de/service/produktsicherheit",
+      "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
       "sources": [
@@ -928,6 +930,36 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2023/Mammut-Sports-Group-Recalls-Alugator-Ride-3-0-Hoe-and-Alugator-Ride-SE-Avalanche-Shovels-Due-to-Risk-of-Injury-or-Death"
+        }
+      ]
+    },
+    {
+      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units",
+      "source": "DMM",
+      "sourceLabel": "DMM",
+      "date": "2022-11-02",
+      "manufacturer": "DMM",
+      "title": "Important Safety Notice: Product Recall DMM Compact Swivel Units- 2/11/2022",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units",
+          "source": "DMM",
+          "sourceLabel": "DMM",
+          "url": "https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units"
         }
       ]
     },
@@ -1097,36 +1129,6 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2022/Petzl-Recalls-Lanyards-with-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death"
-        }
-      ]
-    },
-    {
-      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units",
-      "source": "DMM",
-      "sourceLabel": "DMM",
-      "date": "2022-01-01",
-      "manufacturer": "DMM",
-      "title": "Important Safety Notice: Product Recall DMM Compact Swivel Units- 2/11/2022",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units",
-      "images": [],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
-      "sources": [
-        {
-          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units",
-          "source": "DMM",
-          "sourceLabel": "DMM",
-          "url": "https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units"
         }
       ]
     },
@@ -1312,6 +1314,7 @@
       "manufacturerUrl": "https://www.beal-planet.com",
       "manufacturerHome": "https://www.beal-planet.com",
       "brandKey": "beal",
+      "nurJahr": true,
       "sources": [
         {
           "id": "Beal:https://www.beal-planet.com/cdn/shop/files/AFFICHETTE-RAPPEL-TRACT-UP-FR.pdf?v=1111414723612789296",
@@ -1342,6 +1345,7 @@
       "manufacturerUrl": "https://www.beal-planet.com",
       "manufacturerHome": "https://www.beal-planet.com",
       "brandKey": "beal",
+      "nurJahr": true,
       "sources": [
         {
           "id": "Beal:https://www.beal-planet.com/cdn/shop/files/Inspection-BIRDIE-2021-FR-2_d46b3223-ff80-4084-babb-b67f1a35308f.pdf?v=163408369011342614",
@@ -1449,6 +1453,36 @@
       ]
     },
     {
+      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+      "source": "DMM",
+      "sourceLabel": "DMM",
+      "date": "2019-10-21",
+      "manufacturer": "DMM",
+      "title": "Important Safety Notice: Nexus recall for inspection – 21/10/2019",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+          "source": "DMM",
+          "sourceLabel": "DMM",
+          "url": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
+        }
+      ]
+    },
+    {
       "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/12-september-2019-dual",
       "source": "ClimbingTechnology",
       "sourceLabel": "Climbing Technology",
@@ -1540,36 +1574,6 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2019/Seattle-Manufacturing-Corporation-Recalls-Ice-Axes-Due-to-Serious-Injury-and-Fall-Hazards"
-        }
-      ]
-    },
-    {
-      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-      "source": "DMM",
-      "sourceLabel": "DMM",
-      "date": "2019-01-01",
-      "manufacturer": "DMM",
-      "title": "Important Safety Notice: Nexus recall for inspection – 21/10/2019",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-      "images": [],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
-      "sources": [
-        {
-          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-          "source": "DMM",
-          "sourceLabel": "DMM",
-          "url": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
         }
       ]
     },
@@ -1862,6 +1866,36 @@
       ]
     },
     {
+      "id": "DMM:https://dmmwales.com/pages/dmm-product-recall",
+      "source": "DMM",
+      "sourceLabel": "DMM",
+      "date": "2015-09-14",
+      "manufacturer": "DMM",
+      "title": "Gate pusher user inspection and recall – 14/09/2015",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://dmmwales.com/pages/dmm-product-recall",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "DMM:https://dmmwales.com/pages/dmm-product-recall",
+          "source": "DMM",
+          "sourceLabel": "DMM",
+          "url": "https://dmmwales.com/pages/dmm-product-recall"
+        }
+      ]
+    },
+    {
       "id": "CPSC:6490",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -2034,36 +2068,6 @@
       ]
     },
     {
-      "id": "DMM:https://dmmwales.com/pages/dmm-product-recall",
-      "source": "DMM",
-      "sourceLabel": "DMM",
-      "date": "2015-01-01",
-      "manufacturer": "DMM",
-      "title": "Gate pusher user inspection and recall – 14/09/2015",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://dmmwales.com/pages/dmm-product-recall",
-      "images": [],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
-      "sources": [
-        {
-          "id": "DMM:https://dmmwales.com/pages/dmm-product-recall",
-          "source": "DMM",
-          "sourceLabel": "DMM",
-          "url": "https://dmmwales.com/pages/dmm-product-recall"
-        }
-      ]
-    },
-    {
       "id": "CPSC:1862",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -2122,7 +2126,7 @@
         "https://www.cpsc.gov/s3fs-public/Recall.2014.14118.Image%25201_Batch%2520Number%2520Location_LARGE.jpg"
       ],
       "manufacturerName": "Mammut",
-      "manufacturerUrl": "https://www.mammut.com/de/de/service/produktsicherheit",
+      "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
       "sources": [
@@ -2192,6 +2196,7 @@
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
       "manufacturerHome": "https://www.blackdiamondequipment.com",
       "brandKey": "blackdiamond",
+      "nurJahr": true,
       "sources": [
         {
           "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2014-whippet-recall",
@@ -2321,6 +2326,7 @@
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
       "manufacturerHome": "https://edelrid.com/de-de",
       "brandKey": "edelrid",
+      "nurJahr": true,
       "sources": [
         {
           "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/klettersteigsets-edelrid-2012",
@@ -2401,6 +2407,66 @@
       ]
     },
     {
+      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
+      "source": "DMM",
+      "sourceLabel": "DMM",
+      "date": "2011-03-11",
+      "manufacturer": "DMM",
+      "title": "Update on Dragon 4 & 5 Recall - 11/03/2011",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
+          "source": "DMM",
+          "sourceLabel": "DMM",
+          "url": "https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011"
+        }
+      ]
+    },
+    {
+      "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
+      "source": "DMM",
+      "sourceLabel": "DMM",
+      "date": "2011-01-24",
+      "manufacturer": "DMM",
+      "title": "Dragon 6 recall update - 24/01/2011",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
+          "source": "DMM",
+          "sourceLabel": "DMM",
+          "url": "https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011"
+        }
+      ]
+    },
+    {
       "id": "CPSC:549",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -2434,66 +2500,6 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2011/Avalung-Backpacks-Recalled-by-Black-Diamond-Equipment-Due-to-Suffocation-Hazard"
-        }
-      ]
-    },
-    {
-      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
-      "source": "DMM",
-      "sourceLabel": "DMM",
-      "date": "2011-01-01",
-      "manufacturer": "DMM",
-      "title": "Update on Dragon 4 & 5 Recall - 11/03/2011",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
-      "images": [],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
-      "sources": [
-        {
-          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
-          "source": "DMM",
-          "sourceLabel": "DMM",
-          "url": "https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011"
-        }
-      ]
-    },
-    {
-      "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
-      "source": "DMM",
-      "sourceLabel": "DMM",
-      "date": "2011-01-01",
-      "manufacturer": "DMM",
-      "title": "Dragon 6 recall update - 24/01/2011",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
-      "images": [],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
-      "sources": [
-        {
-          "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
-          "source": "DMM",
-          "sourceLabel": "DMM",
-          "url": "https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011"
         }
       ]
     },
@@ -2536,7 +2542,7 @@
       "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-09-2010",
       "source": "DMM",
       "sourceLabel": "DMM",
-      "date": "2010-01-01",
+      "date": "2010-09-24",
       "manufacturer": "DMM",
       "title": "Dragon 6 recall update – 24/09/2010",
       "summary": "",
@@ -2566,7 +2572,7 @@
       "id": "DMM:https://dmmwales.com/pages/recall-on-the-dragon-camming-device-size-6-23-07-2010",
       "source": "DMM",
       "sourceLabel": "DMM",
-      "date": "2010-01-01",
+      "date": "2010-07-23",
       "manufacturer": "DMM",
       "title": "Recall on the Dragon Camming device size 6 – 23/07/2010",
       "summary": "",
@@ -2827,7 +2833,7 @@
         "https://www.cpsc.gov/s3fs-public/mamaut.jpg"
       ],
       "manufacturerName": "Mammut",
-      "manufacturerUrl": "https://www.mammut.com/de/de/service/produktsicherheit",
+      "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
       "sources": [
@@ -3169,7 +3175,7 @@
       "sourceUrl": "https://pr.mammut.com/aufruf-zur-selbstkontrolle-mammut-skywalker-pro-via-ferrata-set",
       "images": [],
       "manufacturerName": "Mammut",
-      "manufacturerUrl": "https://www.mammut.com/de/de/service/produktsicherheit",
+      "manufacturerUrl": "https://www.mammut.com",
       "manufacturerHome": "https://www.mammut.com",
       "brandKey": "mammut",
       "sources": [

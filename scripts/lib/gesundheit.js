@@ -1,6 +1,6 @@
 // gesundheit.js — erkennt ausgefallene Quellen und hält bekannte Rückrufe fest.
 // Reine Funktionen ohne Netz und Dateizugriff (siehe test/quellen.test.js).
-import { dedupe, kennung } from './taxonomy.js';
+import { dedupe, kennung, attachKnownBrand } from './taxonomy.js';
 
 // Einzelne Ausfälle (Proxy sperrt kurz, Seite antwortet nicht) heilen meist beim
 // nächsten Lauf. Alarm gibt es erst, wenn eine Quelle länger als 48 h ausfällt.
@@ -27,7 +27,8 @@ export function uebernehmeFehlende(aktuell, vorher, jetzt) {
   const da = new Set(aktuell.flatMap((r) => [r.id, ...(r.sources || []).map((s) => s.id)]).filter(Boolean).map(kennung));
   return vorher
     .filter((r) => !da.has(kennung(r.id)))
-    .map((r) => ({ ...r, fehltSeit: r.fehltSeit || jetzt }));
+    // Herstellerlinks auffrischen, sonst bliebe eine veraltete Adresse für immer stehen
+    .map((r) => attachKnownBrand({ ...r, fehltSeit: r.fehltSeit || jetzt }, r.brandKey));
 }
 
 /** Frisch gelesene und bekannte Rückrufe zu einer Liste verbinden. */

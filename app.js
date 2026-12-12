@@ -93,8 +93,9 @@ function sicherUrl(url) {
 }
 
 /** Datum (ISO YYYY-MM-DD oder null) -> "14. Juni 2026" bzw. Fallback-Text. */
-function formatDatum(iso) {
+function formatDatum(iso, nurJahr) {
   if (!iso) return 'Datum unbekannt';
+  if (nurJahr) return iso.slice(0, 4);
   const d = new Date(iso + 'T00:00:00');
   if (Number.isNaN(d.getTime())) return 'Datum unbekannt';
   return d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -275,7 +276,7 @@ function renderQuellenStatus() {
   for (const s of groups) {
     const ok = s.ok !== false;
     const count = typeof s.count === 'number' ? s.count : 0;
-    const status = !ok ? 'err' : count > 0 ? 'ok' : 'warn';
+    const status = ok ? 'ok' : 'err';
     if (status === 'ok') okCount++;
 
     const row = erstelle('div', 'sh-row');
@@ -285,7 +286,10 @@ function renderQuellenStatus() {
 
     const meta = erstelle('span', 'sh-meta');
     if (!ok) meta.textContent = `${count} Treffer · Abruf unvollständig` + (s.error ? `: ${s.error}` : '');
-    else if (count === 0) meta.textContent = 'keine Treffer (best-effort)';
+    else if (count === 0) {
+      const gelesen = (Array.isArray(m.checks) ? m.checks : []).find((c) => c && c.key === s.key)?.found;
+      meta.textContent = (gelesen ? `${gelesen} neueste Meldungen gelesen` : 'abgerufen') + ', keine passende dabei';
+    }
     else meta.textContent = `${count} Treffer` + (typeof s.ms === 'number' ? ` · ${(s.ms / 1000).toFixed(1)} s` : '');
     row.append(meta);
     el.sourceHealthBody.append(row);
@@ -316,7 +320,7 @@ function renderQuellenStatus() {
   );
 
   if (el.sourceHealthHint) {
-    el.sourceHealthHint.textContent = groups.length ? `${okCount}/${groups.length} Quellen aktiv` : '';
+    el.sourceHealthHint.textContent = groups.length ? `${okCount}/${groups.length} Quellen abgerufen` : '';
   }
   el.sourceHealth.hidden = false;
 }
@@ -461,7 +465,7 @@ function baueQuelleOptionen() {
 /** Liefert die gefilterte und sortierte Trefferliste. */
 function gefilterteRecalls() {
   const f = state.filter;
-  const suchworte = f.suche.toLowerCase().trim();
+  const suchworte = f.suche.toLowerCase().split(/\s+/).filter(Boolean);
 
   const treffer = state.recalls.filter((r) => {
     // Kategorie (leere Menge = alle)
@@ -473,14 +477,15 @@ function gefilterteRecalls() {
     // Quelle
     if (f.quelle && r.sourceLabel !== f.quelle) return false;
     // Volltextsuche über Titel, Hersteller, Produkte, Zusammenfassung
-    if (suchworte) {
+    // Jedes Wort muss vorkommen, die Reihenfolge ist egal („Petzl Newton“)
+    if (suchworte.length) {
       const heuhaufen = [
         r.title,
         herstellerName(r),
         r.summary,
         ...alsStringListe(r.products),
       ].join(' ').toLowerCase();
-      if (!heuhaufen.includes(suchworte)) return false;
+      if (!suchworte.every((w) => heuhaufen.includes(w))) return false;
     }
     return true;
   });
@@ -544,7 +549,7 @@ function renderKarte(r) {
   if (typeof r.category === 'string' && r.category) {
     top.append(erstelle('span', 'tag', r.category));
   }
-  top.append(erstelle('span', 'card-date', formatDatum(r.date)));
+  top.append(erstelle('span', 'card-date', formatDatum(r.date, r.nurJahr)));
   card.append(top);
 
   /* --- Hauptteil: Text links, optionales Bild rechts --- */
@@ -564,7 +569,7 @@ function renderKarte(r) {
 
   // Aus einem früheren Lauf übernommen: die Quelle führt die Meldung derzeit nicht
   if (typeof r.fehltSeit === 'string') {
-    main.append(erstelle('p', 'card-meta', `Seit ${formatDatum(r.fehltSeit.slice(0, 10))} nicht mehr von der Quelle geliefert. Bitte dort prüfen, ob die Meldung noch gilt.`));
+    main.append(erstelle('p', 'card-hinweis', `Seit ${formatDatum(r.fehltSeit.slice(0, 10))} nicht mehr in der Übersicht der Quelle. Der Rückruf kann weiter gelten, bitte über „Details“ prüfen.`));
   }
 
   // Zusammenfassung (einklappbar, wenn lang)

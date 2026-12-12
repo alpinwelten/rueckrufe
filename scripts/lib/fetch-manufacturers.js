@@ -68,6 +68,7 @@ export const HUBS = [
     url: 'https://dmmwales.com/pages/recall-info', hostMust: 'dmmwales.com',
     linkRe: /\/pages\/[a-z0-9-]*recall[a-z0-9-]*/i,
     slugDeny: /\/pages\/recall-info\b/i,
+    dateFromTitle: true, // „… - 24/01/2011“ (Tag zuerst)
   },
   {
     // Proxy – Sicherheitsmeldungen unter /sterling-solid/ (nur recall/inspect/safety-Slugs).
@@ -120,6 +121,11 @@ function dateAfterLink(content, url) {
 const CTA = /^(jetzt ansehen|mehr( erfahren)?|weiterlesen|details?|hier( klicken)?|view( more)?|read more|learn more|more|zum produkt|download|pdf)$/i;
 const pad = (s) => String(s).padStart(2, '0');
 
+function dateFromTitle(text) {
+  const m = String(text || '').match(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/);
+  return m && +m[2] <= 12 && +m[1] <= 31 ? `${m[3]}-${pad(m[2])}-${pad(m[1])}` : null;
+}
+// Nur das Jahr ist bekannt: 1. Januar als Platzhalter, die App zeigt dann nur das Jahr (nurJahr).
 function yearGuess(text) {
   const m = String(text || '').match(/\b(20[12]\d)\b/);
   return m ? `${m[1]}-01-01` : null;
@@ -210,8 +216,11 @@ function scrapeLinks(hub, content) {
     }
     if (!date && hub.dateAfterLink) date = dateAfterLink(content, url);
     if (!date && hub.dateFromSlug) date = dateFromSlug(url);
-    if (!date) date = yearGuess(text) || yearGuess(url);
-    out.push(recordFrom(hub, url, cleanTitle({ text }, url), date));
+    if (!date && hub.dateFromTitle) date = dateFromTitle(text);
+    const jahr = date ? null : yearGuess(text) || yearGuess(url);
+    const r = recordFrom(hub, url, cleanTitle({ text }, url), date || jahr);
+    if (jahr) r.nurJahr = true;
+    out.push(r);
   }
   return out;
 }

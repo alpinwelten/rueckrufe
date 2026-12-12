@@ -277,3 +277,15 @@ test('Viele Links ohne href blockieren den Lauf nicht', () => {
   extractLinks('<a>'.repeat(300000) + '</a>');
   assert.ok(Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 });
+
+test('DMM: Tagesdatum steht im Titel, sonst ist nur das Jahr bekannt', () => {
+  const b = 'https://dmmwales.com/pages';
+  const { records: r } = parseHub(hub('DMM'), `[Dragon 6 recall update - 24/01/2011](${b}/dragon-6-recall-update-24-01-2011)\n[Dragon 6 recall update](${b}/dragon-6-recall-2010)`);
+  assert.deepEqual(r.map((x) => [x.date, !!x.nurJahr]), [['2011-01-24', false], ['2010-01-01', true]]);
+});
+
+test('Übernommene Rückrufe bekommen die aktuelle Herstelleradresse', () => {
+  const [r] = uebernehmeFehlende([], [rec('a', { manufacturerUrl: 'https://www.petzl.com/alt-404' })], iso(0));
+  assert.match(r.manufacturerUrl, /safety-alerts/);
+  assert.equal(uebernehmeFehlende([], [rec('b', { brandKey: null })], iso(0)).length, 1);
+});
