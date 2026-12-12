@@ -1,9 +1,9 @@
 // Service Worker für "Rückruf-Radar"
-// build-free, GitHub Pages unter Unterpfad /rueckrufe/ -> ausschließlich relative Pfade ("./")
+// Ohne Build-Schritt, GitHub Pages unter Unterpfad /rueckrufe/ -> ausschließlich relative Pfade ("./")
 
 // Cache-Name mit Version. Bei Änderungen der App-Shell die Versionsnummer hochzählen,
 // damit alte Caches im activate-Schritt entfernt werden.
-const CACHE = 'rueckrufe-v4';
+const CACHE = 'rueckrufe-v5';
 
 // App-Shell: Dateien, die für den Offline-Betrieb beim Installieren vorgecacht werden.
 const APP_SHELL = [
@@ -13,6 +13,8 @@ const APP_SHELL = [
   './app.js',
   './karten.js',
   './manifest.webmanifest',
+  './fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2',
+  './fonts/sofia-sans-condensed/sofia-sans-condensed-latin-wght-normal.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

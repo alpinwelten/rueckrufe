@@ -1,7 +1,8 @@
 /* ============================================================
    Rückruf-Radar – app.js
-   Build-freie Vanilla-JS-PWA (ES-Modul).
-   Lädt ./data/recalls.json, rendert Statistik, Filter und Karten.
+   Lädt ./data/recalls.json und zeigt die Rückrufe als laufenden
+   Bericht: nach Jahren gegliedert, neueste zuerst, Einzelheiten
+   klappen in der Zeile auf. Marken wählt man im Register.
 
    SICHERHEIT: Rückrufdaten stammen aus externen Quellen. Es wird
    ausschließlich textContent / createElement verwendet – niemals
@@ -9,41 +10,48 @@
    http/https geprüft (sicherUrl).
    ============================================================ */
 
-import { adressHinweis, bildeKarten, formatDatum, passtZurKategorie, passtZurMarke, passtZurQuelle, passtZurStufe, passtZurSuche, sortierDatum } from './karten.js';
+import { adressHinweis, bildeKarten, formatDatum, istNeu, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, zaehle, zaehleMarken } from './karten.js';
 
 /* ---------- Konfiguration / Konstanten ---------- */
 
 const DATA_URL = './data/recalls.json';
 
-// Kategorien in fester Reihenfolge (für Chips + Statistik)
+// Kategorien in fester Reihenfolge
 const KATEGORIEN = ['PSAgA', 'Bergsport', 'Arbeitssicherheit', 'Sonstiges'];
 
-// Schweregrad-Definitionen: Schlüssel -> Anzeigetext + Chip-Klasse
+// Schweregrade, höchste Stufe zuerst. stufe = Anzahl gefüllter Treppenstufen.
 const SCHWEREGRADE = {
-  high:   { label: 'Akute Gefahr',     short: 'akut',     cls: 'sev-high' },
-  medium: { label: 'Rückruf',          short: 'Rückruf',  cls: 'sev-medium' },
-  info:   { label: 'Sicherheitsprüfung', short: 'Prüfung', cls: 'sev-info' },
+  high:   { label: 'Akute Gefahr',       stufe: 3 },
+  medium: { label: 'Rückruf',            stufe: 2 },
+  info:   { label: 'Sicherheitsprüfung', stufe: 1 },
 };
 
-// Anzahl der maximal direkt angezeigten Produkt-Chips
-const MAX_PRODUKT_CHIPS = 6;
-// Zeichenlänge, ab der die Zusammenfassung einklappbar wird
-const SUMMARY_CLAMP_LEN = 220;
+// Das Gerät merkt sich nur das: wann die App zuletzt geladen wurde und seit wann etwas als neu gilt
+const SPEICHER_BESUCH = 'rueckrufRadar.besuch';
+
+// So viele Marken zeigt das Register, bevor man es ganz aufklappt
+const HAEUFIG_ANZAHL = 8;
+// Schlüssel der Sammelmeldungen ohne einzelne Marke (aus herstellerKey)
+const OHNE_MARKE = 'verschiedene hersteller';
 
 /* ---------- Zustand (State) ---------- */
 
 const state = {
   recalls: [],          // alle Meldungen (Rohliste)
   karten: [],           // Meldungen zu Karten zusammengefasst (siehe karten.js)
+  marken: [],           // [{ key, label, anzahl }] fürs Register, nach Name sortiert
   meta: null,           // meta-Objekt aus der JSON
   fromCache: false,     // wurde aus Offline-Cache geladen?
   geladen: false,       // erste Anzeige fertig? (vorher nicht scrollen)
+  seitTag: null,        // 'JJJJ-MM-TT' des letzten Besuchs, null = erster Besuch
+  neu: new Set(),       // Karten, die seit dem letzten Besuch dazukamen
   filter: {
     kategorien: new Set(),   // leere Menge = alle
     schweregrade: new Set(), // leere Menge = alle
     suche: '',
-    hersteller: '',
+    marken: new Set(),       // leere Menge = alle
     quelle: '',
+    nurNeu: false,
   },
 };
 
@@ -53,26 +61,41 @@ const $ = (sel) => document.querySelector(sel);
 
 const el = {
   updatedAt: $('#updatedAt'),
-  sourcesCount: $('#sourcesCount'),
-  stats: $('#stats'),
-  statTotal: $('#statTotal'),
+  standLang: $('#standLang'),
   sourceHealth: $('#sourceHealth'),
   sourceHealthBody: $('#sourceHealthBody'),
   sourceHealthHint: $('#sourceHealthHint'),
+  abdeckung: $('#abdeckung'),
+  abdeckungBody: $('#abdeckungBody'),
   filters: $('#filters'),
+  filterKnopf: $('#filterKnopf'),
+  filterKnopfText: $('#filterKnopfText'),
+  filterBereich: $('#filterBereich'),
+  aktiveFilter: $('#aktiveFilter'),
+  register: $('#register'),
+  registerZusatz: $('#registerZusatz'),
+  registerHaeufig: $('#registerHaeufig'),
+  registerAZ: $('#registerAZ'),
+  registerToggle: $('#registerToggle'),
+  filterZurListe: $('#filterZurListe'),
   categoryChips: $('#categoryChips'),
   severityChips: $('#severityChips'),
   searchInput: $('#searchInput'),
-  manufacturerSelect: $('#manufacturerSelect'),
   sourceSelect: $('#sourceSelect'),
   resetBtn: $('#resetBtn'),
   resultCount: $('#resultCount'),
+  neuZeile: $('#neuZeile'),
+  neuText: $('#neuText'),
+  nurNeuKnopf: $('#nurNeuKnopf'),
+  liste: $('#liste'),
   content: $('#content'),
   stateLoading: $('#stateLoading'),
   stateError: $('#stateError'),
   errorDetail: $('#errorDetail'),
   retryBtn: $('#retryBtn'),
   stateEmpty: $('#stateEmpty'),
+  emptyTitle: $('#emptyTitle'),
+  emptyReset: $('#emptyReset'),
   cardList: $('#cardList'),
   disclaimerBox: $('#disclaimerBox'),
 };
@@ -95,15 +118,29 @@ function sicherUrl(url) {
   }
 }
 
-/** ISO-Zeitstempel -> "14. Juni 2026, 15:42" (de-DE). */
+/** ISO-Zeitstempel -> "12. Dezember 2026 um 19:50 Uhr" (de-DE). */
 function formatZeitstempel(iso) {
   if (!iso) return '–';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '–';
-  return d.toLocaleString('de-DE', {
-    day: 'numeric', month: 'long', year: 'numeric',
-    hour: '2-digit', minute: '2-digit',
-  });
+  const tag = d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+  const zeit = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  return `${tag} um ${zeit} Uhr`;
+}
+
+/** Kurzer Stand für den Kopf: "Stand 12. Dez., 19:50 Uhr". */
+function formatStandKurz(iso) {
+  const d = new Date(iso || '');
+  if (Number.isNaN(d.getTime())) return 'Stand unbekannt';
+  const tag = d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+  const zeit = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  return `Stand ${tag}, ${zeit} Uhr`;
+}
+
+/** Lokales Datum als 'JJJJ-MM-TT'. */
+function lokalerTag(d) {
+  const z = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
 }
 
 /** Hersteller-Anzeigename: bevorzugt manufacturerName, sonst manufacturer. */
@@ -118,8 +155,6 @@ function herstellerName(r) {
  */
 function herstellerKey(r) {
   if (r.brandKey) return r.brandKey;
-  // Ohne brandKey: Namen normalisieren, damit Schreibvarianten zusammenfallen
-  // (z. B. „ORTOVOX", „Ortovox USA, of Hopkinton, N.H.", „Ortovox, of Germany").
   return herstellerBasis(herstellerName(r)) || herstellerName(r);
 }
 
@@ -160,6 +195,68 @@ function externLink(url, text, className) {
   return a;
 }
 
+/** Treppe: drei Stufen, so viele gefüllt wie die Gefahrenstufe. Form statt nur Farbe. */
+function treppe() {
+  const t = erstelle('span', 'treppe');
+  t.setAttribute('aria-hidden', 'true');
+  t.append(erstelle('i'), erstelle('i'), erstelle('i'));
+  return t;
+}
+
+/** Deutsche Mehrzahl für Rückruf. */
+const rueckrufe = (n) => `${n} ${n === 1 ? 'Rückruf' : 'Rückrufe'}`;
+
+/* ============================================================
+   Letzter Besuch (nur ein Zeitstempel im Gerät)
+   ============================================================ */
+
+/**
+ * Liest den letzten Besuch und schreibt ihn fort (Regel in karten.js: schreibeBesuchFort).
+ * ?seit=JJJJ-MM-TT überschreibt zum Ansehen und speichert nichts.
+ */
+function merkeBesuch() {
+  const ausUrl = new URLSearchParams(window.location.search).get('seit');
+  if (ausUrl && /^\d{4}-\d{2}-\d{2}$/.test(ausUrl) && !Number.isNaN(new Date(ausUrl + 'T00:00:00').getTime())) {
+    state.seitTag = ausUrl;
+    return;
+  }
+  let seit = null;
+  try {
+    const besuch = schreibeBesuchFort(localStorage.getItem(SPEICHER_BESUCH), new Date());
+    localStorage.setItem(SPEICHER_BESUCH, besuch.speichern);
+    seit = besuch.seit;
+  } catch {
+    // Speicher gesperrt (privater Modus): dann gilt jeder Besuch als erster.
+  }
+  state.seitTag = seit ? lokalerTag(new Date(seit)) : null;
+}
+
+function bestimmeNeue() {
+  state.neu = new Set(state.karten.filter((k) => istNeu(k, state.seitTag)));
+}
+
+function renderNeuZeile() {
+  const n = state.neu.size;
+  const seit = state.seitTag ? formatDatum({ date: state.seitTag }) : '';
+  if (!state.seitTag) {
+    el.neuText.textContent = 'Beim nächsten Besuch steht hier, was seitdem neu ist.';
+    el.neuZeile.dataset.art = 'erst';
+    el.nurNeuKnopf.hidden = true;
+  } else if (n === 0) {
+    el.neuText.textContent = `Nichts Neues seit deinem letzten Besuch am ${seit}.`;
+    el.neuZeile.dataset.art = 'leer';
+    el.nurNeuKnopf.hidden = true;
+  } else {
+    el.neuText.replaceChildren(
+      erstelle('strong', null, `${n} neu`),
+      document.createTextNode(` seit deinem letzten Besuch am ${seit}`),
+    );
+    el.neuZeile.dataset.art = 'neu';
+    el.nurNeuKnopf.hidden = false;
+  }
+  el.neuZeile.hidden = false;
+}
+
 /* ============================================================
    Daten laden
    ============================================================ */
@@ -195,12 +292,15 @@ async function ladeDaten() {
 
 /** Einmalige Initialisierung nach erfolgreichem Laden. */
 function initNachLaden() {
+  bestimmeNeue();
   renderKopf();
-  renderStatistik();
+  renderNeuZeile();
   renderQuellenStatus();
-  baueKategorieChips();
-  baueSchweregradChips();
-  baueHerstellerOptionen();
+  renderAbdeckung();
+  baueSchweregradSchalter();
+  baueKategorieSchalter();
+  baueMarken();
+  baueRegister();
   baueQuelleOptionen();
   renderDisclaimer();
   anwenden();
@@ -208,189 +308,143 @@ function initNachLaden() {
 }
 
 /* ============================================================
-   Kopf / Statistik / Footer
+   Kopf / Über die Daten
    ============================================================ */
 
 function renderKopf() {
   const m = state.meta;
-  el.updatedAt.textContent = 'Zuletzt aktualisiert: ' + formatZeitstempel(m.generatedAt);
-
-  const quellen = alsStringListe((m.sources || []).map((s) => s && s.label));
-  if (quellen.length) {
-    el.sourcesCount.textContent = `${quellen.length} Quellen: ${quellen.join(' · ')}`;
-  }
-}
-
-function renderStatistik() {
-  const m = state.meta;
-  const total = typeof m.total === 'number' ? m.total : state.karten.length;
-  el.statTotal.textContent = String(total);
-
-  const byCat = m.byCategory || {};
-  const map = {
-    PSAgA: '#statPSAgA',
-    Bergsport: '#statBergsport',
-    Arbeitssicherheit: '#statArbeitssicherheit',
-    Sonstiges: '#statSonstiges',
-  };
-  for (const [cat, sel] of Object.entries(map)) {
-    const node = $(sel);
-    if (node) node.textContent = String(byCat[cat] ?? 0);
-  }
-  el.stats.hidden = false;
-  el.filters.hidden = false;
+  el.updatedAt.textContent = formatStandKurz(m.generatedAt);
+  el.updatedAt.title = formatZeitstempel(m.generatedAt);
+  const meldungen = typeof m.meldungen === 'number' ? m.meldungen : state.recalls.length;
+  el.standLang.textContent = `Stand ${formatZeitstempel(m.generatedAt)}: ${rueckrufe(state.karten.length)} aus ${meldungen} Meldungen. `
+    + 'Die Daten werden alle 6 Stunden aus den Quellen abgerufen. Meldet mehr als eine Quelle denselben Rückruf, '
+    + 'steht er einmal in der Liste, die übrigen Meldungen stehen in den Einzelheiten.';
 }
 
 /**
- * Quellen-Status: zeigt transparent, welche Abruf-Quelle zuletzt lief
- * (ok / leer / Fehler), wie viele Treffer sie lieferte und – für die
- * Hersteller-Gruppe – die Aufschlüsselung je Marke. Daten aus meta.sources
- * (Abruf-Gesundheit) und meta.bySource (finale Zähler je Quelle).
+ * Quellen beim letzten Abruf: welche Quelle lief, wie viele Treffer, Ausfälle.
+ * Daten aus meta.sources (Abruf), meta.checks (Abrufstellen) und meta.bySource.
  */
 function renderQuellenStatus() {
   const m = state.meta;
-  if (!el.sourceHealth || !el.sourceHealthBody) return;
   const groups = Array.isArray(m.sources) ? m.sources : [];
   if (!groups.length && !m.bySource) return;
 
-  // source -> sourceLabel (für lesbare Markennamen in der Aufschlüsselung)
   const labelMap = {};
   for (const r of state.recalls) {
     if (r.source && r.sourceLabel) labelMap[r.source] = r.sourceLabel;
   }
 
   el.sourceHealthBody.replaceChildren();
+  const tabelle = erstelle('ul', 'quellen-status');
   let okCount = 0;
 
   for (const s of groups) {
     const ok = s.ok !== false;
     const count = typeof s.count === 'number' ? s.count : 0;
-    const status = ok ? 'ok' : 'err';
-    if (status === 'ok') okCount++;
+    if (ok) okCount++;
 
-    const row = erstelle('div', 'sh-row');
-    const dot = erstelle('span', 'sh-dot sh-' + status);
-    dot.setAttribute('aria-hidden', 'true');
-    row.append(dot, erstelle('span', 'sh-label', s.label || s.key));
+    const zeile = erstelle('li', ok ? 'qs-ok' : 'qs-fehler');
+    zeile.append(erstelle('span', 'qs-zustand', ok ? 'lief' : 'Ausfall'), erstelle('span', 'qs-name', s.label || s.key));
 
-    const meta = erstelle('span', 'sh-meta');
-    if (!ok) meta.textContent = `${count} Treffer · Abruf unvollständig` + (s.error ? `: ${s.error}` : '');
+    let text;
+    if (!ok) text = `${count} Treffer, Abruf unvollständig` + (s.error ? `: ${s.error}` : '');
     else if (count === 0) {
       const gelesen = (Array.isArray(m.checks) ? m.checks : []).find((c) => c && c.key === s.key)?.found;
-      meta.textContent = (gelesen ? `${gelesen} neueste Meldungen gelesen` : 'abgerufen') + ', keine passende dabei';
-    }
-    else meta.textContent = `${count} Treffer` + (typeof s.ms === 'number' ? ` · ${(s.ms / 1000).toFixed(1)} s` : '');
-    row.append(meta);
-    el.sourceHealthBody.append(row);
+      text = (gelesen ? `${gelesen} neueste Meldungen gelesen` : 'abgerufen') + ', keine passende dabei';
+    } else text = `${count} Treffer`;
+    zeile.append(erstelle('span', 'qs-text', text));
+    tabelle.append(zeile);
   }
+  el.sourceHealthBody.append(tabelle);
 
-  // Hersteller-Aufschlüsselung je Marke (aus bySource, ohne die übrigen Quellen)
+  // Treffer je Herstellerseite (aus bySource, ohne die Sammelquellen)
   const by = m.bySource || {};
   const brandKeys = Object.keys(by).filter((k) => !['CPSC', 'SafetyGate', 'DAV', 'Produktwarnung'].includes(k));
   if (brandKeys.length) {
-    const sub = erstelle('div', 'sh-brands');
-    sub.append(erstelle('span', 'sh-brands-label', 'Hersteller-Hubs: '));
-    const parts = brandKeys
-      .sort((a, b) => (by[b] - by[a]))
-      .map((k) => `${labelMap[k] || k} (${by[k]})`);
-    sub.append(document.createTextNode(parts.join(' · ')));
-    el.sourceHealthBody.append(sub);
-  }
-
-  // Abdeckung: welche Marken der Radar wie weit sieht
-  const ab = m.abdeckung || {};
-  const gruppen = [
-    ['Direkt beim Hersteller abgefragt', ab.direkt],
-    ['Nur über Sammelquellen und Behörden', ab.sammel],
-    ['Bisher ohne Meldung, ein Rückruf kann fehlen', ab.ohne],
-  ];
-  for (const [titel, liste] of gruppen) {
-    const marken = alsStringListe(liste);
-    if (!marken.length) continue;
-    const zeile = erstelle('div', 'sh-brands');
-    zeile.append(erstelle('span', 'sh-brands-label', `${titel} (${marken.length}): `), document.createTextNode(marken.join(' · ')));
-    el.sourceHealthBody.append(zeile);
+    const teile = brandKeys.sort((a, b) => (by[b] - by[a])).map((k) => `${labelMap[k] || k} ${by[k]}`);
+    el.sourceHealthBody.append(erstelle('p', 'aufklapper-absatz', `Treffer je Herstellerseite: ${teile.join(', ')}.`));
   }
 
   // Ausgefallene Abrufstellen mit letztem Erfolg nennen
   for (const c of Array.isArray(m.checks) ? m.checks : []) {
     if (!c || c.ok) continue;
-    const seit = c.lastOk ? `letzter vollständiger Abruf ${formatZeitstempel(c.lastOk)}` : 'noch kein vollständiger Abruf';
-    el.sourceHealthBody.append(erstelle('p', 'sh-stand', `${c.label}: ${seit}. Bekannte Rückrufe bleiben angezeigt, neue können fehlen.`));
+    const seit = c.lastOk ? `zuletzt vollständig abgerufen am ${formatZeitstempel(c.lastOk)}` : 'noch nie vollständig abgerufen';
+    el.sourceHealthBody.append(erstelle('p', 'aufklapper-absatz qs-warnung', `${c.label}: ${seit}. Bekannte Rückrufe bleiben stehen, neue können fehlen.`));
   }
 
-  el.sourceHealthBody.append(
-    erstelle('p', 'sh-stand', `Stand: ${formatZeitstempel(m.generatedAt)} · automatische Aktualisierung etwa ein- bis zweimal täglich`)
-  );
-
-  if (el.sourceHealthHint) {
-    el.sourceHealthHint.textContent = groups.length ? `${okCount}/${groups.length} Quellen abgerufen` : '';
-  }
+  const ausfaelle = groups.length - okCount;
+  el.sourceHealthHint.textContent = ausfaelle ? `${ausfaelle} ${ausfaelle === 1 ? 'Ausfall' : 'Ausfälle'}` : 'alle liefen';
+  el.sourceHealth.dataset.ausfall = String(ausfaelle > 0);
   el.sourceHealth.hidden = false;
+}
+
+/** Abdeckung: welche Marken der Radar wie weit sieht. */
+function renderAbdeckung() {
+  const ab = (state.meta && state.meta.abdeckung) || {};
+  const gruppen = [
+    ['Direkt beim Hersteller abgefragt', ab.direkt],
+    ['Nur über DAV, produktwarnung.eu und Behörden', ab.sammel],
+    ['Bisher ohne Meldung, ein Rückruf kann fehlen', ab.ohne],
+  ];
+  el.abdeckungBody.replaceChildren();
+  for (const [titel, liste] of gruppen) {
+    const marken = alsStringListe(liste);
+    if (!marken.length) continue;
+    el.abdeckungBody.append(
+      erstelle('h4', 'abdeckung-titel', `${titel} (${marken.length})`),
+      erstelle('p', 'aufklapper-absatz', marken.join(', ')),
+    );
+  }
+  el.abdeckung.hidden = !el.abdeckungBody.childElementCount;
 }
 
 function renderDisclaimer() {
   const text = state.meta && state.meta.disclaimer
     ? state.meta.disclaimer
-    : 'Best-Effort-Aggregation öffentlicher Quellen. Keine Gewähr für Vollständigkeit oder Aktualität.';
-  // Hinweis-Label voranstellen (sicher per createElement)
+    : 'Zusammenstellung öffentlicher Quellen. Keine Gewähr für Vollständigkeit oder Aktualität; im Zweifel gilt die Meldung des Herstellers oder der Behörde.';
   el.disclaimerBox.replaceChildren();
-  const label = erstelle('strong', null, 'Hinweis: ');
-  el.disclaimerBox.append(label, document.createTextNode(text));
+  el.disclaimerBox.append(erstelle('strong', null, 'Ohne Gewähr. '), document.createTextNode(text));
 }
 
 /* ============================================================
    Filter-UI aufbauen
    ============================================================ */
 
-function baueKategorieChips() {
-  el.categoryChips.replaceChildren();
-
-  // "Alle"-Chip (setzt Kategorienauswahl zurück)
-  const alle = erstelleChip('Alle', () => {
-    state.filter.kategorien.clear();
-    syncKategorieChips();
-    anwenden();
-  });
-  alle.dataset.cat = '__alle__';
-  el.categoryChips.append(alle);
-
-  for (const cat of KATEGORIEN) {
-    const chip = erstelleChip(cat, () => {
-      toggleSet(state.filter.kategorien, cat);
-      syncKategorieChips();
-      anwenden();
-    });
-    chip.dataset.cat = cat;
-    el.categoryChips.append(chip);
-  }
-  syncKategorieChips();
-}
-
-function baueSchweregradChips() {
+function baueSchweregradSchalter() {
+  const { bySeverity } = zaehle(state.karten);
   el.severityChips.replaceChildren();
   for (const [key, def] of Object.entries(SCHWEREGRADE)) {
-    const chip = erstelleChip(def.short, () => {
+    const btn = erstelleSchalter(def.label, bySeverity[key] || 0, () => {
       toggleSet(state.filter.schweregrade, key);
-      syncSchweregradChips();
       anwenden();
     });
-    chip.classList.add('chip-' + def.cls);
-    chip.dataset.sev = key;
-    // Farbpunkt vor den Text setzen
-    const dot = erstelle('span', 'chip-dot');
-    dot.setAttribute('aria-hidden', 'true');
-    chip.prepend(dot);
-    el.severityChips.append(chip);
+    btn.classList.add('stufe-' + def.stufe);
+    btn.prepend(treppe());
+    btn.dataset.sev = key;
+    el.severityChips.append(btn);
   }
-  syncSchweregradChips();
 }
 
-/** Erzeugt einen Toggle-Chip-Button (aria-pressed gepflegt). */
-function erstelleChip(text, onClick) {
-  const btn = erstelle('button', 'chip', text);
+function baueKategorieSchalter() {
+  const { byCategory } = zaehle(state.karten);
+  el.categoryChips.replaceChildren();
+  for (const cat of KATEGORIEN) {
+    const btn = erstelleSchalter(cat, byCategory[cat] || 0, () => {
+      toggleSet(state.filter.kategorien, cat);
+      anwenden();
+    });
+    btn.dataset.cat = cat;
+    el.categoryChips.append(btn);
+  }
+}
+
+/** Umschalter (aria-pressed) mit Wort und Anzahl. */
+function erstelleSchalter(text, anzahl, onClick) {
+  const btn = erstelle('button', 'schalter');
   btn.type = 'button';
   btn.setAttribute('aria-pressed', 'false');
+  btn.append(erstelle('span', 'schalter-wort', text), erstelle('span', 'schalter-zahl', String(anzahl)));
   btn.addEventListener('click', onClick);
   return btn;
 }
@@ -401,54 +455,118 @@ function toggleSet(set, value) {
   else set.add(value);
 }
 
-/** Synchronisiert aria-pressed der Kategorie-Chips mit dem State. */
-function syncKategorieChips() {
-  const keine = state.filter.kategorien.size === 0;
-  el.categoryChips.querySelectorAll('.chip').forEach((chip) => {
-    const cat = chip.dataset.cat;
-    const aktiv = cat === '__alle__' ? keine : state.filter.kategorien.has(cat);
-    chip.setAttribute('aria-pressed', String(aktiv));
+function syncSchalter() {
+  el.categoryChips.querySelectorAll('.schalter').forEach((b) => {
+    b.setAttribute('aria-pressed', String(state.filter.kategorien.has(b.dataset.cat)));
   });
-  // Statistik-Kacheln spiegeln die Kategorienauswahl (sie sind klickbare Filter).
-  document.querySelectorAll('.stat-cat').forEach((s) => {
-    s.setAttribute('aria-pressed', String(state.filter.kategorien.has(s.dataset.cat)));
+  el.severityChips.querySelectorAll('.schalter').forEach((b) => {
+    b.setAttribute('aria-pressed', String(state.filter.schweregrade.has(b.dataset.sev)));
   });
+  el.nurNeuKnopf.setAttribute('aria-pressed', String(state.filter.nurNeu));
+  el.nurNeuKnopf.textContent = state.filter.nurNeu ? 'Alle zeigen' : 'Nur neue zeigen';
 }
 
-function syncSchweregradChips() {
-  el.severityChips.querySelectorAll('.chip').forEach((chip) => {
-    chip.setAttribute('aria-pressed', String(state.filter.schweregrade.has(chip.dataset.sev)));
-  });
-}
+/* ---------- Markenregister ---------- */
 
 /**
- * Hersteller-Dropdown dynamisch befüllen. Gruppiert über herstellerKey
- * (eine Option je Marke statt je Schreibweise); als Anzeige dient der
- * kürzeste/erste vorkommende Name. option.value = Schlüssel.
+ * Marken mit Anzeigename und Zahl der Rückrufe. Gruppiert über herstellerKey (eine Marke
+ * statt jeder Schreibweise); als Anzeige dient der kürzeste vorkommende Name.
  */
-function baueHerstellerOptionen() {
+function baueMarken() {
   const labelFuerKey = new Map();
   for (const r of state.recalls) {
     const key = herstellerKey(r);
     const name = herstellerName(r);
     const bisher = labelFuerKey.get(key);
-    // kürzesten (= meist saubersten) Namen je Schlüssel wählen
     if (!bisher || name.length < bisher.length) labelFuerKey.set(key, name);
-    for (const m of Array.isArray(r.weitereMarken) ? r.weitereMarken : []) if (!labelFuerKey.has(m.key)) labelFuerKey.set(m.key, m.name);
+    for (const m of Array.isArray(r.weitereMarken) ? r.weitereMarken : []) {
+      if (m && typeof m.key === 'string' && typeof m.name === 'string' && !labelFuerKey.has(m.key)) labelFuerKey.set(m.key, m.name);
+    }
   }
-  const eintraege = [...labelFuerKey.entries()]
-    .sort((a, b) => a[1].localeCompare(b[1], 'de'));
-
-  // bestehende dynamische Optionen entfernen, "Alle Hersteller" behalten
-  while (el.manufacturerSelect.options.length > 1) el.manufacturerSelect.remove(1);
-  for (const [key, label] of eintraege) {
-    const opt = erstelle('option', null, label);
-    opt.value = key;
-    el.manufacturerSelect.append(opt);
-  }
+  const zahl = zaehleMarken(state.karten, herstellerKey);
+  state.marken = [...labelFuerKey.entries()]
+    .map(([key, label]) => ({ key, label, anzahl: zahl.get(key) || 0 }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'de'));
 }
 
-/** Quelle-Dropdown aus sourceLabel-Werten befüllen. */
+const markenLabel = (key) => (state.marken.find((m) => m.key === key) || { label: key }).label;
+
+/** Ein Eintrag im Register: Name, Zahl der Rückrufe, an- und abwählbar. */
+function registerFeld(marke) {
+  const btn = erstelle('button', 'reg-feld');
+  btn.type = 'button';
+  btn.dataset.marke = marke.key;
+  btn.setAttribute('aria-pressed', 'false');
+  btn.append(erstelle('span', 'reg-name', marke.label), erstelle('span', 'reg-zahl', String(marke.anzahl)));
+  btn.addEventListener('click', () => {
+    toggleSet(state.filter.marken, marke.key);
+    anwenden();
+  });
+  return btn;
+}
+
+/** Register aufbauen: die häufigsten Marken, dahinter alle von A bis Z nach Anfangsbuchstaben. */
+function baueRegister() {
+  const echte = state.marken.filter((m) => m.key !== OHNE_MARKE);
+  const ohne = state.marken.find((m) => m.key === OHNE_MARKE);
+
+  el.registerHaeufig.replaceChildren(...[...echte]
+    .sort((a, b) => b.anzahl - a.anzahl || a.label.localeCompare(b.label, 'de'))
+    .slice(0, HAEUFIG_ANZAHL).map(registerFeld));
+
+  const gruppen = new Map();
+  for (const m of echte) {
+    const b = registerBuchstabe(m.label);
+    if (!gruppen.has(b)) gruppen.set(b, []);
+    gruppen.get(b).push(m);
+  }
+  const frag = document.createDocumentFragment();
+  for (const [b, liste] of gruppen) {
+    const gruppe = erstelle('div', 'reg-gruppe');
+    const felder = erstelle('div', 'reg-felder');
+    felder.append(...liste.map(registerFeld));
+    gruppe.append(erstelle('span', 'reg-buchstabe', b), felder);
+    frag.append(gruppe);
+  }
+  if (ohne) {
+    const gruppe = erstelle('div', 'reg-gruppe reg-gruppe-ohne');
+    const feld = registerFeld({ ...ohne, label: 'Sammelmeldungen ohne einzelne Marke' });
+    gruppe.append(feld);
+    frag.append(gruppe);
+  }
+  el.registerAZ.replaceChildren(frag);
+  setzeRegisterOffen(false);
+  el.register.hidden = echte.length === 0;
+}
+
+function setzeRegisterOffen(offen) {
+  const anzahl = state.marken.filter((m) => m.key !== OHNE_MARKE).length;
+  el.registerAZ.hidden = !offen;
+  el.registerHaeufig.hidden = offen;
+  el.registerZusatz.textContent = offen ? 'von A bis Z' : 'häufig gemeldet';
+  el.registerToggle.setAttribute('aria-expanded', String(offen));
+  el.registerToggle.textContent = offen ? 'Nur häufige Marken zeigen' : `Alle ${anzahl} Marken von A bis Z`;
+}
+
+/**
+ * Gewählt-Zustand und Zahlen im Register. Die Zahl folgt der Suche und den übrigen Filtern,
+ * nicht der Markenwahl: Wer „Gurt“ sucht, sieht, welche Marken betroffen sind.
+ */
+function syncRegister(ohneMarkenwahl) {
+  const zahl = zaehleMarken(ohneMarkenwahl, herstellerKey);
+  const eingeschraenkt = ohneMarkenwahl.length !== state.karten.length;
+  el.register.querySelectorAll('.reg-feld').forEach((btn) => {
+    const key = btn.dataset.marke;
+    const n = zahl.get(key) || 0;
+    const gewaehlt = state.filter.marken.has(key);
+    btn.setAttribute('aria-pressed', String(gewaehlt));
+    btn.querySelector('.reg-zahl').textContent = String(n);
+    btn.classList.toggle('reg-feld-leer', n === 0 && !gewaehlt);
+    btn.setAttribute('aria-label', `${btn.querySelector('.reg-name').textContent}, ${rueckrufe(n)}${eingeschraenkt ? ' in dieser Auswahl' : ''}`);
+  });
+}
+
+/** Quellen-Auswahl aus sourceLabel-Werten befüllen. */
 function baueQuelleOptionen() {
   const labels = new Set();
   for (const r of state.recalls) {
@@ -467,27 +585,84 @@ function baueQuelleOptionen() {
    Filterlogik
    ============================================================ */
 
-/** Liefert die gefilterte und sortierte Trefferliste. */
+/**
+ * Liefert die Treffer (gefiltert und sortiert) und dazu die Liste ohne Markenwahl:
+ * aus ihr kommen die Zahlen im Register.
+ */
 function gefilterteRecalls() {
   const f = state.filter;
-  const treffer = state.karten.filter((r) => passtZurKategorie(r, f.kategorien)
+  const ohneMarkenwahl = state.karten.filter((r) => passtZurKategorie(r, f.kategorien)
     && passtZurStufe(r, f.schweregrade)
-    && passtZurMarke(r, f.hersteller, herstellerKey)
     && passtZurQuelle(r, f.quelle)
+    && (!f.nurNeu || state.neu.has(r))
     && passtZurSuche(r, f.suche));
 
   // Nach Datum absteigend (ISO-Text), ohne Datum ans Ende
-  return treffer.sort((a, b) => (sortierDatum(b) || '').localeCompare(sortierDatum(a) || ''));
+  const treffer = ohneMarkenwahl.filter((r) => passtZuMarken(r, f.marken, herstellerKey))
+    .sort((a, b) => (sortierDatum(b) || '').localeCompare(sortierDatum(a) || ''));
+  return { treffer, ohneMarkenwahl };
 }
 
-/** Filter anwenden -> Liste rendern + Trefferzähler aktualisieren. */
-function anwenden() {
-  const treffer = gefilterteRecalls();
-  const gesamt = state.karten.length;
+/** Gesetzte Filter (ohne Suche): Wort und wie man ihn einzeln wieder löst. */
+function aktiveFilterTeile() {
+  const f = state.filter;
+  const teile = [];
+  const teil = (text, loesen) => teile.push({ text, loesen });
+  for (const key of [...f.marken].sort((a, b) => markenLabel(a).localeCompare(markenLabel(b), 'de'))) teil(markenLabel(key), () => f.marken.delete(key));
+  for (const [key, def] of Object.entries(SCHWEREGRADE)) if (f.schweregrade.has(key)) teil(def.label, () => f.schweregrade.delete(key));
+  for (const k of KATEGORIEN) if (f.kategorien.has(k)) teil(k, () => f.kategorien.delete(k));
+  if (f.quelle) teil(`gemeldet bei ${f.quelle}`, () => { f.quelle = ''; el.sourceSelect.value = ''; });
+  if (f.nurNeu) teil('nur neue', () => { f.nurNeu = false; });
+  return teile;
+}
 
-  el.resultCount.textContent = `${treffer.length} von ${gesamt} Rückrufen`;
+/** Gewählte Filter als Leiste: jeder einzeln lösbar, auch wenn das Filterfeld zu ist. */
+function renderAktiveFilter(teile) {
+  // Fokus nicht verlieren, wenn der gerade gedrückte Knopf verschwindet
+  const fokusDrin = el.aktiveFilter.contains(document.activeElement);
+  el.aktiveFilter.replaceChildren();
+  el.aktiveFilter.hidden = teile.length === 0;
+  if (!teile.length) {
+    if (fokusDrin) el.searchInput.focus({ preventScroll: true });
+    return;
+  }
+  el.aktiveFilter.append(erstelle('span', 'gewaehlt-wort', 'Gewählt:'));
+  for (const { text, loesen } of teile) {
+    const b = erstelle('button', 'gewaehlt-teil');
+    b.type = 'button';
+    const kreuz = erstelle('span', 'gewaehlt-x', '×');
+    kreuz.setAttribute('aria-hidden', 'true');
+    b.append(erstelle('span', null, text), kreuz);
+    b.setAttribute('aria-label', `${text}: Filter lösen`);
+    b.addEventListener('click', () => { loesen(); anwenden(); });
+    el.aktiveFilter.append(b);
+  }
+  if (teile.length > 1) {
+    const alle = erstelle('button', 'knopf-text', 'Alle löschen');
+    alle.type = 'button';
+    alle.addEventListener('click', filterZuruecksetzen);
+    el.aktiveFilter.append(alle);
+  }
+  if (fokusDrin) (el.aktiveFilter.querySelector('button') || el.searchInput).focus({ preventScroll: true });
+}
+
+/** Filter anwenden -> Liste rendern + Trefferzahl und Filteranzeige aktualisieren. */
+function anwenden() {
+  syncSchalter();
+  const { treffer, ohneMarkenwahl } = gefilterteRecalls();
+  syncRegister(ohneMarkenwahl);
+  const gesamt = state.karten.length;
+  const teile = aktiveFilterTeile();
+  const gefiltert = teile.length > 0 || state.filter.suche.trim() !== '';
+
+  el.resultCount.textContent = gefiltert ? `${treffer.length} von ${gesamt} Rückrufen` : rueckrufe(gesamt);
+  el.filterKnopfText.textContent = teile.length ? `Filter (${teile.length})` : 'Filter';
+  el.filterZurListe.textContent = treffer.length ? `${rueckrufe(treffer.length)} zeigen` : 'Liste zeigen';
+  renderAktiveFilter(teile);
 
   if (treffer.length === 0) {
+    const s = state.filter.suche.trim();
+    el.emptyTitle.textContent = s ? `Kein Rückruf zu „${s}“ gefunden.` : 'Kein Rückruf zu diesen Filtern gefunden.';
     zeigeZustand('empty');
   } else {
     zeigeZustand('list');
@@ -496,216 +671,226 @@ function anwenden() {
   zeigeListenanfang();
 }
 
-/** Nach einer Filteränderung weit unten: Liste unter die klebende Filterleiste holen. */
+/** Nach einer Filteränderung weit unten: zurück an den Anfang der Liste. */
 function zeigeListenanfang() {
-  const klebt = getComputedStyle(el.filters).position === 'sticky';
-  const unterkante = klebt ? el.filters.offsetHeight : 0;
-  const oben = el.content.getBoundingClientRect().top;
-  if (state.geladen && oben < unterkante) window.scrollBy(0, oben - unterkante - 12);
+  if (!state.geladen) return;
+  const oben = el.liste.getBoundingClientRect().top;
+  if (oben < 0) window.scrollBy(0, oben - 8);
 }
 
-/** Setzt alle Filter zurück. */
+/** Setzt alle Filter und die Suche zurück. */
 function filterZuruecksetzen() {
   state.filter.kategorien.clear();
   state.filter.schweregrade.clear();
   state.filter.suche = '';
-  state.filter.hersteller = '';
+  state.filter.marken.clear();
   state.filter.quelle = '';
+  state.filter.nurNeu = false;
   el.searchInput.value = '';
-  el.manufacturerSelect.value = '';
   el.sourceSelect.value = '';
-  syncKategorieChips();
-  syncSchweregradChips();
   anwenden();
 }
 
 /* ============================================================
-   Kartenliste rendern
+   Liste rendern: Jahre, darin Zeilen
    ============================================================ */
 
 function renderListe(treffer) {
-  // Komplett neu aufbauen (Datenmenge ist überschaubar).
+  const jahrVon = (r) => {
+    const d = sortierDatum(r);
+    return d ? d.slice(0, 4) : '';
+  };
+  const proJahr = new Map();
+  for (const r of treffer) proJahr.set(jahrVon(r), (proJahr.get(jahrVon(r)) || 0) + 1);
+
   const frag = document.createDocumentFragment();
-  for (const r of treffer) frag.append(renderKarte(r));
+  let jahr = null;
+  let liste = null;
+  for (const r of treffer) {
+    const j = jahrVon(r);
+    if (j !== jahr || !liste) {
+      jahr = j;
+      const abschnitt = erstelle('section', 'jahr');
+      const kopf = erstelle('h2', 'jahr-kopf');
+      kopf.append(erstelle('span', 'jahr-zahl', j || 'Ohne Datum'), erstelle('span', 'jahr-anzahl', rueckrufe(proJahr.get(j))));
+      liste = erstelle('ol', 'zeilen');
+      abschnitt.append(kopf, liste);
+      frag.append(abschnitt);
+    }
+    liste.append(renderZeile(r));
+  }
   el.cardList.replaceChildren(frag);
 }
 
-/** Baut eine einzelne Rückruf-Karte (<li><article>…). */
-function renderKarte(r) {
-  const sevDef = SCHWEREGRADE[r.severity] || SCHWEREGRADE.info;
-
-  const li = erstelle('li');
-  const card = erstelle('article', `card ${sevDef.cls}`);
-
-  /* --- Kopfzeile: Badge + Kategorie-Tag + Datum --- */
-  const top = erstelle('div', 'card-top');
-  top.append(erstelle('span', `badge ${sevDef.cls}`, sevDef.label));
-  if (typeof r.category === 'string' && r.category) {
-    top.append(erstelle('span', 'tag', r.category));
+/** Datumsspalte: Tag und Monat; ohne genauen Tag nur, was bekannt ist. */
+function renderDatumSpalte(r) {
+  const spalte = erstelle('span', 'z-datum');
+  const eigenes = r.date && !r.nurJahr;
+  const d = eigenes ? r.date : sortierDatum(r);
+  const datum = d ? new Date(d + 'T00:00:00') : null;
+  if (!datum || Number.isNaN(datum.getTime()) || (r.nurJahr && !r.auch.length)) {
+    spalte.append(erstelle('span', 'z-monat', r.nurJahr ? 'nur Jahr' : 'ohne'));
+    return spalte;
   }
-  // Ohne eigenes Datum: das der frühesten zugeordneten Meldung, als solches benannt
-  const gemeldet = !r.date && sortierDatum(r);
-  top.append(erstelle('span', 'card-date', gemeldet ? `gemeldet ${formatDatum({ date: gemeldet })}` : formatDatum(r)));
-  card.append(top);
+  if (!r.nurMonat) spalte.append(erstelle('span', 'z-tag', `${datum.getDate()}.`));
+  spalte.append(erstelle('span', 'z-monat', datum.toLocaleDateString('de-DE', { month: 'short' })));
+  if (!eigenes) spalte.classList.add('z-datum-gemeldet');
+  return spalte;
+}
 
-  /* --- Hauptteil: Text links, optionales Bild rechts --- */
-  const body = erstelle('div', 'card-body');
-  const main = erstelle('div', 'card-main');
+/** Eine Zeile je Rückruf: aufklappbar über <details>. */
+function renderZeile(r) {
+  const def = SCHWEREGRADE[r.severity] || SCHWEREGRADE.info;
+  const li = erstelle('li', `zeile stufe-${def.stufe}`);
+  const neu = state.neu.has(r);
+  if (neu) li.classList.add('ist-neu');
 
-  // Hersteller + Quelle
-  const meta = erstelle('p', 'card-meta');
-  meta.append(erstelle('strong', null, herstellerName(r)));
-  if (typeof r.sourceLabel === 'string' && r.sourceLabel) {
-    meta.append(document.createTextNode(' · Quelle: ' + r.sourceLabel));
+  const det = erstelle('details', 'z-details');
+  const sum = erstelle('summary', 'z-kopf');
+
+  sum.append(renderDatumSpalte(r));
+  // Randspalte: Treppe als Zeichen der Stufe; bei akuter Gefahr ist die Spalte rot
+  const rand = erstelle('span', 'z-rand');
+  rand.append(treppe());
+  sum.append(rand);
+
+  const text = erstelle('span', 'z-text');
+  const oben = erstelle('span', 'z-oben');
+  oben.append(erstelle('span', 'z-stufe', def.label), erstelle('span', 'z-hersteller', herstellerName(r)));
+  if (neu) oben.append(erstelle('span', 'z-neu', 'Neu'));
+  text.append(oben, erstelle('span', 'z-titel', r.title || 'Ohne Titel'));
+  if (r.auch.length) {
+    text.append(erstelle('span', 'z-auch-hinweis', r.auch.length === 1 ? 'Auch bei einer weiteren Quelle gemeldet' : `Auch bei ${r.auch.length} weiteren Quellen gemeldet`));
   }
-  main.append(meta);
+  sum.append(text);
+  det.append(sum);
 
-  // Titel
-  main.append(erstelle('h3', 'card-title', r.title || 'Ohne Titel'));
-  const hinweis = adressHinweis(r);
-  if (hinweis) main.append(erstelle('p', 'card-meta', `Stichworte aus der Webadresse: ${hinweis}`));
+  // Einzelheiten erst beim ersten Aufklappen bauen: Bilder laden dann nur bei Bedarf.
+  // Der Klick kommt vor dem Öffnen, so kann die Aufklapp-Bewegung schon die volle Höhe nutzen.
+  let gebaut = false;
+  const baue = () => {
+    if (gebaut) return;
+    gebaut = true;
+    det.append(renderEinzelheiten(r));
+  };
+  sum.addEventListener('click', baue);
+  det.addEventListener('toggle', () => { if (det.open) baue(); });
 
-  // Aus einem früheren Lauf übernommen: die Quelle führt die Meldung derzeit nicht
-  if (typeof r.fehltSeit === 'string') {
-    main.append(erstelle('p', 'card-hinweis', `Seit ${formatDatum({ date: r.fehltSeit.slice(0, 10) })} nicht mehr in der Übersicht der Quelle. Der Rückruf kann weiter gelten, bitte über „Details“ prüfen.`));
-  }
-
-  // Zusammenfassung (einklappbar, wenn lang)
-  if (typeof r.summary === 'string' && r.summary.trim()) {
-    main.append(renderZusammenfassung(r.summary.trim()));
-  }
-
-  // Gefahrhinweis
-  if (typeof r.hazard === 'string' && r.hazard.trim()) {
-    const hz = erstelle('p', 'hazard');
-    hz.append(erstelle('strong', null, '⚠ Gefahr: '));
-    hz.append(document.createTextNode(r.hazard.trim()));
-    main.append(hz);
-  }
-
-  // Produkt-Chips
-  const produkte = alsStringListe(r.products);
-  if (produkte.length) {
-    main.append(renderProduktChips(produkte));
-  }
-
-  body.append(main);
-
-  // Vorschaubild (erste gültige Bild-URL)
-  const bildUrl = sicherUrl(alsStringListe(r.images)[0]);
-  if (bildUrl) {
-    const img = erstelle('img', 'card-image');
-    img.src = bildUrl;
-    img.alt = r.title || 'Produktabbildung';
-    img.loading = 'lazy';
-    img.width = 96;
-    img.height = 96;
-    img.referrerPolicy = 'no-referrer';
-    // Bei Ladefehler still ausblenden
-    img.addEventListener('error', () => img.remove());
-    body.append(img);
-  }
-
-  card.append(body);
-  if (r.auch.length) card.append(renderAuch(r.auch));
-
-  /* --- Aktionszeile --- */
-  card.append(renderAktionen(r));
-
-  li.append(card);
+  li.append(det);
   return li;
 }
 
-/** Zusammenfassung mit optionalem "mehr/weniger"-Umschalter. */
-function renderZusammenfassung(text) {
-  const wrap = document.createDocumentFragment();
-  const p = erstelle('p', 'card-summary', text);
-  wrap.append(p);
+/** Aufgeklappter Teil einer Zeile. */
+function renderEinzelheiten(r) {
+  const box = erstelle('div', 'z-einzel');
 
-  if (text.length > SUMMARY_CLAMP_LEN) {
-    p.classList.add('clamp');
-    const btn = erstelle('button', 'more-btn', 'mehr');
-    btn.type = 'button';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.addEventListener('click', () => {
-      const ein = p.classList.toggle('clamp');
-      btn.textContent = ein ? 'mehr' : 'weniger';
-      btn.setAttribute('aria-expanded', String(!ein));
+  // Angaben als Begriffsliste: Datum, Bereich, Quelle
+  const angaben = erstelle('dl', 'z-angaben');
+  const angabe = (name, wert) => {
+    const zeile = erstelle('div');
+    zeile.append(erstelle('dt', null, name), erstelle('dd', null, wert));
+    angaben.append(zeile);
+  };
+  const gemeldet = !r.date && sortierDatum(r);
+  angabe('Datum', gemeldet ? `ohne eigenes Datum, gemeldet ${formatDatum({ date: gemeldet })}` : formatDatum(r));
+  if (typeof r.category === 'string' && r.category) angabe('Bereich', r.category);
+  if (typeof r.sourceLabel === 'string' && r.sourceLabel) angabe('Quelle', r.sourceLabel);
+  box.append(angaben);
+
+  const hinweis = adressHinweis(r);
+  if (hinweis) box.append(erstelle('p', 'z-klein', `Stichworte aus der Webadresse: ${hinweis}`));
+
+  // Aus einem früheren Lauf übernommen: die Quelle führt die Meldung derzeit nicht
+  if (typeof r.fehltSeit === 'string') {
+    box.append(erstelle('p', 'z-vermerk', `Seit ${formatDatum({ date: r.fehltSeit.slice(0, 10) })} nicht mehr in der Übersicht der Quelle. Der Rückruf kann weiter gelten, bitte die Meldung prüfen.`));
+  }
+
+  if (typeof r.hazard === 'string' && r.hazard.trim()) {
+    const hz = erstelle('p', 'z-gefahr');
+    hz.append(erstelle('strong', null, 'Gefahr: '), document.createTextNode(r.hazard.trim()));
+    box.append(hz);
+  }
+
+  if (typeof r.summary === 'string' && r.summary.trim()) {
+    box.append(erstelle('p', 'z-zusammenfassung', r.summary.trim()));
+  }
+
+  const produkte = alsStringListe(r.products);
+  if (produkte.length) {
+    box.append(erstelle('h3', 'z-unter', produkte.length === 1 ? 'Betroffenes Produkt' : 'Betroffene Produkte'));
+    const ul = erstelle('ul', 'z-produkte');
+    for (const p of produkte) ul.append(erstelle('li', null, p));
+    box.append(ul);
+  }
+
+  const bilder = alsStringListe(r.images).map(sicherUrl).filter(Boolean).slice(0, 3);
+  if (bilder.length) {
+    const reihe = erstelle('div', 'z-bilder');
+    bilder.forEach((url, i) => {
+      const img = erstelle('img');
+      img.src = url;
+      img.alt = bilder.length > 1 ? `Abbildung ${i + 1} zu: ${r.title || 'Rückruf'}` : `Abbildung zu: ${r.title || 'Rückruf'}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 112;
+      img.height = 112;
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', () => img.remove());
+      reihe.append(img);
     });
-    wrap.append(btn);
+    box.append(reihe);
   }
-  return wrap;
-}
 
-/** Produkt-Chips (max. MAX_PRODUKT_CHIPS, Rest als "+N"). */
-function renderProduktChips(produkte) {
-  const box = erstelle('div', 'product-chips');
-  const sichtbar = produkte.slice(0, MAX_PRODUKT_CHIPS);
-  for (const prod of sichtbar) {
-    const chip = erstelle('span', 'product-chip', prod);
-    chip.title = prod; // vollständiger Text als Tooltip (kann gekürzt dargestellt sein)
-    box.append(chip);
-  }
-  const rest = produkte.length - sichtbar.length;
-  if (rest > 0) {
-    box.append(erstelle('span', 'product-chip product-more', `+${rest} weitere`));
-  }
+  if (r.auch.length) box.append(renderAuch(r.auch));
+  box.append(renderAktionen(r));
   return box;
 }
 
 /** „Auch gemeldet bei“: weitere Meldungen zum selben Rückruf, älteste zuerst. */
 function renderAuch(meldungen) {
-  const box = erstelle('div', 'card-auch');
-  box.append(erstelle('p', 'card-auch-titel', 'Auch gemeldet bei'));
+  const box = erstelle('div', 'z-auch');
+  box.append(erstelle('h3', 'z-unter', 'Auch gemeldet bei'));
   const liste = erstelle('ul');
   for (const m of [...meldungen].sort((a, b) => (a.date || '').localeCompare(b.date || ''))) {
-    const li = erstelle('li', null, `${m.sourceLabel || m.source}, ${formatDatum(m)}: `);
-    li.append(externLink(m.sourceUrl, `${m.title} ↗`) || document.createTextNode(m.title));
-    if (typeof m.fehltSeit === 'string') li.append(document.createTextNode(' (steht dort derzeit nicht mehr in der Übersicht)'));
+    const li = erstelle('li');
+    li.append(erstelle('span', 'z-auch-quelle', `${m.sourceLabel || m.source}, ${formatDatum(m)}`));
+    li.append(externLink(m.sourceUrl, m.title || 'Meldung', 'z-auch-link') || erstelle('span', null, m.title));
+    if (typeof m.fehltSeit === 'string') li.append(erstelle('span', 'z-klein', 'Steht dort derzeit nicht mehr in der Übersicht.'));
     liste.append(li);
   }
   box.append(liste);
   return box;
 }
 
-/** Aktionszeile: Quelle(n) + optional Hersteller-Seite. */
+/** Links: Herstellerseite zuerst (sie entscheidet), dann die Meldung(en). */
 function renderAktionen(r) {
-  const actions = erstelle('div', 'card-actions');
+  const actions = erstelle('div', 'z-links');
+  const name = herstellerName(r);
 
-  // "Details (Quelle)" -> sourceUrl
-  const quelleLink = externLink(r.sourceUrl, 'Details (Quelle) ↗', 'btn btn-ghost btn-sm');
-  if (quelleLink) actions.append(quelleLink);
+  const home = sicherUrl(r.manufacturerHome);
+  const mfr = sicherUrl(r.manufacturerUrl);
+  const nurStart = home && mfr && home === mfr;
+  const herstellerLink = externLink(r.manufacturerUrl, nurStart ? `Startseite von ${name} öffnen` : `Rückrufseite von ${name} öffnen`, 'knopf knopf-voll');
+  if (herstellerLink) actions.append(herstellerLink);
 
-  // Weitere Quellen (falls mehr als eine vorhanden und abweichend)
+  const quelle = r.sourceLabel || 'der Quelle';
+  const quelleLink = externLink(r.sourceUrl, `Meldung bei ${quelle} lesen`, 'knopf knopf-rand');
+  if (quelleLink && sicherUrl(r.sourceUrl) !== mfr) actions.append(quelleLink);
+
+  // Weitere Quellen derselben Meldung (falls abweichend)
   const weitere = Array.isArray(r.sources) ? r.sources : [];
   if (weitere.length > 1) {
-    const extra = erstelle('span', 'extra-sources');
     for (const s of weitere) {
       const url = sicherUrl(s && s.url);
       if (!url || url === sicherUrl(r.sourceUrl)) continue;
-      const label = (s && s.sourceLabel) || 'Quelle';
-      const link = externLink(url, label + ' ↗', 'btn btn-ghost btn-sm');
-      if (link) extra.append(link);
-    }
-    if (extra.childElementCount) actions.append(extra);
-  }
-
-  // Hersteller-Seite -> manufacturerUrl (prominenter Button)
-  const herstellerLink = externLink(r.manufacturerUrl, 'Hersteller-Seite ↗', 'btn btn-primary btn-sm');
-  if (herstellerLink) {
-    // Wenn die Hersteller-URL gleich der Startseite ist: Hinweis als title.
-    const home = sicherUrl(r.manufacturerHome);
-    const mfr = sicherUrl(r.manufacturerUrl);
-    if (home && mfr && home === mfr) {
-      herstellerLink.title = 'Hersteller-Startseite';
-    }
-    actions.append(herstellerLink);
-
-    if (home && mfr && home === mfr) {
-      actions.append(erstelle('span', 'action-hint', 'Hinweis: führt zur Hersteller-Startseite, nicht direkt zur Rückrufmeldung.'));
+      const link = externLink(url, `Meldung bei ${(s && s.sourceLabel) || 'weiterer Quelle'} lesen`, 'knopf knopf-rand');
+      if (link) actions.append(link);
     }
   }
 
+  if (nurStart) {
+    actions.append(erstelle('p', 'z-klein', `Für ${name} kennt der Radar keine eigene Rückrufseite; der Link führt zur Startseite.`));
+  }
   return actions;
 }
 
@@ -722,12 +907,12 @@ function zeigeZustand(modus) {
 
 function zeigeFehler(err) {
   zeigeZustand('error');
-  // Offline-Fall (vom Browser oder SW gemeldet) gesondert benennen.
+  el.updatedAt.textContent = 'Kein Stand';
   const offline = state.fromCache || (typeof navigator !== 'undefined' && navigator.onLine === false);
-  let text = offline
-    ? 'Keine Internetverbindung – es liegen keine offline zwischengespeicherten Rückrufdaten vor. Bitte später erneut versuchen.'
-    : 'Bitte Internetverbindung prüfen und erneut versuchen.';
-  const detail = err && err.message ? ` (Technischer Hinweis: ${err.message})` : '';
+  const text = offline
+    ? 'Das Gerät ist offline, und es liegt keine gespeicherte Liste vor. Mit Netz erneut laden.'
+    : 'Prüfe die Internetverbindung und lade erneut.';
+  const detail = err && err.message ? ` Fehlermeldung: ${err.message}` : '';
   el.errorDetail.textContent = text + detail;
 }
 
@@ -744,34 +929,45 @@ function debounce(fn, ms) {
   };
 }
 
+function setzeFilterOffen(offen) {
+  el.filterBereich.dataset.offen = String(offen);
+  el.filterKnopf.setAttribute('aria-expanded', String(offen));
+}
+
 function verdrahteEvents() {
-  // Volltextsuche (debounced ~150ms)
   el.searchInput.addEventListener('input', debounce((e) => {
     state.filter.suche = e.target.value;
     anwenden();
   }, 150));
-
-  el.manufacturerSelect.addEventListener('change', (e) => {
-    state.filter.hersteller = e.target.value;
-    anwenden();
-  });
 
   el.sourceSelect.addEventListener('change', (e) => {
     state.filter.quelle = e.target.value;
     anwenden();
   });
 
-  el.resetBtn.addEventListener('click', filterZuruecksetzen);
-  el.retryBtn.addEventListener('click', ladeDaten);
-
-  // Statistik-Kacheln als Kategorie-Schnellfilter (toggeln wie die Chips).
-  document.querySelectorAll('.stat-cat').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      toggleSet(state.filter.kategorien, btn.dataset.cat);
-      syncKategorieChips();
-      anwenden();
-    });
+  el.filterKnopf.addEventListener('click', () => {
+    setzeFilterOffen(el.filterBereich.dataset.offen !== 'true');
   });
+
+  el.nurNeuKnopf.addEventListener('click', () => {
+    state.filter.nurNeu = !state.filter.nurNeu;
+    anwenden();
+  });
+
+  el.registerToggle.addEventListener('click', () => {
+    setzeRegisterOffen(el.registerToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // Handy: Filterfeld schließen und zur Liste springen (nach der Auswahl im langen Register)
+  el.filterZurListe.addEventListener('click', () => {
+    setzeFilterOffen(false);
+    el.liste.scrollIntoView({ block: 'start' });
+    el.liste.focus({ preventScroll: true });
+  });
+
+  el.resetBtn.addEventListener('click', filterZuruecksetzen);
+  el.emptyReset.addEventListener('click', filterZuruecksetzen);
+  el.retryBtn.addEventListener('click', ladeDaten);
 }
 
 /* ============================================================
@@ -793,6 +989,7 @@ function registriereServiceWorker() {
    Start
    ============================================================ */
 
+merkeBesuch();
 verdrahteEvents();
 registriereServiceWorker();
 ladeDaten();

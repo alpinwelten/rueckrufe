@@ -2,182 +2,136 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <!-- viewport-fit=cover: Inhalt darf hinter Notch/Home-Indikator – Safe-Area-Insets im CSS -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Rückruf-Radar – PSAgA · Bergsport · Arbeitssicherheit (EU)</title>
-  <meta name="description" content="Produktrückrufe für PSA gegen Absturz, Bergsport und Arbeitssicherheit – EU-relevante Marken. Quellen: Hersteller-Rückrufseiten, DAV, produktwarnung.eu, US CPSC (EU-Marken), EU Safety Gate.">
+  <title>Rückruf-Radar: Rückrufe für Bergsport und Absturzschutz</title>
+  <meta name="description" content="Produktrückrufe und Sicherheitswarnungen für Bergsport-Ausrüstung und PSA gegen Absturz. Quellen: Hersteller, DAV, produktwarnung.eu, US CPSC, EU Safety Gate.">
 
-  <!-- PWA / Theming -->
-  <meta name="theme-color" content="#006064">
+  <meta name="theme-color" content="#F5F7F9">
+  <meta name="color-scheme" content="light">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-
-  <!-- iOS: als Vollbild-Web-App installierbar, Statusleiste über dem Teal-Header -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rückruf-Radar">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="format-detection" content="telephone=no">
 
+  <link rel="preload" href="./fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/sofia-sans-condensed/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <!-- Sprungmarke für Tastatur-/Screenreader-Nutzer -->
-  <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+  <a class="skip-link" href="#liste">Zur Liste springen</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <div class="brand-text">
-          <h1 class="brand-title">Rückruf-Radar</h1>
-          <p class="brand-subtitle">Produktrückrufe · PSAgA · Bergsport · Arbeitssicherheit</p>
+  <div class="seite">
+    <header class="kopf">
+      <h1 class="marke">Rückruf-Radar</h1>
+      <p class="stand" id="updatedAt">Lädt …</p>
+      <p class="unterzeile">Rückrufe für Bergsport und Absturzschutz</p>
+    </header>
+
+    <div class="steuerung" id="filters">
+      <div class="suche">
+        <label class="unsichtbar" for="searchInput">Suche nach Marke, Modell oder Stichwort</label>
+        <svg class="suche-lupe" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75"/><path d="M12.8 12.8 17.5 17.5"/></svg>
+        <input type="search" id="searchInput" class="suche-feld" placeholder="Marke, Modell, Stichwort" autocomplete="off" enterkeyhint="search" spellcheck="false">
+      </div>
+
+      <div class="steuer-zeile">
+        <button type="button" class="knopf knopf-filter" id="filterKnopf" aria-expanded="false" aria-controls="filterBereich">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>
+          <span id="filterKnopfText">Filter</span>
+        </button>
+        <p class="treffer" id="resultCount" aria-live="polite"></p>
+      </div>
+
+      <div class="gewaehlt" id="aktiveFilter" role="group" aria-label="Gewählte Filter" hidden></div>
+
+      <div class="filterbereich" id="filterBereich" data-offen="false">
+        <div class="filtergruppe register" id="register" role="group" aria-labelledby="registerTitel">
+          <h2 class="feld-name" id="registerTitel">Marke <span class="feld-zusatz" id="registerZusatz">häufig gemeldet</span></h2>
+          <div class="reg-felder" id="registerHaeufig"></div>
+          <div class="reg-az" id="registerAZ" hidden></div>
+          <button type="button" class="knopf knopf-leise reg-umschalter" id="registerToggle" aria-expanded="false" aria-controls="registerAZ">Alle Marken von A bis Z</button>
         </div>
-      </div>
-      <div class="header-meta">
-        <p class="updated" id="updatedAt">Lädt …</p>
-        <p class="sources-count" id="sourcesCount"></p>
-      </div>
-    </div>
-  </header>
-
-  <main id="hauptinhalt" class="wrap">
-
-    <!-- Statistik-Leiste -->
-    <section class="stats" id="stats" aria-label="Statistik" hidden>
-      <div class="stat stat-total">
-        <span class="stat-num" id="statTotal">–</span>
-        <span class="stat-label">Rückrufe gesamt</span>
-      </div>
-      <button type="button" class="stat stat-cat" data-cat="PSAgA" aria-pressed="false" aria-label="Nur PSAgA anzeigen">
-        <span class="stat-num" id="statPSAgA">–</span>
-        <span class="stat-label">PSAgA</span>
-      </button>
-      <button type="button" class="stat stat-cat" data-cat="Bergsport" aria-pressed="false" aria-label="Nur Bergsport anzeigen">
-        <span class="stat-num" id="statBergsport">–</span>
-        <span class="stat-label">Bergsport</span>
-      </button>
-      <button type="button" class="stat stat-cat" data-cat="Arbeitssicherheit" aria-pressed="false" aria-label="Nur Arbeitssicherheit anzeigen">
-        <span class="stat-num" id="statArbeitssicherheit">–</span>
-        <span class="stat-label">Arbeitssicherheit</span>
-      </button>
-      <button type="button" class="stat stat-cat" data-cat="Sonstiges" aria-pressed="false" aria-label="Nur Sonstiges anzeigen">
-        <span class="stat-num" id="statSonstiges">–</span>
-        <span class="stat-label">Sonstiges</span>
-      </button>
-    </section>
-
-    <!-- Quellen-Status (Transparenz: welche Quelle lief, wie viele Treffer, Fehler) -->
-    <details class="source-health" id="sourceHealth" hidden>
-      <summary class="sh-summary">
-        <span class="sh-summary-label">Quellen-Status</span>
-        <span class="sh-summary-hint" id="sourceHealthHint"></span>
-      </summary>
-      <div class="sh-body" id="sourceHealthBody"></div>
-    </details>
-
-    <!-- Filterleiste (sticky) -->
-    <section class="filters" id="filters" aria-label="Filter" hidden>
-      <!-- Kategorie-Chips -->
-      <div class="filter-row" role="group" aria-label="Nach Kategorie filtern">
-        <span class="filter-legend">Kategorie</span>
-        <div class="chips" id="categoryChips"></div>
-      </div>
-
-      <!-- Suche, Hersteller, Quelle, Schweregrad -->
-      <div class="filter-row filter-row-controls">
-        <div class="field field-grow">
-          <label class="field-label" for="searchInput">Volltextsuche</label>
-          <input
-            type="search"
-            id="searchInput"
-            class="text-input"
-            placeholder="Produkt, Hersteller, Stichwort …"
-            autocomplete="off"
-            aria-label="Volltextsuche über Titel, Hersteller, Produkte und Zusammenfassung">
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="manufacturerSelect">Hersteller</label>
-          <select id="manufacturerSelect" class="select-input" aria-label="Nach Hersteller filtern">
-            <option value="">Alle Hersteller</option>
+        <fieldset class="filtergruppe">
+          <legend>Gefahrenstufe</legend>
+          <div class="schalter-liste" id="severityChips"></div>
+        </fieldset>
+        <fieldset class="filtergruppe">
+          <legend>Bereich</legend>
+          <div class="schalter-liste schalter-zweispaltig" id="categoryChips"></div>
+        </fieldset>
+        <div class="filtergruppe">
+          <label class="feld-name" for="sourceSelect">Gemeldet bei</label>
+          <select id="sourceSelect" class="auswahl">
+            <option value="">Allen Quellen</option>
           </select>
         </div>
-
-        <div class="field">
-          <label class="field-label" for="sourceSelect">Quelle</label>
-          <select id="sourceSelect" class="select-input" aria-label="Nach Quelle filtern">
-            <option value="">Alle Quellen</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Schweregrad-Chips + Reset + Trefferzähler -->
-      <div class="filter-row filter-row-bottom">
-        <div class="severity-group" role="group" aria-label="Nach Schweregrad filtern">
-          <span class="filter-legend">Schweregrad</span>
-          <div class="chips" id="severityChips"></div>
-        </div>
-        <div class="filter-actions">
-          <span class="result-count" id="resultCount" aria-live="polite"></span>
-          <button type="button" id="resetBtn" class="btn btn-ghost">Filter zurücksetzen</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Zustands-/Ergebnis-Bereich -->
-    <section id="content" aria-live="polite">
-      <!-- Ladezustand -->
-      <div class="state state-loading" id="stateLoading">
-        <span class="spinner" aria-hidden="true"></span>
-        <p>Rückrufe werden geladen …</p>
-      </div>
-
-      <!-- Fehlerzustand -->
-      <div class="state state-error" id="stateError" hidden>
-        <p class="state-title">Daten konnten nicht geladen werden.</p>
-        <p id="errorDetail" class="state-detail"></p>
-        <button type="button" id="retryBtn" class="btn btn-primary">Erneut versuchen</button>
-      </div>
-
-      <!-- Leerzustand (keine Treffer) -->
-      <div class="state state-empty" id="stateEmpty" hidden>
-        <p class="state-title">Keine Rückrufe gefunden.</p>
-        <p class="state-detail">Bitte Filter anpassen oder zurücksetzen.</p>
-      </div>
-
-      <!-- Kartenliste -->
-      <ul class="cards" id="cardList" hidden></ul>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <!-- Disclaimer prominent als Kasten -->
-      <div class="disclaimer" id="disclaimerBox" role="note"></div>
-
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h2 class="footer-h">Quellen</h2>
-          <ul class="footer-links">
-            <li><a href="https://www.saferproducts.gov" target="_blank" rel="noopener">US CPSC – saferproducts.gov ↗</a></li>
-            <li><span>Hersteller-Rückrufseiten (Petzl, EDELRID u. a.)</span></li>
-            <li><a href="https://www.alpenverein.de/thema/rueckrufe-warnhinweise" target="_blank" rel="noopener">DAV – Rückrufe &amp; Warnhinweise ↗</a></li>
-            <li><a href="https://www.produktwarnung.eu/rubrik/produktrueckrufe-und-verbraucherwarnungen/sport-freizeit/bergsport" target="_blank" rel="noopener">produktwarnung.eu – Bergsport ↗</a></li>
-            <li><a href="https://ec.europa.eu/safety-gate-alerts" target="_blank" rel="noopener">EU Safety Gate ↗</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2 class="footer-h">Über das Projekt</h2>
-          <p class="footer-note">Build-free PWA – aktualisiert automatisch etwa ein- bis zweimal täglich.</p>
-          <p class="footer-note">
-            <a href="https://github.com/alpinwelten/rueckrufe" target="_blank" rel="noopener">Quellcode auf GitHub ↗</a>
-          </p>
+        <div class="filter-ende">
+          <button type="button" id="filterZurListe" class="knopf knopf-voll">Liste zeigen</button>
+          <button type="button" id="resetBtn" class="knopf knopf-leise">Alle Filter löschen</button>
         </div>
       </div>
     </div>
-  </footer>
+
+    <main class="bericht" id="liste" tabindex="-1">
+      <div class="neu-zeile" id="neuZeile" hidden>
+        <p id="neuText"></p>
+        <button type="button" class="knopf-text" id="nurNeuKnopf" aria-pressed="false" hidden>Nur neue zeigen</button>
+      </div>
+
+      <section id="content" aria-label="Rückrufe">
+        <div class="zustand" id="stateLoading">
+          <p class="zustand-titel">Rückrufe werden geladen …</p>
+        </div>
+
+        <div class="zustand" id="stateError" hidden>
+          <p class="zustand-titel">Die Rückrufliste konnte nicht geladen werden.</p>
+          <p class="zustand-text" id="errorDetail"></p>
+          <button type="button" id="retryBtn" class="knopf knopf-voll">Erneut laden</button>
+        </div>
+
+        <div class="zustand" id="stateEmpty" hidden>
+          <p class="zustand-titel" id="emptyTitle">Kein Rückruf gefunden.</p>
+          <p class="zustand-text">Prüfe die Schreibweise oder lösche die Filter. Steht ein Gerät nicht in dieser
+            Liste, ist das keine Entwarnung: Im Zweifel gilt die Seite des Herstellers.</p>
+          <button type="button" id="emptyReset" class="knopf knopf-voll">Suche und Filter löschen</button>
+        </div>
+
+        <div class="jahre" id="cardList" hidden></div>
+      </section>
+    </main>
+
+    <footer class="unten">
+      <h2 class="unten-titel">Über die Daten</h2>
+      <p class="unten-text" id="standLang"></p>
+
+      <details class="aufklapper" id="sourceHealth" hidden>
+        <summary><span>Quellen beim letzten Abruf</span> <span class="aufklapper-hinweis" id="sourceHealthHint"></span></summary>
+        <div class="aufklapper-inhalt" id="sourceHealthBody"></div>
+      </details>
+
+      <details class="aufklapper" id="abdeckung" hidden>
+        <summary><span>Welche Marken der Radar sieht</span></summary>
+        <div class="aufklapper-inhalt" id="abdeckungBody"></div>
+      </details>
+
+      <div class="haftung" id="disclaimerBox" role="note"></div>
+
+      <h3 class="unten-unter">Quellen</h3>
+      <ul class="quellen">
+        <li>Rückrufseiten der Hersteller, etwa Petzl, EDELRID, Mammut, DMM</li>
+        <li><a href="https://www.alpenverein.de/thema/rueckrufe-warnhinweise" target="_blank" rel="noopener">Deutscher Alpenverein: Rückrufe und Warnhinweise</a></li>
+        <li><a href="https://www.produktwarnung.eu/rubrik/produktrueckrufe-und-verbraucherwarnungen/sport-freizeit/bergsport" target="_blank" rel="noopener">produktwarnung.eu: Bergsport</a></li>
+        <li><a href="https://www.saferproducts.gov" target="_blank" rel="noopener">US-Verbraucherschutzbehörde CPSC</a>, nur Marken, die in Europa verkauft werden</li>
+        <li><a href="https://ec.europa.eu/safety-gate-alerts" target="_blank" rel="noopener">EU Safety Gate</a></li>
+      </ul>
+      <p class="unten-text">Die App lässt sich über das Teilen-Menü des Browsers auf den Startbildschirm legen.
+        <a href="https://github.com/alpinwelten/rueckrufe" target="_blank" rel="noopener">Quellcode ansehen</a></p>
+    </footer>
+  </div>
 
   <script type="module" src="./app.js"></script>
 </body>

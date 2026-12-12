@@ -55,9 +55,28 @@ export function passtZurQuelle(karte, label) {
   return !label || [karte, ...karte.auch].some((r) => r.sourceLabel === label);
 }
 
-/** schluessel(r): Markenschlüssel einer Meldung. Auch nur mitgenannte Marken zählen („Atomic, Salomon“). */
-export function passtZurMarke(karte, marke, schluessel) {
-  return !marke || [karte, ...karte.auch].some((r) => schluessel(r) === marke || (r.weitereMarken || []).some((m) => m.key === marke));
+/** Alle Marken einer Karte: eigene, nur mitgenannte („Atomic, Salomon“) und die der zugeordneten Meldungen. schluessel(r): Markenschlüssel einer Meldung. */
+const markenDerKarte = (karte, schluessel) => new Set([karte, ...karte.auch]
+  .flatMap((r) => [schluessel(r), ...(Array.isArray(r.weitereMarken) ? r.weitereMarken : []).map((m) => m.key)]));
+
+/** Markenregister: mehrere Marken wählbar, eine davon genügt. */
+export function passtZuMarken(karte, marken, schluessel) {
+  if (!marken.size) return true;
+  for (const m of markenDerKarte(karte, schluessel)) if (marken.has(m)) return true;
+  return false;
+}
+
+/** Zahl der Karten je Marke, so wie der Markenfilter sie zeigt. */
+export function zaehleMarken(karten, schluessel) {
+  const zahl = new Map();
+  for (const k of karten) for (const m of markenDerKarte(k, schluessel)) zahl.set(m, (zahl.get(m) || 0) + 1);
+  return zahl;
+}
+
+/** Anfangsbuchstabe fürs Register: „Ocún“ und „Ödlund“ unter O, alles andere unter „0–9“. */
+export function registerBuchstabe(name) {
+  const c = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').charAt(0).toUpperCase();
+  return /^[A-Z]$/.test(c) ? c : '0–9';
 }
 
 export const passtZurStufe = (karte, stufen) => !stufen.size || stufen.has(karte.severity);
@@ -83,4 +102,55 @@ export function formatDatum({ date, nurJahr, nurMonat }) {
   const d = new Date(date + 'T00:00:00');
   if (Number.isNaN(d.getTime())) return 'Datum unbekannt';
   return d.toLocaleDateString('de-DE', { ...(nurMonat ? {} : { day: 'numeric' }), month: 'long', year: 'numeric' });
+}
+
+/* ---------- Neu seit dem letzten Besuch ---------- */
+
+/**
+ * Tag (JJJJ-MM-TT), an dem ein Rückruf zum ersten Mal gemeldet war: das früheste Datum der Karte und ihrer
+ * zugeordneten Meldungen. Nur Daten mit genauem Tag; ohne ein solches Datum null (gilt nie als neu).
+ * Meldet eine zweite Stelle später nach, bleibt es beim ersten Datum.
+ */
+export function neuDatum(karte) {
+  const tage = [karte, ...karte.auch]
+    .filter((r) => typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && !r.nurJahr && !r.nurMonat)
+    .map((r) => r.date);
+  return tage.length ? tage.sort()[0] : null;
+}
+
+/**
+ * Neu seit dem letzten Besuch (seitTag als JJJJ-MM-TT, null = erster Besuch). Der Besuchstag zählt mit: Die Daten
+ * kennen nur den Tag, und was am selben Tag nach dem Besuch dazukam, soll lieber zweimal als gar nicht markiert sein.
+ */
+export function istNeu(karte, seitTag) {
+  const d = neuDatum(karte);
+  return Boolean(seitTag && d && d >= seitTag);
+}
+
+/** So lange gilt wiederholtes Laden als derselbe Besuch (Neuladen, kurz die App gewechselt). */
+export const BESUCH_PAUSE_MS = 30 * 60 * 1000;
+
+/**
+ * Schreibt den Besuch fort. gespeichert: Text aus dem Gerät (JSON mit zwei Zeitstempeln) oder null; jetzt: Date.
+ * Liefert { seit, speichern }: seit ist der Bezug für „neu“ (ISO-Zeit, null beim ersten Besuch), speichern der
+ * neue Text fürs Gerät. Innerhalb eines Besuchs bleibt der Bezug stehen, sonst wäre die Markierung nach dem
+ * Neuladen weg; nach der Pause wird das letzte Laden zum Bezug.
+ */
+export function schreibeBesuchFort(gespeichert, jetzt, pauseMs = BESUCH_PAUSE_MS) {
+  let alt = null;
+  try { alt = JSON.parse(gespeichert); } catch { /* unlesbar: wie erster Besuch */ }
+  const zeit = (s) => {
+    const t = typeof s === 'string' ? Date.parse(s) : NaN;
+    return Number.isFinite(t) ? t : null;
+  };
+  const jetztMs = jetzt.getTime();
+  const letzter = alt && typeof alt === 'object' ? zeit(alt.letzter) : null;
+  let seit = null;
+  if (letzter !== null) {
+    const laeuft = jetztMs >= letzter && jetztMs - letzter < pauseMs;
+    // Bezug nie in der Zukunft (Uhr des Geräts verstellt)
+    seit = laeuft ? zeit(alt.seit) : Math.min(letzter, jetztMs);
+  }
+  const iso = seit === null ? null : new Date(seit).toISOString();
+  return { seit: iso, speichern: JSON.stringify({ letzter: jetzt.toISOString(), seit: iso }) };
 }

@@ -121,11 +121,11 @@ async function main() {
       ...zaehle(karten),
       abdeckung: abdeckung(records),
       disclaimer:
-        'EU-relevante Auswahl: Rückrufe in Europa verkaufter Marken (Hersteller-' +
-        'Rückrufseiten, Sammlungen von DAV und produktwarnung.eu, EU Safety Gate sowie ' +
-        'US-CPSC-Meldungen dieser Marken). ' +
-        'Best-Effort-Aggregation öffentlicher Quellen, keine Gewähr für Vollständigkeit ' +
-        'oder Aktualität – im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen.',
+        'Auswahl für Europa: Rückrufe von Marken, die in Europa verkauft werden, aus den ' +
+        'Rückrufseiten der Hersteller, den Sammlungen von DAV und produktwarnung.eu, dem EU Safety Gate ' +
+        'und den Meldungen der US-Behörde CPSC zu diesen Marken. ' +
+        'Zusammenstellung öffentlicher Quellen, keine Gewähr für Vollständigkeit oder Aktualität. ' +
+        'Im Zweifel gilt die Meldung des Herstellers oder der Behörde.',
     },
     recalls: records,
   };
