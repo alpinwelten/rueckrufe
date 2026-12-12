@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { HUBS, parseHub } from '../scripts/lib/fetch-manufacturers.js';
-import { parseSafetyGate } from '../scripts/lib/fetch-safetygate.js';
+import { parseSafetyGate, fetchSafetyGate } from '../scripts/lib/fetch-safetygate.js';
 import { uebernehmeFehlende, bewerteQuellen, ueberfaellige, fuehreZusammen, gueltigesDatum, quittiere } from '../scripts/lib/gesundheit.js';
-import { dedupe } from '../scripts/lib/taxonomy.js';
+import { dedupe, kennung } from '../scripts/lib/taxonomy.js';
 import { extractLinks, stripTags, titleFromSlug } from '../scripts/lib/html.js';
 import { normalizeCpsc, fetchCpsc } from '../scripts/lib/fetch-cpsc.js';
 import { fetchText } from '../scripts/lib/http.js';
@@ -228,4 +228,52 @@ test('Abruf: Größe begrenzt, Zeitlimit gilt auch für den Inhalt', async (t) =
 
 test('Fremder Text im Log bleibt einzeilig', () => {
   assert.equal(einzeilig('a\n::error::b'), 'a ::error::b');
+});
+
+// --- Befunde des Codex-Gegenlesers vom 12.12.2026 ---
+
+test('Kennung: nur Zeitstempel fallen weg, unterscheidende Parameter bleiben', () => {
+  assert.equal(kennung('https://x/a.pdf?ts=1'), kennung('https://x/a.pdf?ts=2'));
+  assert.equal(kennung('https://x/a.pdf?v=1&id=7'), kennung('https://x/a.pdf?v=2&id=7'));
+  const b = 'https://www.petzl.com/safety-alerts/notice/detail.html';
+  const { records } = parseHub(hub('Petzl'), `[Some harness alert](${b}?id=1)\n[Other harness alert](${b}?id=2)`);
+  assert.equal(fuehreZusammen(records, [], iso(0)).records.length, 2);
+});
+
+test('Meldungen verschiedener Quellen: anderes Datum, fehlendes Datum oder anderer Name bleibt getrennt', () => {
+  const paar = (a, b) => dedupe([rec('CPSC:1', { source: 'CPSC', title: 'Petzl Harness', ...a }), rec('SafetyGate:1', { source: 'SafetyGate', title: 'Petzl Harness', ...b })]).length;
+  assert.equal(paar({}, {}), 1);
+  assert.equal(paar({ date: '2026-02-01' }, { date: '2026-12-10' }), 2);
+  assert.equal(paar({ date: null }, { date: null }), 2);
+  assert.equal(paar({}, { title: 'Petzl Sport Harness' }), 2);
+});
+
+const cpscMock = (t, antwort) => {
+  process.env.RUECKRUFE_OHNE_PAUSE = '1';
+  t.mock.method(globalThis, 'fetch', antwort);
+  for (const m of ['warn', 'log']) t.mock.method(console, m, () => {});
+};
+
+test('CPSC: Datensätze ohne lesbares Datum zählen nicht als gelesen', async (t) => {
+  cpscMock(t, async () => new Response('[{"RecallID":1,"Title":"Petzl Recalls Harness"},{"RecallID":2,"Title":"Petzl Recalls Harness","RecallDate":"2026-01-01T00:00:00"}]'));
+  assert.equal((await fetchCpsc()).checks[0].found, 1);
+});
+
+test('CPSC: nach Ablauf des Zeitbudgets wird nicht weiter abgefragt', async (t) => {
+  let n = 0;
+  cpscMock(t, async () => { n++; await new Promise((r) => setTimeout(r, 30)); return new Response('[]'); });
+  const { checks } = await fetchCpsc({ budget: 50 });
+  assert.ok(n < 5, `${n} Abfragen`);
+  assert.match(checks[0].error, /Zeitbudget/);
+});
+
+test('Safety Gate: dieselbe Seite zweimal zählt nur einmal', async (t) => {
+  cpscMock(t, async () => new Response('| 12/06/2026 Alert number SR/01000/26 Product Toy Risks x Alert number SR/01001/26 Product Doll Risks x'));
+  assert.equal((await fetchSafetyGate()).checks[0].found, 2);
+});
+
+test('Viele Links ohne href blockieren den Lauf nicht', () => {
+  const t0 = Date.now();
+  extractLinks('<a>'.repeat(300000) + '</a>');
+  assert.ok(Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 });

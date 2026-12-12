@@ -57,7 +57,7 @@ Die aktuelle Safety-Gate-API (RAPEX) ist **POST-only hinter einer WAF**, die CI-
 https://ec.europa.eu/safety-gate-alerts/screen/search?sortType=PUBLICATION_DATE_DESC&page=0|1
 ```
 
-werden über den **`r.jina.ai`-Proxy** als Markdown abgerufen (der Proxy rendert die Angular-SPA wie ein echter Browser). Aus dem Markdown werden Links extrahiert und **strikt** auf bekannte Marken bzw. relevante Kategorien gefiltert. Ein Datum lässt sich aus dem gerenderten Text nicht zuverlässig ziehen (`date: null`). Ausdrücklich best-effort und ggf. lückenhaft.
+werden über den **`r.jina.ai`-Proxy** als Markdown abgerufen (der Proxy rendert die Angular-SPA wie ein echter Browser). Aus dem Markdown werden Links extrahiert und **strikt** auf bekannte Marken bzw. relevante Kategorien gefiltert. Ein Datum lässt sich aus dem gerenderten Text nicht zuverlässig ziehen (`date: null`). Ausdrücklich best-effort und lückenhaft: Beide Seiten liefern derzeit (Stand 12.12.2026) dieselben 9 neuesten Meldungen; gezählt werden nur verschiedene.
 
 ### Hersteller-Hubs
 
@@ -122,7 +122,7 @@ Die gesamte Klassifikation lebt in `scripts/lib/taxonomy.js` und wird von allen 
 
 ## Deduplizierung
 
-Quellenübergreifend über einen stabilen Schlüssel `dedupeKey()` = `brand | jahr | signifikante-wörter`, wobei die signifikanten Wörter aus Produkten/Titel normalisiert, auf Länge ≥ 4 gefiltert, sortiert und auf 6 begrenzt werden. `dedupe()` behält je Schlüssel den **reichhaltigsten** Eintrag und merged dabei:
+Quellenübergreifend über einen stabilen Schlüssel `dedupeKey()` = `brand | datum | alle wörter` aus Produkten/Titel. Ohne Datum gibt es keinen Schlüssel, und Meldungen derselben Quelle werden nur bei gleicher Adresse zusammengelegt: Eine doppelte Karte schadet weniger als eine fehlende. `dedupe()` behält je Schlüssel den **reichhaltigsten** Eintrag und merged dabei:
 
 - alle **Quellen** in `sources[]` (kein Verlust der Herkunft),
 - die **längere** `summary`, vorhandene `images`, fehlende Hersteller-Links,

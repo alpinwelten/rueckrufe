@@ -22,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30 # reicht auch, wenn alle Quellen bis zum Zeitlimit hängen
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -53,7 +53,8 @@ jobs:
           git add data/recalls.json
           git commit -m "data: Rückrufe aktualisiert ($(date -u +'%Y-%m-%dT%H:%MZ'))"
           # Robuster Push: Wenn ein paralleler Lauf (Cron/Push) den Remote bewegt,
-          # wird auf dem neuen Stand neu gebaut. Die alte Datei darüberzukopieren würde dort
+          # bleibt der gelesene Stand, sofern dort nur anderes geändert wurde. Sind die Daten
+          # selbst geändert, wird auf dem neuen Stand neu gebaut. Die alte Datei darüberzukopieren würde dort
           # ergänzte oder von Hand gelöschte Rückrufe überschreiben.
           for attempt in 1 2 3; do
             if git push; then
@@ -62,6 +63,10 @@ jobs:
             fi
             echo "Push abgelehnt – Remote hat sich bewegt, setze neu auf (Versuch $attempt)…"
             git fetch origin main
+            if git diff --quiet HEAD^ origin/main -- data/recalls.json; then
+              git rebase origin/main
+              continue
+            fi
             git reset --hard origin/main
             node scripts/build.js
             if [[ -z "$(git status --porcelain data/recalls.json)" ]]; then
