@@ -41,6 +41,39 @@ export const BRANDS = [
   { key: 'msa', name: 'MSA Safety', home: 'https://www.msasafety.com', recall: 'https://www.msasafety.com/recalls', aliases: ['msa', 'msa safety'], ambiguous: true },
   { key: '3m', name: '3M', home: 'https://www.3m.com', recall: 'https://www.3m.com', aliases: ['3m', 'capital safety', 'dbi sala', 'protecta'], ambiguous: true },
   { key: 'honeywell', name: 'Honeywell', home: 'https://www.honeywell.com', recall: 'https://www.honeywell.com', aliases: ['honeywell', 'miller'], ambiguous: true },
+  // Ohne eigene Abfrage: Meldungen kommen über DAV, produktwarnung.eu oder Behörden (Adressen geprüft 12.12.2026).
+  { key: 'pieps', name: 'PIEPS', home: 'https://www.pieps.com', recall: 'https://www.pieps.com/en/produktrueckrufe/', aliases: ['pieps'] },
+  { key: 'simond', name: 'Simond / Decathlon', home: null, recall: null, aliases: ['simond', 'decathlon'] },
+  { key: 'namah', name: 'Namah', home: 'https://www.namahropes.com', recall: 'https://www.namahropes.com', aliases: ['namah'] },
+  { key: 'blueice', name: 'Blue Ice', home: 'https://www.blueice.com', recall: 'https://www.blueice.com', aliases: ['blue ice'] },
+  { key: 'stubai', name: 'Stubai', home: 'https://www.stubai.com', recall: 'https://www.stubai.com', aliases: ['stubai'] },
+  { key: 'trango', name: 'Trango', home: 'https://trango.com', recall: 'https://trango.com', aliases: ['trango'] },
+  { key: 'fixe', name: 'Fixe', home: 'https://www.fixeclimbing.com', recall: 'https://www.fixeclimbing.com', aliases: ['fixe', 'fixe climbing'] },
+  { key: 'rockempire', name: 'Rock Empire', home: 'https://www.rockempire.cz', recall: 'https://www.rockempire.cz', aliases: ['rock empire'] },
+  { key: 'rockexotica', name: 'Rock Exotica', home: 'https://www.rockexotica.com', recall: 'https://www.rockexotica.com/pages/omni-recall', aliases: ['rock exotica'] },
+  { key: 'peguet', name: 'Peguet (Maillon Rapide)', home: 'https://www.peguet.com', recall: 'https://www.peguet.com', aliases: ['peguet'] },
+  { key: 'lappas', name: 'Lappas', home: null, recall: null, aliases: ['lappas'] },
+  { key: 'teufelberger', name: 'Teufelberger', home: 'https://www.teufelberger.com', recall: 'https://www.teufelberger.com', aliases: ['teufelberger'] },
+  { key: 'raumer', name: 'Raumer', home: 'https://www.raumerclimbing.com', recall: 'https://www.raumerclimbing.com', aliases: ['raumer'] },
+  { key: 'totem', name: 'Totem', home: 'https://www.totemmt.com', recall: 'https://www.totemmt.com', aliases: ['totem'], ambiguous: true },
+  { key: 'lacd', name: 'LACD', home: 'https://www.lacd.de', recall: 'https://www.lacd.de', aliases: ['lacd'] },
+  { key: 'perfectdescent', name: 'Perfect Descent', home: 'https://perfectdescent.com', recall: 'https://perfectdescent.com', aliases: ['perfect descent'] },
+  { key: 'trublue', name: 'TRUBLUE', home: 'https://www.headrushtech.com', recall: 'https://www.headrushtech.com', aliases: ['trublue', 'true blue', 'head rush', 'headrush'] },
+  { key: 'marker', name: 'Marker', home: 'https://markerbindings.com', recall: 'https://markerbindings.com/de-de/recall', aliases: ['marker'], ambiguous: true },
+  { key: 'atomic', name: 'Atomic', home: 'https://www.atomic.com', recall: 'https://www.atomic.com/de-de/pages/policies/safety-notice', aliases: ['atomic'], ambiguous: true },
+  { key: 'salomon', name: 'Salomon', home: 'https://www.salomon.com', recall: 'https://www.salomon.com/de-de/safety-notice', aliases: ['salomon'] },
+  { key: 'dynafit', name: 'Dynafit', home: 'https://www.dynafit.com', recall: 'https://www.dynafit.com', aliases: ['dynafit'] },
+  { key: 'fritschi', name: 'Fritschi', home: 'https://fritschi.swiss', recall: 'https://fritschi.swiss', aliases: ['fritschi'] },
+  { key: 'g3', name: 'G3 Genuine Guide Gear', home: 'https://genuineguidegear.com', recall: 'https://genuineguidegear.com/blogs/service-announcements', aliases: ['genuine guide gear'] },
+  { key: 'scott', name: 'Scott', home: 'https://www.scott-sports.com', recall: 'https://www.scott-sports.com', aliases: ['scott'], ambiguous: true },
+  { key: 'absairbag', name: 'ABS Lawinenairbag', home: 'https://abs-airbag.com', recall: 'https://abs-airbag.com', aliases: ['abs airbag', 'abs lawinenairbag'] },
+  { key: 'alpride', name: 'Alpride', home: 'https://www.alpride.com', recall: 'https://www.alpride.com', aliases: ['alpride'] },
+  { key: 'arcteryx', name: "Arc'teryx", home: 'https://arcteryx.com', recall: 'https://arcteryx.com', aliases: ['arcteryx', 'arc teryx'] },
+  { key: 'scarpa', name: 'Scarpa', home: 'https://www.scarpa.com', recall: 'https://www.scarpa.com', aliases: ['scarpa'] },
+  { key: 'lasportiva', name: 'La Sportiva', home: 'https://www.lasportiva.com', recall: 'https://www.lasportiva.com', aliases: ['la sportiva'] },
+  { key: 'osprey', name: 'Osprey', home: 'https://www.osprey.com', recall: 'https://www.osprey.com', aliases: ['osprey'], ambiguous: true },
+  { key: 'deuter', name: 'Deuter', home: 'https://www.deuter.com', recall: 'https://www.deuter.com', aliases: ['deuter'] },
+  { key: 'lupine', name: 'Lupine', home: 'https://www.lupinelights.com', recall: 'https://www.lupinelights.com', aliases: ['lupine'], ambiguous: true },
 ];
 
 // Suffixe/Zusätze, die beim Markenabgleich entfernt werden.
@@ -74,6 +107,20 @@ export function matchBrand(...texts) {
   return null;
 }
 
+/** Marke, die im Text zuerst genannt ist. Nur für reine Bergsportquellen: mehrdeutige Namen gelten hier. */
+export function ersteMarke(text) {
+  const hay = ` ${normalizeBrandText(text)} `;
+  let beste = null;
+  for (const b of BRANDS) {
+    if (b.denies?.some((d) => hay.includes(` ${normalizeBrandText(d)} `))) continue;
+    for (const a of b.aliases) {
+      const i = hay.indexOf(` ${a} `);
+      if (i >= 0 && (!beste || i < beste.i)) beste = { b, i };
+    }
+  }
+  return beste?.b || null;
+}
+
 // ---------------------------------------------------------------------------
 // Kategorisierung: PSAgA (PSA gegen Absturz) | Bergsport | Arbeitssicherheit | Sonstiges
 // Priorität: PSAgA > Bergsport > Arbeitssicherheit. Mehrfachtreffer -> höchste Priorität.
@@ -105,6 +152,7 @@ const STRONG = {
   Arbeitssicherheit: [
     'rope access', 'industrial fall', 'scaffold', 'work at height',
     'arbeitsschutz', 'höhenarbeit', 'industrieklettern', 'arbeitssicherheit',
+    'breasey', 'ffp2', 'ffp3', 'atemschutz', // BREASEY: FFP2-Masken von Skylotec
   ],
 };
 const WEAK = {
@@ -157,6 +205,8 @@ export const SOURCE_LABELS = {
   SafetyGate: 'EU Safety Gate',
   Edelrid: 'EDELRID',
   Petzl: 'Petzl',
+  DAV: 'DAV',
+  Produktwarnung: 'produktwarnung.eu',
 };
 
 // Setzt manufacturerUrl/Name anhand der erkannten Marke.
@@ -165,8 +215,8 @@ export function attachManufacturer(rec) {
   const b = matchBrand(rec.manufacturer || '', rec.title || '', (rec.products || []).join(' '));
   if (b) {
     rec.manufacturerName = b.name;
-    rec.manufacturerUrl = b.recall || b.home;
-    rec.manufacturerHome = b.home;
+    rec.manufacturerUrl = b.recall || b.home || null;
+    rec.manufacturerHome = b.home || null;
     rec.brandKey = b.key;
   } else {
     rec.manufacturerName = rec.manufacturer || null;
@@ -183,8 +233,8 @@ export function attachKnownBrand(rec, key) {
   const b = BRANDS.find((x) => x.key === key);
   if (b) {
     rec.manufacturerName = b.name;
-    rec.manufacturerUrl = b.recall || b.home;
-    rec.manufacturerHome = b.home;
+    rec.manufacturerUrl = b.recall || b.home || null;
+    rec.manufacturerHome = b.home || null;
     rec.brandKey = b.key;
   } else {
     rec.manufacturerName = rec.manufacturer || null;

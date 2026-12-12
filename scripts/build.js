@@ -8,6 +8,9 @@ import { dirname, join } from 'node:path';
 import { fetchCpsc } from './lib/fetch-cpsc.js';
 import { fetchManufacturers } from './lib/fetch-manufacturers.js';
 import { fetchSafetyGate } from './lib/fetch-safetygate.js';
+import { fetchDav, fetchProduktwarnung } from './lib/fetch-sammlungen.js';
+import { ordneZu } from './lib/zuordnung.js';
+import { abdeckung } from './lib/abdeckung.js';
 import { einzeilig } from './lib/log.js';
 import { fuehreZusammen, bewerteQuellen } from './lib/gesundheit.js';
 
@@ -17,6 +20,8 @@ const OUT = join(__dirname, '..', 'data', 'recalls.json');
 const SOURCES = [
   { key: 'CPSC', label: 'US CPSC', fn: fetchCpsc },
   { key: 'Hersteller', label: 'Hersteller-Seiten', fn: fetchManufacturers },
+  { key: 'DAV', label: 'DAV (alpenverein.de)', fn: fetchDav },
+  { key: 'Produktwarnung', label: 'produktwarnung.eu', fn: fetchProduktwarnung },
   { key: 'SafetyGate', label: 'EU Safety Gate', fn: fetchSafetyGate },
 ];
 
@@ -26,7 +31,7 @@ function tally(arr, key) {
   return m;
 }
 
-const groupOf = (src) => (src === 'CPSC' || src === 'SafetyGate' ? src : 'Hersteller');
+const groupOf = (src) => (SOURCES.some((s) => s.key === src) ? src : 'Hersteller');
 
 function sortRecords(a, b) {
   if (a.date && b.date) return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
@@ -80,9 +85,10 @@ async function main() {
 
   // Quellen mit sprunghaftem Anstieg tragen in diesem Lauf nichts bei (präparierte Seite).
   const gesperrt = new Set(checks.filter((c) => c.verworfen).map((c) => c.key));
-  const { records, uebernommen, verworfen: droppedUsOnly, titelGeaendert } =
+  const { records: gelesen, uebernommen, verworfen: droppedUsOnly, titelGeaendert } =
     fuehreZusammen(raw.filter((r) => !gesperrt.has(r.source)), vorher.recalls, jetzt);
-  records.sort(sortRecords);
+  const records = ordneZu(gelesen).sort(sortRecords);
+  const karten = records.filter((r) => !r.zuId); // zugeordnete Meldungen stehen mit auf der Karte
 
   // Quellen-Zähler auf das TATSÄCHLICH angezeigte (gefilterte) Ergebnis ausrichten,
   // damit das Quellen-Status-Panel zu den Karten passt; Roh-Abrufzahl als .fetched.
@@ -96,7 +102,8 @@ async function main() {
   const data = {
     meta: {
       generatedAt: jetzt,
-      total: records.length,
+      total: karten.length,
+      meldungen: records.length,
       rawTotal: raw.length,
       scope: 'eu-relevant',
       droppedUsOnly,
@@ -104,11 +111,13 @@ async function main() {
       sources: sourceStats,
       checks,
       bySource: tally(records, 'source'),
-      byCategory: tally(records, 'category'),
-      bySeverity: tally(records, 'severity'),
+      byCategory: tally(karten, 'category'),
+      bySeverity: tally(karten, 'severity'),
+      abdeckung: abdeckung(records),
       disclaimer:
         'EU-relevante Auswahl: Rückrufe in Europa verkaufter Marken (Hersteller-' +
-        'Rückrufseiten, EU Safety Gate sowie US-CPSC-Meldungen dieser Marken). ' +
+        'Rückrufseiten, Sammlungen von DAV und produktwarnung.eu, EU Safety Gate sowie ' +
+        'US-CPSC-Meldungen dieser Marken). ' +
         'Best-Effort-Aggregation öffentlicher Quellen, keine Gewähr für Vollständigkeit ' +
         'oder Aktualität – im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen.',
     },
@@ -124,7 +133,7 @@ async function main() {
 
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n', 'utf8');
-  console.log(`\n[build] ${records.length} Rückrufe -> ${OUT}`);
+  console.log(`\n[build] ${karten.length} Rückrufe aus ${records.length} Meldungen -> ${OUT}`);
   console.log(`[build] Quellen:`, sourceStats.map((s) => `${s.key}=${s.count}${s.ok ? '' : '(FEHLER)'}`).join('  '));
   console.log(`[build] Kategorien:`, data.meta.byCategory);
   for (const c of checks) if (!c.ok) console.warn(`[build] Ausfall ${c.label}: ${einzeilig(c.error)}`);

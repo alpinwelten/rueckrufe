@@ -103,8 +103,9 @@ function dateFromSlug(url) {
     if (slug.includes(name)) { month = MONTHS[name]; break; }
   }
   if (!month) return null;
-  const day = (slug.match(/^(\d{1,2})-/) || [])[1] || '1';
-  return `${year}-${pad(month)}-${pad(day)}`;
+  const day = (slug.match(/^(\d{1,2})-/) || [])[1];
+  // Ohne Tag: der Erste als Platzhalter, die App zeigt dann nur Monat und Jahr (nurMonat).
+  return { date: `${year}-${pad(month)}-${pad(day || 1)}`, nurMonat: !day };
 }
 
 // Datum als Textzeile kurz hinter dem Link: "March 4, 2025".
@@ -215,11 +216,13 @@ function scrapeLinks(hub, content) {
       if (m) date = `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
     }
     if (!date && hub.dateAfterLink) date = dateAfterLink(content, url);
-    if (!date && hub.dateFromSlug) date = dateFromSlug(url);
+    let nurMonat = false;
+    if (!date && hub.dateFromSlug) ({ date, nurMonat } = dateFromSlug(url) || { date: null, nurMonat: false });
     if (!date && hub.dateFromTitle) date = dateFromTitle(text);
     const jahr = date ? null : yearGuess(text) || yearGuess(url);
     const r = recordFrom(hub, url, cleanTitle({ text }, url), date || jahr);
     if (jahr) r.nurJahr = true;
+    if (nurMonat) r.nurMonat = true;
     out.push(r);
   }
   return out;
@@ -236,8 +239,9 @@ function scrapeSkylotec(hub, content) {
     let date = null;
     const pm = url.match(/Product_recall_([A-Za-z0-9-]+)_(\d{8})/i);
     if (pm) {
-      title = `Produktrückruf ${pm[1].replace(/-/g, ' ')}`;
       const d = pm[2];
+      // Datum im Titel: zum selben Produkt gibt es mehrere Meldungen
+      title = `Produktrückruf ${pm[1].replace(/-/g, ' ')} (Meldung vom ${d.slice(6, 8)}.${d.slice(4, 6)}.${d.slice(0, 4)})`;
       date = `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`;
     } else if (/\/alerts\/[a-z0-9-]{4,}/i.test(url)) {
       title = cleanTitle(link, url);
@@ -258,13 +262,22 @@ export function parseHub(hub, content) {
   return { records, found };
 }
 
-async function scrapeHub(hub) {
+// Manche Seiten liefert der Proxy zeitweise ohne die Meldungsliste (Petzl: „2 results“ ohne
+// Einträge, gemessen 12.12.2026). Nach einer Pause kommt sie meist vollständig.
+const PROXY_VERSUCHE = 4;
+
+export async function fetchHub(hub) {
   const check = { key: hub.source, label: hub.sourceLabel, found: 0 };
   try {
-    const content = hub.via === 'proxy'
-      ? await fetchViaProxy(hub.url)
-      : await fetchText(hub.url, { timeout: 30000, retries: 1 });
-    const { records, found } = parseHub(hub, content);
+    let records = [];
+    let found = 0;
+    for (let v = 1; v <= (hub.via === 'proxy' ? PROXY_VERSUCHE : 1) && !found; v++) {
+      if (v > 1) await sleep(10000);
+      const content = hub.via === 'proxy'
+        ? await fetchViaProxy(hub.url, v > 1 ? { headers: { 'X-No-Cache': 'true' } } : {})
+        : await fetchText(hub.url, { timeout: 30000, retries: 1 });
+      ({ records, found } = parseHub(hub, content));
+    }
     console.log(`[hersteller] ${hub.source}: ${records.length} Einträge (${hub.via})`);
     return { records, check: { ...check, found } };
   } catch (e) {
@@ -277,7 +290,7 @@ export async function fetchManufacturers() {
   const records = [];
   const checks = [];
   for (const hub of HUBS) {
-    const r = await scrapeHub(hub);
+    const r = await fetchHub(hub);
     records.push(...r.records);
     checks.push(r.check);
     await sleep(500); // höflich zum Proxy bleiben
