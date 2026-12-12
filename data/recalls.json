@@ -1,34 +1,35 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T14:37:59.021Z",
+    "generatedAt": "2026-12-12T14:47:33.954Z",
     "total": 107,
-    "rawTotal": 143,
+    "rawTotal": 141,
     "scope": "eu-relevant",
     "droppedUsOnly": 37,
-    "uebernommen": 1,
+    "uebernommen": 3,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 55,
         "ok": true,
-        "ms": 9774,
+        "ms": 17469,
         "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 52,
-        "ok": true,
-        "ms": 10647,
-        "fetched": 51
+        "ok": false,
+        "ms": 32793,
+        "error": "Petzl",
+        "fetched": 49
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 865,
+        "ms": 8783,
         "fetched": 0
       }
     ],
@@ -38,7 +39,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 137
       },
       {
@@ -46,23 +47,25 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 16
       },
       {
         "key": "Petzl",
         "label": "Petzl",
-        "ok": true,
-        "found": 2,
+        "ok": false,
+        "found": 0,
+        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
         "lastOk": "2026-12-12T14:37:59.021Z",
-        "lastFound": 2
+        "lastFound": 2,
+        "failSince": "2026-12-12T14:47:33.954Z"
       },
       {
         "key": "Mammut",
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 9
       },
       {
@@ -70,7 +73,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 13
       },
       {
@@ -78,7 +81,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 8
       },
       {
@@ -86,7 +89,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 2
       },
       {
@@ -94,7 +97,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 7
       },
       {
@@ -102,7 +105,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 1
       },
       {
@@ -110,7 +113,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 2
       },
       {
@@ -118,7 +121,7 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T14:37:59.021Z",
+        "lastOk": "2026-12-12T14:47:33.954Z",
         "lastFound": 9
       }
     ],
@@ -319,7 +322,8 @@
           "sourceLabel": "Petzl",
           "url": "https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
         }
-      ]
+      ],
+      "fehltSeit": "2026-12-12T14:47:33.954Z"
     },
     {
       "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/20/ee/6d/1770101580/Product_recall_BREASEY_20260130_DE_EN.pdf?ts=1770101580",
@@ -554,7 +558,8 @@
           "sourceLabel": "Petzl",
           "url": "https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
         }
-      ]
+      ],
+      "fehltSeit": "2026-12-12T14:47:33.954Z"
     },
     {
       "id": "CPSC:10185",
