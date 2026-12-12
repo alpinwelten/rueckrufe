@@ -265,13 +265,17 @@ export function parseHub(hub, content) {
 // Manche Seiten liefert der Proxy zeitweise ohne die Meldungsliste (Petzl: „2 results“ ohne
 // Einträge, gemessen 12.12.2026). Nach einer Pause kommt sie meist vollständig.
 const PROXY_VERSUCHE = 4;
+// Gesund dauern alle Hubs zusammen rund 40 s. Hängt der Proxy, müssen die übrigen Quellen
+// trotzdem drankommen: erst fallen die Wiederholungen weg, dann die restlichen Hubs.
+const ZEITBUDGET_MS = 420000;
 
-export async function fetchHub(hub) {
+export async function fetchHub(hub, { wiederholenBis = Infinity } = {}) {
   const check = { key: hub.source, label: hub.sourceLabel, found: 0 };
   try {
     let records = [];
     let found = 0;
     for (let v = 1; v <= (hub.via === 'proxy' ? PROXY_VERSUCHE : 1) && !found; v++) {
+      if (v > 1 && Date.now() > wiederholenBis) break;
       if (v > 1) await sleep(10000);
       const content = hub.via === 'proxy'
         ? await fetchViaProxy(hub.url, v > 1 ? { headers: { 'X-No-Cache': 'true' } } : {})
@@ -286,11 +290,16 @@ export async function fetchHub(hub) {
   }
 }
 
-export async function fetchManufacturers() {
+export async function fetchManufacturers({ budget = ZEITBUDGET_MS } = {}) {
+  const start = Date.now();
   const records = [];
   const checks = [];
   for (const hub of HUBS) {
-    const r = await fetchHub(hub);
+    if (Date.now() > start + budget) {
+      checks.push({ key: hub.source, label: hub.sourceLabel, found: 0, error: 'Zeitbudget überschritten' });
+      continue;
+    }
+    const r = await fetchHub(hub, { wiederholenBis: start + budget / 2 });
     records.push(...r.records);
     checks.push(r.check);
     await sleep(500); // höflich zum Proxy bleiben

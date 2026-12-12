@@ -11,6 +11,8 @@ import { fetchSafetyGate } from './lib/fetch-safetygate.js';
 import { fetchDav, fetchProduktwarnung } from './lib/fetch-sammlungen.js';
 import { ordneZu } from './lib/zuordnung.js';
 import { abdeckung } from './lib/abdeckung.js';
+import { weitereMarken } from './lib/taxonomy.js';
+import { bildeKarten, zaehle } from '../karten.js';
 import { einzeilig } from './lib/log.js';
 import { fuehreZusammen, bewerteQuellen } from './lib/gesundheit.js';
 
@@ -88,7 +90,12 @@ async function main() {
   const { records: gelesen, uebernommen, verworfen: droppedUsOnly, titelGeaendert } =
     fuehreZusammen(raw.filter((r) => !gesperrt.has(r.source)), vorher.recalls, jetzt);
   const records = ordneZu(gelesen).sort(sortRecords);
-  const karten = records.filter((r) => !r.zuId); // zugeordnete Meldungen stehen mit auf der Karte
+  for (const r of records) {
+    const weitere = weitereMarken(r);
+    if (weitere.length) r.weitereMarken = weitere;
+    else delete r.weitereMarken; // steht bei übernommenen Meldungen aus dem letzten Lauf
+  }
+  const karten = bildeKarten(records); // zugeordnete Meldungen stehen mit auf der Karte
 
   // Quellen-Zähler auf das TATSÄCHLICH angezeigte (gefilterte) Ergebnis ausrichten,
   // damit das Quellen-Status-Panel zu den Karten passt; Roh-Abrufzahl als .fetched.
@@ -111,8 +118,7 @@ async function main() {
       sources: sourceStats,
       checks,
       bySource: tally(records, 'source'),
-      byCategory: tally(karten, 'category'),
-      bySeverity: tally(karten, 'severity'),
+      ...zaehle(karten),
       abdeckung: abdeckung(records),
       disclaimer:
         'EU-relevante Auswahl: Rückrufe in Europa verkaufter Marken (Hersteller-' +

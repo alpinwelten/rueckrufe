@@ -9,7 +9,7 @@
    http/https geprüft (sicherUrl).
    ============================================================ */
 
-import { bildeKarten, formatDatum, passtZurQuelle, passtZurSuche, sortierDatum } from './karten.js';
+import { adressHinweis, bildeKarten, formatDatum, passtZurKategorie, passtZurMarke, passtZurQuelle, passtZurStufe, passtZurSuche, sortierDatum } from './karten.js';
 
 /* ---------- Konfiguration / Konstanten ---------- */
 
@@ -434,6 +434,7 @@ function baueHerstellerOptionen() {
     const bisher = labelFuerKey.get(key);
     // kürzesten (= meist saubersten) Namen je Schlüssel wählen
     if (!bisher || name.length < bisher.length) labelFuerKey.set(key, name);
+    for (const m of Array.isArray(r.weitereMarken) ? r.weitereMarken : []) if (!labelFuerKey.has(m.key)) labelFuerKey.set(m.key, m.name);
   }
   const eintraege = [...labelFuerKey.entries()]
     .sort((a, b) => a[1].localeCompare(b[1], 'de'));
@@ -469,16 +470,11 @@ function baueQuelleOptionen() {
 /** Liefert die gefilterte und sortierte Trefferliste. */
 function gefilterteRecalls() {
   const f = state.filter;
-  const treffer = state.karten.filter((r) => {
-    // Kategorie (leere Menge = alle)
-    if (f.kategorien.size && !f.kategorien.has(r.category)) return false;
-    // Schweregrad
-    if (f.schweregrade.size && !f.schweregrade.has(r.severity)) return false;
-    // Hersteller (Vergleich über konsolidierten Schlüssel)
-    if (f.hersteller && herstellerKey(r) !== f.hersteller) return false;
-    // Quelle und Suche treffen auch zugeordnete Meldungen („Auch gemeldet bei“)
-    return passtZurQuelle(r, f.quelle) && passtZurSuche(r, f.suche);
-  });
+  const treffer = state.karten.filter((r) => passtZurKategorie(r, f.kategorien)
+    && passtZurStufe(r, f.schweregrade)
+    && passtZurMarke(r, f.hersteller, herstellerKey)
+    && passtZurQuelle(r, f.quelle)
+    && passtZurSuche(r, f.suche));
 
   // Nach Datum absteigend (ISO-Text), ohne Datum ans Ende
   return treffer.sort((a, b) => (sortierDatum(b) || '').localeCompare(sortierDatum(a) || ''));
@@ -566,6 +562,8 @@ function renderKarte(r) {
 
   // Titel
   main.append(erstelle('h3', 'card-title', r.title || 'Ohne Titel'));
+  const hinweis = adressHinweis(r);
+  if (hinweis) main.append(erstelle('p', 'card-meta', `Stichworte aus der Webadresse: ${hinweis}`));
 
   // Aus einem früheren Lauf übernommen: die Quelle führt die Meldung derzeit nicht
   if (typeof r.fehltSeit === 'string') {
@@ -663,6 +661,7 @@ function renderAuch(meldungen) {
   for (const m of [...meldungen].sort((a, b) => (a.date || '').localeCompare(b.date || ''))) {
     const li = erstelle('li', null, `${m.sourceLabel || m.source}, ${formatDatum(m)}: `);
     li.append(externLink(m.sourceUrl, `${m.title} ↗`) || document.createTextNode(m.title));
+    if (typeof m.fehltSeit === 'string') li.append(document.createTextNode(' (steht dort derzeit nicht mehr in der Übersicht)'));
     liste.append(li);
   }
   box.append(liste);

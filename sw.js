@@ -39,17 +39,29 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
+// Die zuletzt geladenen Rückrufe in den neuen Cache mitnehmen. Sonst stünde die App
+// nach einem Update ohne Daten da, bis sie wieder Netz hat.
+async function nimmDatenMit(keys) {
+  const neu = await caches.open(CACHE);
+  if (await neu.match('./data/recalls.json')) return;
+  for (const key of keys) {
+    const daten = key !== CACHE && await (await caches.open(key)).match('./data/recalls.json');
+    if (daten) { await neu.put('./data/recalls.json', daten); return; }
+  }
+}
+
 // --- Activate: alte Caches entfernen ------------------------------------------
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
+    caches.keys().then(async (keys) => {
+      await nimmDatenMit(keys).catch(() => {});
+      return Promise.all(
         keys
           // Alle Caches mit anderem Namen (ältere Versionen) löschen.
           .filter((key) => key !== CACHE)
           .map((key) => caches.delete(key))
-      )
-    ).then(() => self.clients.claim()) // sofort Kontrolle über offene Clients übernehmen
+      );
+    }).then(() => self.clients.claim()) // sofort Kontrolle über offene Clients übernehmen
   );
 });
 

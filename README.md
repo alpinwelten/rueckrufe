@@ -17,7 +17,7 @@ Die Daten stammen aus vier Quellengruppen:
 - **Sammelquellen** – Listen, die Rückrufe vieler Bergsportmarken führen: **DAV** (alpenverein.de, „Rückrufe & Warnhinweise“) und **produktwarnung.eu** (Rubrik Bergsport). Übernommen werden nur Titel, Datum und Link, keine Texte und keine Bilder.
 - **EU Safety Gate** (RAPEX) – best-effort über den `r.jina.ai`-Proxy (siehe Grenzen unten).
 
-Melden mehrere Quellen denselben Rückruf, zeigt die App **eine Karte** und darunter „Auch gemeldet bei“ mit Quelle, Datum und Link. Suche und Quellenfilter treffen auch diese Meldungen.
+Melden mehrere Quellen denselben Rückruf, zeigt die App **eine Karte** und darunter „Auch gemeldet bei“ mit Quelle, Datum und Link. Suche und Filter treffen auch diese Meldungen, und die Karte zeigt die höchste Stufe aller Meldungen.
 
 Die App zeigt einen ausklappbaren **Quellen-Status** (welche Quelle zuletzt lief, Trefferzahl, Fehler, Aufschlüsselung je Hersteller-Hub, „Stand …") für volle Transparenz. Dort steht auch, welche Marken direkt abgefragt werden, welche nur über Sammelquellen und Behörden kommen und zu welchen es bisher keine Meldung gibt.
 
@@ -83,8 +83,8 @@ Ehrlich bleibt ehrlich:
 - **„Echtzeit" heißt Cron-Intervall.** Neue Rückrufe erscheinen erst nach dem nächsten Lauf (geplant alle 6 h; GitHub lässt Läufe aus, gemessen im Dezember 2026 lagen 11 bis 29 h dazwischen), nicht in dem Moment, in dem sie veröffentlicht werden.
 - **CPSC ist stabil.** Offizielle, dokumentierte REST-API ohne Key; die zuverlässigste Quelle.
 - **Hersteller-Scraper sind best-effort.** Sie extrahieren Detail-Links aus den Rückruf-Hubs und **können bei einem Seitenumbau brechen**. Tun sie das, meldet der Lauf einen Ausfall; die bekannten Rückrufe bleiben stehen.
-- **Sammelquellen hängen hinterher.** DAV und produktwarnung.eu berichten oft erst Tage bis Wochen nach dem Hersteller, und ihre Titel nennen nicht immer das Modell. Beim DAV hilft die Adresse, sie fließt in die Suche ein. Steht das Modell nur im Artikeltext, findet die Suche es nicht.
-- **Die Zuordnung ist vorsichtig.** Im Zweifel stehen lieber zwei Karten zum selben Rückruf in der Liste als eine zu wenig.
+- **Sammelquellen hängen hinterher.** DAV und produktwarnung.eu berichten oft erst Tage bis Wochen nach dem Hersteller, und ihre Titel nennen nicht immer das Modell. Beim DAV hilft die Adresse, sie fließt in die Suche ein und steht bei gekürzten Titeln auf der Karte. Steht das Modell nur im Artikeltext, findet die Suche es nicht.
+- **Die Zuordnung ist vorsichtig.** Im Zweifel stehen lieber zwei Karten zum selben Rückruf in der Liste als eine zu wenig. Verglichen wird nur direkt mit der Karte, nie über eine dritte Meldung.
 - **EU Safety Gate ist ein Workaround.** Die aktuelle Safety-Gate-API ist **POST-only hinter einer WAF**, die CI-Clients blockt. Wir lesen daher den gerenderten Such-Screen über den `r.jina.ai`-Proxy und filtern strikt auf unsere Marken/Kategorien – ausdrücklich best-effort und lückenhaft: Der Proxy liefert derzeit (Stand 12.12.2026) für jede Seitennummer dieselben 9 neuesten Meldungen. Was zwischen zwei Läufen aus dieser Liste rutscht, sieht der Radar nicht.
 - **Keine Gewähr für Vollständigkeit oder Aktualität.** Im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen.
 
@@ -123,10 +123,11 @@ Ein Recall-Objekt in `data/recalls.json`:
 | `reference` | string | (nur Safety Gate) Meldungsreferenz |
 | `nurJahr` / `nurMonat` | boolean | Nur Jahr bzw. Monat bekannt, `date` ist dann ein Platzhalter (1. Januar / Monatserster) |
 | `zuId` | string | Gehört zum selben Rückruf wie die Meldung mit dieser `id`; die App zeigt sie dort unter „Auch gemeldet bei“ |
-| `suchworte` | string | (nur DAV) Wörter der Adresse, nur für die Suche |
+| `weitereMarken` | object[] | Außer `brandKey` genannte Marken (`{ key, name }`), für Herstellerfilter und Abdeckung |
+| `suchworte` | string | (nur DAV) Wörter der Adresse, für Suche, Zuordnung und gekürzte Titel |
 | `fehltSeit` | string | Die Quelle führt die Meldung seit diesem Lauf nicht mehr |
 
-Daneben liegt ein `meta`-Block mit `generatedAt`, `total` (Karten), `meldungen` (alle Datensätze, auch zugeordnete), `rawTotal`, `abdeckung` (Marken: `direkt`, `sammel`, `ohne`), `checks`, Quellen-Statistik (`sources`) sowie den Tallies `bySource`, `byCategory`, `bySeverity` und dem `disclaimer`.
+Daneben liegt ein `meta`-Block mit `generatedAt`, `total` (Karten), `meldungen` (alle Datensätze, auch zugeordnete), `rawTotal`, `abdeckung` (Marken: `direkt`, `sammel`, `ohne`), `checks`, Quellen-Statistik (`sources`) sowie den Tallies `bySource`, `byCategory`, `bySeverity` und dem `disclaimer`. `byCategory` zählt die Karten je Filter, die Summe kann über `total` liegen.
 
 ## Deploy
 

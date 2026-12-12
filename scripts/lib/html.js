@@ -1,7 +1,7 @@
 // html.js — abhängigkeitsfreie HTML-Helfer (Link-Extraktion, Entities, Tags).
 const ENTITIES = {
   '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'",
-  '&nbsp;': ' ', '&auml;': 'ä', '&ouml;': 'ö', '&uuml;': 'ü', '&Auml;': 'Ä',
+  '&nbsp;': ' ', '&shy;': '', '&auml;': 'ä', '&ouml;': 'ö', '&uuml;': 'ü', '&Auml;': 'Ä',
   '&Ouml;': 'Ö', '&Uuml;': 'Ü', '&szlig;': 'ß', '&eacute;': 'é', '&ndash;': '–', '&mdash;': '—',
 };
 
@@ -16,7 +16,10 @@ export function decodeEntities(s) {
 
 export function stripTags(s) {
   // NFC: manche Seiten liefern Umlaute zerlegt (u + Trema), dann greifen Wortlisten und Suche nicht.
-  return decodeEntities(String(s || '').replace(/<[^<>]{1,2000}>/g, ' ')).normalize('NFC').replace(/\s+/g, ' ').trim();
+  // Vorher kürzen: normalize() braucht bei präparierten Zeichenketten quadratisch lange.
+  return decodeEntities(String(s || '').replace(/<[^<>]{1,2000}>/g, ' ')).slice(0, 2000).normalize('NFC')
+    .replace(/[\p{Cs}\p{Cf}]/gu, '') // halbe und unsichtbare Zeichen (Trennstelle, Nullbreite, Schreibrichtung)
+    .replace(/[\s\p{Cc}]+/gu, ' ').trim();
 }
 
 // Liefert [{ href, text }] aller <a>-Tags. Längen sind begrenzt und das Tag-Ende wird per

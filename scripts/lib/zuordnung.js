@@ -1,10 +1,9 @@
 // zuordnung.js — hängt Meldungen der Sammelquellen an die Karte desselben Rückrufs.
 // Jede Meldung bleibt ein eigener Datensatz und bekommt nur einen Verweis (zuId). Die App zeigt
 // sie dann unter „Auch gemeldet bei“. Im Zweifel bleibt es bei zwei Karten.
-import { BRANDS, normalizeBrandText } from './taxonomy.js';
+import { BRANDS, SAMMEL, normalizeBrandText } from './taxonomy.js';
 import { adressWorte } from './fetch-sammlungen.js';
 
-const SAMMEL = ['DAV', 'Produktwarnung']; // Reihenfolge = Vorrang, wenn keine Herstellermeldung da ist
 const TAGE = 45; // Sammelquellen berichten bis zu einige Wochen später
 
 // Wörter ohne Aussage über das Modell. Fehlt hier eines, bleibt es bei zwei Karten.
@@ -42,7 +41,8 @@ const falten = (s) => String(s || '').normalize('NFC').toLowerCase()
 /** Wörter, die das Modell bezeichnen, einschließlich Nummern. Leer, wenn kein Name dabei ist. */
 export function modell(text, brandKey) {
   const marke = new Set((BRANDS.find((b) => b.key === brandKey)?.aliases || []).flatMap((a) => falten(normalizeBrandText(a)).split(' ')));
-  const worte = (falten(text).match(/[a-z0-9]+/g) || []).filter((w) => (w.length > 1 || /\d/.test(w)) && !ALLGEMEIN.has(w) && !marke.has(w) && !/^20\d\d$/.test(w));
+  const ohneMeldetag = String(text || '').replace(/\(Meldung vom [\d.]+\)/, ' '); // Skylotec-Titel
+  const worte = (falten(ohneMeldetag).match(/[a-z0-9]+/g) || []).filter((w) => (w.length > 1 || /\d/.test(w)) && !ALLGEMEIN.has(w) && !marke.has(w) && !/^20\d\d$/.test(w));
   return worte.some((w) => /[a-z]{2}/.test(w)) ? new Set(worte) : new Set();
 }
 
@@ -53,39 +53,65 @@ function modelleVon(r) {
   const titel = modell([r.title, ...(r.products || [])].join(' '), r.brandKey);
   return r.source === 'DAV' ? [titel, modell(adressWorte(r.sourceUrl), r.brandKey)] : [titel];
 }
-const gleichesModell = (a, b) => a.some((x) => b.some((y) => teilmenge(x, y) || teilmenge(y, x)));
-
-function nah(a, b) {
-  if (!a.date || !b.date) return false;
-  if (a.nurJahr || b.nurJahr) return a.date.slice(0, 4) === b.date.slice(0, 4);
-  return Math.abs(Date.parse(a.date) - Date.parse(b.date)) <= (TAGE + (a.nurMonat || b.nurMonat ? 31 : 0)) * 864e5;
+const nummern = (m) => new Set([...m].filter((w) => /\d/.test(w)));
+// „Dragon 4“ und „Dragon 6“ bleiben getrennt, auch wenn die Adresse nur „dragon“ nennt.
+function widerspruch(a, b) {
+  const x = nummern(a[0]);
+  const y = nummern(b[0]);
+  return x.size > 0 && y.size > 0 && !teilmenge(x, y) && !teilmenge(y, x);
 }
+const gleichesModell = (a, b) => !widerspruch(a, b) && a.some((x) => b.some((y) => teilmenge(x, y) || teilmenge(y, x)));
+
+const TAG = 864e5;
+const genau = (r) => !!r.date && !r.nurJahr; // ein Monat genügt, ein Jahr nicht
+const beginn = (r) => Date.parse(r.date);
+const ende = (r) => beginn(r) + (r.nurMonat ? 30 * TAG : 0);
+const abstand = (a, b) => Math.max(0, beginn(a) - ende(b), beginn(b) - ende(a));
 
 /**
- * Setzt zuId neu. Verweise zeigen immer auf eine Karte, nie auf eine zugeordnete Meldung.
- * Herstellerkarten ohne Datum (EDELRID) kommen nur in Frage, wenn keine datierte Karte passt
- * und alle datierten Meldungen zu diesem Modell denselben Vorgang betreffen können.
+ * Setzt zuId neu. Verglichen wird immer mit der Karte selbst, nie mit einer schon zugeordneten
+ * Meldung: Sonst reichte eine dritte Meldung als Brücke zwischen zwei verschiedenen Rückrufen.
+ * Herstellerkarten ohne genaues Datum (EDELRID, bloße Jahreszahl) kommen nur in Frage, wenn keine
+ * datierte Karte passt und alle datierten Meldungen zu diesem Modell denselben Vorgang betreffen können.
  */
 export function ordneZu(records) {
   const alle = records.map(({ zuId, ...r }) => r);
   const rang = (r) => SAMMEL.indexOf(r.source);
-  const nachMarke = new Map(); // Marke -> [{ r, m, ziel }]
+  const nachMarke = new Map(); // Marke -> [{ r, m }]
   for (const r of [...alle].sort((a, b) => rang(a) - rang(b))) {
     if (!r.brandKey) continue;
     if (!nachMarke.has(r.brandKey)) nachMarke.set(r.brandKey, []);
-    nachMarke.get(r.brandKey).push({ r, m: modelleVon(r), ziel: r.id });
+    nachMarke.get(r.brandKey).push({ r, m: modelleVon(r) });
   }
   for (const eintraege of nachMarke.values()) {
-    const abstand = (a, b) => Math.abs(Date.parse(a.r.date) - Date.parse(b.r.date));
-    const einVorgang = (k) => eintraege.filter((x) => x.r.date && gleichesModell(x.m, k.m)).every((x, _, l) => l.every((y) => nah(x.r, y.r)));
-    eintraege.forEach((e, i) => {
-      if (rang(e.r) < 0) return;
-      const passend = eintraege.slice(0, i).filter((k) => k.r.source !== e.r.source && gleichesModell(k.m, e.m));
-      const datiert = passend.filter((k) => nah(k.r, e.r)).sort((a, b) => abstand(a, e) - abstand(b, e))[0];
-      // Eine datierte Karte kann selbst an einer undatierten hängen; ihr Ziel gilt dann mit.
-      const bester = datiert || (e.r.date && passend.find((k) => !k.r.date && rang(k.r) < 0 && einVorgang(k)));
-      if (bester) e.r.zuId = e.ziel = bester.ziel;
-    });
+    const datierte = eintraege.filter((x) => genau(x.r));
+    // Je Karte einmal rechnen: früheste und späteste Meldung genügen, sonst wächst die Laufzeit mit der dritten Potenz.
+    const gemerkt = new Map();
+    const einVorgang = (k) => {
+      if (!gemerkt.has(k)) {
+        let von = -Infinity;
+        let bis = Infinity;
+        for (const x of datierte) {
+          if ((k.r.nurJahr && x.r.date.slice(0, 4) !== k.r.date.slice(0, 4)) || !gleichesModell(x.m, k.m)) continue;
+          von = Math.max(von, beginn(x.r));
+          bis = Math.min(bis, ende(x.r));
+        }
+        gemerkt.set(k, von - bis <= TAGE * TAG);
+      }
+      return gemerkt.get(k);
+    };
+    const karten = [];
+    for (const e of eintraege) {
+      if (rang(e.r) >= 0 && genau(e.r)) {
+        const passend = karten.filter((k) => k.r.source !== e.r.source && gleichesModell(k.m, e.m));
+        const datiert = passend.filter((k) => genau(k.r) && abstand(k.r, e.r) <= TAGE * TAG)
+          .sort((a, b) => Math.abs(beginn(a.r) - beginn(e.r)) - Math.abs(beginn(b.r) - beginn(e.r)))[0];
+        const bester = datiert || passend.find((k) => !genau(k.r) && rang(k.r) < 0
+          && (!k.r.nurJahr || k.r.date.slice(0, 4) === e.r.date.slice(0, 4)) && einVorgang(k));
+        if (bester) { e.r.zuId = bester.r.id; continue; }
+      }
+      karten.push(e);
+    }
   }
   return alle;
 }

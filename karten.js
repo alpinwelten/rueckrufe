@@ -12,12 +12,19 @@ export function bildeKarten(meldungen) {
     else if (ziele.has(r.zuId)) ziele.get(r.zuId).auch.push(r);
     else karten.push({ ...r, auch: [] });
   }
+  // Nennt eine Quelle den Rückruf nur „Überprüfung“, gilt die höhere Stufe der anderen.
+  for (const k of karten) {
+    for (const r of k.auch) if ((STUFEN[r.severity] || 0) > (STUFEN[k.severity] || 0)) k.severity = r.severity;
+  }
   return karten;
 }
 
-/** Datum einer Karte für die Reihenfolge: ohne eigenes Datum zählt die früheste zugeordnete Meldung. */
+const STUFEN = { info: 1, medium: 2, high: 3 };
+
+/** Datum einer Karte für die Reihenfolge: ohne eigenes Datum (oder nur mit Jahr) zählt die früheste zugeordnete Meldung. */
 export function sortierDatum(karte) {
-  return karte.date || karte.auch.map((r) => r.date).filter(Boolean).sort()[0] || null;
+  const eigenes = karte.nurJahr ? null : karte.date;
+  return eigenes || karte.auch.map((r) => r.date).filter(Boolean).sort()[0] || karte.date || null;
 }
 
 // Umlaute wie in Adressen (ae, oe, ue), Akzente weg: „Gerät“ findet „geraet“, „Ocun“ findet „Ocún“.
@@ -26,6 +33,13 @@ const falten = (s) => String(s || '').normalize('NFC').toLowerCase()
   .normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 const texte = (r) => [r.title, r.manufacturerName || r.manufacturer, r.summary, r.suchworte, ...(Array.isArray(r.products) ? r.products : [])];
+
+/** Der DAV kürzt lange Titel mitten im Satz; das Produkt steht dann oft nur in der Adresse. Leer, wenn sie nichts Neues sagt. */
+export function adressHinweis({ title, suchworte }) {
+  if (!suchworte || !/…/.test(title)) return '';
+  const imTitel = new Set(falten(title).match(/[a-z0-9]+/g));
+  return (falten(suchworte).match(/[a-z0-9]+/g) || []).some((w) => !imTitel.has(w)) ? suchworte : '';
+}
 
 /** Jedes Wort muss vorkommen, egal wo auf der Karte und in welcher Reihenfolge („Petzl Newton“). */
 export function passtZurSuche(karte, suche) {
@@ -36,8 +50,30 @@ export function passtZurSuche(karte, suche) {
     .every((w) => (/^\d+$/.test(w) ? zahlen.includes(w) : heuhaufen.includes(w)));
 }
 
+// Alle Filter treffen auch zugeordnete Meldungen; leere Auswahl = alle.
 export function passtZurQuelle(karte, label) {
   return !label || [karte, ...karte.auch].some((r) => r.sourceLabel === label);
+}
+
+/** schluessel(r): Markenschlüssel einer Meldung. Auch nur mitgenannte Marken zählen („Atomic, Salomon“). */
+export function passtZurMarke(karte, marke, schluessel) {
+  return !marke || [karte, ...karte.auch].some((r) => schluessel(r) === marke || (r.weitereMarken || []).some((m) => m.key === marke));
+}
+
+export const passtZurStufe = (karte, stufen) => !stufen.size || stufen.has(karte.severity);
+
+const kategorien = (karte) => new Set([karte, ...karte.auch].map((r) => r.category));
+export const passtZurKategorie = (karte, gewaehlt) => !gewaehlt.size || [...kategorien(karte)].some((k) => gewaehlt.has(k));
+
+/** Zähler für die Kopfzeile: so viele Karten, wie der jeweilige Filter zeigt. */
+export function zaehle(karten) {
+  const byCategory = {};
+  const bySeverity = {};
+  for (const k of karten) {
+    for (const c of kategorien(k)) byCategory[c] = (byCategory[c] || 0) + 1;
+    bySeverity[k.severity] = (bySeverity[k.severity] || 0) + 1;
+  }
+  return { byCategory, bySeverity };
 }
 
 /** „14. Juni 2026“; ist nur Monat oder Jahr bekannt, kein erfundener Tag. */

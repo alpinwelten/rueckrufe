@@ -81,9 +81,10 @@ const BRAND_NOISE = /\b(america|usa|inc\.?|llc|gmbh|co\.?|ltd\.?|limited|ag|equi
 
 export function normalizeBrandText(s) {
   return String(s || '')
+    .normalize('NFC')
     .toLowerCase()
     .replace(BRAND_NOISE, ' ')
-    .replace(/[^a-z0-9äöüé ]+/g, ' ')
+    .replace(/[^\p{L}\p{N} ]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -121,6 +122,17 @@ export function markenIn(text) {
 
 export const ersteMarke = (text) => markenIn(text)[0] || null;
 
+/** Sammelquellen mit Meldungen vieler Marken. Reihenfolge = Vorrang, wenn keine Herstellermeldung da ist. */
+export const SAMMEL = ['DAV', 'Produktwarnung'];
+
+/** Außer brandKey genannte Marken („Atomic, Salomon“) als [{ key, name }]. Mehrdeutige Namen zählen nur in den Bergsportlisten. */
+export function weitereMarken(r) {
+  const sammel = SAMMEL.includes(r.source);
+  return markenIn(`${r.title} ${sammel ? r.suchworte || '' : ''}`)
+    .filter((b) => b.key !== r.brandKey && (sammel || !b.ambiguous))
+    .map(({ key, name }) => ({ key, name }));
+}
+
 // ---------------------------------------------------------------------------
 // Kategorisierung: PSAgA (PSA gegen Absturz) | Bergsport | Arbeitssicherheit | Sonstiges
 // Priorität: PSAgA > Bergsport > Arbeitssicherheit. Mehrfachtreffer -> höchste Priorität.
@@ -152,13 +164,13 @@ const STRONG = {
   Arbeitssicherheit: [
     'rope access', 'industrial fall', 'scaffold', 'work at height',
     'arbeitsschutz', 'höhenarbeit', 'industrieklettern', 'arbeitssicherheit',
-    'breasey', 'ffp2', 'ffp3', 'atemschutz', // BREASEY: FFP2-Masken von Skylotec
   ],
 };
 const WEAK = {
   PSAgA: ['harness', 'anchor device', 'connector', 'restraint', 'abseil'],
   Bergsport: ['helmet', 'helm', 'rope', 'seil', 'pulley', 'rolle', 'sling', 'bandschlinge', 'cam ', 'belay device'],
-  Arbeitssicherheit: ['ppe', 'safety footwear', 'hard hat', 'occupational', 'schutzausrüstung'],
+  Arbeitssicherheit: ['ppe', 'safety footwear', 'hard hat', 'occupational', 'schutzausrüstung',
+    'breasey', 'ffp2', 'ffp3', 'atemschutz'], // BREASEY: FFP2-Masken von Skylotec; fremde Masken sind nicht unser Thema
 };
 const ORDER = ['PSAgA', 'Bergsport', 'Arbeitssicherheit'];
 
@@ -264,13 +276,14 @@ export function dedupeKey(rec) {
 
 // Merge: gleiche Kennung, oder gleicher Schlüssel aus einer ANDEREN Quelle. Zwei Meldungen
 // derselben Quelle bleiben getrennt, auch bei gleichem Titel (z. B. Rückruf und Nachtrag).
+// Sammelquellen verschmelzen nie, ihre Meldungen hängt ordneZu() an (siehe zuordnung.js).
 export function dedupe(records) {
   const out = [];
   const nachId = new Map();
   const nachKey = new Map();
   for (const r of records) {
     const id = kennung(r.id);
-    const k = dedupeKey(r);
+    const k = SAMMEL.includes(r.source) ? null : dedupeKey(r);
     let existing = nachId.get(id);
     if (!existing && k) existing = (nachKey.get(k) || []).find((e) => !e.sources.some((s) => s.source === r.source));
     const quelle = { id: r.id, source: r.source, sourceLabel: r.sourceLabel, url: r.sourceUrl };

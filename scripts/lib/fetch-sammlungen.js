@@ -12,25 +12,30 @@ const DAV = 'https://www.alpenverein.de/thema/rueckrufe-warnhinweise';
 const PW = 'https://www.produktwarnung.eu/rubrik/produktrueckrufe-und-verbraucherwarnungen/sport-freizeit/bergsport/feed';
 const MAX_SEITEN = 40; // Stand 12/2026: 7 und 6
 const MAX_JE_SEITE = 200;
+const MAX_GESAMT = 400; // Stand 12/2026: 98 und 56
+const ZEITBUDGET_MS = 180000; // gesund rund 8 s; danach müssen die übrigen Quellen drankommen
 
+const AKUT = /lebensgef(?:ahr|ährlich)|tödlich|todesf|schwere[rn]? verletzung|sofort/i;
+const RUECKRUF = /r(?:ü|ue|u)ckruf|ruft .*zurück/i; // DAV-Adressen schreiben auch „ruckruf“
 const PRUEFUNG = /überprüf|prüfung|kontroll|hinweis|update|nachrüst|information|vorsicht/i;
 
 /** Liefert die Adresse nur, wenn sie per https auf den erwarteten Host zeigt. */
 function eigeneAdresse(href, basis) {
+  if (!href) return null; // sonst ergäbe sich die Adresse der Liste selbst
   try {
     const u = new URL(decodeEntities(href), basis);
-    return u.protocol === 'https:' && u.hostname === new URL(basis).hostname ? u.href : null;
+    return u.origin === new URL(basis).origin && !u.username && !u.password ? u.href : null;
   } catch {
     return null;
   }
 }
 
-function eintrag(source, url, titel, date, zusatz = '') {
+function eintrag(source, url, titel, date, zusatz = '', kennung = url) {
   const title = titel.slice(0, 200);
   const marke = ersteMarke(title) || ersteMarke(zusatz);
   const kategorie = classifyCategory(`${title} ${zusatz}`);
   return attachKnownBrand({
-    id: `${source}:${url}`,
+    id: `${source}:${kennung}`,
     source,
     sourceLabel: SOURCE_LABELS[source],
     date,
@@ -38,7 +43,7 @@ function eintrag(source, url, titel, date, zusatz = '') {
     title,
     summary: '',
     hazard: null,
-    severity: /rückruf|ruft .*zurück/i.test(title) || !PRUEFUNG.test(title) ? 'medium' : 'info',
+    severity: AKUT.test(title) ? 'high' : RUECKRUF.test(`${title} ${zusatz}`) || !PRUEFUNG.test(title) ? 'medium' : 'info',
     category: kategorie === 'Sonstiges' ? 'Bergsport' : kategorie, // beide Quellen sind reine Bergsportlisten
     products: [],
     countries: ['EU'],
@@ -48,11 +53,19 @@ function eintrag(source, url, titel, date, zusatz = '') {
 }
 
 /** Wörter der Adresse ohne Kennung am Ende: dort steht oft das Modell, das im Titel fehlt. */
-export const adressWorte = (url) => decodeURI(String(url).split(/[?#]/)[0].split('/').pop() || '').replace(/_[0-9a-f-]{36}$/, '').replace(/-/g, ' ');
+export function adressWorte(url) {
+  let s = String(url).split(/[?#]/)[0].split('/').pop() || '';
+  try { s = decodeURI(s); } catch { /* ungültige %-Folge: Rohtext behalten */ }
+  return s.replace(/_[0-9a-f-]{36}$/, '').replace(/-/g, ' ');
+}
+
+// Die Kennung am Ende der DAV-Adresse bleibt, auch wenn die Redaktion den lesbaren Teil berichtigt.
+const davKennung = (url) => (new URL(url).pathname.match(/_([0-9a-f-]{36})$/) || [])[1] || url;
 
 export function parseDav(html) {
   const records = [];
   for (const roh of html.split(/<article\b/i).slice(1, MAX_JE_SEITE + 1)) {
+    if (!/<\/article>/i.test(roh)) continue; // abgeschnittene Antwort: Titel oder Adresse wären verstümmelt
     const a = roh.split(/<\/article>/i)[0].slice(0, 20000);
     const url = eigeneAdresse((a.match(/href="([^"]{1,500})"/) || [])[1], DAV);
     if (!url || !new URL(url).pathname.startsWith('/artikel/')) continue;
@@ -67,7 +80,8 @@ export function parseDav(html) {
     const iso = d && `${d[1]}-${d[2]}-${d[3]}`;
     const gueltig = iso && !Number.isNaN(Date.parse(iso)) && new Date(iso).toISOString().startsWith(iso);
     const voll = unter && !titel.toLowerCase().includes(unter.toLowerCase()) ? `${titel} – ${unter}` : titel;
-    records.push({ ...eintrag('DAV', url, voll, gueltig ? iso : null, adressWorte(url)), suchworte: adressWorte(url) });
+    const worte = adressWorte(url);
+    records.push({ ...eintrag('DAV', url, voll, gueltig ? iso : null, worte, davKennung(url)), suchworte: worte });
   }
   return { records, found: records.length };
 }
@@ -77,6 +91,7 @@ const berlin = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', yea
 export function parseProduktwarnung(xml) {
   const records = [];
   for (const roh of xml.split('<item>').slice(1, MAX_JE_SEITE + 1)) {
+    if (!roh.includes('</item>')) continue; // abgeschnittene Antwort
     const feld = (n) => ((roh.split(`<${n}>`)[1] || '').split(`</${n}>`)[0] || '').slice(0, 1000).replace(/^<!\[CDATA\[|\]\]>$/g, '');
     const url = eigeneAdresse(feld('link').trim(), PW);
     const titel = stripTags(feld('title'));
@@ -87,25 +102,33 @@ export function parseProduktwarnung(xml) {
   return { records, found: records.length };
 }
 
-async function blaettern({ key, adresse, parse }) {
-  const nach = new Map();
+// istEnde(text): Seite ohne Meldungen ist das Archivende. ende404: Das Ende kommt als 404.
+// Alles andere ohne Meldungen (Sperre, Wartung) ist ein Ausfall, sonst gälte ein Teil als vollständig.
+async function blaettern({ key, adresse, parse, istEnde = () => false, ende404 = false, budget = ZEITBUDGET_MS }) {
+  const frist = Date.now() + budget;
+  let nach = new Map();
   let error;
   for (let seite = 1; ; seite++) {
-    if (seite > MAX_SEITEN) { error = `mehr als ${MAX_SEITEN} Seiten`; break; }
+    if (seite > MAX_SEITEN) { error = `mehr als ${MAX_SEITEN} Seiten, Quelle verworfen`; nach = new Map(); break; }
+    if (seite > 1 && Date.now() > frist) { error = `Zeitbudget nach Seite ${seite - 1} überschritten`; break; }
     let text;
+    let records;
     try {
       text = await fetchText(adresse(seite), { retries: 1 });
+      ({ records } = parse(text));
     } catch (e) {
-      // WordPress antwortet hinter der letzten Seite mit 404
-      if (seite === 1 || !/^HTTP 404\b/.test(e.message)) error = `Seite ${seite}: ${e.message}`;
+      if (seite === 1 || !ende404 || !/^HTTP 404\b/.test(e.message)) error = `Seite ${seite}: ${e.message}`;
       break;
     }
-    const { records } = parse(text);
-    if (!records.length) break; // Ende der Liste; auf Seite 1 meldet die Bewertung den Ausfall
+    if (!records.length) {
+      if (seite === 1 || !istEnde(text)) error = `Seite ${seite} ohne Meldungen (gesperrt oder umgebaut)`;
+      break;
+    }
     const neu = records.filter((r) => !nach.has(r.id));
     // Derselbe Inhalt unter jeder Seitennummer würde sonst still als vollständig gelten.
     if (!neu.length) { error = `Seite ${seite} liefert dieselben Meldungen wie zuvor`; break; }
     for (const r of neu) nach.set(r.id, r);
+    if (nach.size > MAX_GESAMT) { error = `zu viele Meldungen (über ${MAX_GESAMT}), Quelle verworfen`; nach = new Map(); break; }
     await sleep(700);
   }
   if (error) console.warn(`[sammlung] ${key}: ${einzeilig(error)}`);
@@ -114,5 +137,5 @@ async function blaettern({ key, adresse, parse }) {
   return { records: [...nach.values()], checks: [{ key, label: SOURCE_LABELS[key], found: nach.size, minAnteil: 0.9, error }] };
 }
 
-export const fetchDav = () => blaettern({ key: 'DAV', adresse: (n) => `${DAV}?page=${n}`, parse: parseDav });
-export const fetchProduktwarnung = () => blaettern({ key: 'Produktwarnung', adresse: (n) => `${PW}?paged=${n}`, parse: parseProduktwarnung });
+export const fetchDav = (o) => blaettern({ key: 'DAV', adresse: (n) => `${DAV}?page=${n}`, parse: parseDav, istEnde: (t) => t.includes(`rel="canonical" href="${DAV}"`), ...o });
+export const fetchProduktwarnung = (o) => blaettern({ key: 'Produktwarnung', adresse: (n) => `${PW}?paged=${n}`, parse: parseProduktwarnung, ende404: true, ...o });

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T15:22:29.071Z",
-    "total": 221,
+    "generatedAt": "2026-12-12T17:22:06.358Z",
+    "total": 222,
     "meldungen": 267,
     "rawTotal": 297,
     "scope": "eu-relevant",
@@ -13,7 +13,7 @@
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 9666,
+        "ms": 9824,
         "fetched": 92
       },
       {
@@ -21,7 +21,7 @@
         "label": "Hersteller-Seiten",
         "count": 52,
         "ok": true,
-        "ms": 38266,
+        "ms": 25260,
         "fetched": 51
       },
       {
@@ -29,7 +29,7 @@
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 7347,
+        "ms": 5477,
         "fetched": 98
       },
       {
@@ -37,7 +37,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 7978,
+        "ms": 7884,
         "fetched": 56
       },
       {
@@ -45,7 +45,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 1068,
+        "ms": 1039,
         "fetched": 0
       }
     ],
@@ -55,7 +55,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 137
       },
       {
@@ -63,7 +63,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 16
       },
       {
@@ -71,7 +71,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 2
       },
       {
@@ -79,7 +79,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 9
       },
       {
@@ -87,7 +87,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 13
       },
       {
@@ -95,7 +95,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 8
       },
       {
@@ -103,7 +103,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 2
       },
       {
@@ -111,7 +111,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 7
       },
       {
@@ -119,7 +119,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 1
       },
       {
@@ -127,7 +127,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 2
       },
       {
@@ -135,7 +135,7 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 98
       },
       {
@@ -143,7 +143,7 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 56,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 56
       },
       {
@@ -151,7 +151,7 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T15:22:29.071Z",
+        "lastOk": "2026-12-12T17:22:06.358Z",
         "lastFound": 9
       }
     ],
@@ -170,14 +170,14 @@
       "Sterling": 1
     },
     "byCategory": {
-      "Bergsport": 177,
-      "PSAgA": 38,
+      "Bergsport": 185,
+      "PSAgA": 40,
       "Arbeitssicherheit": 2,
       "Sonstiges": 4
     },
     "bySeverity": {
-      "info": 30,
-      "medium": 154,
+      "info": 29,
+      "medium": 156,
       "high": 37
     },
     "abdeckung": {
@@ -252,7 +252,7 @@
   },
   "recalls": [
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitshinweis-softwareupdate-pieps-mini-ips_12d9d94b-351e-49fc-858c-cc1b754f5e65",
+      "id": "DAV:12d9d94b-351e-49fc-858c-cc1b754f5e65",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-11-17",
@@ -275,7 +275,7 @@
       "suchworte": "sicherheitshinweis softwareupdate pieps mini ips",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitshinweis-softwareupdate-pieps-mini-ips_12d9d94b-351e-49fc-858c-cc1b754f5e65",
+          "id": "DAV:12d9d94b-351e-49fc-858c-cc1b754f5e65",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitshinweis-softwareupdate-pieps-mini-ips_12d9d94b-351e-49fc-858c-cc1b754f5e65"
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-namah-lynx-genius-seile_ecb7f53c-216b-4f3e-896b-6f6e56d8cf5a",
+      "id": "DAV:ecb7f53c-216b-4f3e-896b-6f6e56d8cf5a",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-11-12",
@@ -306,7 +306,7 @@
       "suchworte": "sicherheitswarnung namah lynx genius seile",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-namah-lynx-genius-seile_ecb7f53c-216b-4f3e-896b-6f6e56d8cf5a",
+          "id": "DAV:ecb7f53c-216b-4f3e-896b-6f6e56d8cf5a",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitswarnung-namah-lynx-genius-seile_ecb7f53c-216b-4f3e-896b-6f6e56d8cf5a"
@@ -314,7 +314,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-camp-eisgeraete-rueckruf-schraubverbindung_175b8b83-e80b-405e-8e44-9188cbb5e470",
+      "id": "DAV:175b8b83-e80b-405e-8e44-9188cbb5e470",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-09-24",
@@ -322,7 +322,7 @@
       "title": "Sicherheitshinweis C.A.M.P. Eisgeräte – Sicherheitshinweis Schraubverbindungen",
       "summary": "",
       "hazard": null,
-      "severity": "info",
+      "severity": "medium",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -337,7 +337,7 @@
       "suchworte": "sicherheitswarnung camp eisgeraete rueckruf schraubverbindung",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-camp-eisgeraete-rueckruf-schraubverbindung_175b8b83-e80b-405e-8e44-9188cbb5e470",
+          "id": "DAV:175b8b83-e80b-405e-8e44-9188cbb5e470",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitswarnung-camp-eisgeraete-rueckruf-schraubverbindung_175b8b83-e80b-405e-8e44-9188cbb5e470"
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-karabiner-simond-alpinism-vertika_71663c03-fe16-4836-9247-3e8afc0b9c19",
+      "id": "DAV:71663c03-fe16-4836-9247-3e8afc0b9c19",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-08-06",
@@ -368,7 +368,7 @@
       "suchworte": "rueckruf karabiner simond alpinism vertika",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-karabiner-simond-alpinism-vertika_71663c03-fe16-4836-9247-3e8afc0b9c19",
+          "id": "DAV:71663c03-fe16-4836-9247-3e8afc0b9c19",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-karabiner-simond-alpinism-vertika_71663c03-fe16-4836-9247-3e8afc0b9c19"
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-grivel-steigeisen_c29c557f-020f-4148-8614-37df6df1ceee",
+      "id": "DAV:c29c557f-020f-4148-8614-37df6df1ceee",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-05-20",
@@ -429,7 +429,7 @@
       "suchworte": "sicherheitswarnung grivel steigeisen",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-grivel-steigeisen_c29c557f-020f-4148-8614-37df6df1ceee",
+          "id": "DAV:c29c557f-020f-4148-8614-37df6df1ceee",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitswarnung-grivel-steigeisen_c29c557f-020f-4148-8614-37df6df1ceee"
@@ -534,11 +534,10 @@
           "sourceLabel": "produktwarnung.eu",
           "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
         }
-      ],
-      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/allgemeiner-sicherheitshinweis-ohm-ohmega-fuse"
+      ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/gefahr-durch-unbeabsichtigtes-oeffnen_8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
+      "id": "DAV:8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-05-08",
@@ -561,7 +560,7 @@
       "suchworte": "gefahr durch unbeabsichtigtes oeffnen",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/gefahr-durch-unbeabsichtigtes-oeffnen_8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
+          "id": "DAV:8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/gefahr-durch-unbeabsichtigtes-oeffnen_8ac6168a-b42d-4923-b5c6-fd7bf44b102f"
@@ -570,7 +569,7 @@
       "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/allgemeiner-sicherheitshinweis-ohm-ohmega-fuse"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/risiko-verschluesse-von-bergsportausruestung-ohmega-bremsassistenten_a4c9acec-bb22-4c3f-8a5a-709e83b76990",
+      "id": "DAV:a4c9acec-bb22-4c3f-8a5a-709e83b76990",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-05-08",
@@ -593,7 +592,7 @@
       "suchworte": "risiko verschluesse von bergsportausruestung ohmega bremsassistenten",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/risiko-verschluesse-von-bergsportausruestung-ohmega-bremsassistenten_a4c9acec-bb22-4c3f-8a5a-709e83b76990",
+          "id": "DAV:a4c9acec-bb22-4c3f-8a5a-709e83b76990",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/risiko-verschluesse-von-bergsportausruestung-ohmega-bremsassistenten_a4c9acec-bb22-4c3f-8a5a-709e83b76990"
@@ -637,7 +636,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317",
+      "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-04-02",
@@ -660,7 +659,7 @@
       "suchworte": "risiko versagen von bohrhaken in maritimen klettergebieten",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317",
+          "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317"
@@ -733,7 +732,7 @@
           "url": "https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-gurte-simba-swan-rueckruf_f56edf3a-4907-460a-9ead-e14143fdf8fd"
+      "zuId": "DAV:f56edf3a-4907-460a-9ead-e14143fdf8fd"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517",
@@ -767,7 +766,7 @@
       "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-karabiner-ocun-condor-hms-triple_339636fc-46e4-4b3f-8571-7e8048dd34b5",
+      "id": "DAV:339636fc-46e4-4b3f-8571-7e8048dd34b5",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-03-03",
@@ -790,7 +789,7 @@
       "suchworte": "rueckruf karabiner ocun condor hms triple",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-karabiner-ocun-condor-hms-triple_339636fc-46e4-4b3f-8571-7e8048dd34b5",
+          "id": "DAV:339636fc-46e4-4b3f-8571-7e8048dd34b5",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-karabiner-ocun-condor-hms-triple_339636fc-46e4-4b3f-8571-7e8048dd34b5"
@@ -799,7 +798,7 @@
       "zuId": "CPSC:10684"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-gurte-simba-swan-rueckruf_f56edf3a-4907-460a-9ead-e14143fdf8fd",
+      "id": "DAV:f56edf3a-4907-460a-9ead-e14143fdf8fd",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-03-03",
@@ -822,7 +821,7 @@
       "suchworte": "sicherheitswarnung petzl gurte simba swan rueckruf",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-gurte-simba-swan-rueckruf_f56edf3a-4907-460a-9ead-e14143fdf8fd",
+          "id": "DAV:f56edf3a-4907-460a-9ead-e14143fdf8fd",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-gurte-simba-swan-rueckruf_f56edf3a-4907-460a-9ead-e14143fdf8fd"
@@ -830,7 +829,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-eisgeraete-nomic-ergonomic-rueckruf_c3a41e88-d6f4-40ab-9733-15862d38c4ac",
+      "id": "DAV:c3a41e88-d6f4-40ab-9733-15862d38c4ac",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-02-24",
@@ -853,7 +852,7 @@
       "suchworte": "sicherheitswarnung petzl eisgeraete nomic ergonomic rueckruf",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-eisgeraete-nomic-ergonomic-rueckruf_c3a41e88-d6f4-40ab-9733-15862d38c4ac",
+          "id": "DAV:c3a41e88-d6f4-40ab-9733-15862d38c4ac",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-eisgeraete-nomic-ergonomic-rueckruf_c3a41e88-d6f4-40ab-9733-15862d38c4ac"
@@ -862,7 +861,7 @@
       "zuId": "CPSC:10677"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-gurte-routenbaucanyoning_44a518a5-e6e3-4952-8af1-30d33e7ac71b",
+      "id": "DAV:44a518a5-e6e3-4952-8af1-30d33e7ac71b",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-02-24",
@@ -885,7 +884,7 @@
       "suchworte": "sicherheitswarnung petzl gurte routenbaucanyoning",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-gurte-routenbaucanyoning_44a518a5-e6e3-4952-8af1-30d33e7ac71b",
+          "id": "DAV:44a518a5-e6e3-4952-8af1-30d33e7ac71b",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitswarnung-petzl-gurte-routenbaucanyoning_44a518a5-e6e3-4952-8af1-30d33e7ac71b"
@@ -923,7 +922,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-lawinensonde-zurueck_0061dfad-5623-4f30-8080-4b8b23a079df",
+      "id": "DAV:0061dfad-5623-4f30-8080-4b8b23a079df",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2026-02-13",
@@ -946,7 +945,7 @@
       "suchworte": "decathlon ruft lawinensonde zurueck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-lawinensonde-zurueck_0061dfad-5623-4f30-8080-4b8b23a079df",
+          "id": "DAV:0061dfad-5623-4f30-8080-4b8b23a079df",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/decathlon-ruft-lawinensonde-zurueck_0061dfad-5623-4f30-8080-4b8b23a079df"
@@ -1044,7 +1043,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/mammut-ruft-zur-ueberpruefung-des-skywalker-pro-via-ferrata-set-auf_25a4766d-cdd5-4f96-823c-45e1223927e5",
+      "id": "DAV:25a4766d-cdd5-4f96-823c-45e1223927e5",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-11-05",
@@ -1067,7 +1066,7 @@
       "suchworte": "mammut ruft zur ueberpruefung des skywalker pro via ferrata set auf",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/mammut-ruft-zur-ueberpruefung-des-skywalker-pro-via-ferrata-set-auf_25a4766d-cdd5-4f96-823c-45e1223927e5",
+          "id": "DAV:25a4766d-cdd5-4f96-823c-45e1223927e5",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/mammut-ruft-zur-ueberpruefung-des-skywalker-pro-via-ferrata-set-auf_25a4766d-cdd5-4f96-823c-45e1223927e5"
@@ -1075,7 +1074,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsmaengel-beim-beal-sunrise-92-kletterseil_3efc869b-81ed-46a3-ab12-42a466ca2cf7",
+      "id": "DAV:3efc869b-81ed-46a3-ab12-42a466ca2cf7",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-10-24",
@@ -1098,7 +1097,7 @@
       "suchworte": "sicherheitsmaengel beim beal sunrise 92 kletterseil",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsmaengel-beim-beal-sunrise-92-kletterseil_3efc869b-81ed-46a3-ab12-42a466ca2cf7",
+          "id": "DAV:3efc869b-81ed-46a3-ab12-42a466ca2cf7",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitsmaengel-beim-beal-sunrise-92-kletterseil_3efc869b-81ed-46a3-ab12-42a466ca2cf7"
@@ -1106,7 +1105,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/brueche-bei-ringen-von-lappas_2a629bf7-343e-44b5-b026-4e1cc8b32238",
+      "id": "DAV:2a629bf7-343e-44b5-b026-4e1cc8b32238",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-10-01",
@@ -1129,7 +1128,7 @@
       "suchworte": "brueche bei ringen von lappas",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/brueche-bei-ringen-von-lappas_2a629bf7-343e-44b5-b026-4e1cc8b32238",
+          "id": "DAV:2a629bf7-343e-44b5-b026-4e1cc8b32238",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/brueche-bei-ringen-von-lappas_2a629bf7-343e-44b5-b026-4e1cc8b32238"
@@ -1174,7 +1173,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/petzl-longlife-erste-generation_0933115a-d8b3-47ff-a0c5-33e066eaacf6",
+      "id": "DAV:0933115a-d8b3-47ff-a0c5-33e066eaacf6",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-08-05",
@@ -1197,7 +1196,7 @@
       "suchworte": "petzl longlife erste generation",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/petzl-longlife-erste-generation_0933115a-d8b3-47ff-a0c5-33e066eaacf6",
+          "id": "DAV:0933115a-d8b3-47ff-a0c5-33e066eaacf6",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/petzl-longlife-erste-generation_0933115a-d8b3-47ff-a0c5-33e066eaacf6"
@@ -1236,7 +1235,7 @@
       "zuId": "CPSC:10389"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/deuter-rueckruf-kinderschlafsack_bdf27bc4-8f02-4efb-bf61-6de5df8ada33",
+      "id": "DAV:bdf27bc4-8f02-4efb-bf61-6de5df8ada33",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-06-25",
@@ -1259,7 +1258,7 @@
       "suchworte": "deuter rueckruf kinderschlafsack",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/deuter-rueckruf-kinderschlafsack_bdf27bc4-8f02-4efb-bf61-6de5df8ada33",
+          "id": "DAV:bdf27bc4-8f02-4efb-bf61-6de5df8ada33",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/deuter-rueckruf-kinderschlafsack_bdf27bc4-8f02-4efb-bf61-6de5df8ada33"
@@ -1304,7 +1303,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-mammut-skywalker-pro-via-ferrata-set_68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
+      "id": "DAV:68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-04-02",
@@ -1327,7 +1326,7 @@
       "suchworte": "rueckruf mammut skywalker pro via ferrata set",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-mammut-skywalker-pro-via-ferrata-set_68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
+          "id": "DAV:68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-mammut-skywalker-pro-via-ferrata-set_68ca104b-6cf7-49d0-bfba-07f5fa797fa9"
@@ -1363,7 +1362,7 @@
           "url": "https://www.produktwarnung.eu/2025/03/28/rueckruf-mammut-ruft-klettersteigsets-skywalker-pro-via-ferrata-zurueck/33893"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/rueckruf-mammut-skywalker-pro-via-ferrata-set_68ca104b-6cf7-49d0-bfba-07f5fa797fa9"
+      "zuId": "DAV:68ca104b-6cf7-49d0-bfba-07f5fa797fa9"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/14/rueckruf-petzl-ruft-bestimmte-chargen-der-gurtreihe-swan-easyfit-zurueck/33804",
@@ -1462,7 +1461,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071",
+      "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-03-13",
@@ -1485,7 +1484,7 @@
       "suchworte": "rueckruf der petzl gurtreihe newton",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071",
+          "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071"
@@ -1560,7 +1559,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/black-diamond-ruft-klettergurt-zurueck_328e8e71-a497-42bb-a9bf-3f94532fd3ef",
+      "id": "DAV:328e8e71-a497-42bb-a9bf-3f94532fd3ef",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-02-28",
@@ -1583,7 +1582,7 @@
       "suchworte": "black diamond ruft klettergurt zurueck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/black-diamond-ruft-klettergurt-zurueck_328e8e71-a497-42bb-a9bf-3f94532fd3ef",
+          "id": "DAV:328e8e71-a497-42bb-a9bf-3f94532fd3ef",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/black-diamond-ruft-klettergurt-zurueck_328e8e71-a497-42bb-a9bf-3f94532fd3ef"
@@ -1695,7 +1694,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+      "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-02-27",
@@ -1718,7 +1717,7 @@
       "suchworte": "edelrid aufruf zur ueberpruefung des klettersteigsets cable comfort tri",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+          "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871"
@@ -1726,7 +1725,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-geraet-recon-lt-von-black-diamond_06558d0b-3974-44ac-adde-6ccfe63043e5",
+      "id": "DAV:06558d0b-3974-44ac-adde-6ccfe63043e5",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-02-14",
@@ -1749,7 +1748,7 @@
       "suchworte": "rueckruf lvs geraet recon lt von black diamond",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-geraet-recon-lt-von-black-diamond_06558d0b-3974-44ac-adde-6ccfe63043e5",
+          "id": "DAV:06558d0b-3974-44ac-adde-6ccfe63043e5",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-lvs-geraet-recon-lt-von-black-diamond_06558d0b-3974-44ac-adde-6ccfe63043e5"
@@ -1758,7 +1757,7 @@
       "zuId": "CPSC:10189"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/arva-ruft-lvs-geraet-neo-bt-pro-zurueck_ed7a952c-0631-438f-a51c-f27e9520ca8d",
+      "id": "DAV:ed7a952c-0631-438f-a51c-f27e9520ca8d",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-01-27",
@@ -1781,7 +1780,7 @@
       "suchworte": "arva ruft lvs geraet neo bt pro zurueck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/arva-ruft-lvs-geraet-neo-bt-pro-zurueck_ed7a952c-0631-438f-a51c-f27e9520ca8d",
+          "id": "DAV:ed7a952c-0631-438f-a51c-f27e9520ca8d",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/arva-ruft-lvs-geraet-neo-bt-pro-zurueck_ed7a952c-0631-438f-a51c-f27e9520ca8d"
@@ -1790,7 +1789,7 @@
       "zuId": "CPSC:10185"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-von-blue-ice-eisschrauben_14fb5bb0-80a8-4aa1-b445-c3337441b962",
+      "id": "DAV:14fb5bb0-80a8-4aa1-b445-c3337441b962",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2025-01-16",
@@ -1813,7 +1812,7 @@
       "suchworte": "rueckruf von blue ice eisschrauben",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-von-blue-ice-eisschrauben_14fb5bb0-80a8-4aa1-b445-c3337441b962",
+          "id": "DAV:14fb5bb0-80a8-4aa1-b445-c3337441b962",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-von-blue-ice-eisschrauben_14fb5bb0-80a8-4aa1-b445-c3337441b962"
@@ -1885,10 +1884,16 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-PIEPS-Pro-IPS-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications"
         }
+      ],
+      "weitereMarken": [
+        {
+          "key": "pieps",
+          "name": "PIEPS"
+        }
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/true-blue-iq-selbstsicherungsautomat-headrush_1b6695f3-c422-4c8f-b738-c53c078e6809",
+      "id": "DAV:1b6695f3-c422-4c8f-b738-c53c078e6809",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2024-12-11",
@@ -1911,7 +1916,7 @@
       "suchworte": "true blue iq selbstsicherungsautomat headrush",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/true-blue-iq-selbstsicherungsautomat-headrush_1b6695f3-c422-4c8f-b738-c53c078e6809",
+          "id": "DAV:1b6695f3-c422-4c8f-b738-c53c078e6809",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/true-blue-iq-selbstsicherungsautomat-headrush_1b6695f3-c422-4c8f-b738-c53c078e6809"
@@ -1919,7 +1924,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-pieps-pro-ips_082c840c-cb3f-4fa2-a343-20611b59749b",
+      "id": "DAV:082c840c-cb3f-4fa2-a343-20611b59749b",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2024-11-22",
@@ -1942,7 +1947,7 @@
       "suchworte": "rueckruf lvs pieps pro ips",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-pieps-pro-ips_082c840c-cb3f-4fa2-a343-20611b59749b",
+          "id": "DAV:082c840c-cb3f-4fa2-a343-20611b59749b",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-lvs-pieps-pro-ips_082c840c-cb3f-4fa2-a343-20611b59749b"
@@ -1978,7 +1983,7 @@
           "url": "https://www.produktwarnung.eu/2024/11/22/rueckruf-bestimmter-lawinenverschuettetensuchgeraete-pieps-pro-ips/32778"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-pieps-pro-ips_082c840c-cb3f-4fa2-a343-20611b59749b"
+      "zuId": "DAV:082c840c-cb3f-4fa2-a343-20611b59749b"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/14/rueckruf-edelrid-ruft-klettersteigsets-cable-comfort-tri-zurueck/32678",
@@ -2011,7 +2016,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-mammut-barryvox-2-barryvox-s2_7598cc37-5307-4d83-a814-832979e09326",
+      "id": "DAV:7598cc37-5307-4d83-a814-832979e09326",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2024-11-11",
@@ -2034,7 +2039,7 @@
       "suchworte": "rueckruf lvs mammut barryvox 2 barryvox s2",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-mammut-barryvox-2-barryvox-s2_7598cc37-5307-4d83-a814-832979e09326",
+          "id": "DAV:7598cc37-5307-4d83-a814-832979e09326",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-lvs-mammut-barryvox-2-barryvox-s2_7598cc37-5307-4d83-a814-832979e09326"
@@ -2070,7 +2075,7 @@
           "url": "https://www.produktwarnung.eu/2024/11/11/rueckruf-mammut-ruft-lawinenverschuettetensuchgeraete-barryvox-2-und-barryvox-s2-zurueck/32654"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-mammut-barryvox-2-barryvox-s2_7598cc37-5307-4d83-a814-832979e09326"
+      "zuId": "DAV:7598cc37-5307-4d83-a814-832979e09326"
     },
     {
       "id": "CPSC:10045",
@@ -2250,10 +2255,16 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2024/Salewa-USA-Recalls-Wild-Country-Ropeman-1-Ascenders-Due-to-a-Failure-to-Ascend"
         }
+      ],
+      "weitereMarken": [
+        {
+          "key": "wildcountry",
+          "name": "Wild Country"
+        }
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-steigeisen-neve-strap-von-black-diamond_b8c4b431-a2e9-4098-aeed-a614f6506110",
+      "id": "DAV:b8c4b431-a2e9-4098-aeed-a614f6506110",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2024-05-27",
@@ -2276,7 +2287,7 @@
       "suchworte": "rueckruf der steigeisen neve strap von black diamond",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-steigeisen-neve-strap-von-black-diamond_b8c4b431-a2e9-4098-aeed-a614f6506110",
+          "id": "DAV:b8c4b431-a2e9-4098-aeed-a614f6506110",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-der-steigeisen-neve-strap-von-black-diamond_b8c4b431-a2e9-4098-aeed-a614f6506110"
@@ -2344,10 +2355,16 @@
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall"
         }
+      ],
+      "weitereMarken": [
+        {
+          "key": "pieps",
+          "name": "PIEPS"
+        }
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/wichtiges-firmwareupdate-jetforce-bt-pieps-black-diamond_09f0e89a-666c-40e7-80c8-961346811c38",
+      "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2024-01-01",
@@ -2370,10 +2387,16 @@
       "suchworte": "wichtiges firmwareupdate jetforce bt pieps black diamond",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/wichtiges-firmwareupdate-jetforce-bt-pieps-black-diamond_09f0e89a-666c-40e7-80c8-961346811c38",
+          "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/wichtiges-firmwareupdate-jetforce-bt-pieps-black-diamond_09f0e89a-666c-40e7-80c8-961346811c38"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "blackdiamond",
+          "name": "Black Diamond"
         }
       ]
     },
@@ -2437,10 +2460,10 @@
           "url": "https://www.produktwarnung.eu/2023/11/20/sicherheitsmangel-kletterausruester-petzl-warnt-vor-bestimmten-astro-und-canyon-guide-gurten/30044"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-der-petzl-gurte-astro-und-canyon-guide_e45c9997-b4d4-4bcb-8288-e9bb7a48c37e"
+      "zuId": "DAV:e45c9997-b4d4-4bcb-8288-e9bb7a48c37e"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-des-edelrid-mega-jul_54b16d70-0f45-4d54-bf57-9d64e34ec1a6",
+      "id": "DAV:54b16d70-0f45-4d54-bf57-9d64e34ec1a6",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2023-11-14",
@@ -2463,7 +2486,7 @@
       "suchworte": "aufruf zur ueberpruefung des edelrid mega jul",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-des-edelrid-mega-jul_54b16d70-0f45-4d54-bf57-9d64e34ec1a6",
+          "id": "DAV:54b16d70-0f45-4d54-bf57-9d64e34ec1a6",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-des-edelrid-mega-jul_54b16d70-0f45-4d54-bf57-9d64e34ec1a6"
@@ -2472,7 +2495,7 @@
       "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-der-petzl-gurte-astro-und-canyon-guide_e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
+      "id": "DAV:e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2023-10-26",
@@ -2495,7 +2518,7 @@
       "suchworte": "ueberpruefungsaufruf der petzl gurte astro und canyon guide",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-der-petzl-gurte-astro-und-canyon-guide_e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
+          "id": "DAV:e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/ueberpruefungsaufruf-der-petzl-gurte-astro-und-canyon-guide_e45c9997-b4d4-4bcb-8288-e9bb7a48c37e"
@@ -2593,7 +2616,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-skitourenbindungen-atomic-salomon-armada_db273bbd-b692-4004-89aa-8db0dc224a1a",
+      "id": "DAV:db273bbd-b692-4004-89aa-8db0dc224a1a",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2023-09-21",
@@ -2616,10 +2639,16 @@
       "suchworte": "rueckruf skitourenbindungen atomic salomon armada",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-skitourenbindungen-atomic-salomon-armada_db273bbd-b692-4004-89aa-8db0dc224a1a",
+          "id": "DAV:db273bbd-b692-4004-89aa-8db0dc224a1a",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-skitourenbindungen-atomic-salomon-armada_db273bbd-b692-4004-89aa-8db0dc224a1a"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "salomon",
+          "name": "Salomon"
         }
       ]
     },
@@ -2654,6 +2683,12 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2023/Salewa-USA-Recalls-Wild-Country-Superlight-Rocks-Cable-Wire-Chocks-Used-for-Climbing-Due-to-Fall-Hazard"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "wildcountry",
+          "name": "Wild Country"
         }
       ]
     },
@@ -2751,7 +2786,7 @@
           "url": "https://www.produktwarnung.eu/2023/04/25/rueckruf-korrosion-moeglich-wild-country-ruft-bestimmte-superlight-rocks-nr-1-6-zurueck/28674"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/wild-country-freiweilliger-ruckruf-von-superlight-rocks-nr-1-6-klemmkeile_882f323d-62b1-421d-b6ce-f89e1d660bc7"
+      "zuId": "DAV:882f323d-62b1-421d-b6ce-f89e1d660bc7"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2023/04/13/rueckruf-fuer-verschiedene-kletterseile-tendon-master-pro/28579",
@@ -2782,10 +2817,10 @@
           "url": "https://www.produktwarnung.eu/2023/04/13/rueckruf-fuer-verschiedene-kletterseile-tendon-master-pro/28579"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/ruckruf-kletterseil-tendon-master-pro-92_253299ca-afed-42f9-9ed1-3f9fc34dde33"
+      "zuId": "DAV:253299ca-afed-42f9-9ed1-3f9fc34dde33"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/ruckruf-kletterseil-tendon-master-pro-92_253299ca-afed-42f9-9ed1-3f9fc34dde33",
+      "id": "DAV:253299ca-afed-42f9-9ed1-3f9fc34dde33",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2023-04-11",
@@ -2808,7 +2843,7 @@
       "suchworte": "ruckruf kletterseil tendon master pro 92",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/ruckruf-kletterseil-tendon-master-pro-92_253299ca-afed-42f9-9ed1-3f9fc34dde33",
+          "id": "DAV:253299ca-afed-42f9-9ed1-3f9fc34dde33",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/ruckruf-kletterseil-tendon-master-pro-92_253299ca-afed-42f9-9ed1-3f9fc34dde33"
@@ -2853,7 +2888,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/wild-country-freiweilliger-ruckruf-von-superlight-rocks-nr-1-6-klemmkeile_882f323d-62b1-421d-b6ce-f89e1d660bc7",
+      "id": "DAV:882f323d-62b1-421d-b6ce-f89e1d660bc7",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2023-03-24",
@@ -2876,7 +2911,7 @@
       "suchworte": "wild country freiweilliger ruckruf von superlight rocks nr 1 6 klemmkeile",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/wild-country-freiweilliger-ruckruf-von-superlight-rocks-nr-1-6-klemmkeile_882f323d-62b1-421d-b6ce-f89e1d660bc7",
+          "id": "DAV:882f323d-62b1-421d-b6ce-f89e1d660bc7",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/wild-country-freiweilliger-ruckruf-von-superlight-rocks-nr-1-6-klemmkeile_882f323d-62b1-421d-b6ce-f89e1d660bc7"
@@ -2884,7 +2919,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/freiwilliger-ruckruf-black-diamond-recon-lt_7a4fad04-d5d4-4838-918c-715e49fff16e",
+      "id": "DAV:7a4fad04-d5d4-4838-918c-715e49fff16e",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2023-03-23",
@@ -2907,7 +2942,7 @@
       "suchworte": "freiwilliger ruckruf black diamond recon lt",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/freiwilliger-ruckruf-black-diamond-recon-lt_7a4fad04-d5d4-4838-918c-715e49fff16e",
+          "id": "DAV:7a4fad04-d5d4-4838-918c-715e49fff16e",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/freiwilliger-ruckruf-black-diamond-recon-lt_7a4fad04-d5d4-4838-918c-715e49fff16e"
@@ -2916,7 +2951,7 @@
       "zuId": "CPSC:9604"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/edelrid-uberprufungsaufruf-von-steigeisen_c0248998-a992-480a-bce7-3aac985a3f7f",
+      "id": "DAV:c0248998-a992-480a-bce7-3aac985a3f7f",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2023-02-25",
@@ -2939,7 +2974,7 @@
       "suchworte": "edelrid uberprufungsaufruf von steigeisen",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/edelrid-uberprufungsaufruf-von-steigeisen_c0248998-a992-480a-bce7-3aac985a3f7f",
+          "id": "DAV:c0248998-a992-480a-bce7-3aac985a3f7f",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/edelrid-uberprufungsaufruf-von-steigeisen_c0248998-a992-480a-bce7-3aac985a3f7f"
@@ -2947,7 +2982,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/mammut-ueberpruefungsaufruf-lawinenschaufel_a0529ee4-19fe-48a6-bc34-d46d2ce24949",
+      "id": "DAV:a0529ee4-19fe-48a6-bc34-d46d2ce24949",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2023-02-20",
@@ -2970,7 +3005,7 @@
       "suchworte": "mammut ueberpruefungsaufruf lawinenschaufel",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/mammut-ueberpruefungsaufruf-lawinenschaufel_a0529ee4-19fe-48a6-bc34-d46d2ce24949",
+          "id": "DAV:a0529ee4-19fe-48a6-bc34-d46d2ce24949",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/mammut-ueberpruefungsaufruf-lawinenschaufel_a0529ee4-19fe-48a6-bc34-d46d2ce24949"
@@ -3036,10 +3071,10 @@
           "url": "https://www.produktwarnung.eu/2023/01/18/rueckruf-sicherheitsmangel-ortovox-ruft-elektronische-ortovox-avabag-litric-lawinenairbags-zurueck/27967"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/litric-ortovox-freiwilliger-rueckruf-rucksaecke-mit-elektronischem-airbagsystem_959c0e6a-c640-4939-99d9-b155be32745a"
+      "zuId": "DAV:959c0e6a-c640-4939-99d9-b155be32745a"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/warnung-vor-gefaelschter-austrialpin-schnalle-cobra_52899254-d0c2-48b1-9d7a-460c71a8755d",
+      "id": "DAV:52899254-d0c2-48b1-9d7a-460c71a8755d",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2023-01-16",
@@ -3062,7 +3097,7 @@
       "suchworte": "warnung vor gefaelschter austrialpin schnalle cobra",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/warnung-vor-gefaelschter-austrialpin-schnalle-cobra_52899254-d0c2-48b1-9d7a-460c71a8755d",
+          "id": "DAV:52899254-d0c2-48b1-9d7a-460c71a8755d",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/warnung-vor-gefaelschter-austrialpin-schnalle-cobra_52899254-d0c2-48b1-9d7a-460c71a8755d"
@@ -3070,7 +3105,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/litric-ortovox-freiwilliger-rueckruf-rucksaecke-mit-elektronischem-airbagsystem_959c0e6a-c640-4939-99d9-b155be32745a",
+      "id": "DAV:959c0e6a-c640-4939-99d9-b155be32745a",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-12-12",
@@ -3093,7 +3128,7 @@
       "suchworte": "litric ortovox freiwilliger rueckruf rucksaecke mit elektronischem airbagsystem",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/litric-ortovox-freiwilliger-rueckruf-rucksaecke-mit-elektronischem-airbagsystem_959c0e6a-c640-4939-99d9-b155be32745a",
+          "id": "DAV:959c0e6a-c640-4939-99d9-b155be32745a",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/litric-ortovox-freiwilliger-rueckruf-rucksaecke-mit-elektronischem-airbagsystem_959c0e6a-c640-4939-99d9-b155be32745a"
@@ -3101,7 +3136,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitshinweis-pieps-micro-serie_8894309f-26ed-42bd-ad6d-6cf7fe7fa946",
+      "id": "DAV:8894309f-26ed-42bd-ad6d-6cf7fe7fa946",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-12-03",
@@ -3124,7 +3159,7 @@
       "suchworte": "sicherheitshinweis pieps micro serie",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitshinweis-pieps-micro-serie_8894309f-26ed-42bd-ad6d-6cf7fe7fa946",
+          "id": "DAV:8894309f-26ed-42bd-ad6d-6cf7fe7fa946",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitshinweis-pieps-micro-serie_8894309f-26ed-42bd-ad6d-6cf7fe7fa946"
@@ -3162,7 +3197,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-dmm-swivel-units-verbindungsmittel-mit-drehgelenk_e4f052d2-bf74-42f6-9bd0-7d1a0b302365",
+      "id": "DAV:e4f052d2-bf74-42f6-9bd0-7d1a0b302365",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-11-08",
@@ -3185,7 +3220,7 @@
       "suchworte": "rueckruf dmm swivel units verbindungsmittel mit drehgelenk",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-dmm-swivel-units-verbindungsmittel-mit-drehgelenk_e4f052d2-bf74-42f6-9bd0-7d1a0b302365",
+          "id": "DAV:e4f052d2-bf74-42f6-9bd0-7d1a0b302365",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-dmm-swivel-units-verbindungsmittel-mit-drehgelenk_e4f052d2-bf74-42f6-9bd0-7d1a0b302365"
@@ -3254,7 +3289,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/freiwilliger-rueckruf-nordamerika-lvs-geraete-black-diamond-pieps_62d4f0d7-81d1-44c2-9d3f-aa64d25512a4",
+      "id": "DAV:62d4f0d7-81d1-44c2-9d3f-aa64d25512a4",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-08-02",
@@ -3277,10 +3312,16 @@
       "suchworte": "freiwilliger rueckruf nordamerika lvs geraete black diamond pieps",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/freiwilliger-rueckruf-nordamerika-lvs-geraete-black-diamond-pieps_62d4f0d7-81d1-44c2-9d3f-aa64d25512a4",
+          "id": "DAV:62d4f0d7-81d1-44c2-9d3f-aa64d25512a4",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/freiwilliger-rueckruf-nordamerika-lvs-geraete-black-diamond-pieps_62d4f0d7-81d1-44c2-9d3f-aa64d25512a4"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "pieps",
+          "name": "PIEPS"
         }
       ]
     },
@@ -3319,10 +3360,16 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2022/Black-Diamond-Equipment-Recalls-PIEPS-and-Black-Diamond-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications"
         }
+      ],
+      "weitereMarken": [
+        {
+          "key": "pieps",
+          "name": "PIEPS"
+        }
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-ocun-captur_83b71d8e-ff67-4941-b221-0362ca32b79e",
+      "id": "DAV:83b71d8e-ff67-4941-b221-0362ca32b79e",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-06-07",
@@ -3345,7 +3392,7 @@
       "suchworte": "rueckruf klettersteigset ocun captur",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-ocun-captur_83b71d8e-ff67-4941-b221-0362ca32b79e",
+          "id": "DAV:83b71d8e-ff67-4941-b221-0362ca32b79e",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-klettersteigset-ocun-captur_83b71d8e-ff67-4941-b221-0362ca32b79e"
@@ -3387,7 +3434,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-geraete-tracker4-bca_4bb1701c-1f55-482c-9144-79e8a54d8426",
+      "id": "DAV:4bb1701c-1f55-482c-9144-79e8a54d8426",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-05-31",
@@ -3410,7 +3457,7 @@
       "suchworte": "rueckruf lvs geraete tracker4 bca",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-geraete-tracker4-bca_4bb1701c-1f55-482c-9144-79e8a54d8426",
+          "id": "DAV:4bb1701c-1f55-482c-9144-79e8a54d8426",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-lvs-geraete-tracker4-bca_4bb1701c-1f55-482c-9144-79e8a54d8426"
@@ -3419,7 +3466,7 @@
       "zuId": "CPSC:9317"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-petzl-trac-club-seilrollen_83492699-ec0c-47cc-9243-87e4a6abdba0",
+      "id": "DAV:83492699-ec0c-47cc-9243-87e4a6abdba0",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-04-12",
@@ -3442,7 +3489,7 @@
       "suchworte": "rueckruf petzl trac club seilrollen",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-petzl-trac-club-seilrollen_83492699-ec0c-47cc-9243-87e4a6abdba0",
+          "id": "DAV:83492699-ec0c-47cc-9243-87e4a6abdba0",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-petzl-trac-club-seilrollen_83492699-ec0c-47cc-9243-87e4a6abdba0"
@@ -3478,7 +3525,7 @@
           "url": "https://www.produktwarnung.eu/2022/04/01/rueckruf-bruchrisiko-petzl-ruft-trac-club-seilrollen-fuer-den-einsatz-im-hochseilgarten-zurueck/25812"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/rueckruf-petzl-trac-club-seilrollen_83492699-ec0c-47cc-9243-87e4a6abdba0"
+      "zuId": "DAV:83492699-ec0c-47cc-9243-87e4a6abdba0"
     },
     {
       "id": "CPSC:9253",
@@ -3549,7 +3596,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/edelrid-aufruf-zur-nachruestung-von-screw-d-ring-schrauben_cadd3da7-a9f7-4b9e-a0ae-5ee2de42c34f",
+      "id": "DAV:cadd3da7-a9f7-4b9e-a0ae-5ee2de42c34f",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-02-07",
@@ -3572,7 +3619,7 @@
       "suchworte": "edelrid aufruf zur nachruestung von screw d ring schrauben",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/edelrid-aufruf-zur-nachruestung-von-screw-d-ring-schrauben_cadd3da7-a9f7-4b9e-a0ae-5ee2de42c34f",
+          "id": "DAV:cadd3da7-a9f7-4b9e-a0ae-5ee2de42c34f",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-nachruestung-von-screw-d-ring-schrauben_cadd3da7-a9f7-4b9e-a0ae-5ee2de42c34f"
@@ -3609,10 +3656,10 @@
           "url": "https://www.produktwarnung.eu/2022/01/27/rueckruf-petzl-ruft-bestimmte-pirana-abseilgeraete-zurueck/25328"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-petzl-pirana-abseilgeraete_5e94d9e4-cb04-4110-ac2f-8adf7fc314df"
+      "zuId": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-petzl-pirana-abseilgeraete_5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
+      "id": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2022-01-10",
@@ -3635,7 +3682,7 @@
       "suchworte": "rueckruf der petzl pirana abseilgeraete",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-der-petzl-pirana-abseilgeraete_5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
+          "id": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-pirana-abseilgeraete_5e94d9e4-cb04-4110-ac2f-8adf7fc314df"
@@ -3671,10 +3718,10 @@
           "url": "https://www.produktwarnung.eu/2021/11/17/rueckruf-petzl-ruft-verbindungsmittel-fuer-klettersteige-scorpio-eashook-zurueck/24725"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/rueckruf-petzl-scorpio-eashook-verbindungsmittel-klettersteigset_5d6c0258-3bea-4865-b372-81bf19c00dfb"
+      "zuId": "DAV:5d6c0258-3bea-4865-b372-81bf19c00dfb"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-petzl-scorpio-eashook-verbindungsmittel-klettersteigset_5d6c0258-3bea-4865-b372-81bf19c00dfb",
+      "id": "DAV:5d6c0258-3bea-4865-b372-81bf19c00dfb",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2021-11-15",
@@ -3697,7 +3744,7 @@
       "suchworte": "rueckruf petzl scorpio eashook verbindungsmittel klettersteigset",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-petzl-scorpio-eashook-verbindungsmittel-klettersteigset_5d6c0258-3bea-4865-b372-81bf19c00dfb",
+          "id": "DAV:5d6c0258-3bea-4865-b372-81bf19c00dfb",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-petzl-scorpio-eashook-verbindungsmittel-klettersteigset_5d6c0258-3bea-4865-b372-81bf19c00dfb"
@@ -3795,7 +3842,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-easy-speed-climbing-technology_825d8675-2b68-4f18-9b1e-b8f17e8ce357",
+      "id": "DAV:825d8675-2b68-4f18-9b1e-b8f17e8ce357",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2021-04-27",
@@ -3818,7 +3865,7 @@
       "suchworte": "rueckruf easy speed climbing technology",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-easy-speed-climbing-technology_825d8675-2b68-4f18-9b1e-b8f17e8ce357",
+          "id": "DAV:825d8675-2b68-4f18-9b1e-b8f17e8ce357",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-easy-speed-climbing-technology_825d8675-2b68-4f18-9b1e-b8f17e8ce357"
@@ -3827,7 +3874,7 @@
       "zuId": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/04-may-2021-easy-speed"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsueberpruefung-schraubglieder-peguet-edelrid_7180a7ce-fcdd-4397-81b2-bcc806aee528",
+      "id": "DAV:7180a7ce-fcdd-4397-81b2-bcc806aee528",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2021-04-13",
@@ -3850,10 +3897,16 @@
       "suchworte": "sicherheitsueberpruefung schraubglieder peguet edelrid",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsueberpruefung-schraubglieder-peguet-edelrid_7180a7ce-fcdd-4397-81b2-bcc806aee528",
+          "id": "DAV:7180a7ce-fcdd-4397-81b2-bcc806aee528",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitsueberpruefung-schraubglieder-peguet-edelrid_7180a7ce-fcdd-4397-81b2-bcc806aee528"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "edelrid",
+          "name": "EDELRID"
         }
       ]
     },
@@ -3891,6 +3944,12 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2021/Black-Diamond-Recalls-PIEPS-DSP-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-One-Death-Reported"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "pieps",
+          "name": "PIEPS"
         }
       ]
     },
@@ -3959,7 +4018,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198",
+      "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2021-03-24",
@@ -3982,7 +4041,7 @@
       "suchworte": "pieps dsp serie freiwilliger austausch des tragesystems",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198",
+          "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198"
@@ -3990,7 +4049,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-von-salewa-ringhaken_8920f813-7228-4dc7-b9e1-906193c0f14e",
+      "id": "DAV:8920f813-7228-4dc7-b9e1-906193c0f14e",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2021-02-18",
@@ -4013,7 +4072,7 @@
       "suchworte": "rueckruf von salewa ringhaken",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-von-salewa-ringhaken_8920f813-7228-4dc7-b9e1-906193c0f14e",
+          "id": "DAV:8920f813-7228-4dc7-b9e1-906193c0f14e",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-von-salewa-ringhaken_8920f813-7228-4dc7-b9e1-906193c0f14e"
@@ -4021,7 +4080,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/ortovox-sicherheitshinweis-avabag-kartusche-carbon_90573745-cd4f-41d7-b0b3-fbe58e59506f",
+      "id": "DAV:90573745-cd4f-41d7-b0b3-fbe58e59506f",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2021-01-04",
@@ -4044,7 +4103,7 @@
       "suchworte": "ortovox sicherheitshinweis avabag kartusche carbon",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/ortovox-sicherheitshinweis-avabag-kartusche-carbon_90573745-cd4f-41d7-b0b3-fbe58e59506f",
+          "id": "DAV:90573745-cd4f-41d7-b0b3-fbe58e59506f",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/ortovox-sicherheitshinweis-avabag-kartusche-carbon_90573745-cd4f-41d7-b0b3-fbe58e59506f"
@@ -4114,7 +4173,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/kontrollaufruf-airbag-30-mammut_09ce68fa-16ff-4365-b05d-b30fdd51f587",
+      "id": "DAV:09ce68fa-16ff-4365-b05d-b30fdd51f587",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2020-11-18",
@@ -4137,7 +4196,7 @@
       "suchworte": "kontrollaufruf airbag 30 mammut",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/kontrollaufruf-airbag-30-mammut_09ce68fa-16ff-4365-b05d-b30fdd51f587",
+          "id": "DAV:09ce68fa-16ff-4365-b05d-b30fdd51f587",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/kontrollaufruf-airbag-30-mammut_09ce68fa-16ff-4365-b05d-b30fdd51f587"
@@ -4173,10 +4232,10 @@
           "url": "https://www.produktwarnung.eu/2020/11/04/rueckruf-unfallgefahr-decathlon-ruft-klettersteigsets-vitalink-der-marke-simond-zurueck/21289"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-klettersteigset-vitalink-von-simond-zurueck_d4e4328a-ad38-424c-81a5-2ff86da952a1"
+      "zuId": "DAV:d4e4328a-ad38-424c-81a5-2ff86da952a1"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-klettersteigset-vitalink-von-simond-zurueck_d4e4328a-ad38-424c-81a5-2ff86da952a1",
+      "id": "DAV:d4e4328a-ad38-424c-81a5-2ff86da952a1",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2020-11-01",
@@ -4199,7 +4258,7 @@
       "suchworte": "decathlon ruft klettersteigset vitalink von simond zurueck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-klettersteigset-vitalink-von-simond-zurueck_d4e4328a-ad38-424c-81a5-2ff86da952a1",
+          "id": "DAV:d4e4328a-ad38-424c-81a5-2ff86da952a1",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/decathlon-ruft-klettersteigset-vitalink-von-simond-zurueck_d4e4328a-ad38-424c-81a5-2ff86da952a1"
@@ -4244,7 +4303,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/skylotec-vorsorglicher-ueberpruefungsaufruf-klettergurt-sam-20_8bcee458-91e2-4817-a6c1-ccbf789792db",
+      "id": "DAV:8bcee458-91e2-4817-a6c1-ccbf789792db",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2020-09-25",
@@ -4267,7 +4326,7 @@
       "suchworte": "skylotec vorsorglicher ueberpruefungsaufruf klettergurt sam 20",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/skylotec-vorsorglicher-ueberpruefungsaufruf-klettergurt-sam-20_8bcee458-91e2-4817-a6c1-ccbf789792db",
+          "id": "DAV:8bcee458-91e2-4817-a6c1-ccbf789792db",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/skylotec-vorsorglicher-ueberpruefungsaufruf-klettergurt-sam-20_8bcee458-91e2-4817-a6c1-ccbf789792db"
@@ -4305,7 +4364,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/vorsicht-bei-verwendung-von-koerbchen-steigeisen-mit-skischuhen_c04a816c-81a8-4461-ac07-cf82c183c402",
+      "id": "DAV:c04a816c-81a8-4461-ac07-cf82c183c402",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2020-09-17",
@@ -4328,7 +4387,7 @@
       "suchworte": "vorsicht bei verwendung von koerbchen steigeisen mit skischuhen",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/vorsicht-bei-verwendung-von-koerbchen-steigeisen-mit-skischuhen_c04a816c-81a8-4461-ac07-cf82c183c402",
+          "id": "DAV:c04a816c-81a8-4461-ac07-cf82c183c402",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/vorsicht-bei-verwendung-von-koerbchen-steigeisen-mit-skischuhen_c04a816c-81a8-4461-ac07-cf82c183c402"
@@ -4336,7 +4395,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/edelrid-ueberpruefungsaufruf-steigeisen-softbindung_927514e9-a839-423e-a966-9da31e61f02b",
+      "id": "DAV:927514e9-a839-423e-a966-9da31e61f02b",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2020-09-09",
@@ -4359,7 +4418,7 @@
       "suchworte": "edelrid ueberpruefungsaufruf steigeisen softbindung",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/edelrid-ueberpruefungsaufruf-steigeisen-softbindung_927514e9-a839-423e-a966-9da31e61f02b",
+          "id": "DAV:927514e9-a839-423e-a966-9da31e61f02b",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/edelrid-ueberpruefungsaufruf-steigeisen-softbindung_927514e9-a839-423e-a966-9da31e61f02b"
@@ -4368,7 +4427,7 @@
       "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-halbstatische-petzl-seile_d542345d-1158-4abd-ba86-3987dc99062c",
+      "id": "DAV:d542345d-1158-4abd-ba86-3987dc99062c",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2020-07-28",
@@ -4391,7 +4450,7 @@
       "suchworte": "aufruf zur ueberpruefung halbstatische petzl seile",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-halbstatische-petzl-seile_d542345d-1158-4abd-ba86-3987dc99062c",
+          "id": "DAV:d542345d-1158-4abd-ba86-3987dc99062c",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-halbstatische-petzl-seile_d542345d-1158-4abd-ba86-3987dc99062c"
@@ -4399,7 +4458,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/uiaa-warnt-vor-starkem-verschleiss-bei-canyoning-gurten_0a8e63dd-b2ac-4139-a9af-ce5374fa85e4",
+      "id": "DAV:0a8e63dd-b2ac-4139-a9af-ce5374fa85e4",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2020-03-28",
@@ -4422,7 +4481,7 @@
       "suchworte": "uiaa warnt vor starkem verschleiss bei canyoning gurten",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/uiaa-warnt-vor-starkem-verschleiss-bei-canyoning-gurten_0a8e63dd-b2ac-4139-a9af-ce5374fa85e4",
+          "id": "DAV:0a8e63dd-b2ac-4139-a9af-ce5374fa85e4",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/uiaa-warnt-vor-starkem-verschleiss-bei-canyoning-gurten_0a8e63dd-b2ac-4139-a9af-ce5374fa85e4"
@@ -4495,7 +4554,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-dmm-nexus_9839a545-4c53-49da-9583-4bf5c64c2ed8",
+      "id": "DAV:9839a545-4c53-49da-9583-4bf5c64c2ed8",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-12-02",
@@ -4518,7 +4577,7 @@
       "suchworte": "rueckruf dmm nexus",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-dmm-nexus_9839a545-4c53-49da-9583-4bf5c64c2ed8",
+          "id": "DAV:9839a545-4c53-49da-9583-4bf5c64c2ed8",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-dmm-nexus_9839a545-4c53-49da-9583-4bf5c64c2ed8"
@@ -4557,7 +4616,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckrufaktion-perfect-descent_0262e33b-c8f3-4335-a331-9037bbe802e3",
+      "id": "DAV:0262e33b-c8f3-4335-a331-9037bbe802e3",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-10-21",
@@ -4580,7 +4639,7 @@
       "suchworte": "rueckrufaktion perfect descent",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckrufaktion-perfect-descent_0262e33b-c8f3-4335-a331-9037bbe802e3",
+          "id": "DAV:0262e33b-c8f3-4335-a331-9037bbe802e3",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckrufaktion-perfect-descent_0262e33b-c8f3-4335-a331-9037bbe802e3"
@@ -4748,7 +4807,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/decathlon-rueckruf-sicherungsgeraet-toucan-light-simond_d6ad336d-4f15-46a5-8b73-074593d446d8",
+      "id": "DAV:d6ad336d-4f15-46a5-8b73-074593d446d8",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-07-31",
@@ -4771,7 +4830,7 @@
       "suchworte": "decathlon rueckruf sicherungsgeraet toucan light simond",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/decathlon-rueckruf-sicherungsgeraet-toucan-light-simond_d6ad336d-4f15-46a5-8b73-074593d446d8",
+          "id": "DAV:d6ad336d-4f15-46a5-8b73-074593d446d8",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/decathlon-rueckruf-sicherungsgeraet-toucan-light-simond_d6ad336d-4f15-46a5-8b73-074593d446d8"
@@ -4779,7 +4838,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-schraubkarabiner-rocky-der-marke-simond-zurueck_5617698e-52fa-4ffb-b429-3226ff6ea1d0",
+      "id": "DAV:5617698e-52fa-4ffb-b429-3226ff6ea1d0",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-07-26",
@@ -4802,7 +4861,7 @@
       "suchworte": "decathlon ruft schraubkarabiner rocky der marke simond zurueck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/decathlon-ruft-schraubkarabiner-rocky-der-marke-simond-zurueck_5617698e-52fa-4ffb-b429-3226ff6ea1d0",
+          "id": "DAV:5617698e-52fa-4ffb-b429-3226ff6ea1d0",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/decathlon-ruft-schraubkarabiner-rocky-der-marke-simond-zurueck_5617698e-52fa-4ffb-b429-3226ff6ea1d0"
@@ -4839,7 +4898,7 @@
           "url": "https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/decathlon-rueckruf-sicherungsgeraet-toucan-light-simond_d6ad336d-4f15-46a5-8b73-074593d446d8"
+      "zuId": "DAV:d6ad336d-4f15-46a5-8b73-074593d446d8"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/23/rueckruf-unfallgefahr-decathlon-ruft-schraubkarabiner-rocky-der-marke-simond-zurueck/14575",
@@ -4933,7 +4992,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-edelrid-topper_a180b794-2fbb-4508-9d62-6673e9497d16",
+      "id": "DAV:a180b794-2fbb-4508-9d62-6673e9497d16",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-06-05",
@@ -4956,7 +5015,7 @@
       "suchworte": "aufruf zur ueberpruefung edelrid topper",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-edelrid-topper_a180b794-2fbb-4508-9d62-6673e9497d16",
+          "id": "DAV:a180b794-2fbb-4508-9d62-6673e9497d16",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/aufruf-zur-ueberpruefung-edelrid-topper_a180b794-2fbb-4508-9d62-6673e9497d16"
@@ -4964,7 +5023,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/kontrollaufruf-airbag-30-von-mammut_0de44e26-8cc3-4312-bd03-9f449376ca0f",
+      "id": "DAV:0de44e26-8cc3-4312-bd03-9f449376ca0f",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-05-07",
@@ -4987,7 +5046,7 @@
       "suchworte": "kontrollaufruf airbag 30 von mammut",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/kontrollaufruf-airbag-30-von-mammut_0de44e26-8cc3-4312-bd03-9f449376ca0f",
+          "id": "DAV:0de44e26-8cc3-4312-bd03-9f449376ca0f",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/kontrollaufruf-airbag-30-von-mammut_0de44e26-8cc3-4312-bd03-9f449376ca0f"
@@ -5026,7 +5085,7 @@
       "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsueberpruefung-seilrolle-turn-edelrid_48e12e90-6231-4f3a-a2be-d683723b33cc",
+      "id": "DAV:48e12e90-6231-4f3a-a2be-d683723b33cc",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-03-26",
@@ -5049,7 +5108,7 @@
       "suchworte": "sicherheitsueberpruefung seilrolle turn edelrid",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsueberpruefung-seilrolle-turn-edelrid_48e12e90-6231-4f3a-a2be-d683723b33cc",
+          "id": "DAV:48e12e90-6231-4f3a-a2be-d683723b33cc",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitsueberpruefung-seilrolle-turn-edelrid_48e12e90-6231-4f3a-a2be-d683723b33cc"
@@ -5086,10 +5145,10 @@
           "url": "https://www.produktwarnung.eu/2019/03/13/rueckruf-rp-climbing-ruft-ocun-via-ferrata-torq-2-klettersteig-set-zurueck/13101"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-torq-2-von-ocun_4285e099-8063-4b5e-afad-12daa1f5e7d4"
+      "zuId": "DAV:4285e099-8063-4b5e-afad-12daa1f5e7d4"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-torq-2-von-ocun_4285e099-8063-4b5e-afad-12daa1f5e7d4",
+      "id": "DAV:4285e099-8063-4b5e-afad-12daa1f5e7d4",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-03-12",
@@ -5112,7 +5171,7 @@
       "suchworte": "rueckruf klettersteigset torq 2 von ocun",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-torq-2-von-ocun_4285e099-8063-4b5e-afad-12daa1f5e7d4",
+          "id": "DAV:4285e099-8063-4b5e-afad-12daa1f5e7d4",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-klettersteigset-torq-2-von-ocun_4285e099-8063-4b5e-afad-12daa1f5e7d4"
@@ -5180,7 +5239,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/warnung-nicht-normkonforme-kletterausruestung-im-online-handel_0f46ac43-f676-44dc-850e-ef7e0a0dd037",
+      "id": "DAV:0f46ac43-f676-44dc-850e-ef7e0a0dd037",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-01-16",
@@ -5203,7 +5262,7 @@
       "suchworte": "warnung nicht normkonforme kletterausruestung im online handel",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/warnung-nicht-normkonforme-kletterausruestung-im-online-handel_0f46ac43-f676-44dc-850e-ef7e0a0dd037",
+          "id": "DAV:0f46ac43-f676-44dc-850e-ef7e0a0dd037",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/warnung-nicht-normkonforme-kletterausruestung-im-online-handel_0f46ac43-f676-44dc-850e-ef7e0a0dd037"
@@ -5269,10 +5328,10 @@
           "url": "https://www.produktwarnung.eu/2019/01/11/rueckruf-rock-empire-ruft-klettersteig-set-dynamax-zurueck/12241"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-dynamax-von-rock-empire_394622c9-7059-4b4d-81b8-ae22bca3b13a"
+      "zuId": "DAV:394622c9-7059-4b4d-81b8-ae22bca3b13a"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/omega-pacific-ruft-expressschlinge-dura-draw-zurueck_da2e1461-8c80-43ba-8c6c-296367e6012c",
+      "id": "DAV:da2e1461-8c80-43ba-8c6c-296367e6012c",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-01-09",
@@ -5295,7 +5354,7 @@
       "suchworte": "omega pacific ruft expressschlinge dura draw zurueck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/omega-pacific-ruft-expressschlinge-dura-draw-zurueck_da2e1461-8c80-43ba-8c6c-296367e6012c",
+          "id": "DAV:da2e1461-8c80-43ba-8c6c-296367e6012c",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/omega-pacific-ruft-expressschlinge-dura-draw-zurueck_da2e1461-8c80-43ba-8c6c-296367e6012c"
@@ -5303,7 +5362,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-dynamax-von-rock-empire_394622c9-7059-4b4d-81b8-ae22bca3b13a",
+      "id": "DAV:394622c9-7059-4b4d-81b8-ae22bca3b13a",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2019-01-07",
@@ -5326,7 +5385,7 @@
       "suchworte": "rueckruf klettersteigset dynamax von rock empire",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-klettersteigset-dynamax-von-rock-empire_394622c9-7059-4b4d-81b8-ae22bca3b13a",
+          "id": "DAV:394622c9-7059-4b4d-81b8-ae22bca3b13a",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-klettersteigset-dynamax-von-rock-empire_394622c9-7059-4b4d-81b8-ae22bca3b13a"
@@ -5334,7 +5393,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/update-zum-sicherheitsproblem-bei-umlenkketten-von-fixe_17ea7ce2-0dd6-46d3-af95-5871c5a73ead",
+      "id": "DAV:17ea7ce2-0dd6-46d3-af95-5871c5a73ead",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2018-10-31",
@@ -5357,7 +5416,7 @@
       "suchworte": "update zum sicherheitsproblem bei umlenkketten von fixe",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/update-zum-sicherheitsproblem-bei-umlenkketten-von-fixe_17ea7ce2-0dd6-46d3-af95-5871c5a73ead",
+          "id": "DAV:17ea7ce2-0dd6-46d3-af95-5871c5a73ead",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/update-zum-sicherheitsproblem-bei-umlenkketten-von-fixe_17ea7ce2-0dd6-46d3-af95-5871c5a73ead"
@@ -5365,7 +5424,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/erneutes-sicherheitsproblem-bei-umlenkketten-von-fixe_1879913f-8c7b-48cc-9a20-9c758d67f129",
+      "id": "DAV:1879913f-8c7b-48cc-9a20-9c758d67f129",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2018-10-29",
@@ -5388,7 +5447,7 @@
       "suchworte": "erneutes sicherheitsproblem bei umlenkketten von fixe",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/erneutes-sicherheitsproblem-bei-umlenkketten-von-fixe_1879913f-8c7b-48cc-9a20-9c758d67f129",
+          "id": "DAV:1879913f-8c7b-48cc-9a20-9c758d67f129",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/erneutes-sicherheitsproblem-bei-umlenkketten-von-fixe_1879913f-8c7b-48cc-9a20-9c758d67f129"
@@ -5396,7 +5455,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/freiwilliger-sicherheitsrueckruf-marker-skibindung_1eb91000-e139-4195-b238-28672316dc5f",
+      "id": "DAV:1eb91000-e139-4195-b238-28672316dc5f",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2018-09-29",
@@ -5419,7 +5478,7 @@
       "suchworte": "freiwilliger sicherheitsrueckruf marker skibindung",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/freiwilliger-sicherheitsrueckruf-marker-skibindung_1eb91000-e139-4195-b238-28672316dc5f",
+          "id": "DAV:1eb91000-e139-4195-b238-28672316dc5f",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/freiwilliger-sicherheitsrueckruf-marker-skibindung_1eb91000-e139-4195-b238-28672316dc5f"
@@ -5457,7 +5516,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-sicherheitsueberpruefung-edelrid-karabiner_186137b4-3db7-43ab-a8d8-6ebf12e952da",
+      "id": "DAV:186137b4-3db7-43ab-a8d8-6ebf12e952da",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2018-07-19",
@@ -5480,7 +5539,7 @@
       "suchworte": "aufruf zur sicherheitsueberpruefung edelrid karabiner",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/aufruf-zur-sicherheitsueberpruefung-edelrid-karabiner_186137b4-3db7-43ab-a8d8-6ebf12e952da",
+          "id": "DAV:186137b4-3db7-43ab-a8d8-6ebf12e952da",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/aufruf-zur-sicherheitsueberpruefung-edelrid-karabiner_186137b4-3db7-43ab-a8d8-6ebf12e952da"
@@ -5585,7 +5644,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-ueberpruefungsaufruf-skylotec-klettersteigsets_444d0f0a-ff9d-485f-939f-f09c379d0415",
+      "id": "DAV:444d0f0a-ff9d-485f-939f-f09c379d0415",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2018-05-25",
@@ -5608,7 +5667,7 @@
       "suchworte": "vorsorglicher ueberpruefungsaufruf skylotec klettersteigsets",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-ueberpruefungsaufruf-skylotec-klettersteigsets_444d0f0a-ff9d-485f-939f-f09c379d0415",
+          "id": "DAV:444d0f0a-ff9d-485f-939f-f09c379d0415",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/vorsorglicher-ueberpruefungsaufruf-skylotec-klettersteigsets_444d0f0a-ff9d-485f-939f-f09c379d0415"
@@ -5646,7 +5705,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-geraet-ortovox-3_93d82dc2-5632-4c75-819c-3fc3b2650131",
+      "id": "DAV:93d82dc2-5632-4c75-819c-3fc3b2650131",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2018-05-14",
@@ -5669,7 +5728,7 @@
       "suchworte": "rueckruf lvs geraet ortovox 3",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lvs-geraet-ortovox-3_93d82dc2-5632-4c75-819c-3fc3b2650131",
+          "id": "DAV:93d82dc2-5632-4c75-819c-3fc3b2650131",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-lvs-geraet-ortovox-3_93d82dc2-5632-4c75-819c-3fc3b2650131"
@@ -5677,7 +5736,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/pieps-jetforce-lawinenairbag-achtung-bei-update-aelterer-modelle_53b23674-559a-4a96-b2b4-8e7e2afb198c",
+      "id": "DAV:53b23674-559a-4a96-b2b4-8e7e2afb198c",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2018-03-13",
@@ -5700,7 +5759,7 @@
       "suchworte": "pieps jetforce lawinenairbag achtung bei update aelterer modelle",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/pieps-jetforce-lawinenairbag-achtung-bei-update-aelterer-modelle_53b23674-559a-4a96-b2b4-8e7e2afb198c",
+          "id": "DAV:53b23674-559a-4a96-b2b4-8e7e2afb198c",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/pieps-jetforce-lawinenairbag-achtung-bei-update-aelterer-modelle_53b23674-559a-4a96-b2b4-8e7e2afb198c"
@@ -5708,7 +5767,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/lvs-test-angaben-bei-barryvox-und-barryvox-s-korrigiert_5ad72a39-1a55-4793-9bf9-2b922292aae2",
+      "id": "DAV:5ad72a39-1a55-4793-9bf9-2b922292aae2",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2018-01-18",
@@ -5731,7 +5790,7 @@
       "suchworte": "lvs test angaben bei barryvox und barryvox s korrigiert",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/lvs-test-angaben-bei-barryvox-und-barryvox-s-korrigiert_5ad72a39-1a55-4793-9bf9-2b922292aae2",
+          "id": "DAV:5ad72a39-1a55-4793-9bf9-2b922292aae2",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/lvs-test-angaben-bei-barryvox-und-barryvox-s-korrigiert_5ad72a39-1a55-4793-9bf9-2b922292aae2"
@@ -5739,7 +5798,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/arcteryx-ruft-skitouren-boot-zurueck_13ad1a6d-7769-45bc-b99b-27e55b1ce568",
+      "id": "DAV:13ad1a6d-7769-45bc-b99b-27e55b1ce568",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2017-12-04",
@@ -5762,7 +5821,7 @@
       "suchworte": "arcteryx ruft skitouren boot zurueck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/arcteryx-ruft-skitouren-boot-zurueck_13ad1a6d-7769-45bc-b99b-27e55b1ce568",
+          "id": "DAV:13ad1a6d-7769-45bc-b99b-27e55b1ce568",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/arcteryx-ruft-skitouren-boot-zurueck_13ad1a6d-7769-45bc-b99b-27e55b1ce568"
@@ -5770,7 +5829,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/omega-pacific-ruft-karabiner-zuruck_4be268b5-1735-4d65-96de-b5e83263115b",
+      "id": "DAV:4be268b5-1735-4d65-96de-b5e83263115b",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2017-12-04",
@@ -5793,7 +5852,7 @@
       "suchworte": "omega pacific ruft karabiner zuruck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/omega-pacific-ruft-karabiner-zuruck_4be268b5-1735-4d65-96de-b5e83263115b",
+          "id": "DAV:4be268b5-1735-4d65-96de-b5e83263115b",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/omega-pacific-ruft-karabiner-zuruck_4be268b5-1735-4d65-96de-b5e83263115b"
@@ -5837,7 +5896,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-fixe-bohrhakenlaschen_cb3dfead-dde1-46f3-8b8c-4f069bf0bc86",
+      "id": "DAV:cb3dfead-dde1-46f3-8b8c-4f069bf0bc86",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2017-11-07",
@@ -5860,7 +5919,7 @@
       "suchworte": "rueckruf fixe bohrhakenlaschen",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-fixe-bohrhakenlaschen_cb3dfead-dde1-46f3-8b8c-4f069bf0bc86",
+          "id": "DAV:cb3dfead-dde1-46f3-8b8c-4f069bf0bc86",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-fixe-bohrhakenlaschen_cb3dfead-dde1-46f3-8b8c-4f069bf0bc86"
@@ -5868,7 +5927,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/trango-ruft-sicherungsgeraet-vergo-zurueck_ccce8c08-8f67-4ea3-96e4-b1f0c8ff8200",
+      "id": "DAV:ccce8c08-8f67-4ea3-96e4-b1f0c8ff8200",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2017-05-16",
@@ -5891,7 +5950,7 @@
       "suchworte": "trango ruft sicherungsgeraet vergo zurueck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/trango-ruft-sicherungsgeraet-vergo-zurueck_ccce8c08-8f67-4ea3-96e4-b1f0c8ff8200",
+          "id": "DAV:ccce8c08-8f67-4ea3-96e4-b1f0c8ff8200",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/trango-ruft-sicherungsgeraet-vergo-zurueck_ccce8c08-8f67-4ea3-96e4-b1f0c8ff8200"
@@ -5899,7 +5958,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsproblem-mit-dav-ringen-der-zweiten-generation_4dc3ccfd-5f3d-4c07-bd2b-7090f4ab2743",
+      "id": "DAV:4dc3ccfd-5f3d-4c07-bd2b-7090f4ab2743",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-10-18",
@@ -5922,7 +5981,7 @@
       "suchworte": "sicherheitsproblem mit dav ringen der zweiten generation",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsproblem-mit-dav-ringen-der-zweiten-generation_4dc3ccfd-5f3d-4c07-bd2b-7090f4ab2743",
+          "id": "DAV:4dc3ccfd-5f3d-4c07-bd2b-7090f4ab2743",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitsproblem-mit-dav-ringen-der-zweiten-generation_4dc3ccfd-5f3d-4c07-bd2b-7090f4ab2743"
@@ -5962,10 +6021,16 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Salewa-North-America-Recalls-Wild-Country-Climbing-Harnesses"
         }
+      ],
+      "weitereMarken": [
+        {
+          "key": "wildcountry",
+          "name": "Wild Country"
+        }
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lupine-ladegeraet-wiesel-v4_ed34ef71-51c5-4dd7-b072-f3828c0a9884",
+      "id": "DAV:ed34ef71-51c5-4dd7-b072-f3828c0a9884",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-08-17",
@@ -5988,7 +6053,7 @@
       "suchworte": "rueckruf lupine ladegeraet wiesel v4",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/rueckruf-lupine-ladegeraet-wiesel-v4_ed34ef71-51c5-4dd7-b072-f3828c0a9884",
+          "id": "DAV:ed34ef71-51c5-4dd7-b072-f3828c0a9884",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-lupine-ladegeraet-wiesel-v4_ed34ef71-51c5-4dd7-b072-f3828c0a9884"
@@ -6062,7 +6127,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/dmm-ueberpruefungsaufruf-klettergurte_1698f1c7-6ad0-4467-95a0-be6452cd9d90",
+      "id": "DAV:1698f1c7-6ad0-4467-95a0-be6452cd9d90",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-07-13",
@@ -6085,7 +6150,7 @@
       "suchworte": "dmm ueberpruefungsaufruf klettergurte",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/dmm-ueberpruefungsaufruf-klettergurte_1698f1c7-6ad0-4467-95a0-be6452cd9d90",
+          "id": "DAV:1698f1c7-6ad0-4467-95a0-be6452cd9d90",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/dmm-ueberpruefungsaufruf-klettergurte_1698f1c7-6ad0-4467-95a0-be6452cd9d90"
@@ -6123,7 +6188,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/stubai-tour-lite-telescope-pickel-vorsorglicher-ueberpruefungsaufruf_a7483b74-41ba-4c0c-83b5-dac441c26817",
+      "id": "DAV:a7483b74-41ba-4c0c-83b5-dac441c26817",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-06-29",
@@ -6146,7 +6211,7 @@
       "suchworte": "stubai tour lite telescope pickel vorsorglicher ueberpruefungsaufruf",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/stubai-tour-lite-telescope-pickel-vorsorglicher-ueberpruefungsaufruf_a7483b74-41ba-4c0c-83b5-dac441c26817",
+          "id": "DAV:a7483b74-41ba-4c0c-83b5-dac441c26817",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/stubai-tour-lite-telescope-pickel-vorsorglicher-ueberpruefungsaufruf_a7483b74-41ba-4c0c-83b5-dac441c26817"
@@ -6182,7 +6247,7 @@
           "url": "https://www.produktwarnung.eu/2016/06/22/rueckruf-bergsportausruester-stubai-ruft-tour-lite-telescope-pickel-zurueck/3007"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/stubai-tour-lite-telescope-pickel-vorsorglicher-ueberpruefungsaufruf_a7483b74-41ba-4c0c-83b5-dac441c26817"
+      "zuId": "DAV:a7483b74-41ba-4c0c-83b5-dac441c26817"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2016/06/21/rueckruf-wild-country-ruft-2016er-syncro-klettergurte-zurueck/3001",
@@ -6213,10 +6278,10 @@
           "url": "https://www.produktwarnung.eu/2016/06/21/rueckruf-wild-country-ruft-2016er-syncro-klettergurte-zurueck/3001"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-rueckruf-wild-country-syncro_f86e4782-5615-4c6e-aafc-fe04e2a42cdc"
+      "zuId": "DAV:f86e4782-5615-4c6e-aafc-fe04e2a42cdc"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-rueckruf-wild-country-syncro_f86e4782-5615-4c6e-aafc-fe04e2a42cdc",
+      "id": "DAV:f86e4782-5615-4c6e-aafc-fe04e2a42cdc",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-06-16",
@@ -6239,7 +6304,7 @@
       "suchworte": "vorsorglicher rueckruf wild country syncro",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-rueckruf-wild-country-syncro_f86e4782-5615-4c6e-aafc-fe04e2a42cdc",
+          "id": "DAV:f86e4782-5615-4c6e-aafc-fe04e2a42cdc",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/vorsorglicher-rueckruf-wild-country-syncro_f86e4782-5615-4c6e-aafc-fe04e2a42cdc"
@@ -6247,7 +6312,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheit-schraubglieder-als-gefahrenquelle_55dcbdd9-dcc8-420a-83d7-2207f21cc0f0",
+      "id": "DAV:55dcbdd9-dcc8-420a-83d7-2207f21cc0f0",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-06-15",
@@ -6270,7 +6335,7 @@
       "suchworte": "sicherheit schraubglieder als gefahrenquelle",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheit-schraubglieder-als-gefahrenquelle_55dcbdd9-dcc8-420a-83d7-2207f21cc0f0",
+          "id": "DAV:55dcbdd9-dcc8-420a-83d7-2207f21cc0f0",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheit-schraubglieder-als-gefahrenquelle_55dcbdd9-dcc8-420a-83d7-2207f21cc0f0"
@@ -6385,7 +6450,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-kindertrage-osprey_52d42462-c1da-43ac-9dd7-d61459f9f465",
+      "id": "DAV:52d42462-c1da-43ac-9dd7-d61459f9f465",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-05-15",
@@ -6408,7 +6473,7 @@
       "suchworte": "ueberpruefungsaufruf kindertrage osprey",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-kindertrage-osprey_52d42462-c1da-43ac-9dd7-d61459f9f465",
+          "id": "DAV:52d42462-c1da-43ac-9dd7-d61459f9f465",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/ueberpruefungsaufruf-kindertrage-osprey_52d42462-c1da-43ac-9dd7-d61459f9f465"
@@ -6416,7 +6481,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-bei-black-diamond_d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
+      "id": "DAV:d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-04-14",
@@ -6439,7 +6504,7 @@
       "suchworte": "ueberpruefungsaufruf bei black diamond",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/ueberpruefungsaufruf-bei-black-diamond_d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
+          "id": "DAV:d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/ueberpruefungsaufruf-bei-black-diamond_d8fcc31d-9982-4f9e-a6f3-fe34c05ac699"
@@ -6612,7 +6677,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/austrialpin-und-skylotec-aufruf-zu-sichtpruefung-von-cobra-schnallen_48d56258-1a9c-40ca-84eb-7c32f89b2945",
+      "id": "DAV:48d56258-1a9c-40ca-84eb-7c32f89b2945",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-02-26",
@@ -6635,10 +6700,16 @@
       "suchworte": "austrialpin und skylotec aufruf zu sichtpruefung von cobra schnallen",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/austrialpin-und-skylotec-aufruf-zu-sichtpruefung-von-cobra-schnallen_48d56258-1a9c-40ca-84eb-7c32f89b2945",
+          "id": "DAV:48d56258-1a9c-40ca-84eb-7c32f89b2945",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/austrialpin-und-skylotec-aufruf-zu-sichtpruefung-von-cobra-schnallen_48d56258-1a9c-40ca-84eb-7c32f89b2945"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "skylotec",
+          "name": "SKYLOTEC"
         }
       ]
     },
@@ -6671,10 +6742,10 @@
           "url": "https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005"
         }
       ],
-      "zuId": "DAV:https://www.alpenverein.de/artikel/austrialpin-und-skylotec-aufruf-zu-sichtpruefung-von-cobra-schnallen_48d56258-1a9c-40ca-84eb-7c32f89b2945"
+      "zuId": "DAV:48d56258-1a9c-40ca-84eb-7c32f89b2945"
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/black-diamond-ruft-karabiner-und-bandschlingen-zurueck_32b3a13b-95e6-4600-ac1e-465f0c4b5772",
+      "id": "DAV:32b3a13b-95e6-4600-ac1e-465f0c4b5772",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2016-02-11",
@@ -6697,7 +6768,7 @@
       "suchworte": "black diamond ruft karabiner und bandschlingen zurueck",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/black-diamond-ruft-karabiner-und-bandschlingen-zurueck_32b3a13b-95e6-4600-ac1e-465f0c4b5772",
+          "id": "DAV:32b3a13b-95e6-4600-ac1e-465f0c4b5772",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/black-diamond-ruft-karabiner-und-bandschlingen-zurueck_32b3a13b-95e6-4600-ac1e-465f0c4b5772"
@@ -6765,7 +6836,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/gurt-austin-ii-naehte-ueberpruefen_ecb4c041-4322-4062-a4b4-6f44b477ee82",
+      "id": "DAV:ecb4c041-4322-4062-a4b4-6f44b477ee82",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2015-12-21",
@@ -6788,7 +6859,7 @@
       "suchworte": "gurt austin ii naehte ueberpruefen",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/gurt-austin-ii-naehte-ueberpruefen_ecb4c041-4322-4062-a4b4-6f44b477ee82",
+          "id": "DAV:ecb4c041-4322-4062-a4b4-6f44b477ee82",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/gurt-austin-ii-naehte-ueberpruefen_ecb4c041-4322-4062-a4b4-6f44b477ee82"
@@ -6796,7 +6867,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/uiaa-informationen-zu-spannungsrisskorrosion_3f53578e-ee0d-47ef-9159-316b862d27ba",
+      "id": "DAV:3f53578e-ee0d-47ef-9159-316b862d27ba",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2015-12-09",
@@ -6819,7 +6890,7 @@
       "suchworte": "uiaa informationen zu spannungsrisskorrosion",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/uiaa-informationen-zu-spannungsrisskorrosion_3f53578e-ee0d-47ef-9159-316b862d27ba",
+          "id": "DAV:3f53578e-ee0d-47ef-9159-316b862d27ba",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/uiaa-informationen-zu-spannungsrisskorrosion_3f53578e-ee0d-47ef-9159-316b862d27ba"
@@ -6827,7 +6898,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsproblem-bei-umlenkketten-von-fixe_673c6757-946a-4614-8cc4-01302a8fa004",
+      "id": "DAV:673c6757-946a-4614-8cc4-01302a8fa004",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2015-12-08",
@@ -6850,7 +6921,7 @@
       "suchworte": "sicherheitsproblem bei umlenkketten von fixe",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/sicherheitsproblem-bei-umlenkketten-von-fixe_673c6757-946a-4614-8cc4-01302a8fa004",
+          "id": "DAV:673c6757-946a-4614-8cc4-01302a8fa004",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitsproblem-bei-umlenkketten-von-fixe_673c6757-946a-4614-8cc4-01302a8fa004"
@@ -6888,7 +6959,7 @@
       ]
     },
     {
-      "id": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-rueckruf-lvs-gerat-ortovox-s1_7d15ee73-2d25-42c5-a2fe-4fae420ff4be",
+      "id": "DAV:7d15ee73-2d25-42c5-a2fe-4fae420ff4be",
       "source": "DAV",
       "sourceLabel": "DAV",
       "date": "2015-10-21",
@@ -6911,7 +6982,7 @@
       "suchworte": "vorsorglicher rueckruf lvs gerat ortovox s1",
       "sources": [
         {
-          "id": "DAV:https://www.alpenverein.de/artikel/vorsorglicher-rueckruf-lvs-gerat-ortovox-s1_7d15ee73-2d25-42c5-a2fe-4fae420ff4be",
+          "id": "DAV:7d15ee73-2d25-42c5-a2fe-4fae420ff4be",
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/vorsorglicher-rueckruf-lvs-gerat-ortovox-s1_7d15ee73-2d25-42c5-a2fe-4fae420ff4be"
@@ -7824,6 +7895,12 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2006/CPSC-Black-Diamond-Equipment-Announce-Recall-of-Scarpa-T2X-Telemark-Ski-Boots"
         }
+      ],
+      "weitereMarken": [
+        {
+          "key": "scarpa",
+          "name": "Scarpa"
+        }
       ]
     },
     {
@@ -7995,6 +8072,12 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2004/CPSC-Wild-Country-Ltd-Announce-Recall-of-Helium-Carabiners-"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "wildcountry",
+          "name": "Wild Country"
         }
       ]
     },
@@ -8450,6 +8533,12 @@
           "sourceLabel": "EDELRID",
           "url": "https://edelrid.com/de-de/service/warnhinweis/hinweis-aufruf-zur-sicherheitsueberpruefung-der-firma-peguet-maillon-rapide-sas"
         }
+      ],
+      "weitereMarken": [
+        {
+          "key": "peguet",
+          "name": "Peguet (Maillon Rapide)"
+        }
       ]
     },
     {
@@ -8599,6 +8688,12 @@
           "source": "BlackDiamond",
           "sourceLabel": "Black Diamond",
           "url": "https://black-diamond-na.myshopify.com/pages/dsp-recall"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "pieps",
+          "name": "PIEPS"
         }
       ]
     },
