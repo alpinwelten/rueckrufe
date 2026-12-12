@@ -284,7 +284,7 @@ function renderQuellenStatus() {
     row.append(dot, erstelle('span', 'sh-label', s.label || s.key));
 
     const meta = erstelle('span', 'sh-meta');
-    if (!ok) meta.textContent = 'Fehler' + (s.error ? `: ${s.error}` : '');
+    if (!ok) meta.textContent = `${count} Treffer · Abruf unvollständig` + (s.error ? `: ${s.error}` : '');
     else if (count === 0) meta.textContent = 'keine Treffer (best-effort)';
     else meta.textContent = `${count} Treffer` + (typeof s.ms === 'number' ? ` · ${(s.ms / 1000).toFixed(1)} s` : '');
     row.append(meta);
@@ -304,8 +304,15 @@ function renderQuellenStatus() {
     el.sourceHealthBody.append(sub);
   }
 
+  // Ausgefallene Abrufstellen mit letztem Erfolg nennen
+  for (const c of Array.isArray(m.checks) ? m.checks : []) {
+    if (!c || c.ok) continue;
+    const seit = c.lastOk ? `letzter vollständiger Abruf ${formatZeitstempel(c.lastOk)}` : 'noch kein vollständiger Abruf';
+    el.sourceHealthBody.append(erstelle('p', 'sh-stand', `${c.label}: ${seit}. Bekannte Rückrufe bleiben angezeigt, neue können fehlen.`));
+  }
+
   el.sourceHealthBody.append(
-    erstelle('p', 'sh-stand', `Stand: ${formatZeitstempel(m.generatedAt)} · automatische Aktualisierung alle 6 Stunden`)
+    erstelle('p', 'sh-stand', `Stand: ${formatZeitstempel(m.generatedAt)} · automatische Aktualisierung etwa ein- bis zweimal täglich`)
   );
 
   if (el.sourceHealthHint) {

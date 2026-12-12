@@ -66,6 +66,7 @@ function normalize(raw) {
 
 export async function fetchCpsc() {
   const seen = new Map(); // RecallID -> raw
+  const errors = [];
   const queries = [
     ...PRODUCT_QUERIES.map((q) => `&ProductName=${encodeURIComponent(q)}`),
     ...BRAND_QUERIES.map((q) => `&RecallTitle=${encodeURIComponent(q)}`),
@@ -78,6 +79,7 @@ export async function fetchCpsc() {
       }
     } catch (e) {
       console.warn(`[cpsc] query failed ${qs}: ${e.message}`);
+      errors.push(e.message);
     }
     await sleep(250); // höflich bleiben
   }
@@ -92,5 +94,14 @@ export async function fetchCpsc() {
     out.push(rec);
   }
   console.log(`[cpsc] ${out.length} relevante Rückrufe (von ${seen.size} Treffern)`);
-  return out;
+  return {
+    records: out,
+    checks: [{
+      key: 'CPSC',
+      label: SOURCE_LABELS.CPSC,
+      found: seen.size,
+      minAnteil: 0.9, // amtlicher Bestand schrumpft nicht; die API liefert zeitweise nur Teile
+      error: errors.length ? `${errors.length} von ${queries.length} Abfragen fehlgeschlagen: ${errors[0]}` : undefined,
+    }],
+  };
 }

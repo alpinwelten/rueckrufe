@@ -10,7 +10,7 @@ import { classifyCategory, classifySeverity, attachKnownBrand } from './taxonomy
 // hostMust: jeder Hub akzeptiert nur Links seiner eigenen Domain. Das verhindert
 // Fehlzuordnung von Fremdmarken-Links, die manche Hub-Seiten mit aufführen
 // (z. B. listet die Skylotec-Seite auch Climbing-Technology-Meldungen).
-const HUBS = [
+export const HUBS = [
   {
     // Direkt (curl) – DE-Hub; deutsche Zielgruppe.
     source: 'Edelrid', sourceLabel: 'EDELRID', brandKey: 'edelrid', via: 'direct', base: 'https://edelrid.com',
@@ -18,17 +18,19 @@ const HUBS = [
     linkRe: /\/de-de\/service\/warnhinweis\/[a-z0-9-]{6,}/i,
   },
   {
-    // Proxy – Liste ist JS-gerendert; Datum steckt im URL-Pfad.
+    // Proxy – Liste ist JS-gerendert. Seit Juli 2026 steht das Datum als Textzeile unter
+    // dem Link (/safety-alerts/<slug>/<id>.html), vorher im Pfad (/safety-alerts/JJJJ-MM-TT/…).
     source: 'Petzl', sourceLabel: 'Petzl', brandKey: 'petzl', via: 'proxy', base: 'https://www.petzl.com',
     url: 'https://www.petzl.com/INT/en/Professional/safety-alerts', hostMust: 'petzl.com',
-    linkRe: /\/safety-alerts\/\d{4}-\d{1,2}-\d{1,2}\/[a-z0-9-]{4,}/i,
-    dateFromUrl: /(\d{4})-(\d{1,2})-(\d{1,2})/,
+    linkRe: /\/safety-alerts\/(?:\d{4}-\d{1,2}-\d{1,2}\/[a-z0-9-]{4,}|[a-z0-9-]{8,}\/[^/?#]+\.html)/i,
+    dateFromUrl: /\/(\d{4})-(\d{1,2})-(\d{1,2})\//, dateAfterLink: true,
   },
   {
     // Proxy – Newsroom mischt Marketing & Rückrufe; Slug muss Rückruf-Begriff enthalten.
     source: 'Mammut', sourceLabel: 'Mammut', brandKey: 'mammut', via: 'proxy', base: 'https://pr.mammut.com',
     url: 'https://pr.mammut.com/', hostMust: 'mammut.com',
     linkRe: /pr\.mammut\.com\/[a-z0-9-]{8,}/i,
+    linksZaehlen: true, // Pressebereich: meist steht dort kein Rückruf, das ist kein Ausfall
     slugMust: /rueckruf|recall|aufruf|selbstkontrolle|kontrollaufruf|sicherheit|safety|ueberpruefung|barryvox|skywalker|warnung/i,
   },
   {
@@ -101,6 +103,15 @@ function dateFromSlug(url) {
   return `${year}-${pad(month)}-${pad(day)}`;
 }
 
+// Datum als Textzeile kurz hinter dem Link: "March 4, 2025".
+function dateAfterLink(content, url) {
+  const i = content.lastIndexOf(url);
+  if (i < 0) return null;
+  const m = content.slice(i + url.length, i + url.length + 80).match(/^\)\s+([A-Z][a-z]+) (\d{1,2}), (20\d\d)\b/);
+  const month = m && MONTHS[m[1].toLowerCase()];
+  return month ? `${m[3]}-${pad(month)}-${pad(m[2])}` : null;
+}
+
 // Generische Call-to-Action-Texte, die kein Rückruf-Titel sind.
 const CTA = /^(jetzt ansehen|mehr( erfahren)?|weiterlesen|details?|hier( klicken)?|view( more)?|read more|learn more|more|zum produkt|download|pdf)$/i;
 const pad = (s) => String(s).padStart(2, '0');
@@ -155,7 +166,7 @@ function hostOk(hub, url) {
     return false;
   }
   const list = Array.isArray(hub.hostMust) ? hub.hostMust : [hub.hostMust];
-  return list.some((h) => host.includes(h));
+  return list.some((h) => host === h || host.endsWith('.' + h));
 }
 
 // Link-basierte Hubs (Edelrid, Petzl, Mammut, Climbing Technology).
@@ -188,6 +199,7 @@ function scrapeLinks(hub, content) {
       const m = url.match(hub.dateFromUrl);
       if (m) date = `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
     }
+    if (!date && hub.dateAfterLink) date = dateAfterLink(content, url);
     if (!date && hub.dateFromSlug) date = dateFromSlug(url);
     if (!date) date = yearGuess(text) || yearGuess(url);
     out.push(recordFrom(hub, url, cleanTitle({ text }, url), date));
@@ -220,26 +232,38 @@ function scrapeSkylotec(hub, content) {
   return out;
 }
 
+/** Wertet einen Hub-Inhalt aus. found = gelesene Einträge (0 = Ausfall/Seitenumbau). */
+export function parseHub(hub, content) {
+  const records = hub.mode === 'skylotec' ? scrapeSkylotec(hub, content) : scrapeLinks(hub, content);
+  const found = hub.linksZaehlen
+    ? extractAllLinks(content).filter((l) => hub.linkRe.test(l.href)).length
+    : records.length;
+  return { records, found };
+}
+
 async function scrapeHub(hub) {
-  let content;
+  const check = { key: hub.source, label: hub.sourceLabel, found: 0 };
   try {
-    content = hub.via === 'proxy'
+    const content = hub.via === 'proxy'
       ? await fetchViaProxy(hub.url)
       : await fetchText(hub.url, { timeout: 30000, retries: 1 });
+    const { records, found } = parseHub(hub, content);
+    console.log(`[hersteller] ${hub.source}: ${records.length} Einträge (${hub.via})`);
+    return { records, check: { ...check, found } };
   } catch (e) {
-    console.warn(`[hersteller] ${hub.source} Hub nicht erreichbar (${hub.url}): ${e.message}`);
-    return [];
+    console.warn(`[hersteller] ${hub.source} fehlgeschlagen (${hub.url}): ${e.message}`);
+    return { records: [], check: { ...check, error: e.message } };
   }
-  const recs = hub.mode === 'skylotec' ? scrapeSkylotec(hub, content) : scrapeLinks(hub, content);
-  console.log(`[hersteller] ${hub.source}: ${recs.length} Einträge (${hub.via})`);
-  return recs;
 }
 
 export async function fetchManufacturers() {
-  const all = [];
+  const records = [];
+  const checks = [];
   for (const hub of HUBS) {
-    all.push(...(await scrapeHub(hub)));
+    const r = await scrapeHub(hub);
+    records.push(...r.records);
+    checks.push(r.check);
     await sleep(500); // höflich zum Proxy bleiben
   }
-  return all;
+  return { records, checks };
 }

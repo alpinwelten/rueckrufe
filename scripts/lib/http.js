@@ -38,5 +38,6 @@ export async function fetchViaProxy(url, opts = {}) {
 }
 
 export function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
+  // Tests setzen RUECKRUFE_OHNE_PAUSE=1, damit sie nicht auf Höflichkeitspausen warten.
+  return new Promise((r) => setTimeout(r, process.env.RUECKRUFE_OHNE_PAUSE ? 0 : ms));
 }

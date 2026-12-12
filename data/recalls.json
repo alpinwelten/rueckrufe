@@ -1,55 +1,148 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T09:43:44.091Z",
-    "total": 102,
-    "rawTotal": 141,
+    "generatedAt": "2026-12-12T13:44:21.902Z",
+    "total": 105,
+    "rawTotal": 143,
     "scope": "eu-relevant",
     "droppedUsOnly": 37,
+    "uebernommen": 1,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 55,
         "ok": true,
-        "ms": 15324,
+        "ms": 16941,
         "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
-        "count": 47,
+        "count": 50,
         "ok": true,
-        "ms": 31580,
-        "fetched": 49
+        "ms": 29384,
+        "fetched": 51
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 11054,
+        "ms": 6020,
         "fetched": 0
+      }
+    ],
+    "checks": [
+      {
+        "key": "CPSC",
+        "label": "US CPSC",
+        "ok": true,
+        "found": 137,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 137
+      },
+      {
+        "key": "Edelrid",
+        "label": "EDELRID",
+        "ok": true,
+        "found": 16,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 16
+      },
+      {
+        "key": "Petzl",
+        "label": "Petzl",
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 2
+      },
+      {
+        "key": "Mammut",
+        "label": "Mammut",
+        "ok": true,
+        "found": 9,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 9
+      },
+      {
+        "key": "ClimbingTechnology",
+        "label": "Climbing Technology",
+        "ok": true,
+        "found": 13,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 13
+      },
+      {
+        "key": "BlackDiamond",
+        "label": "Black Diamond",
+        "ok": true,
+        "found": 8,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 8
+      },
+      {
+        "key": "Beal",
+        "label": "Beal",
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 2
+      },
+      {
+        "key": "DMM",
+        "label": "DMM",
+        "ok": true,
+        "found": 7,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 7
+      },
+      {
+        "key": "Sterling",
+        "label": "Sterling Rope",
+        "ok": true,
+        "found": 1,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 1
+      },
+      {
+        "key": "Skylotec",
+        "label": "SKYLOTEC",
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 2
+      },
+      {
+        "key": "SafetyGate",
+        "label": "EU Safety Gate",
+        "ok": true,
+        "found": 18,
+        "lastOk": "2026-12-12T13:44:21.902Z",
+        "lastFound": 18
       }
     ],
     "bySource": {
       "CPSC": 55,
+      "Petzl": 2,
       "Skylotec": 1,
       "BlackDiamond": 8,
       "ClimbingTechnology": 13,
       "DMM": 6,
       "Beal": 2,
       "Edelrid": 16,
+      "Mammut": 1,
       "Sterling": 1
     },
     "byCategory": {
-      "PSAgA": 29,
-      "Bergsport": 66,
+      "PSAgA": 31,
+      "Bergsport": 67,
       "Arbeitssicherheit": 4,
       "Sonstiges": 3
     },
     "bySeverity": {
       "high": 32,
-      "medium": 69,
+      "medium": 72,
       "info": 1
     },
     "disclaimer": "EU-relevante Auswahl: Rückrufe in Europa verkaufter Marken (Hersteller-Rückrufseiten, EU Safety Gate sowie US-CPSC-Meldungen dieser Marken). Best-Effort-Aggregation öffentlicher Quellen, keine Gewähr für Vollständigkeit oder Aktualität – im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen."
@@ -191,6 +284,35 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death"
+        }
+      ]
+    },
+    {
+      "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html",
+      "source": "Petzl",
+      "sourceLabel": "Petzl",
+      "date": "2026-02-23",
+      "manufacturer": "Petzl",
+      "title": "ASTRO and CANYON GUIDE harness safety alert: Replacement of the ventral D-ring",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html",
+      "images": [],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "source": "Petzl",
+          "sourceLabel": "Petzl",
+          "url": "https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
         }
       ]
     },
@@ -361,6 +483,35 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Recon-LT-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-Risk-of-Serious-Injury-or-Death"
+        }
+      ]
+    },
+    {
+      "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html",
+      "source": "Petzl",
+      "sourceLabel": "Petzl",
+      "date": "2025-03-04",
+      "manufacturer": "Petzl",
+      "title": "RECALL OF NEWTON, NEWTON FAST, AND NEWTON EASYFIT HARNESSES - EUROPEAN VERSIONS",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html",
+      "images": [],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "source": "Petzl",
+          "sourceLabel": "Petzl",
+          "url": "https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
         }
       ]
     },
@@ -2851,6 +3002,36 @@
           "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-screw-d-ring-schrauben"
         }
       ]
+    },
+    {
+      "id": "Mammut:https://pr.mammut.com/aufruf-zur-selbstkontrolle-mammut-skywalker-pro-via-ferrata-set",
+      "source": "Mammut",
+      "sourceLabel": "Mammut",
+      "date": null,
+      "manufacturer": "Mammut",
+      "title": "Aufruf zur Selbstkontrolle: Mammut Skywalker Pro Via Ferrata Set",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://pr.mammut.com/aufruf-zur-selbstkontrolle-mammut-skywalker-pro-via-ferrata-set",
+      "images": [],
+      "manufacturerName": "Mammut",
+      "manufacturerUrl": "https://www.mammut.com/de/de/service/produktsicherheit",
+      "manufacturerHome": "https://www.mammut.com",
+      "brandKey": "mammut",
+      "sources": [
+        {
+          "source": "Mammut",
+          "sourceLabel": "Mammut",
+          "url": "https://pr.mammut.com/aufruf-zur-selbstkontrolle-mammut-skywalker-pro-via-ferrata-set"
+        }
+      ],
+      "fehltSeit": "2026-10-15T04:49:40.707Z"
     },
     {
       "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-cable-comfort-tri",
