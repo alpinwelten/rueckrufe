@@ -57,41 +57,50 @@ function normalize(ref, product, date) {
   return attachManufacturer(rec);
 }
 
+/** Wertet eine Ergebnisseite aus. found = gelesene Meldungen vor dem Themenfilter. */
+export function parseSafetyGate(md) {
+  const records = [];
+  let found = 0;
+
+  // Datumsmarker einsammeln (Position -> ISO)
+  const dateHits = [];
+  let dm;
+  DATE.lastIndex = 0;
+  while ((dm = DATE.exec(md))) {
+    dateHits.push({ index: dm.index, iso: `${dm[3]}-${dm[2]}-${dm[1]}` });
+  }
+
+  let m;
+  BLOCK.lastIndex = 0;
+  while ((m = BLOCK.exec(md))) {
+    const ref = m[1].trim();
+    const product = m[2].replace(/\s+/g, ' ').trim();
+    if (!product || /^image\b|card image|logo/i.test(product)) continue;
+    found++;
+    const rec = normalize(ref, product, nearestDateBefore(dateHits, m.index));
+    // Strikt filtern: nur PSAgA/Bergsport/Arbeitssicherheit-relevante Meldungen.
+    if (isRelevant(`${product} ${ref}`, rec.brandKey)) records.push(rec);
+  }
+  return { records, found };
+}
+
 export async function fetchSafetyGate() {
-  const out = [];
-  const seen = new Set();
+  const byId = new Map();
+  const errors = [];
+  let found = 0;
   for (const target of TARGETS) {
-    let md;
     try {
-      md = await fetchText(JINA + target, { timeout: 45000, retries: 1 });
+      const r = parseSafetyGate(await fetchText(JINA + target, { timeout: 45000, retries: 1 }));
+      found += r.found;
+      for (const rec of r.records) if (!byId.has(rec.id)) byId.set(rec.id, rec);
     } catch (e) {
       console.warn(`[safetygate] Proxy-Abruf fehlgeschlagen: ${e.message}`);
-      continue;
-    }
-
-    // Datumsmarker einsammeln (Position -> ISO)
-    const dateHits = [];
-    let dm;
-    DATE.lastIndex = 0;
-    while ((dm = DATE.exec(md))) {
-      dateHits.push({ index: dm.index, iso: `${dm[3]}-${dm[2]}-${dm[1]}` });
-    }
-
-    let m;
-    BLOCK.lastIndex = 0;
-    while ((m = BLOCK.exec(md))) {
-      const ref = m[1].trim();
-      const product = m[2].replace(/\s+/g, ' ').trim();
-      if (!product || /^image\b|card image|logo/i.test(product)) continue;
-      const date = nearestDateBefore(dateHits, m.index);
-      const rec = normalize(ref, product, date);
-      // Strikt filtern: nur PSAgA/Bergsport/Arbeitssicherheit-relevante Meldungen.
-      if (!isRelevant(`${product} ${ref}`, rec.brandKey)) continue;
-      if (seen.has(rec.id)) continue;
-      seen.add(rec.id);
-      out.push(rec);
+      errors.push(e.message);
     }
   }
-  console.log(`[safetygate] ${out.length} relevante Meldungen (best-effort via Proxy)`);
-  return out;
+  console.log(`[safetygate] ${byId.size} relevante von ${found} gelesenen Meldungen`);
+  return {
+    records: [...byId.values()],
+    checks: [{ key: 'SafetyGate', label: SOURCE_LABELS.SafetyGate, found, error: errors[0] }],
+  };
 }

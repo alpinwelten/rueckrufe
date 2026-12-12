@@ -48,7 +48,13 @@ Es gibt **kein** Live-Scraping im Browser. Ein **GitHub-Actions-Cron** (alle 6 h
             Filter · Suche · Karten · Hersteller-Link
 ```
 
-Fällt eine Quelle aus, läuft der Build mit den übrigen weiter (graceful degradation) – die fehlerhafte Quelle wird in `meta.sources` als `ok: false` vermerkt.
+Fällt eine Quelle aus, läuft der Build mit den übrigen weiter. Ausfälle bleiben nicht still:
+
+- **Bekannte Rückrufe bleiben stehen.** Liefert eine Quelle einen schon gezeigten Rückruf nicht mehr, wird er übernommen und mit `fehltSeit` markiert. Soll einer wirklich weg, muss man ihn von Hand aus `data/recalls.json` löschen.
+- **Jede Abrufstelle wird bewertet** (`meta.checks`): Ausfall heißt Abruffehler, 0 gelesene Einträge oder ein deutlicher Einbruch gegenüber dem letzten guten Lauf. Das steht auch im Quellen-Status der App.
+- **Roter Lauf nach 48 Stunden.** Fällt eine Stelle länger aus, endet der Lauf mit Fehler (`scripts/pruefe-quellen.js`), nachdem die Daten gespeichert sind. GitHub schickt dann eine Mail.
+
+Tests: `node --test`.
 
 ## Lokal entwickeln
 
@@ -71,9 +77,9 @@ Der Build ist isoliert pro Quelle: schlägt z. B. der Hersteller-Scraper fehl, e
 
 Ehrlich bleibt ehrlich:
 
-- **„Echtzeit" heißt Cron-Intervall.** Neue Rückrufe erscheinen erst nach dem nächsten Lauf (alle 6 h), nicht in dem Moment, in dem sie veröffentlicht werden.
+- **„Echtzeit" heißt Cron-Intervall.** Neue Rückrufe erscheinen erst nach dem nächsten Lauf (geplant alle 6 h; GitHub lässt Läufe aus, gemessen im Dezember 2026 lagen 11 bis 29 h dazwischen), nicht in dem Moment, in dem sie veröffentlicht werden.
 - **CPSC ist stabil.** Offizielle, dokumentierte REST-API ohne Key; die zuverlässigste Quelle.
-- **Hersteller-Scraper sind best-effort.** Sie extrahieren Detail-Links aus den Rückruf-Hubs und **können bei einem Seitenumbau brechen**. Tun sie das, liefern sie ein leeres Ergebnis, ohne den Build zu stoppen.
+- **Hersteller-Scraper sind best-effort.** Sie extrahieren Detail-Links aus den Rückruf-Hubs und **können bei einem Seitenumbau brechen**. Tun sie das, meldet der Lauf einen Ausfall; die bekannten Rückrufe bleiben stehen.
 - **EU Safety Gate ist ein Workaround.** Die aktuelle Safety-Gate-API ist **POST-only hinter einer WAF**, die CI-Clients blockt. Wir lesen daher den gerenderten Such-Screen über den `r.jina.ai`-Proxy und filtern strikt auf unsere Marken/Kategorien – ausdrücklich best-effort und ggf. lückenhaft.
 - **Keine Gewähr für Vollständigkeit oder Aktualität.** Im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen.
 

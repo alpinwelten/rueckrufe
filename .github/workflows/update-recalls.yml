@@ -32,11 +32,13 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Tests
+        run: node --test
+
       - name: Pipeline ausführen (Quellen abrufen → data/recalls.json)
+        # Bricht bei 0 Rückrufen oder defekter Datei ab und lässt den alten Stand stehen.
+        # Fällt nur eine Quelle aus, läuft der Build durch und vermerkt das in meta.checks.
         run: node scripts/build.js
-        # build.js setzt exitCode=2 bei 0 Rückrufen; das soll den Lauf NICHT
-        # hart fehlschlagen lassen (vorhandene Daten bleiben dann erhalten).
-        continue-on-error: true
 
       - name: Änderungen committen (falls vorhanden)
         run: |
@@ -70,3 +72,6 @@ jobs:
           done
           echo "::error::Push nach 3 Versuchen fehlgeschlagen."
           exit 1
+
+      - name: Quellen prüfen (rot, wenn eine Quelle über 48 h ausfällt)
+        run: node scripts/pruefe-quellen.js
