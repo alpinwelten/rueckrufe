@@ -164,20 +164,27 @@ Im Zweifel bleiben zwei Karten. Fehlt ein Wort in `ALLGEMEIN`, ist die Folge ein
 
 ## Frontend
 
-Statische PWA (build-free, Vanilla JS), die `data/recalls.json` lädt und rendert:
+Statische PWA ohne Build-Schritt (reines HTML, CSS, JavaScript-Module), die `data/recalls.json` lädt und rendert. Am Handy stehen zuerst die Suche und der Anfang der Liste; Stand, Quellen-Status, Abdeckung, Haftungshinweis und Quellenliste stehen darunter in „Über die Daten“.
 
-- **Filter** nach Kategorie, Schweregrad-Ampel, Hersteller und Quelle. Kategorie, Hersteller und Quelle treffen auch zugeordnete Meldungen, der Hersteller auch `weitereMarken`,
-- **Volltextsuche** über Titel, Hersteller, Produkte und `suchworte`, auch der zugeordneten Meldungen; Umlaute gelten auch als ae, oe, ue,
-- **Karten** je Rückruf mit Schweregrad-Markierung, Datum, Produkten und ggf. Bild, zugeordnete Meldungen unter „Auch gemeldet bei“. Die Karte zeigt die höchste Stufe aller ihrer Meldungen, danach filtert auch die Ampel. Karten ohne Datum stehen beim Datum der frühesten zugeordneten Meldung,
+- **Liste als Zeitachse:** Abschnitte je Jahr (Jahreszahl und Anzahl, bleibt beim Scrollen oben stehen), darin eine aufklappbare Zeile je Rückruf (`<details>`), neueste zuerst. Zugeklappt: Datum, Gefahrenstufe als Wort, Hersteller, Titel (höchstens 4 Zeilen), Hinweis auf weitere Quellen. Aufgeklappt: Datum, Bereich, Quelle, Zusammenfassung, Gefahr, Produkte, Bilder, „Auch gemeldet bei“, Links. Die Einzelheiten werden erst beim Aufklappen gebaut, Bilder laden also nur bei Bedarf. Zeilen ohne Datum stehen beim Datum der frühesten zugeordneten Meldung; ist nur das Jahr bekannt, steht „nur Jahr“.
+- **Randspalte:** Neben dem Datum läuft eine Spalte über die ganze Höhe der Zeile, auch aufgeklappt. Sie zeigt die Gefahrenstufe: Sicherheitsprüfung nur mit Linien, Rückruf grau, akute Gefahr rot. Darin steht die Treppe, ein Zeichen aus drei Stufen, von denen so viele gefüllt sind wie die Gefahrenstufe (bei akuter Gefahr weiß auf Rot). Es gibt eine Signalfarbe (Rot, nur akute Gefahr); die Stufe ist nie nur Farbe, sondern immer auch Wort und Form. Die Zeile zeigt die höchste Stufe aller ihrer Meldungen, danach filtert auch der Stufenfilter.
+- **Markenregister:** erste Gruppe im Filterfeld, ersetzt das frühere Auswahlfeld für Hersteller. Zeigt die 8 am häufigsten gemeldeten Marken, hinter dem Knopf „Alle … Marken von A bis Z“ alle Marken nach Anfangsbuchstaben und am Ende die Sammelmeldungen ohne einzelne Marke. Mehrere Marken sind gleichzeitig wählbar (ODER). Die Zahl an jeder Marke folgt der Suche und den übrigen Filtern, nicht der Markenwahl: Wer „Gurt“ sucht, sieht, welche Marken betroffen sind. Eine Zeile zählt bei ihrer Marke, bei `weitereMarken` und bei den Marken ihrer zugeordneten Meldungen, die Summe kann also über der Zahl der Rückrufe liegen.
+- **Weitere Filter:** Gefahrenstufe, Bereich (Kategorie) und Quelle („Gemeldet bei“). Bereich und Quelle treffen auch zugeordnete Meldungen. Am Handy ist das Filterfeld hinter dem Knopf „Filter“ eingeklappt und endet mit dem Knopf „… Rückrufe zeigen“, der es schließt und zur Liste springt; ab 1024 px Breite steht es fest neben der Liste.
+- **Leiste „Gewählt:“:** Jeder gewählte Filter steht als Knopf über der Liste und lässt sich einzeln lösen, auch bei geschlossenem Filterfeld; ab zwei Filtern gibt es „Alle löschen“.
+- **Volltextsuche** über Titel, Hersteller, Produkte und `suchworte`, auch der zugeordneten Meldungen; Umlaute gelten auch als ae, oe, ue.
+- **Neu seit dem letzten Besuch:** Über der Liste steht, wie viele Rückrufe seit dem letzten Besuch dazugekommen sind, die Zeilen tragen die Marke „Neu“, und „Nur neue zeigen“ filtert darauf. Maßstab ist das früheste Datum der Zeile und ihrer zugeordneten Meldungen, nur Daten mit genauem Tag (`neuDatum`); Zeilen ohne solches Datum gelten nie als neu. Der Besuchstag zählt mit, weil die Daten nur den Tag kennen. Beim ersten Besuch gilt nichts als neu. Erneutes Laden innerhalb von 30 Minuten gilt als derselbe Besuch, die Markierung bleibt also beim Neuladen stehen (`schreibeBesuchFort`). Dafür steht im Gerät genau ein Eintrag: `localStorage`, Schlüssel `rueckrufRadar.besuch`, Inhalt zwei Zeitstempel (letztes Laden, Bezug für „neu“). Sonst speichert die App nichts im Gerät, und der Eintrag verlässt das Gerät nicht. Ist der Speicher gesperrt, gilt jeder Besuch als erster. Zum Ansehen überschreibt `?seit=JJJJ-MM-TT` den Bezug und speichert nichts.
 - **Quell-Link** (`sourceUrl`) plus **Hersteller-Link** (`manufacturerUrl`, Fallback `manufacturerHome`).
+- **Zustände:** lädt, Fehler (mit „Erneut laden“), keine Treffer (mit dem Hinweis, dass ein fehlender Eintrag keine Entwarnung ist).
 
-Die Logik ohne DOM (Karten bilden, filtern, zählen, suchen, Datum) liegt in `karten.js` und ist mit `node --test` geprüft.
+**Schriften:** Hanken Grotesk (Text) und Sofia Sans Condensed (Datum, Zahlen, Überschriften), beide als variable woff2 mit SIL Open Font License im Repo unter `fonts/` samt `LICENSE`, eingebunden per `@font-face` mit `font-display: swap`. Die App lädt keine Schrift und kein Skript von fremden Servern; von fremden Servern kommen nur die Produktbilder, und die erst beim Aufklappen einer Zeile.
 
-Die `meta`-Tallies eignen sich für eine kompakte Statuszeile (Anzahl je Quelle/Kategorie, Stand `generatedAt`).
+**Sicherheit:** Titel und Texte stammen von fremden Seiten und werden nur als Text gesetzt (`textContent` über `erstelle`), nie über `innerHTML`. Links laufen über `sicherUrl` (nur http und https) und `externLink`.
+
+Die Logik ohne DOM (Karten bilden, filtern, zählen, suchen, Datum, Markenregister, „neu“, Besuch) liegt in `karten.js` und ist mit `node --test` geprüft.
 
 ## PWA / Offline
 
-Web-App-Manifest und Icons (`icons/` – 192/512, maskable, Apple-Touch, Favicon) machen die App installierbar. Ein Service Worker cacht die statische Shell und die zuletzt geladene `data/recalls.json`, sodass die App offline mit dem letzten Stand lauffähig bleibt. Beim Wechsel der Cache-Version nimmt er die Rückrufdaten in den neuen Cache mit. `.nojekyll` verhindert die Jekyll-Verarbeitung auf GitHub Pages.
+Web-App-Manifest und Icons (`icons/`: 192/512, maskable, Apple-Touch, Favicon; erzeugt mit `python3 scripts/make-icons.py`, braucht Pillow) machen die App installierbar. Ein Service Worker (`sw.js`, Cache `rueckrufe-v5`) hält die statischen Dateien samt beiden Schriften und die zuletzt geladene `data/recalls.json` vor, sodass die App offline mit dem letzten Stand läuft. Beim Wechsel der Cache-Version nimmt er die Rückrufdaten in den neuen Cache mit. Ändern sich statische Dateien, muss die Cache-Version in `sw.js` hochgezählt werden. `.nojekyll` verhindert die Jekyll-Verarbeitung auf GitHub Pages.
 
 ## CI / Deploy
 

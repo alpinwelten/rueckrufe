@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "test": "node --test",
-    "icons": "node scripts/make-icons.mjs",
+    "icons": "python3 scripts/make-icons.py",
     "serve": "node --version >/dev/null && python3 -m http.server 8099"
   },
   "engines": {

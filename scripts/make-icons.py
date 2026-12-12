@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Erzeugt App-Icons (Klar/Teal) für die PWA: Schild + Ausrufezeichen.
-Aufruf: python3 scripts/make-icons.py"""
+"""Erzeugt die App-Icons: weißes Schild mit rotem Ausrufezeichen auf Schiefer (Farben wie styles.css).
+Aufruf: python3 scripts/make-icons.py (braucht Pillow)"""
 import os
 from PIL import Image, ImageDraw
 
@@ -8,22 +8,26 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICONS = os.path.join(ROOT, "icons")
 os.makedirs(ICONS, exist_ok=True)
 
-TEAL = (0, 96, 100, 255)          # #006064  (Klar/Teal Primär)
-TEAL_DK = (0, 71, 75, 255)        # #00474B
+SCHIEFER = (20, 32, 43, 255)      # #14202B  (--schiefer)
+ROT = (196, 22, 28, 255)          # #C4161C  (--stufe-3)
 WHITE = (255, 255, 255, 255)
+GLATT = 4                         # in vierfacher Größe zeichnen und verkleinern: glatte Kanten
 
 
 def rounded(draw, box, r, fill):
     draw.rounded_rectangle(box, radius=r, fill=fill)
 
 
-def draw_icon(size, pad_ratio=0.0, bg=True):
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+def draw_icon(ziel, pad_ratio=0.0, randlos=False):
+    """pad_ratio: Abstand des Zeichens zum Rand. randlos: Grund füllt das ganze Quadrat ohne runde Ecken
+    (maskable schneidet Android selbst zu, beim Apple-Icon würde Durchsichtiges schwarz)."""
+    size = ziel * GLATT
+    img = Image.new("RGBA", (size, size), SCHIEFER if randlos else (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     pad = int(size * pad_ratio)
     inner = size - 2 * pad
-    if bg:
-        rounded(d, [pad, pad, pad + inner, pad + inner], int(inner * 0.22), TEAL)
+    if not randlos:
+        rounded(d, [pad, pad, pad + inner, pad + inner], int(inner * 0.22), SCHIEFER)
 
     # Schild (Wappen) zentriert
     cx = size / 2
@@ -41,27 +45,27 @@ def draw_icon(size, pad_ratio=0.0, bg=True):
     ]
     d.polygon(pts, fill=WHITE)
 
-    # Ausrufezeichen (teal) im Schild
+    # Ausrufezeichen (rot) im Schild
     bar_w = inner * 0.075
     bar_top = top + (bot - top) * 0.26
     bar_bot = top + (bot - top) * 0.60
-    rounded(d, [cx - bar_w / 2, bar_top, cx + bar_w / 2, bar_bot], int(bar_w / 2), TEAL_DK)
+    rounded(d, [cx - bar_w / 2, bar_top, cx + bar_w / 2, bar_bot], int(bar_w / 2), ROT)
     dot_r = bar_w * 0.72
     dot_cy = top + (bot - top) * 0.70
-    d.ellipse([cx - dot_r, dot_cy - dot_r, cx + dot_r, dot_cy + dot_r], fill=TEAL_DK)
-    return img
+    d.ellipse([cx - dot_r, dot_cy - dot_r, cx + dot_r, dot_cy + dot_r], fill=ROT)
+    return img.resize((ziel, ziel), Image.LANCZOS)
 
 
 def main():
     specs = [
-        ("icon-192.png", 192, 0.0, True),
-        ("icon-512.png", 512, 0.0, True),
-        ("icon-maskable-512.png", 512, 0.14, True),  # Safe-Zone für maskable
-        ("apple-touch-icon.png", 180, 0.0, True),
-        ("favicon-32.png", 32, 0.0, True),
+        ("icon-192.png", 192, 0.0, False),
+        ("icon-512.png", 512, 0.0, False),
+        ("icon-maskable-512.png", 512, 0.14, True),  # Zeichen in der sicheren Mitte, Grund bis zum Rand
+        ("apple-touch-icon.png", 180, 0.04, True),
+        ("favicon-32.png", 32, 0.0, False),
     ]
-    for name, size, pad, bg in specs:
-        img = draw_icon(size, pad, bg)
+    for name, size, pad, randlos in specs:
+        img = draw_icon(size, pad, randlos)
         img.save(os.path.join(ICONS, name))
         print("wrote", name, f"{size}x{size}")
 
