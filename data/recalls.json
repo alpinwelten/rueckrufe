@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T14:23:59.327Z",
+    "generatedAt": "2026-12-12T14:30:51.487Z",
     "total": 107,
     "rawTotal": 143,
     "scope": "eu-relevant",
@@ -12,7 +12,7 @@
         "label": "US CPSC",
         "count": 55,
         "ok": true,
-        "ms": 10325,
+        "ms": 15347,
         "fetched": 92
       },
       {
@@ -20,7 +20,7 @@
         "label": "Hersteller-Seiten",
         "count": 52,
         "ok": true,
-        "ms": 10372,
+        "ms": 11131,
         "fetched": 51
       },
       {
@@ -28,7 +28,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 1121,
+        "ms": 794,
         "fetched": 0
       }
     ],
@@ -38,7 +38,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 137
       },
       {
@@ -46,7 +46,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 16
       },
       {
@@ -54,7 +54,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 2
       },
       {
@@ -62,7 +62,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 9
       },
       {
@@ -70,7 +70,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 13
       },
       {
@@ -78,7 +78,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 8
       },
       {
@@ -86,7 +86,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 2
       },
       {
@@ -94,7 +94,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 7
       },
       {
@@ -102,7 +102,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 1
       },
       {
@@ -110,7 +110,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 2
       },
       {
@@ -118,7 +118,7 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-12T14:23:59.327Z",
+        "lastOk": "2026-12-12T14:30:51.487Z",
         "lastFound": 9
       }
     ],
