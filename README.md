@@ -52,6 +52,7 @@ Fällt eine Quelle aus, läuft der Build mit den übrigen weiter. Ausfälle blei
 
 - **Bekannte Rückrufe bleiben stehen.** Liefert eine Quelle einen schon gezeigten Rückruf nicht mehr, wird er übernommen und mit `fehltSeit` markiert. Soll einer wirklich weg, muss man ihn von Hand aus `data/recalls.json` löschen.
 - **Jede Abrufstelle wird bewertet** (`meta.checks`): Ausfall heißt Abruffehler, 0 gelesene Einträge oder ein deutlicher Einbruch gegenüber dem letzten guten Lauf. Das steht auch im Quellen-Status der App.
+- **Menge bestätigen.** Maßstab ist der höchste gute Wert. Führt eine Quelle gewollt weniger Einträge (Hersteller räumt auf), `node scripts/quittiere-quelle.js <Schlüssel>` ausführen und `data/recalls.json` committen.
 - **Roter Lauf nach 48 Stunden.** Fällt eine Stelle länger aus, endet der Lauf mit Fehler (`scripts/pruefe-quellen.js`), nachdem die Daten gespeichert sind. GitHub schickt dann eine Mail.
 
 Tests: `node --test`.

@@ -195,37 +195,43 @@ export function attachKnownBrand(rec, key) {
   return rec;
 }
 
-// Stabile, quellenübergreifende Dedup-Schlüssel.
-function significantWords(s) {
-  return normalizeBrandText(s)
-    .split(' ')
-    .filter((w) => w.length >= 4)
-    .sort()
-    .slice(0, 6)
-    .join('-');
-}
+/** Kennung einer Meldung ohne Query: ?v= und ?ts= wechseln bei jedem Hochladen derselben Datei. */
+export const kennung = (id) => String(id).split('?')[0];
 
+// Schlüssel für denselben Rückruf aus verschiedenen Quellen: Marke, Jahr und alle Wörter.
+// Bewusst streng: „PIEPS DSP“ und „PIEPS Pro IPS“ oder „Dragon 4“ und „Dragon 6“ sind
+// verschiedene Rückrufe. Eine doppelte Karte schadet weniger als eine fehlende.
 export function dedupeKey(rec) {
   const brand = rec.brandKey || normalizeBrandText(rec.manufacturer).split(' ')[0] || 'x';
-  const words = significantWords((rec.products || []).join(' ') || rec.title || '');
+  const words = normalizeBrandText((rec.products || []).join(' ') || rec.title || '').split(' ').sort().join('-');
   const year = (rec.date || '').slice(0, 4);
   return `${brand}|${year}|${words}`;
 }
 
-// Merge: behält den reichhaltigsten Eintrag, sammelt Quellen.
+// Merge: gleiche Kennung, oder gleicher Schlüssel aus einer ANDEREN Quelle. Zwei Meldungen
+// derselben Quelle bleiben getrennt, auch bei gleichem Titel (z. B. Rückruf und Nachtrag).
 export function dedupe(records) {
-  const map = new Map();
+  const out = [];
+  const nachId = new Map();
+  const nachKey = new Map();
   for (const r of records) {
+    const id = kennung(r.id);
     const k = dedupeKey(r);
-    const existing = map.get(k);
+    let existing = nachId.get(id);
+    if (!existing) existing = (nachKey.get(k) || []).find((e) => !e.sources.some((s) => s.source === r.source));
+    const quelle = { id: r.id, source: r.source, sourceLabel: r.sourceLabel, url: r.sourceUrl };
     if (!existing) {
-      r.sources = [{ source: r.source, sourceLabel: r.sourceLabel, url: r.sourceUrl }];
-      map.set(k, r);
+      r.sources = [quelle];
+      out.push(r);
+      nachId.set(id, r);
+      if (!nachKey.has(k)) nachKey.set(k, []);
+      nachKey.get(k).push(r);
       continue;
     }
     // Quelle ergänzen
-    if (!existing.sources.some((s) => s.source === r.source)) {
-      existing.sources.push({ source: r.source, sourceLabel: r.sourceLabel, url: r.sourceUrl });
+    if (!nachId.has(id)) {
+      existing.sources.push(quelle);
+      nachId.set(id, existing);
     }
     // Reichhaltigere Felder übernehmen
     if ((r.summary || '').length > (existing.summary || '').length) existing.summary = r.summary;
@@ -240,7 +246,7 @@ export function dedupe(records) {
     const rank = { high: 3, medium: 2, info: 1 };
     if (rank[r.severity] > rank[existing.severity]) existing.severity = r.severity;
   }
-  return [...map.values()];
+  return out;
 }
 
 // Kürzt Text auf eine sinnvolle Zusammenfassung.

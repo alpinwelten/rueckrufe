@@ -10,6 +10,7 @@
 // filtern STRIKT auf unsere Marken / Domänenbegriffe. Schlägt alles fehl -> []
 // (kein Build-Abbruch).
 import { fetchText } from './http.js';
+import { einzeilig } from './log.js';
 import { matchBrand, classifyCategory, classifySeverity, summarize, attachManufacturer, isRelevant, SOURCE_LABELS } from './taxonomy.js';
 
 const JINA = 'https://r.jina.ai/';
@@ -20,9 +21,9 @@ const TARGETS = [
 ];
 
 // "Alert number <REF> Product <Produktname> <Stichwort> …"
-const BLOCK = /Alert number\s+([A-Z]{1,4}\/\d{2,6}\/\d{2})\s+Product\s+([\s\S]{2,90}?)\s+(?:Risks?|Brand|Alert type|Country|Measures|Notified|Category|Counterfeit)\b/gi;
+const BLOCK = /Alert number ([A-Z]{1,4}\/\d{2,6}\/\d{2}) Product (.{2,90}?) (?:Risks?|Brand|Alert type|Country|Measures|Notified|Category|Counterfeit)\b/gi;
 // Datumsmarker "| 12/06/2026"
-const DATE = /\|\s*(\d{2})\/(\d{2})\/(\d{4})/g;
+const DATE = /\| ?(\d{2})\/(\d{2})\/(\d{4})/g;
 
 function nearestDateBefore(dateHits, pos) {
   let best = null;
@@ -58,7 +59,8 @@ function normalize(ref, product, date) {
 }
 
 /** Wertet eine Ergebnisseite aus. found = gelesene Meldungen vor dem Themenfilter. */
-export function parseSafetyGate(md) {
+export function parseSafetyGate(text) {
+  const md = text.replace(/\s+/g, ' '); // einfache Leerzeichen halten die Muster linear
   const records = [];
   let found = 0;
 
@@ -91,10 +93,11 @@ export async function fetchSafetyGate() {
   for (const target of TARGETS) {
     try {
       const r = parseSafetyGate(await fetchText(JINA + target, { timeout: 45000, retries: 1 }));
+      if (!r.found) errors.push(`keine Meldungen auf Seite ${target.at(-1)}`);
       found += r.found;
       for (const rec of r.records) if (!byId.has(rec.id)) byId.set(rec.id, rec);
     } catch (e) {
-      console.warn(`[safetygate] Proxy-Abruf fehlgeschlagen: ${e.message}`);
+      console.warn(`[safetygate] Proxy-Abruf fehlgeschlagen: ${einzeilig(e.message)}`);
       errors.push(e.message);
     }
   }

@@ -4,9 +4,9 @@
 // und GitHub schickt eine Mail. Die Daten sind zu diesem Zeitpunkt schon gesichert.
 import { readFileSync } from 'node:fs';
 import { ueberfaellige, ALARM_NACH_H } from './lib/gesundheit.js';
+import { einzeilig } from './lib/log.js';
 
 const { meta } = JSON.parse(readFileSync(new URL('../data/recalls.json', import.meta.url), 'utf8'));
-const einzeilig = (s) => String(s).replace(/[\r\n%]+/g, ' ').slice(0, 300);
 
 const spaet = ueberfaellige(meta.checks, new Date().toISOString());
 for (const c of meta.checks.filter((c) => !c.ok)) {
