@@ -58,11 +58,11 @@ function normalize(ref, product, date) {
   return attachManufacturer(rec);
 }
 
-/** Wertet eine Ergebnisseite aus. found = gelesene Meldungen vor dem Themenfilter. */
+/** Wertet eine Ergebnisseite aus. refs = Nummern aller gelesenen Meldungen vor dem Themenfilter, found = Anzahl. */
 export function parseSafetyGate(text) {
   const md = text.replace(/\s+/g, ' '); // einfache Leerzeichen halten die Muster linear
   const records = [];
-  let found = 0;
+  const refs = new Set();
 
   // Datumsmarker einsammeln (Position -> ISO)
   const dateHits = [];
@@ -78,32 +78,32 @@ export function parseSafetyGate(text) {
     const ref = m[1].trim();
     const product = m[2].replace(/\s+/g, ' ').trim();
     if (!product || /^image\b|card image|logo/i.test(product)) continue;
-    found++;
+    refs.add(ref);
     const rec = normalize(ref, product, nearestDateBefore(dateHits, m.index));
     // Strikt filtern: nur PSAgA/Bergsport/Arbeitssicherheit-relevante Meldungen.
     if (isRelevant(`${product} ${ref}`, rec.brandKey)) records.push(rec);
   }
-  return { records, found };
+  return { records, refs, found: refs.size };
 }
 
 export async function fetchSafetyGate() {
   const byId = new Map();
   const errors = [];
-  let found = 0;
+  const refs = new Set(); // verschiedene Meldungen: der Proxy liefert zeitweise für beide Seiten dieselbe
   for (const target of TARGETS) {
     try {
       const r = parseSafetyGate(await fetchText(JINA + target, { timeout: 45000, retries: 1 }));
       if (!r.found) errors.push(`keine Meldungen auf Seite ${target.at(-1)}`);
-      found += r.found;
+      for (const ref of r.refs) refs.add(ref);
       for (const rec of r.records) if (!byId.has(rec.id)) byId.set(rec.id, rec);
     } catch (e) {
       console.warn(`[safetygate] Proxy-Abruf fehlgeschlagen: ${einzeilig(e.message)}`);
       errors.push(e.message);
     }
   }
-  console.log(`[safetygate] ${byId.size} relevante von ${found} gelesenen Meldungen`);
+  console.log(`[safetygate] ${byId.size} relevante von ${refs.size} gelesenen Meldungen`);
   return {
     records: [...byId.values()],
-    checks: [{ key: 'SafetyGate', label: SOURCE_LABELS.SafetyGate, found, error: errors[0] }],
+    checks: [{ key: 'SafetyGate', label: SOURCE_LABELS.SafetyGate, found: refs.size, error: errors[0] }],
   };
 }

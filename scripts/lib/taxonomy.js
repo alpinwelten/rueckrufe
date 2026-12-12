@@ -195,17 +195,18 @@ export function attachKnownBrand(rec, key) {
   return rec;
 }
 
-/** Kennung einer Meldung ohne Query: ?v= und ?ts= wechseln bei jedem Hochladen derselben Datei. */
-export const kennung = (id) => String(id).split('?')[0];
+/** Kennung einer Meldung ohne v= und ts=: die wechseln bei jedem Hochladen derselben Datei. Andere Parameter (id=…) unterscheiden Meldungen. */
+export const kennung = (id) => String(id).replace(/([?&])(?:v|ts)=[^&#]*/g, '$1').replace(/[?&]+$/, '');
 
-// Schlüssel für denselben Rückruf aus verschiedenen Quellen: Marke, Jahr und alle Wörter.
+// Schlüssel für denselben Rückruf aus verschiedenen Quellen: Marke, Tag und alle Wörter,
+// auch „Sport“ oder „Equipment“. Ohne Datum gibt es keinen Schlüssel.
 // Bewusst streng: „PIEPS DSP“ und „PIEPS Pro IPS“ oder „Dragon 4“ und „Dragon 6“ sind
 // verschiedene Rückrufe. Eine doppelte Karte schadet weniger als eine fehlende.
 export function dedupeKey(rec) {
   const brand = rec.brandKey || normalizeBrandText(rec.manufacturer).split(' ')[0] || 'x';
-  const words = normalizeBrandText((rec.products || []).join(' ') || rec.title || '').split(' ').sort().join('-');
-  const year = (rec.date || '').slice(0, 4);
-  return `${brand}|${year}|${words}`;
+  const text = (rec.products || []).join(' ') || rec.title || '';
+  const words = (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).sort().join('-');
+  return rec.date && words ? `${brand}|${rec.date}|${words}` : null;
 }
 
 // Merge: gleiche Kennung, oder gleicher Schlüssel aus einer ANDEREN Quelle. Zwei Meldungen
@@ -218,7 +219,7 @@ export function dedupe(records) {
     const id = kennung(r.id);
     const k = dedupeKey(r);
     let existing = nachId.get(id);
-    if (!existing) existing = (nachKey.get(k) || []).find((e) => !e.sources.some((s) => s.source === r.source));
+    if (!existing && k) existing = (nachKey.get(k) || []).find((e) => !e.sources.some((s) => s.source === r.source));
     const quelle = { id: r.id, source: r.source, sourceLabel: r.sourceLabel, url: r.sourceUrl };
     if (!existing) {
       r.sources = [quelle];

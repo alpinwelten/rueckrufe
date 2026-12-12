@@ -75,7 +75,12 @@ export function normalizeCpsc(raw) {
   return attachManufacturer(rec);
 }
 
-export async function fetchCpsc() {
+// Ein gesunder Abruf dauert rund 10 s. Antwortet die Behörde nur schleppend, müssen die
+// übrigen Quellen trotzdem noch drankommen, bevor die Action ihr Zeitlimit erreicht.
+const ZEITBUDGET_MS = 240000;
+
+export async function fetchCpsc({ budget = ZEITBUDGET_MS } = {}) {
+  const ende = Date.now() + budget;
   const seen = new Map(); // RecallID -> raw
   const errors = [];
   const queries = [
@@ -83,6 +88,10 @@ export async function fetchCpsc() {
     ...BRAND_QUERIES.map((q) => `&RecallTitle=${encodeURIComponent(q)}`),
   ];
   for (const qs of queries) {
+    if (Date.now() > ende) {
+      errors.push('Zeitbudget überschritten');
+      continue;
+    }
     try {
       const arr = await fetchJson(BASE + qs, { timeout: 30000, retries: 1 });
       if (!Array.isArray(arr)) throw new Error('Antwort ist keine Liste');
@@ -96,6 +105,7 @@ export async function fetchCpsc() {
 
   const out = [];
   let defekt = 0;
+  let lesbar = 0; // mit Titel und Datum; ändert die API ihre Felder, fällt dieser Wert
   for (const raw of seen.values()) {
     let rec;
     try {
@@ -105,6 +115,7 @@ export async function fetchCpsc() {
       console.warn(`[cpsc] Datensatz ${einzeilig(raw.RecallID)} unlesbar: ${einzeilig(e.message)}`);
       continue;
     }
+    if (rec.title && /^\d{4}-\d{2}-\d{2}$/.test(rec.date || '')) lesbar++;
     if (!rec.date) continue;
     // Domänen-Filter: eindeutiger Domänenbegriff ODER bekannte Marke.
     const text = [rec.title, rec.summary, rec.products.join(' ')].join(' ');
@@ -117,7 +128,7 @@ export async function fetchCpsc() {
     checks: [{
       key: 'CPSC',
       label: SOURCE_LABELS.CPSC,
-      found: seen.size,
+      found: lesbar,
       minAnteil: 0.9, // amtlicher Bestand schrumpft nicht; die API liefert zeitweise nur Teile
       error: errors.length ? `${errors.length} von ${queries.length} Abfragen fehlgeschlagen: ${errors[0]}`
         : defekt ? `${defekt} Datensätze unlesbar` : undefined,

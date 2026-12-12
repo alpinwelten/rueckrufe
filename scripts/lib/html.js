@@ -26,11 +26,11 @@ export function extractLinks(html) {
   const schluss = /<\/a>/gi;
   let m;
   while ((m = re.exec(html))) {
+    const href = m[1].match(/\bhref\s*=\s*["']([^"']+)["']/i);
+    if (!href) continue; // vor der Suche nach </a>, sonst wird der Rest je Tag neu durchsucht
     schluss.lastIndex = re.lastIndex;
     const ende = schluss.exec(html);
     if (!ende) break;
-    const href = m[1].match(/\bhref\s*=\s*["']([^"']+)["']/i);
-    if (!href) continue;
     out.push({ href: decodeEntities(href[1]), text: stripTags(html.slice(re.lastIndex, ende.index)) });
     re.lastIndex = schluss.lastIndex;
   }

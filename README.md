@@ -8,7 +8,7 @@ Ein Radar für Produktrückrufe rund um PSAgA, Bergsport und Arbeitssicherheit �
 
 Rückruf-Radar bündelt Produktrückrufe und Sicherheitshinweise zu **PSAgA** (PSA gegen Absturz), **Bergsport** und **Arbeitssicherheit** an einem Ort.
 
-**EU-relevante Auswahl:** Es werden Rückrufe von in Europa verkauften Marken angezeigt – die Hersteller-Rückrufseiten und EU Safety Gate vollständig, US-CPSC-Meldungen nur, sofern sie eine bekannte EU-/Weltmarke betreffen (gleiches Produkt gilt in der EU). Rein US-/markenlose Produkte (z. B. Jagd-Baumsitz-Gurte, No-Name-Ware) werden verworfen (`scope: eu-relevant` in `data/recalls.json`).
+**EU-relevante Auswahl:** Es werden Rückrufe von in Europa verkauften Marken angezeigt – die Treffer der Hersteller-Rückrufseiten ohne weiteren Filter, aus dem EU Safety Gate nur passende unter den neuesten Meldungen (siehe Grenzen unten), US-CPSC-Meldungen nur, sofern sie eine bekannte EU-/Weltmarke betreffen (gleiches Produkt gilt in der EU). Rein US-/markenlose Produkte (z. B. Jagd-Baumsitz-Gurte, No-Name-Ware) werden verworfen (`scope: eu-relevant` in `data/recalls.json`).
 
 Die Daten stammen aus drei Quellengruppen:
 
@@ -81,7 +81,7 @@ Ehrlich bleibt ehrlich:
 - **„Echtzeit" heißt Cron-Intervall.** Neue Rückrufe erscheinen erst nach dem nächsten Lauf (geplant alle 6 h; GitHub lässt Läufe aus, gemessen im Dezember 2026 lagen 11 bis 29 h dazwischen), nicht in dem Moment, in dem sie veröffentlicht werden.
 - **CPSC ist stabil.** Offizielle, dokumentierte REST-API ohne Key; die zuverlässigste Quelle.
 - **Hersteller-Scraper sind best-effort.** Sie extrahieren Detail-Links aus den Rückruf-Hubs und **können bei einem Seitenumbau brechen**. Tun sie das, meldet der Lauf einen Ausfall; die bekannten Rückrufe bleiben stehen.
-- **EU Safety Gate ist ein Workaround.** Die aktuelle Safety-Gate-API ist **POST-only hinter einer WAF**, die CI-Clients blockt. Wir lesen daher den gerenderten Such-Screen über den `r.jina.ai`-Proxy und filtern strikt auf unsere Marken/Kategorien – ausdrücklich best-effort und ggf. lückenhaft.
+- **EU Safety Gate ist ein Workaround.** Die aktuelle Safety-Gate-API ist **POST-only hinter einer WAF**, die CI-Clients blockt. Wir lesen daher den gerenderten Such-Screen über den `r.jina.ai`-Proxy und filtern strikt auf unsere Marken/Kategorien – ausdrücklich best-effort und lückenhaft: Der Proxy liefert derzeit (Stand 12.12.2026) für jede Seitennummer dieselben 9 neuesten Meldungen. Was zwischen zwei Läufen aus dieser Liste rutscht, sieht der Radar nicht.
 - **Keine Gewähr für Vollständigkeit oder Aktualität.** Im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen.
 
 ## Neue Marke / Quelle hinzufügen
