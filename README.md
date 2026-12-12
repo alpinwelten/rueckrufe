@@ -10,13 +10,16 @@ Rückruf-Radar bündelt Produktrückrufe und Sicherheitshinweise zu **PSAgA** (P
 
 **EU-relevante Auswahl:** Es werden Rückrufe von in Europa verkauften Marken angezeigt – die Treffer der Hersteller-Rückrufseiten ohne weiteren Filter, aus dem EU Safety Gate nur passende unter den neuesten Meldungen (siehe Grenzen unten), US-CPSC-Meldungen nur, sofern sie eine bekannte EU-/Weltmarke betreffen (gleiches Produkt gilt in der EU). Rein US-/markenlose Produkte (z. B. Jagd-Baumsitz-Gurte, No-Name-Ware) werden verworfen (`scope: eu-relevant` in `data/recalls.json`).
 
-Die Daten stammen aus drei Quellengruppen:
+Die Daten stammen aus vier Quellengruppen:
 
 - **US CPSC** – die REST-API der Consumer Product Safety Commission (`saferproducts.gov`), gefiltert nach Domänenbegriffen und bekannten Marken.
 - **Hersteller-Rückrufseiten** – die Warnhinweis-/Safety-Alert-Hubs der Hersteller: **EDELRID** und **Climbing Technology** direkt, **Petzl**, **Mammut**, **SKYLOTEC**, **Black Diamond**, **Beal**, **DMM** und **Sterling Rope** über den `r.jina.ai`-Proxy (JS-gerendert/bot-geschützt). Jeder Hub ist domain-gebunden (keine Fremdmarken-Fehlzuordnung; Skylotec/BD-Seiten verlinken auch Fremdmarken) und hängt seine Marke per Schlüssel an (`attachKnownBrand`), unabhängig von der `ambiguous`-Heuristik.
-
-Die App zeigt einen ausklappbaren **Quellen-Status** (welche Quelle zuletzt lief, Trefferzahl, Fehler, Aufschlüsselung je Hersteller-Hub, „Stand …") für volle Transparenz.
+- **Sammelquellen** – Listen, die Rückrufe vieler Bergsportmarken führen: **DAV** (alpenverein.de, „Rückrufe & Warnhinweise“) und **produktwarnung.eu** (Rubrik Bergsport). Übernommen werden nur Titel, Datum und Link, keine Texte und keine Bilder.
 - **EU Safety Gate** (RAPEX) – best-effort über den `r.jina.ai`-Proxy (siehe Grenzen unten).
+
+Melden mehrere Quellen denselben Rückruf, zeigt die App **eine Karte** und darunter „Auch gemeldet bei“ mit Quelle, Datum und Link. Suche und Quellenfilter treffen auch diese Meldungen.
+
+Die App zeigt einen ausklappbaren **Quellen-Status** (welche Quelle zuletzt lief, Trefferzahl, Fehler, Aufschlüsselung je Hersteller-Hub, „Stand …") für volle Transparenz. Dort steht auch, welche Marken direkt abgefragt werden, welche nur über Sammelquellen und Behörden kommen und zu welchen es bisher keine Meldung gibt.
 
 Jeder Eintrag verlinkt auf die **Originalquelle** (`sourceUrl`) und – sofern die Marke erkannt wurde – zusätzlich auf die **Rückruf-/Sicherheitsseite des Herstellers** (`manufacturerUrl`).
 
@@ -28,17 +31,16 @@ Es gibt **kein** Live-Scraping im Browser. Ein **GitHub-Actions-Cron** (alle 6 h
                  GitHub Actions (Cron, alle 6 h)
                             │
                             ▼
-   ┌──────────┐   ┌──────────────────┐   ┌────────────────┐
-   │ US CPSC  │   │ Hersteller-Hubs (9)       │   │ EU Safety Gate │
-   │ REST-API │   │ EDELRID·Petzl·CT·Mammut·  │   │ via r.jina.ai  │
-   │          │   │ SKYLOTEC·Black Diamond·   │   │                │
-   │          │   │ Beal·DMM·Sterling         │   │                │
-   └────┬─────┘   └────────┬─────────┘   └───────┬────────┘
-        │                  │                     │
-        └──────────────────┼─────────────────────┘
+   ┌──────────┐ ┌─────────────────────────┐ ┌───────────────────┐ ┌────────────────┐
+   │ US CPSC  │ │ Hersteller-Hubs (9)     │ │ Sammelquellen     │ │ EU Safety Gate │
+   │ REST-API │ │ EDELRID·Petzl·CT·Mammut·│ │ DAV (HTML)        │ │ via r.jina.ai  │
+   │          │ │ SKYLOTEC·Black Diamond· │ │ produktwarnung.eu │ │                │
+   │          │ │ Beal·DMM·Sterling       │ │ (RSS)             │ │                │
+   └────┬─────┘ └───────────┬─────────────┘ └─────────┬─────────┘ └───────┬────────┘
+        └───────────────────┴──────┬──────────────────┴───────────────────┘
                            ▼
                  scripts/build.js
-        (normalisieren · klassifizieren · dedupe · sortieren)
+        (normalisieren · klassifizieren · dedupe · zuordnen · sortieren)
                            │
                            ▼
                  data/recalls.json   ← committed ins Repo
@@ -81,6 +83,8 @@ Ehrlich bleibt ehrlich:
 - **„Echtzeit" heißt Cron-Intervall.** Neue Rückrufe erscheinen erst nach dem nächsten Lauf (geplant alle 6 h; GitHub lässt Läufe aus, gemessen im Dezember 2026 lagen 11 bis 29 h dazwischen), nicht in dem Moment, in dem sie veröffentlicht werden.
 - **CPSC ist stabil.** Offizielle, dokumentierte REST-API ohne Key; die zuverlässigste Quelle.
 - **Hersteller-Scraper sind best-effort.** Sie extrahieren Detail-Links aus den Rückruf-Hubs und **können bei einem Seitenumbau brechen**. Tun sie das, meldet der Lauf einen Ausfall; die bekannten Rückrufe bleiben stehen.
+- **Sammelquellen hängen hinterher.** DAV und produktwarnung.eu berichten oft erst Tage bis Wochen nach dem Hersteller, und ihre Titel nennen nicht immer das Modell. Beim DAV hilft die Adresse, sie fließt in die Suche ein. Steht das Modell nur im Artikeltext, findet die Suche es nicht.
+- **Die Zuordnung ist vorsichtig.** Im Zweifel stehen lieber zwei Karten zum selben Rückruf in der Liste als eine zu wenig.
 - **EU Safety Gate ist ein Workaround.** Die aktuelle Safety-Gate-API ist **POST-only hinter einer WAF**, die CI-Clients blockt. Wir lesen daher den gerenderten Such-Screen über den `r.jina.ai`-Proxy und filtern strikt auf unsere Marken/Kategorien – ausdrücklich best-effort und lückenhaft: Der Proxy liefert derzeit (Stand 12.12.2026) für jede Seitennummer dieselben 9 neuesten Meldungen. Was zwischen zwei Läufen aus dieser Liste rutscht, sieht der Radar nicht.
 - **Keine Gewähr für Vollständigkeit oder Aktualität.** Im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen.
 
@@ -90,7 +94,7 @@ Ehrlich bleibt ehrlich:
 
 **Neue Hersteller-Rückrufseite:** Eintrag im `HUBS`-Array in `scripts/lib/fetch-manufacturers.js` (mit `url`, `linkRe` und optional `dateFromUrl`).
 
-**Komplett neue Quelle:** ein neues `scripts/lib/fetch-*.js` schreiben, das ein Array normalisierter Recall-Objekte zurückgibt, und es im `SOURCES`-Array in `scripts/build.js` registrieren.
+**Komplett neue Quelle:** ein neues `scripts/lib/fetch-*.js` schreiben, das `{ records, checks }` zurückgibt (normalisierte Recall-Objekte und je Abrufstelle eine Bewertung, Vorbild `fetch-sammlungen.js`), und es im `SOURCES`-Array in `scripts/build.js` registrieren.
 
 ## Datenschema
 
@@ -117,8 +121,12 @@ Ein Recall-Objekt in `data/recalls.json`:
 | `images` | string[] | Bild-URLs |
 | `sources` | object[] | Alle Quellen nach Dedup (`{ source, sourceLabel, url }`) |
 | `reference` | string | (nur Safety Gate) Meldungsreferenz |
+| `nurJahr` / `nurMonat` | boolean | Nur Jahr bzw. Monat bekannt, `date` ist dann ein Platzhalter (1. Januar / Monatserster) |
+| `zuId` | string | Gehört zum selben Rückruf wie die Meldung mit dieser `id`; die App zeigt sie dort unter „Auch gemeldet bei“ |
+| `suchworte` | string | (nur DAV) Wörter der Adresse, nur für die Suche |
+| `fehltSeit` | string | Die Quelle führt die Meldung seit diesem Lauf nicht mehr |
 
-Daneben liegt ein `meta`-Block mit `generatedAt`, `total`, `rawTotal`, Quellen-Statistik (`sources`) sowie den Tallies `bySource`, `byCategory`, `bySeverity` und dem `disclaimer`.
+Daneben liegt ein `meta`-Block mit `generatedAt`, `total` (Karten), `meldungen` (alle Datensätze, auch zugeordnete), `rawTotal`, `abdeckung` (Marken: `direkt`, `sammel`, `ohne`), `checks`, Quellen-Statistik (`sources`) sowie den Tallies `bySource`, `byCategory`, `bySeverity` und dem `disclaimer`.
 
 ## Deploy
 
@@ -126,4 +134,4 @@ Push auf `main` → GitHub Pages veröffentlicht die statischen Dateien. Der Cro
 
 ## Disclaimer
 
-Rückruf-Radar ist eine **Best-Effort-Aggregation öffentlicher Quellen** (US CPSC, Hersteller-Rückrufseiten, EU Safety Gate). Es besteht **keine Gewähr für Vollständigkeit, Richtigkeit oder Aktualität**. Die Anzeige ersetzt keine offizielle Rückrufmeldung. Maßgeblich ist immer die Original-Meldung des jeweiligen Herstellers bzw. der zuständigen Behörde – im Zweifel dort prüfen.
+Rückruf-Radar ist eine **Best-Effort-Aggregation öffentlicher Quellen** (US CPSC, Hersteller-Rückrufseiten, DAV, produktwarnung.eu, EU Safety Gate). Es besteht **keine Gewähr für Vollständigkeit, Richtigkeit oder Aktualität**. Die Anzeige ersetzt keine offizielle Rückrufmeldung. Maßgeblich ist immer die Original-Meldung des jeweiligen Herstellers bzw. der zuständigen Behörde – im Zweifel dort prüfen.

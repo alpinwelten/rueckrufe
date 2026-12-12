@@ -1,6 +1,6 @@
 # Rückruf-Radar – Designdokument
 
-**Datum:** 2026-06-14
+**Datum:** 2026-06-14, nachgezogen 2026-12-12
 
 Dieses Dokument beschreibt Ziel, Architektur und Datenmodell von Rückruf-Radar und bleibt dabei faktentreu zum tatsächlichen Code unter `scripts/`.
 
@@ -31,8 +31,8 @@ Zwei klar getrennte Hälften: eine serverseitige Datenpipeline und ein rein stat
   ┌────────────────────────────┐              ┌──────────────────────┐
   │ node scripts/build.js      │   commit     │ PWA liest             │
   │  → fetch CPSC / Hersteller │ ───────────▶ │ data/recalls.json     │
-  │    / Safety Gate           │  recalls.json│ Filter·Suche·Karten   │
-  │  → normalisieren · dedupe  │              └──────────────────────┘
+  │    / Sammelquellen / EU SG │  recalls.json│ Filter·Suche·Karten   │
+  │  → dedupe · zuordnen       │              └──────────────────────┘
   └────────────────────────────┘
 ```
 
@@ -68,14 +68,24 @@ Die Warnhinweis-/Safety-Alert-Übersichtsseiten der Hersteller (`scripts/lib/fet
 
 Aus den Hubs werden Detail-Links per Regex (`linkRe`) extrahiert und zu Einträgen normalisiert. Best-effort: bricht eine Seite ihren Aufbau, liefert der Scraper `[]` zurück, ohne den Build zu gefährden.
 
+### Sammelquellen
+
+`scripts/lib/fetch-sammlungen.js` liest bei jedem Lauf beide Archive ganz (zusammen rund 14 Abrufe):
+
+- **DAV** – `https://www.alpenverein.de/thema/rueckrufe-warnhinweise?page=n` als HTML, bis zur ersten leeren Seite. Nicht per RSS: Das liefert nur die neuesten 10 und das Datum in UTC, also einen Tag zu früh.
+- **produktwarnung.eu** – RSS der Rubrik Bergsport, `?paged=n`, bis zur 404 hinter der letzten Seite.
+
+Übernommen werden nur Titel (beim DAV mit Unterzeile), Datum und Link. Liefert das Blättern dieselben Meldungen noch einmal, gilt das als Fehler. Beide Archive wachsen nur, deshalb meldet schon ein Rückgang um 10 % einen Ausfall (`minAnteil: 0.9`).
+
 ## Datenpipeline & -schema
 
 `scripts/build.js` orchestriert die Quellen aus dem `SOURCES`-Array. Jede Quelle ist isoliert in `try/catch` (graceful degradation); pro Quelle werden `count`, `ok` und Laufzeit in `meta.sources` protokolliert. Ablauf:
 
 1. **Sammeln** – alle Quellen-Fetcher liefern normalisierte Recall-Objekte.
 2. **Deduplizieren** – `dedupe()` aus `taxonomy.js` (siehe unten).
-3. **Sortieren** – nach `date` absteigend; Einträge ohne Datum ans Ende, dann alphabetisch nach Titel.
-4. **Schreiben** – `data/recalls.json` mit `meta` + `recalls`. Bei 0 Treffern `process.exitCode = 2` als Warnung.
+3. **Zuordnen** – `ordneZu()` aus `zuordnung.js` (siehe unten).
+4. **Sortieren** – nach `date` absteigend; Einträge ohne Datum ans Ende, dann alphabetisch nach Titel.
+5. **Schreiben** – `data/recalls.json` mit `meta` + `recalls`. Bei 0 Treffern `process.exitCode = 2` als Warnung.
 
 Schema eines Recall-Objekts:
 
@@ -93,14 +103,18 @@ Schema eines Recall-Objekts:
 | `manufacturerName`, `manufacturerUrl`, `manufacturerHome`, `brandKey` | string\|null | erkannte Marke + Links (Fallback: Hersteller-Startseite) |
 | `sources` | object[] | nach Dedup gesammelte Quellen `{ source, sourceLabel, url }` |
 | `reference` | string | nur Safety Gate: Meldungsreferenz (z. B. `A12/0318/13`) |
+| `nurJahr`, `nurMonat` | boolean | `date` ist ein Platzhalter, die App zeigt nur Jahr bzw. Monat und Jahr |
+| `zuId` | string | `id` der Karte, zu der diese Meldung gehört |
+| `suchworte` | string | nur DAV: Wörter der Adresse, nur für die Suche |
+| `fehltSeit` | string | aus einem früheren Lauf übernommen, die Quelle führt die Meldung nicht mehr |
 
-Der `meta`-Block enthält `generatedAt`, `total`, `rawTotal`, `sources`, die Tallies `bySource` / `byCategory` / `bySeverity` sowie den `disclaimer`.
+Der `meta`-Block enthält `generatedAt`, `total` (Karten), `meldungen` (alle Datensätze), `rawTotal`, `sources`, `checks`, `abdeckung` (`direkt` / `sammel` / `ohne`, aus `abdeckung.js`), die Tallies `bySource` / `byCategory` / `bySeverity` sowie den `disclaimer`.
 
 ## Taxonomie
 
 Die gesamte Klassifikation lebt in `scripts/lib/taxonomy.js` und wird von allen Fetchern geteilt.
 
-**Marken (`BRANDS`).** Verzeichnis von ~23 Herstellern (EDELRID, Petzl, Mammut, Black Diamond, Beal, CAMP, SKYLOTEC, DMM, Sterling, MSA, 3M, Honeywell …) mit `name`, `home`, optionaler `recall`-Seite und `aliases` (Schreibweisen, lowercase-Vergleich). `matchBrand()` erkennt Marken per **Ganzwort-Vergleich** im normalisierten Text (`normalizeBrandText()` entfernt Rechtsformen/Rauschwörter wie `inc`, `gmbh`, `equipment`).
+**Marken (`BRANDS`).** Verzeichnis von rund 60 Herstellern (EDELRID, Petzl, Mammut, Black Diamond, Beal, CAMP, SKYLOTEC, DMM, Sterling, MSA, 3M, Honeywell …) mit `name`, `home`, optionaler `recall`-Seite und `aliases` (Schreibweisen, lowercase-Vergleich). `matchBrand()` erkennt Marken per **Ganzwort-Vergleich** im normalisierten Text (`normalizeBrandText()` entfernt Rechtsformen/Rauschwörter wie `inc`, `gmbh`, `equipment`).
 
 - **`ambiguous`-Marken** (CAMP, KONG, Sterling, Tendon, MSA, 3M, Honeywell): mehrdeutige Namen, die nur akzeptiert werden, **wenn zusätzlich ein eindeutiger Domänenbegriff** vorkommt – sonst „Camp Chef", „Hong Kong" usw.
 - **`denies`**: blockt explizite Fehltreffer (z. B. `hong kong` ≠ KONG).
@@ -128,14 +142,30 @@ Quellenübergreifend über einen stabilen Schlüssel `dedupeKey()` = `brand | da
 - die **längere** `summary`, vorhandene `images`, fehlende Hersteller-Links,
 - die **höchste** `severity` (`high` > `medium` > `info`).
 
+## Zuordnung
+
+`dedupe()` verschmilzt nur fast gleiche Meldungen. Berichten Sammelquellen über denselben Rückruf mit anderem Titel und späterem Datum, hängt `ordneZu()` (`scripts/lib/zuordnung.js`) sie per `zuId` an die passende Karte. Jede Meldung bleibt ein eigener Datensatz: Fällt eine Quelle aus oder ist eine Zuordnung falsch, geht nichts verloren. `zuId` wird bei jedem Lauf neu bestimmt.
+
+Zugeordnet werden nur Meldungen aus DAV und produktwarnung.eu, und nur wenn alles zutrifft:
+
+- gleiche Marke (`brandKey`) und andere Quelle,
+- alle Modellwörter der einen Meldung stehen in der anderen. Füllwörter (`ALLGEMEIN`) zählen nicht. Beim DAV werden Titel und Adresse getrennt verglichen, ein Treffer genügt,
+- höchstens 45 Tage Abstand (bei `nurJahr` gleiches Jahr, bei `nurMonat` 31 Tage mehr).
+
+Herstellerkarten ohne Datum (vor allem EDELRID) kommen nur in Frage, wenn keine datierte Karte passt und alle datierten Meldungen zu diesem Modell höchstens 45 Tage auseinanderliegen. Sonst wäre unklar, welcher Vorgang gemeint ist (z. B. Mammut Skywalker: Rückruf im Frühjahr, Selbstkontrolle im Herbst 2025).
+
+Im Zweifel bleiben zwei Karten. Fehlt ein Wort in `ALLGEMEIN`, ist die Folge eine doppelte Karte, keine fehlende.
+
 ## Frontend
 
 Statische PWA (build-free, Vanilla JS), die `data/recalls.json` lädt und rendert:
 
 - **Filter** nach Kategorie (PSAgA / Bergsport / Arbeitssicherheit) und Schweregrad-Ampel,
-- **Volltextsuche** über Titel, Hersteller und Produkte,
-- **Karten** je Rückruf mit Schweregrad-Markierung, Datum, Produkten und ggf. Bild,
+- **Volltextsuche** über Titel, Hersteller, Produkte und `suchworte`, auch der zugeordneten Meldungen; Umlaute gelten auch als ae, oe, ue,
+- **Karten** je Rückruf mit Schweregrad-Markierung, Datum, Produkten und ggf. Bild, zugeordnete Meldungen unter „Auch gemeldet bei“. Karten ohne Datum stehen beim Datum der frühesten zugeordneten Meldung,
 - **Quell-Link** (`sourceUrl`) plus **Hersteller-Link** (`manufacturerUrl`, Fallback `manufacturerHome`).
+
+Die Logik ohne DOM (Karten bilden, suchen, Datum) liegt in `karten.js` und ist mit `node --test` geprüft.
 
 Die `meta`-Tallies eignen sich für eine kompakte Statuszeile (Anzahl je Quelle/Kategorie, Stand `generatedAt`).
 
