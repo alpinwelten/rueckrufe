@@ -166,8 +166,9 @@ Quellenübergreifend über einen stabilen Schlüssel `dedupeKey()` = `brand | da
 `data/kurztitel.json` ist von Hand gepflegt: je Meldung `id`, `original` (Originaltitel zum Zeitpunkt der Prüfung) und `kurz` („Produkt: Mangel“). `setzeKurztitel()` (`scripts/lib/kurztitel.js`) überträgt sie bei jedem Lauf als `kurztitel` in die Rückrufdaten. Die App zeigt ihn als Titel, das Original steht aufgeklappt darunter; die Suche findet beide.
 
 - **Nur geprüft:** Jeder Kurztitel ist gegen die Originalmeldung geprüft. Ist der Mangel dort unklar, gibt es keinen.
-- **Nur für diesen Titel:** Ändert die Quelle den Titel oder führt eine neuere Meldung die Karte an, erscheint wieder der Originaltitel, bis ein neuer Kurztitel geprüft ist. Das gilt auch für neue akute Rückrufe.
-- **Im Log des Laufs:** akute Karten ohne Kurztitel und Einträge, deren Originaltitel sich geändert hat. Eine unlesbare Liste hält den Lauf nicht an.
+- **Nur für diesen Stand:** Ändert die Quelle den Titel, lädt sie die Datei neu hoch (anderes `v=` in der Adresse) oder führt eine neuere Meldung die Karte an, erscheint wieder der Originaltitel, bis ein neuer Kurztitel geprüft ist. Das gilt auch für neue akute Rückrufe.
+- **Im Log des Laufs:** akute Karten ohne Kurztitel und Einträge, deren Originaltitel oder Datei sich geändert hat.
+- **Fehler in der Liste halten die Daten nicht an:** Einträge mit falscher Form, über 110 Zeichen oder doppelt zur selben Meldung lässt der Lauf aus, eine unlesbare Liste ganz. Er speichert die Rückrufe und wird erst danach rot (`scripts/pruefe-kurztitel.js`). Deshalb prüft kein Test die Liste: Die Tests laufen vor dem Abruf.
 
 ## Zuordnung
 

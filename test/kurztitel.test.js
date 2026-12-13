@@ -1,7 +1,6 @@
 // Deutsche Kurztitel (data/kurztitel.json): nur geprüfte, und nur solange der Originaltitel derselbe ist.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { leseKurztitel, setzeKurztitel } from '../scripts/lib/kurztitel.js';
 import { bildeKarten, kartenTitel, passtZurSuche } from '../karten.js';
 
@@ -28,10 +27,11 @@ test('Geänderter Originaltitel: kein Kurztitel, auch kein alter aus dem letzten
   assert.equal('kurztitel' in weg[0], false);
 });
 
-test('Kennung ohne v=: neu hochgeladene Datei behält den Kurztitel', () => {
-  const recs = [r('Grivel:https://x.de/a.pdf?v=2', 'A')];
-  setzeKurztitel(recs, [{ id: 'Grivel:https://x.de/a.pdf?v=1', original: 'A', kurz: 'B: C' }]);
-  assert.equal(recs[0].kurztitel, 'B: C');
+test('Neu hochgeladene Datei (anderes v=): kein Kurztitel, bis der Inhalt neu geprüft ist', () => {
+  const recs = [r('Grivel:https://x.de/a.pdf?v=2', 'A', { kurztitel: 'Steg: kann brechen' })];
+  const { veraltet } = setzeKurztitel(recs, [{ id: 'Grivel:https://x.de/a.pdf?v=1', original: 'A', kurz: 'Steg: kann brechen' }]);
+  assert.equal('kurztitel' in recs[0], false);
+  assert.equal(veraltet.length, 1);
 });
 
 test('Unlesbare oder unvollständige Liste hält den Datenlauf nicht an', () => {
@@ -49,14 +49,23 @@ test('Karte zeigt den Kurztitel, die Suche findet beide Titel', () => {
   assert.deepEqual(kartenTitel({ auch: [] }), { titel: 'Ohne Titel', original: '' });
 });
 
-test('data/kurztitel.json: lesbar, Form „Produkt: Mangel“, kurz, jede Meldung einmal', () => {
-  const { liste: l, fehler } = leseKurztitel(readFileSync(new URL('../data/kurztitel.json', import.meta.url), 'utf8'));
-  assert.deepEqual(fehler, []);
-  assert.ok(l.length > 0);
-  assert.equal(new Set(l.map((e) => e.id)).size, l.length);
-  for (const e of l) {
-    assert.match(e.kurz, /^[^:]{3,}: [^:]{8,}$/, e.kurz);
-    assert.ok(e.kurz.length <= 110, `${e.kurz.length} Zeichen: ${e.kurz}`);
-    assert.equal(e.kurz, e.kurz.normalize('NFC'));
-  }
+test('Falsche Form fällt einzeln heraus, die übrigen Einträge bleiben', () => {
+  const mit = (id, kurz) => ({ id, original: 'O', kurz });
+  const { liste: l, fehler } = leseKurztitel(JSON.stringify([
+    mit('a', 'Gurt: Naht kann reißen'), mit('b', 'Gurt ohne Doppelpunkt'), mit('c', 'Gurt: Naht: kann reißen'), mit('d', `Gurt: ${'x'.repeat(110)}`),
+  ]));
+  assert.deepEqual(l.map((e) => e.id), ['a']);
+  assert.equal(fehler.length, 3);
 });
+
+test('Zwei Einträge zur selben Meldung, auch mit anderem v=: keiner gilt, statt dass der letzte gewinnt', () => {
+  const e = (id, kurz) => ({ id, original: 'O', kurz });
+  const { liste: l, fehler } = leseKurztitel(JSON.stringify([
+    e('G:https://x.de/a.pdf?v=1', 'Steg: kann brechen'), e('G:https://x.de/a.pdf?v=2', 'Steg: kann sich lösen'), e('b', 'Gurt: Naht kann reißen'),
+  ]));
+  assert.deepEqual(l.map((x) => x.id), ['b']);
+  assert.equal(fehler.length, 2);
+});
+
+// Die Liste selbst prüft scripts/pruefe-kurztitel.js. Als Test hielte ein Tippfehler darin den Datenlauf an,
+// denn der Workflow führt die Tests vor dem Abruf aus.

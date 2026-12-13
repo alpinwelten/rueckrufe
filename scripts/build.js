@@ -158,7 +158,7 @@ async function main() {
   for (const c of checks) if (!c.ok) console.warn(`[build] Ausfall ${c.label}: ${einzeilig(c.error)}`);
   for (const g of titelGeaendert) console.warn(`[build] Titel geändert: ${einzeilig(`${g.alt} -> ${g.neu}`)}`);
   for (const f of kurz.fehler) console.warn(`[build] Kurztitel: ${einzeilig(f)}`);
-  for (const v of veraltet) console.warn(`[build] Kurztitel neu prüfen, Originaltitel geändert: ${einzeilig(`${v.kurz} -> ${v.neu}`)}`);
+  for (const v of veraltet) console.warn(`[build] Kurztitel neu prüfen, Originaltitel oder Datei geändert: ${einzeilig(`${v.kurz} -> ${v.neu}`)}`);
   for (const k of karten) if (k.severity === 'high' && !k.kurztitel) console.log(`[build] Akut ohne Kurztitel: ${einzeilig(`${k.id} ${k.title}`)}`);
   if (uebernommen) console.log(`[build] ${uebernommen} bekannte Rückrufe aus dem letzten Stand übernommen`);
 }

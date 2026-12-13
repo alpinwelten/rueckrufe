@@ -115,9 +115,9 @@ Die Liste `data/kurztitel.json` wird von Hand gepflegt, der Datenlauf überschre
 { "id": "CPSC:10677", "original": "Originaltitel, Zeichen für Zeichen wie in data/recalls.json", "kurz": "Produkt: Mangel" }
 ```
 
-1. **Finden:** Das Log des Datenlaufs nennt unter „Akut ohne Kurztitel“ die akuten Karten ohne Eintrag und unter „Kurztitel neu prüfen“ die Einträge, deren Originaltitel sich geändert hat. In beiden Fällen zeigt die App den Originaltitel.
+1. **Finden:** Das Log des Datenlaufs nennt unter „Akut ohne Kurztitel“ die akuten Karten ohne Eintrag und unter „Kurztitel neu prüfen“ die Einträge, deren Originaltitel oder Datei sich geändert hat. In beiden Fällen zeigt die App den Originaltitel.
 2. **Prüfen:** Produkt und Mangel an der Originalmeldung prüfen, nicht am Titel. Ist der Mangel dort unklar, keinen Eintrag anlegen.
-3. **Eintragen:** höchstens 110 Zeichen, genau ein Doppelpunkt. `node --test` prüft Form und Länge.
+3. **Eintragen:** höchstens 110 Zeichen, genau ein Doppelpunkt, je Meldung ein Eintrag. Vor dem Push `node scripts/pruefe-kurztitel.js` ausführen. Fehlerhafte Einträge lässt der Datenlauf aus und wird am Ende rot, die Rückrufe aktualisiert er trotzdem.
 4. **Pushen:** Ein Push auf `main`, der die Liste ändert, startet den Datenlauf. Danach stehen die Kurztitel in der App.
 
 ## Datenschema
