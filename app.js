@@ -10,7 +10,7 @@
    http/https geprüft (sicherUrl).
    ============================================================ */
 
-import { adressHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, zaehle, zaehleMarken } from './karten.js';
+import { adressHinweis, auchHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, teileAuch, zaehle, zaehleMarken } from './karten.js';
 
 /* ---------- Konfiguration / Konstanten ---------- */
 
@@ -327,7 +327,8 @@ function renderKopf() {
   const meldungen = typeof m.meldungen === 'number' ? m.meldungen : state.recalls.length;
   el.standLang.textContent = `Stand ${formatZeitstempel(m.generatedAt)}: ${rueckrufe(state.karten.length)} aus ${meldungen} Meldungen. `
     + 'Die Daten werden alle 6 Stunden aus den Quellen abgerufen. Meldet mehr als eine Quelle denselben Rückruf, '
-    + 'steht er einmal in der Liste, die übrigen Meldungen stehen in den Einzelheiten.';
+    + 'steht er einmal in der Liste, die übrigen Meldungen stehen in den Einzelheiten. '
+    + 'Das gilt auch, wenn ein Hersteller mehrmals zum selben Produkt meldet und der Radar das erkennt; dann führt seine neueste Meldung.';
 }
 
 /**
@@ -771,9 +772,8 @@ function renderZeile(r) {
   oben.append(erstelle('span', 'z-stufe', def.label), erstelle('span', 'z-hersteller', herstellerName(r)));
   if (neu) oben.append(erstelle('span', 'z-neu', 'Neu'));
   text.append(oben, erstelle('span', 'z-titel', r.title || 'Ohne Titel'));
-  if (r.auch.length) {
-    text.append(erstelle('span', 'z-auch-hinweis', r.auch.length === 1 ? 'Auch bei einer weiteren Quelle gemeldet' : `Auch bei ${r.auch.length} weiteren Quellen gemeldet`));
-  }
+  const weitere = auchHinweis(r);
+  if (weitere) text.append(erstelle('span', 'z-auch-hinweis', weitere));
   sum.append(text);
   det.append(sum);
 
@@ -853,20 +853,28 @@ function renderEinzelheiten(r) {
     box.append(reihe);
   }
 
-  if (r.auch.length) box.append(renderAuch(r.auch));
+  const { eigene, andere } = teileAuch(r);
+  if (eigene.length) box.append(renderAuch(eigene.length === 1 ? 'Frühere Meldung des Herstellers' : 'Frühere Meldungen des Herstellers', eigene, true));
+  if (andere.length) box.append(renderAuch('Auch gemeldet bei', andere));
   box.append(renderAktionen(r));
   return box;
 }
 
-/** „Auch gemeldet bei“: weitere Meldungen zum selben Rückruf, älteste zuerst. */
-function renderAuch(meldungen) {
+/** Weitere Meldungen zum selben Rückruf unter einer Überschrift, älteste zuerst. mitStufe: akute nennen, sonst ist unklar, woher die Stufe der Karte kommt. */
+function renderAuch(titel, meldungen, mitStufe = false) {
   const box = erstelle('div', 'z-auch');
-  box.append(erstelle('h3', 'z-unter', 'Auch gemeldet bei'));
+  box.append(erstelle('h3', 'z-unter', titel));
   const liste = erstelle('ul');
   for (const m of [...meldungen].sort((a, b) => (a.date || '').localeCompare(b.date || ''))) {
     const li = erstelle('li');
-    li.append(erstelle('span', 'z-auch-quelle', `${m.sourceLabel || m.source}, ${formatDatum(m)}`));
+    li.append(erstelle('span', 'z-auch-quelle', `${m.sourceLabel || m.source}, ${formatDatum(m)}${mitStufe && m.severity === 'high' ? `, ${SCHWEREGRADE.high.label}` : ''}`));
     li.append(externLink(m.sourceUrl, m.title || 'Meldung', 'z-auch-link') || erstelle('span', null, m.title));
+    // Dieselbe Meldung aus einer zweiten Quelle (dedupe) bleibt erreichbar
+    for (const s of Array.isArray(m.sources) ? m.sources : []) {
+      const url = sicherUrl(s && s.url);
+      if (!url || url === sicherUrl(m.sourceUrl)) continue;
+      li.append(erstelle('br'), externLink(url, `Meldung bei ${s.sourceLabel || 'weiterer Quelle'} lesen`, 'z-auch-link'));
+    }
     if (typeof m.fehltSeit === 'string') li.append(erstelle('span', 'z-klein', 'Steht dort derzeit nicht mehr in der Übersicht.'));
     liste.append(li);
   }
@@ -887,7 +895,7 @@ function renderAktionen(r) {
   // Führt der Herstellerlink nur zur Startseite, ist die Meldung der wichtigere Knopf.
   const meldungZuerst = nurStart && zeigeQuelle;
   const herstellerLink = externLink(r.manufacturerUrl, nurStart ? `Startseite von ${name} öffnen` : `Rückrufseite von ${name} öffnen`, meldungZuerst ? 'knopf knopf-rand' : 'knopf knopf-voll');
-  const quelleLink = zeigeQuelle ? externLink(r.sourceUrl, `Meldung bei ${quelle} lesen`, meldungZuerst ? 'knopf knopf-voll' : 'knopf knopf-rand') : null;
+  const quelleLink = zeigeQuelle ? externLink(r.sourceUrl, teileAuch(r).eigene.length ? `Neueste Meldung bei ${quelle} lesen (${formatDatum(r)})` : `Meldung bei ${quelle} lesen`, meldungZuerst ? 'knopf knopf-voll' : 'knopf knopf-rand') : null;
   for (const link of meldungZuerst ? [quelleLink, herstellerLink] : [herstellerLink, quelleLink]) if (link) actions.append(link);
 
   // Weitere Quellen derselben Meldung (falls abweichend)

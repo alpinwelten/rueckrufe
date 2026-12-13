@@ -21,6 +21,21 @@ export function bildeKarten(meldungen) {
 
 const STUFEN = { info: 1, medium: 2, high: 3 };
 
+/** Zugeordnete Meldungen getrennt: frühere des Herstellers selbst (gleiche Quelle wie die Karte) und die anderer Quellen. */
+export function teileAuch(karte) {
+  return { eigene: karte.auch.filter((r) => r.source === karte.source), andere: karte.auch.filter((r) => r.source !== karte.source) };
+}
+
+/** Hinweis in der zugeklappten Zeile; leer, wenn es nur eine Meldung gibt. */
+export function auchHinweis(karte) {
+  const { eigene, andere } = teileAuch(karte);
+  const quellen = new Set(andere.map((r) => r.source)).size; // zwei Meldungen des DAV sind eine Quelle
+  const bei = quellen === 1 ? 'bei einer weiteren Quelle gemeldet' : `bei ${quellen} weiteren Quellen gemeldet`;
+  if (!eigene.length) return andere.length ? `Auch ${bei}` : '';
+  const selbst = eigene.length === 1 ? 'Eine frühere Meldung des Herstellers' : `${eigene.length} frühere Meldungen des Herstellers`;
+  return andere.length ? `${selbst}, auch ${bei}` : selbst;
+}
+
 /** Datum einer Karte für die Reihenfolge: ohne eigenes Datum (oder nur mit Jahr) zählt die früheste zugeordnete Meldung. */
 export function sortierDatum(karte) {
   const eigenes = karte.nurJahr ? null : karte.date;
@@ -109,10 +124,11 @@ export function formatDatum({ date, nurJahr, nurMonat }) {
 /**
  * Tag (JJJJ-MM-TT), an dem ein Rückruf zum ersten Mal gemeldet war: das früheste Datum der Karte und ihrer
  * zugeordneten Meldungen. Nur Daten mit genauem Tag; ohne ein solches Datum null (gilt nie als neu).
- * Meldet eine zweite Stelle später nach, bleibt es beim ersten Datum.
+ * Meldet eine zweite Stelle später nach, bleibt es beim ersten Datum. Meldet der Hersteller selbst nach
+ * (etwa erst Warnung, dann Austausch), zählt seine jüngste Meldung: Sie führt die Karte.
  */
 export function neuDatum(karte) {
-  const tage = [karte, ...karte.auch]
+  const tage = [karte, ...(teileAuch(karte).eigene.length ? [] : karte.auch)]
     .filter((r) => typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && !r.nurJahr && !r.nurMonat)
     .map((r) => r.date);
   return tage.length ? tage.sort()[0] : null;
