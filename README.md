@@ -13,7 +13,7 @@ Rückruf-Radar bündelt Produktrückrufe und Sicherheitshinweise zu **PSAgA** (P
 Die Daten stammen aus vier Quellengruppen:
 
 - **US CPSC** – die REST-API der Consumer Product Safety Commission (`saferproducts.gov`), gefiltert nach Domänenbegriffen und bekannten Marken.
-- **Hersteller-Rückrufseiten** – die Warnhinweis-/Safety-Alert-Hubs von 15 Herstellern. Direkt: **EDELRID**, **Climbing Technology**, **Grivel**, **Ocún**, **MSA Safety** (nur Absturzsicherung), **Blue Ice** und **PIEPS**. Über den `r.jina.ai`-Proxy (JS-gerendert/bot-geschützt): **Petzl**, **Mammut**, **SKYLOTEC**, **Black Diamond**, **Beal**, **DMM**, **Sterling Rope** und **CAMP**. Was je Seite gelesen und gefiltert wird, steht in `docs/spec.md`, Abschnitt Hersteller-Hubs. Jeder Hub ist domain-gebunden (keine Fremdmarken-Fehlzuordnung; Skylotec/BD-Seiten verlinken auch Fremdmarken) und hängt seine Marke per Schlüssel an (`attachKnownBrand`), unabhängig von der `ambiguous`-Heuristik.
+- **Hersteller-Rückrufseiten** – die Warnhinweis-/Safety-Alert-Hubs von 14 Herstellern. Direkt: **EDELRID**, **Climbing Technology**, **Grivel**, **MSA Safety** (nur Absturzsicherung), **Blue Ice** und **PIEPS**. Über den `r.jina.ai`-Proxy (JS-gerendert/bot-geschützt): **Petzl**, **Mammut**, **SKYLOTEC**, **Black Diamond**, **Beal**, **DMM**, **Sterling Rope** und **CAMP**. Was je Seite gelesen und gefiltert wird, steht in `docs/spec.md`, Abschnitt Hersteller-Hubs. Jeder Hub ist domain-gebunden (keine Fremdmarken-Fehlzuordnung; Skylotec/BD-Seiten verlinken auch Fremdmarken) und hängt seine Marke per Schlüssel an (`attachKnownBrand`), unabhängig von der `ambiguous`-Heuristik.
 - **Sammelquellen** – Listen, die Rückrufe vieler Bergsportmarken führen: **DAV** (alpenverein.de, „Rückrufe & Warnhinweise“) und **produktwarnung.eu** (Rubrik Bergsport). Übernommen werden nur Titel, Datum und Link, keine Texte und keine Bilder.
 - **EU Safety Gate** (RAPEX) – best-effort über den `r.jina.ai`-Proxy (siehe Grenzen unten).
 
@@ -39,8 +39,8 @@ Es gibt **kein** Live-Scraping im Browser. Ein **GitHub-Actions-Cron** (alle 6 h
                             │
                             ▼
    ┌──────────┐ ┌─────────────────────────┐ ┌───────────────────┐ ┌────────────────┐
-   │ US CPSC  │ │ Hersteller-Hubs (15)    │ │ Sammelquellen     │ │ EU Safety Gate │
-   │ REST-API │ │ 7 direkt, 8 über Proxy  │ │ DAV (HTML)        │ │ via r.jina.ai  │
+   │ US CPSC  │ │ Hersteller-Hubs (14)    │ │ Sammelquellen     │ │ EU Safety Gate │
+   │ REST-API │ │ 6 direkt, 8 über Proxy  │ │ DAV (HTML)        │ │ via r.jina.ai  │
    │          │ │ (Liste siehe oben)      │ │ produktwarnung.eu │ │                │
    │          │ │                         │ │ (RSS)             │ │                │
    └────┬─────┘ └───────────┬─────────────┘ └─────────┬─────────┘ └───────┬────────┘
@@ -101,7 +101,7 @@ Ehrlich bleibt ehrlich:
 
 **Neue Marke:** im `BRANDS`-Array in `scripts/lib/taxonomy.js` ergänzen (mit `name`, `home`, ggf. `recall` und `aliases`). Mehrdeutige Namen (z. B. „Camp", „Kong") mit `ambiguous: true` markieren – sie greifen dann nur in Kombination mit einem eindeutigen Domänenbegriff. Bei CPSC bei Bedarf zusätzlich in `BRAND_QUERIES` in `scripts/lib/fetch-cpsc.js` aufnehmen.
 
-**Neue Hersteller-Rückrufseite:** Eintrag im `HUBS`-Array in `scripts/lib/fetch-manufacturers.js` (mit `url`, `hostMust`, `linkRe` und optional `dateFromUrl`). Stehen Titel, Datum und Link nicht im Linktext beisammen, bekommt die Seite einen eigenen Leser (`lese`, Vorbilder `leseGrivel` und `leseOcun`): Er nimmt Einträge nur über `sammler(hub)` an (Host, Adressmuster, jede Adresse einmal, Obergrenze) und gibt `{ records, found }` zurück; `found` zählt alle gelesenen Einträge der Seite, auch die weggefilterten, damit eine Seite ohne passenden Rückruf kein Ausfall ist. Zeigt die Seite nur die neuesten Beiträge, `rollend: true` setzen. In `BRANDS` zeigt `recall` auf die gelesene Seite.
+**Neue Hersteller-Rückrufseite:** Eintrag im `HUBS`-Array in `scripts/lib/fetch-manufacturers.js` (mit `url`, `hostMust`, `linkRe` und optional `dateFromUrl`). Stehen Titel, Datum und Link nicht im Linktext beisammen, bekommt die Seite einen eigenen Leser (`lese`, Vorbilder `leseGrivel` und `leseMsa`): Er nimmt Einträge nur über `sammler(hub)` an (Host, Adressmuster, jede Adresse einmal, Obergrenze) und gibt `{ records, found }` zurück; `found` zählt alle gelesenen Einträge der Seite, auch die weggefilterten, damit eine Seite ohne passenden Rückruf kein Ausfall ist. Zeigt die Seite nur die neuesten Beiträge, `rollend: true` setzen. In `BRANDS` zeigt `recall` auf die gelesene Seite.
 
 **Komplett neue Quelle:** ein neues `scripts/lib/fetch-*.js` schreiben, das `{ records, checks }` zurückgibt (normalisierte Recall-Objekte und je Abrufstelle eine Bewertung, Vorbild `fetch-sammlungen.js`), und es im `SOURCES`-Array in `scripts/build.js` registrieren.
 

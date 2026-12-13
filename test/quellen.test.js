@@ -355,7 +355,7 @@ test('Übernommene Rückrufe bekommen die aktuelle Herstelleradresse', () => {
   assert.equal(uebernehmeFehlende([], [rec('b', { brandKey: null })], iso(0)).length, 1);
 });
 
-// --- Hersteller direkt: CAMP, Grivel, Ocún, MSA Safety, Blue Ice, PIEPS (13.12.2026) ---
+// --- Hersteller direkt: CAMP, Grivel, MSA Safety, Blue Ice, PIEPS (13.12.2026) ---
 
 test('CAMP: Sicherheitsmeldungen aus dem News-Streifen mit Datum, Firmennachrichten nicht', () => {
   const b = 'https://www.camp.it/d/ot/en/corporate/content';
@@ -431,22 +431,6 @@ test('Grivel: nur Links mit Datum im Text, Produkt aus der Überschrift, fremde 
   assert.equal(parseHub(hub('Grivel'), '<h2>Safety alerts</h2><p>No alerts.</p>').found, 0);
 });
 
-test('Ocún: Titel aus der Überschrift, deutsches Datum darunter, erster Link des Eintrags', () => {
-  const html = `<h1 class="heading-1">Safety alerts</h1><article>
-<h2 class="MsoNormal text-primary">Recall Karabiner CONDOR HMS Triple art. 03550</h2> <p class="MsoNormal">20. 1. 2026</p>
-<p>Rückruf bestimmter Chargen, produziert bis 30. Mai 2025.</p>
-<p><a class="btn btn-primary" href="https://www.ocun.com/de/sites/recall-carabiner-condor-hms-triple"><u>Mehr Informationen</u></a></p> <hr />
-<h2 class="MsoNormal">Via ferrata set recall CAPTUR art. 04395</h2> <p>16.5.2022</p>
-<p><a href="/data/files/sites/4z7c9i6z.pdf">Mehr Informationen</a></p> <p><a href="/data/files/sites/g98v7jei.pdf">Reklamationsformular</a></p> <hr />
-</article><h2>Newsletter</h2><a href="https://www.ocun.com/de/newsletter">Anmelden</a>`;
-  const r = parseHub(hub('Ocun'), html);
-  assert.deepEqual(r.records.map((x) => [x.title, x.date, x.sourceUrl]), [
-    ['Recall Karabiner CONDOR HMS Triple art. 03550', '2026-01-20', 'https://www.ocun.com/de/sites/recall-carabiner-condor-hms-triple'],
-    ['Via ferrata set recall CAPTUR art. 04395', '2022-05-16', 'https://www.ocun.com/data/files/sites/4z7c9i6z.pdf'],
-  ]);
-  assert.equal(r.found, 2);
-});
-
 test('MSA Safety: nur Absturzsicherung wird übernommen, gezählt wird die ganze Liste', () => {
   const a = 'https://assetlibrary.msasafety.com';
   const html = `<h3>Product Safety Notices</h3><ul>
@@ -495,11 +479,10 @@ test('Neue Hersteller: fremde Hosts, http und Flut werden verworfen', () => {
   assert.equal(parseHub(hub('Pieps'), '<h2>2026</h2><p><a href="https://www.pieps.com.boese.example/recall/">PIEPS Rückruf</a></p>').records.length, 0);
   assert.equal(parseHub(hub('Pieps'), '<h2>2026</h2><p><a href="http://www.pieps.com/recall/">PIEPS Rückruf</a></p>').records.length, 0);
   assert.equal(parseHub(hub('MSA'), '<li><a href="https://assetlibrary.msasafety.com.boese.example/m/1f8854e250d660f1/original/Harness.pdf">Harness Notice</a> - Jan. 4, 2021</li>').records.length, 0);
-  assert.equal(parseHub(hub('Ocun'), '<h2>Recall X</h2><p>1. 2. 2026</p><a href="https://boese.example/data/files/1/x.pdf">Mehr</a>').records.length, 0);
   const flut = Array.from({ length: 250 }, (_, i) => `<li><a href="https://assetlibrary.msasafety.com/m/${String(i).padStart(8, '0')}/original/Harness-${i}.pdf">Harness Notice ${i}</a> - Jan. 4, 2021</li>`).join('');
   assert.throws(() => parseHub(hub('MSA'), flut), /zu viele/);
   const t0 = Date.now();
-  for (const s of ['Camp', 'Grivel', 'Ocun', 'MSA', 'BlueIce', 'Pieps']) {
+  for (const s of ['Camp', 'Grivel', 'MSA', 'BlueIce', 'Pieps']) {
     parseHub(hub(s), '<h2>'.repeat(100000));
     parseHub(hub(s), '### ['.repeat(100000));
     parseHub(hub(s), '<a href="https://www.pieps.com/x">'.repeat(20000));
@@ -508,7 +491,7 @@ test('Neue Hersteller: fremde Hosts, http und Flut werden verworfen', () => {
 });
 
 test('Neue Hersteller: jede Abrufstelle hat ihren eigenen Schlüssel, die Marke gilt als direkt abgerufen', () => {
-  const neu = ['Camp', 'Grivel', 'Ocun', 'MSA', 'BlueIce', 'Pieps'];
+  const neu = ['Camp', 'Grivel', 'MSA', 'BlueIce', 'Pieps'];
   for (const s of neu) {
     const { records } = parseHub(hub(s), '');
     assert.deepEqual(records, []);
@@ -516,7 +499,8 @@ test('Neue Hersteller: jede Abrufstelle hat ihren eigenen Schlüssel, die Marke 
   }
   assert.equal(new Set(HUBS.map((h) => h.source)).size, HUBS.length);
   const a = abdeckung([]);
-  for (const name of ['CAMP', 'Grivel', 'Ocún', 'MSA Safety', 'Blue Ice', 'PIEPS']) assert.ok(a.direkt.includes(name), name);
+  for (const name of ['CAMP', 'Grivel', 'MSA Safety', 'Blue Ice', 'PIEPS']) assert.ok(a.direkt.includes(name), name);
+  assert.ok(!a.direkt.includes('Ocún')); // im Lauf auf GitHub leer, kommt über Sammelquellen
 });
 
 // --- Befunde aus dem Probelauf vom 13.12.2026 ---
@@ -632,18 +616,6 @@ test('PIEPS: nur Meldungen im Hauptteil, keine allgemeinen Links', () => {
   assert.equal(parseHub(hub('Pieps'), '<main><h2>2024</h2></main><footer><h2>2026</h2><a href="/privacy/">PIEPS Datenschutzerklärung</a></footer>').found, 0);
 });
 
-test('Ocún: Rückrufseite hinter einem Formular, deutsche Monatsnamen, Datum nur direkt unter der Überschrift', () => {
-  const pdf = '<a href="/data/files/one.pdf">Mehr Informationen</a>';
-  const lies = (html) => parseHub(hub('Ocun'), html).records.map((x) => [x.date, x.sourceUrl.replace('https://www.ocun.com', '')]);
-  assert.deepEqual(lies('<h2>Recall ABC</h2><a href="/data/files/one.pdf">Formular</a><a href="/sites/recall-abc">Detail</a>'), [[null, '/sites/recall-abc']]);
-  for (const [text, soll] of [['20. Mai 2026', '2026-05-20'], ['20. März 2026', '2026-03-20'], ['20. September 2026', '2026-09-20'], ['20. Januar 2026', '2026-01-20'], ['3. Dezember 2025', '2025-12-03']]) {
-    assert.deepEqual(lies(`<h2>Recall ABC</h2><p>${text}</p>${pdf}`), [[soll, '/data/files/one.pdf']], text);
-  }
-  assert.deepEqual(lies(`<h2>Recall ABC</h2><p>Bis 05.08.2026 produziert</p>${pdf}`), []);
-  // Zwei Einträge mit derselben Meldung: Das Formular des zweiten ist keine Meldung.
-  assert.deepEqual(lies(`<h2>Recall A</h2><p>1. 2. 2026</p>${pdf}<h2>Recall B</h2><p>1. 2. 2026</p>${pdf}<a href="/data/files/form.pdf">Reklamationsformular</a>`), [['2026-02-01', '/data/files/one.pdf']]);
-});
-
 test('Grivel: auch unlesbar lange Überschriften beenden den Abschnitt, übliche Datumsformen gelten', () => {
   const n = (text, adresse = '/blogs/communication/rambo4') => `<a href="${adresse}">${text}</a>`;
   const lies = (html) => parseHub(hub('Grivel'), html).records;
@@ -675,8 +647,6 @@ test('CAMP hat keine Rückrufliste: die App verlinkt die Startseite als Startsei
 test('Verworfene Einträge stehen im Ergebnis, damit der Lauf sie ins Log schreiben kann', () => {
   const msa = parseHub(hub('MSA'), msaZeile('Datei-a', 'Safety Notice - Harness A') + msaZeile('Datei-b', 'Safety Notice - Gas Detector B'));
   assert.deepEqual(msa.verworfen, ['Safety Notice - Gas Detector B']);
-  const ocun = parseHub(hub('Ocun'), '<h2>Recall ohne Datum</h2><p>Bald</p><a href="/data/files/one.pdf">Mehr</a>');
-  assert.deepEqual(ocun.verworfen, ['Recall ohne Datum']);
   const grivel = parseHub(hub('Grivel'), '<a href="https://grivel.com/andere/seite">29 September 2026, NOTICE</a>');
   assert.equal(grivel.verworfen.length, 1);
   const camp = parseHub(hub('Camp'), '### [NEW HELMET](https://www.camp.it/d/ot/en/corporate/content/1 "x")\n\nLatest news\n');
@@ -687,9 +657,7 @@ test('MSA Safety: derselbe Link zählt einmal', () => {
   assert.equal(parseHub(hub('MSA'), msaZeile('Datei-a', 'Safety Notice - Harness A').repeat(5)).found, 1);
 });
 
-test('Lange Absatz-Auszeichnung und Überschrift-Varianten verlieren keine Meldung', () => {
-  const pdf = '<a href="/data/files/one.pdf">Mehr Informationen</a>';
-  assert.equal(parseHub(hub('Ocun'), `<h2>Recall ABC</h2><p style="${'a'.repeat(400)}">20. November 2026</p>${pdf}`).records[0].date, '2026-11-20');
+test('Überschrift-Varianten verlieren keine Meldung', () => {
   assert.equal(parseHub(hub('Pieps'), '<main><h2>2026:</h2><a href="/recall/">PIEPS Rückruf Test</a></main>').records[0].date, '2026-01-01');
   const g = parseHub(hub('Grivel'), '<h2>BI-FOLD BAR</h2><h3>RAMBO4</h3><a href="/blogs/communication/rambo4">May 1, 2026, RECALL</a>').records[0];
   assert.deepEqual([g.title, g.date], ['RAMBO4: RECALL', '2026-05-01']);
@@ -703,7 +671,7 @@ test('Anker machen aus einer Seite keine zwei Rückrufe, </a > schließt einen L
 
 test('Überschriften: Flut offener Tags hält den Lauf nicht auf', () => {
   const t0 = Date.now();
-  for (const s of ['Grivel', 'Ocun', 'Pieps']) {
+  for (const s of ['Grivel', 'Pieps']) {
     for (const x of ['<h2>', '<h2 ', '<h2></h2>', '<h2>2026</h2>', `<h2 ${'a'.repeat(2100)}`]) {
       try { parseHub(hub(s), x.repeat(Math.floor(2e6 / x.length))); } catch { /* zu viele Einträge */ }
     }

@@ -103,13 +103,6 @@ export const HUBS = [
     lese: leseGrivel,
   },
   {
-    // Direkt – deutsche Seite: Überschrift, Datum im Absatz darunter, dann der Link zur Meldung.
-    source: 'Ocun', sourceLabel: 'Ocún', brandKey: 'ocun', via: 'direct', base: 'https://www.ocun.com',
-    url: 'https://www.ocun.com/de/service/recalls', hostMust: 'www.ocun.com',
-    linkRe: /^https:\/\/www\.ocun\.com\/(?:(?:de\/)?sites\/recall-[a-z0-9-]{3,200}|data\/files\/[\w/-]{3,200}\.pdf)$/i,
-    lese: leseOcun,
-  },
-  {
     // Direkt – Industrie-PSA: Die Liste führt alle Sparten (Gasmessung, Atemschutz, Helme). Übernommen
     // wird nur die Absturzsicherung (titleMust), gezählt wird die ganze Liste. Alle Ziele sind PDF.
     source: 'MSA', sourceLabel: 'MSA Safety', brandKey: 'msa', via: 'direct', base: 'https://de.msasafety.com',
@@ -309,7 +302,7 @@ function scrapeSkylotec(hub, content) {
 }
 
 // ---------------------------------------------------------------------------
-// Eigene Leser (CAMP, Grivel, Ocún, MSA Safety, Blue Ice, PIEPS)
+// Eigene Leser (CAMP, Grivel, MSA Safety, Blue Ice, PIEPS)
 // ---------------------------------------------------------------------------
 const MONATE = [
   ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'],
@@ -415,24 +408,6 @@ function leseGrivel(hub, content) {
     const produkt = kopfVor(l.von);
     s.nimm(url, produkt ? `${produkt}: ${art}` : art, d);
   }
-  return { records: s.out, found: s.out.length, verworfen: s.verworfen };
-}
-
-// Ocún: je Überschrift ein Eintrag. Das Datum steht direkt darunter (ein späteres im Text ist oft die
-// Produktionsgrenze), Meldung ist der erste passende Link bis zur nächsten Überschrift. Ohne Datum
-// zählt nur eine Rückrufseite (/sites/recall-…), kein PDF.
-function leseOcun(hub, content) {
-  const s = sammler(hub);
-  const koepfe = extractHeadings(content);
-  koepfe.forEach((k, i) => {
-    const block = content.slice(k.bis, Math.min(koepfe[i + 1]?.von ?? Infinity, k.bis + 6000));
-    const oben = stripTags(block).match(/^(?:\d{1,2}\. ?\d{1,2}\. ?|(?:\d{1,2}\.? )?[A-Za-zä]{3,9}\.? )20\d\d\b/);
-    const d = oben && datumAus(oben[0]);
-    const links = extractLinks(block).map((l) => absUrl(l.href, hub.base)).filter((u) => s.gehoert(u));
-    const url = links.find((u) => d || /\/sites\/recall-/.test(u));
-    if (k.text && url) s.nimm(url, k.text, d);
-    else if (links.length) s.verwirf(k.text || links[0]);
-  });
   return { records: s.out, found: s.out.length, verworfen: s.verworfen };
 }
 
