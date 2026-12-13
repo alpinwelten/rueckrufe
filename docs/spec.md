@@ -109,7 +109,7 @@ Schema eines Recall-Objekts:
 | `zuId` | string | `id` der Karte, zu der diese Meldung gehört |
 | `weitereMarken` | object[] | außer `brandKey` genannte Marken `{ key, name }` („Atomic, Salomon“), für Herstellerfilter und Abdeckung |
 | `suchworte` | string | nur DAV: Wörter der Adresse, für Suche und Zuordnung; die App zeigt sie bei gekürzten Titeln, wenn sie etwas Neues sagen |
-| `fehltSeit` | string | aus einem früheren Lauf übernommen, die Quelle führt die Meldung nicht mehr |
+| `fehltSeit` | string | aus einem früheren Lauf übernommen, die Quelle führt die Meldung nicht mehr. Gesetzt nur in einem Lauf, in dem die Abrufstelle der Meldung in Ordnung war (`meta.checks`, Schlüssel `source`); bei einem Ausfall bleibt die Meldung ohne Vermerk stehen |
 
 Der `meta`-Block enthält `generatedAt`, `total` (Karten), `meldungen` (alle Datensätze), `rawTotal`, `sources`, `checks`, `abdeckung` (`direkt` / `sammel` / `ohne`, aus `abdeckung.js`), die Tallies `bySource` (Meldungen) und `byCategory` / `bySeverity` (Karten) sowie den `disclaimer`. `byCategory` zählt je Kategorie die Karten, die der Filter zeigt. Eine Karte mit Meldungen aus zwei Kategorien zählt in beiden, die Summe kann also über `total` liegen.
 

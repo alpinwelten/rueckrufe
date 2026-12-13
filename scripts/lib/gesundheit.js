@@ -20,23 +20,36 @@ export function gueltigesDatum(d, jetzt) {
 
 /**
  * Rückrufe aus dem letzten Stand, die der aktuelle Abruf nicht mehr enthält.
- * Sie bleiben in der Liste und tragen fehltSeit; ein Rückruf wird nie still entfernt.
+ * Sie bleiben in der Liste; ein Rückruf wird nie still entfernt.
  * Verglichen wird nur die Kennung, nie der Titel: ähnliche Namen sind oft verschiedene Rückrufe.
+ *
+ * fehltSeit („nicht mehr in der Übersicht der Quelle“) gibt es nur, wenn die Abrufstelle der Meldung
+ * in diesem Lauf in Ordnung war (`checks` aus bewerteQuellen, Schlüssel ist `source`, bei den
+ * Hersteller-Seiten also der einzelne Hersteller). Bei einem Ausfall weiß niemand, ob die Meldung dort
+ * noch steht: Sie bleibt ohne Vermerk. Ein Vermerk von vor dem Ausfall bleibt; einer, der erst im
+ * Ausfall entstand (Stand vor dem 13.12.2026), fällt wieder weg.
  */
-export function uebernehmeFehlende(aktuell, vorher, jetzt) {
+export function uebernehmeFehlende(aktuell, vorher, jetzt, checks = []) {
   const da = new Set(aktuell.flatMap((r) => [r.id, ...(r.sources || []).map((s) => s.id)]).filter(Boolean).map(kennung));
+  const stand = new Map(checks.map((c) => [c.key, c]));
   return vorher
     .filter((r) => !da.has(kennung(r.id)))
-    // Herstellerlinks auffrischen, sonst bliebe eine veraltete Adresse für immer stehen
-    .map((r) => attachKnownBrand({ ...r, fehltSeit: r.fehltSeit || jetzt }, r.brandKey));
+    .map((r) => {
+      const c = stand.get(r.source);
+      const n = { ...r };
+      if (c?.ok) n.fehltSeit = r.fehltSeit || jetzt;
+      else if (c && r.fehltSeit && r.fehltSeit >= c.failSince) delete n.fehltSeit;
+      // Herstellerlinks auffrischen, sonst bliebe eine veraltete Adresse für immer stehen
+      return attachKnownBrand(n, r.brandKey);
+    });
 }
 
 /** Frisch gelesene und bekannte Rückrufe zu einer Liste verbinden. */
-export function fuehreZusammen(raw, vorher, jetzt) {
+export function fuehreZusammen(raw, vorher, jetzt, checks = []) {
   // Erst filtern, dann übernehmen: Was der Filter verwirft, darf nicht als „vorhanden“ gelten.
   const alle = dedupe(raw.map((r) => ({ ...r, date: gueltigesDatum(r.date, jetzt) })));
   const frisch = alle.filter(isEuRelevant);
-  const uebernommen = uebernehmeFehlende(frisch, vorher, jetzt);
+  const uebernommen = uebernehmeFehlende(frisch, vorher, jetzt, checks);
   const alt = new Map(vorher.map((r) => [kennung(r.id), r.title]));
   const titelGeaendert = frisch
     .filter((r) => alt.has(kennung(r.id)) && alt.get(kennung(r.id)) !== r.title)

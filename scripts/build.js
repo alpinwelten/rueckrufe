@@ -88,7 +88,7 @@ async function main() {
   // Quellen mit sprunghaftem Anstieg tragen in diesem Lauf nichts bei (präparierte Seite).
   const gesperrt = new Set(checks.filter((c) => c.verworfen).map((c) => c.key));
   const { records: gelesen, uebernommen, verworfen: droppedUsOnly, titelGeaendert } =
-    fuehreZusammen(raw.filter((r) => !gesperrt.has(r.source)), vorher.recalls, jetzt);
+    fuehreZusammen(raw.filter((r) => !gesperrt.has(r.source)), vorher.recalls, jetzt, checks);
   const records = ordneZu(gelesen).sort(sortRecords);
   for (const r of records) {
     const weitere = weitereMarken(r);

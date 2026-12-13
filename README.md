@@ -59,7 +59,7 @@ Es gibt **kein** Live-Scraping im Browser. Ein **GitHub-Actions-Cron** (alle 6 h
 
 Fällt eine Quelle aus, läuft der Build mit den übrigen weiter. Ausfälle bleiben nicht still:
 
-- **Bekannte Rückrufe bleiben stehen.** Liefert eine Quelle einen schon gezeigten Rückruf nicht mehr, wird er übernommen und mit `fehltSeit` markiert. Soll einer wirklich weg, muss man ihn von Hand aus `data/recalls.json` löschen.
+- **Bekannte Rückrufe bleiben stehen.** Liefert eine Quelle einen schon gezeigten Rückruf nicht mehr, wird er übernommen. Den Vermerk `fehltSeit` („nicht mehr in der Übersicht der Quelle“) bekommt er nur, wenn die Abrufstelle in diesem Lauf in Ordnung war, bei den Hersteller-Seiten zählt der einzelne Hersteller. Fällt die Quelle aus, bleibt der Rückruf ohne Vermerk stehen. Soll einer wirklich weg, muss man ihn von Hand aus `data/recalls.json` löschen.
 - **Jede Abrufstelle wird bewertet** (`meta.checks`): Ausfall heißt Abruffehler, 0 gelesene Einträge oder ein deutlicher Einbruch gegenüber dem letzten guten Lauf. Das steht auch im Quellen-Status der App.
 - **Menge bestätigen.** Maßstab ist der höchste gute Wert. Führt eine Quelle gewollt weniger Einträge (Hersteller räumt auf), `node scripts/quittiere-quelle.js <Schlüssel>` ausführen und `data/recalls.json` committen.
 - **Roter Lauf nach 48 Stunden.** Fällt eine Stelle länger aus, endet der Lauf mit Fehler (`scripts/pruefe-quellen.js`), nachdem die Daten gespeichert sind. GitHub schickt dann eine Mail.
@@ -134,7 +134,7 @@ Ein Recall-Objekt in `data/recalls.json`:
 | `zuId` | string | Gehört zum selben Rückruf wie die Meldung mit dieser `id`; die App zeigt sie dort unter „Auch gemeldet bei“ |
 | `weitereMarken` | object[] | Außer `brandKey` genannte Marken (`{ key, name }`), für Herstellerfilter und Abdeckung |
 | `suchworte` | string | (nur DAV) Wörter der Adresse, für Suche, Zuordnung und gekürzte Titel |
-| `fehltSeit` | string | Die Quelle führt die Meldung seit diesem Lauf nicht mehr |
+| `fehltSeit` | string | Die Quelle führt die Meldung seit diesem Lauf nicht mehr (nur gesetzt, wenn die Quelle in dem Lauf in Ordnung war) |
 
 Daneben liegt ein `meta`-Block mit `generatedAt`, `total` (Karten), `meldungen` (alle Datensätze, auch zugeordnete), `rawTotal`, `abdeckung` (Marken: `direkt`, `sammel`, `ohne`), `checks`, Quellen-Statistik (`sources`) sowie den Tallies `bySource`, `byCategory`, `bySeverity` und dem `disclaimer`. `byCategory` zählt die Karten je Filter, die Summe kann über `total` liegen.
 
