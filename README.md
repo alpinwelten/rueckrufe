@@ -19,6 +19,8 @@ Die Daten stammen aus vier Quellengruppen:
 
 Melden mehrere Quellen denselben Rückruf, zeigt die App **eine Zeile** und darin „Auch gemeldet bei“ mit Quelle, Datum und Link. Meldet ein Hersteller mehrmals zum selben Produkt (derzeit bei Grivel erkannt), führt seine jüngste Meldung die Zeile, die älteren stehen darin unter „Frühere Meldungen des Herstellers“. Suche und Filter treffen auch diese Meldungen, und die Zeile zeigt die höchste Stufe aller Meldungen.
 
+Akute Rückrufe tragen einen **deutschen Kurztitel** („Produkt: Mangel“), der von Hand gegen die Originalmeldung geprüft ist. Der Originaltitel steht in der aufgeklappten Zeile, die Suche findet beide. Ohne geprüften Kurztitel zeigt die App den Originaltitel.
+
 Die Oberfläche in Kürze (Einzelheiten in `docs/spec.md`, Abschnitt Frontend):
 
 - **Liste nach Jahren**, je Rückruf eine aufklappbare Zeile. Eine **Randspalte** neben dem Datum zeigt die Gefahrenstufe (Sicherheitsprüfung nur Linien, Rückruf grau, akute Gefahr rot), dazu das Wort und eine Treppe aus drei Stufen.
@@ -105,6 +107,19 @@ Ehrlich bleibt ehrlich:
 
 **Komplett neue Quelle:** ein neues `scripts/lib/fetch-*.js` schreiben, das `{ records, checks }` zurückgibt (normalisierte Recall-Objekte und je Abrufstelle eine Bewertung, Vorbild `fetch-sammlungen.js`), und es im `SOURCES`-Array in `scripts/build.js` registrieren.
 
+## Kurztitel pflegen
+
+Die Liste `data/kurztitel.json` wird von Hand gepflegt, der Datenlauf überschreibt sie nicht. Je Meldung ein Eintrag:
+
+```json
+{ "id": "CPSC:10677", "original": "Originaltitel, Zeichen für Zeichen wie in data/recalls.json", "kurz": "Produkt: Mangel" }
+```
+
+1. **Finden:** Das Log des Datenlaufs nennt unter „Akut ohne Kurztitel“ die akuten Karten ohne Eintrag und unter „Kurztitel neu prüfen“ die Einträge, deren Originaltitel oder Datei sich geändert hat. In beiden Fällen zeigt die App den Originaltitel.
+2. **Prüfen:** Produkt und Mangel an der Originalmeldung prüfen, nicht am Titel. Ist der Mangel dort unklar, keinen Eintrag anlegen.
+3. **Eintragen:** höchstens 110 Zeichen, genau ein Doppelpunkt, je Meldung ein Eintrag. Vor dem Push `node scripts/pruefe-kurztitel.js` ausführen. Fehlerhafte Einträge lässt der Datenlauf aus und wird am Ende rot, die Rückrufe aktualisiert er trotzdem.
+4. **Pushen:** Ein Push auf `main`, der die Liste ändert, startet den Datenlauf. Danach stehen die Kurztitel in der App.
+
 ## Datenschema
 
 Ein Recall-Objekt in `data/recalls.json`:
@@ -116,6 +131,7 @@ Ein Recall-Objekt in `data/recalls.json`:
 | `date` | string\|null | `YYYY-MM-DD` |
 | `manufacturer` | string | Rohname aus der Quelle |
 | `title` | string | Titel des Rückrufs |
+| `kurztitel` | string | Geprüfter deutscher Titel „Produkt: Mangel“ aus `data/kurztitel.json`, fehlt sonst; die App zeigt ihn statt `title` |
 | `summary` | string | Gekürzte Beschreibung |
 | `hazard` | string\|null | Art der Gefahr |
 | `severity` | string | `high` · `medium` · `info` (Ampel) |

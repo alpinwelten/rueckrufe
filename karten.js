@@ -36,6 +36,13 @@ export function auchHinweis(karte) {
   return andere.length ? `${selbst}, auch ${bei}` : selbst;
 }
 
+/** Titel einer Karte: der geprüfte deutsche Kurztitel, sonst der Originaltitel. `original` nur, wenn es einen Kurztitel gibt. */
+export function kartenTitel(karte) {
+  const original = karte.title || 'Ohne Titel';
+  const kurz = typeof karte.kurztitel === 'string' && karte.kurztitel.trim();
+  return kurz ? { titel: kurz, original } : { titel: original, original: '' };
+}
+
 /** Datum einer Karte für die Reihenfolge: ohne eigenes Datum (oder nur mit Jahr) zählt die früheste zugeordnete Meldung. */
 export function sortierDatum(karte) {
   const eigenes = karte.nurJahr ? null : karte.date;
@@ -47,7 +54,7 @@ const falten = (s) => String(s || '').normalize('NFC').toLowerCase()
   .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
   .normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-const texte = (r) => [r.title, r.manufacturerName || r.manufacturer, r.summary, r.suchworte, ...(Array.isArray(r.products) ? r.products : [])];
+const texte = (r) => [r.kurztitel, r.title, r.manufacturerName || r.manufacturer, r.summary, r.suchworte, ...(Array.isArray(r.products) ? r.products : [])];
 
 /** Der DAV kürzt lange Titel mitten im Satz; das Produkt steht dann oft nur in der Adresse. Leer, wenn sie nichts Neues sagt. */
 export function adressHinweis({ title, suchworte }) {
