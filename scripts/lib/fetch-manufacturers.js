@@ -5,8 +5,8 @@
 // Seitenumbau sauber ab (leeres Ergebnis), ohne den Gesamt-Build zu gefährden.
 import { fetchText, fetchViaProxy, sleep } from './http.js';
 import { einzeilig } from './log.js';
-import { extractAllLinks, titleFromSlug, absUrl } from './html.js';
-import { classifyCategory, classifySeverity, attachKnownBrand } from './taxonomy.js';
+import { extractAllLinks, extractLinks, extractHeadings, stripTags, titleFromSlug, absUrl } from './html.js';
+import { classifyCategory, classifySeverity, attachKnownBrand, kennung } from './taxonomy.js';
 
 // hostMust: jeder Hub akzeptiert nur Links seiner eigenen Domain. Das verhindert
 // Fehlzuordnung von Fremdmarken-Links, die manche Hub-Seiten mit aufführen
@@ -82,6 +82,56 @@ export const HUBS = [
     source: 'Skylotec', sourceLabel: 'SKYLOTEC', brandKey: 'skylotec', via: 'proxy', base: 'https://www.skylotec.com',
     url: 'https://www.skylotec.com/int_de/Retouren-und-Rueckrufe/', hostMust: 'skylotec.com',
     mode: 'skylotec',
+  },
+  // Ab hier (13.12.2026) hat jede Seite einen eigenen Leser (`lese`), weil Titel, Datum und Link
+  // nicht im Linktext beisammenstehen. linkRe ist verankert und prüft die ganze Adresse.
+  {
+    // Proxy – direkt kommt nur eine leere Hülle. Gelesen wird der News-Streifen der Startseite: Er zeigt
+    // nur die neuesten Beiträge (rollend), eine eigene Rückrufliste führt CAMP nicht.
+    source: 'Camp', sourceLabel: 'CAMP', brandKey: 'camp', via: 'proxy', base: 'https://www.camp.it',
+    url: 'https://www.camp.it/d/ot/en/corporate', hostMust: 'www.camp.it',
+    linkRe: /^https:\/\/www\.camp\.it\/d\/ot\/en\/corporate\/content\/\d{1,9}$/,
+    titleMust: /recall|safety (?:notice|alert|warning)|inspection|stop[ -]use|rückruf/i,
+    rollend: true, lese: leseCamp,
+  },
+  {
+    // Direkt – von Hand gepflegter Textblock je Rückruf; das Datum steht am Anfang des Linktexts,
+    // das Produkt in der Überschrift darüber. PDF liegen im Shopify-Speicher des Grivel-Shops.
+    source: 'Grivel', sourceLabel: 'Grivel', brandKey: 'grivel', via: 'direct', base: 'https://grivel.com',
+    url: 'https://grivel.com/pages/safety-alerts', hostMust: ['grivel.com', 'cdn.shopify.com'],
+    linkRe: /^https:\/\/(?:grivel\.com\/blogs\/communication\/[a-z0-9-]{4,200}|cdn\.shopify\.com\/s\/files\/1\/0030\/4044\/4451\/files\/[\w.-]{4,200}\.pdf(?:\?v=\d{1,12})?)$/i,
+    lese: leseGrivel,
+  },
+  {
+    // Direkt – deutsche Seite: Überschrift, Datum im Absatz darunter, dann der Link zur Meldung.
+    source: 'Ocun', sourceLabel: 'Ocún', brandKey: 'ocun', via: 'direct', base: 'https://www.ocun.com',
+    url: 'https://www.ocun.com/de/service/recalls', hostMust: 'www.ocun.com',
+    linkRe: /^https:\/\/www\.ocun\.com\/(?:(?:de\/)?sites\/recall-[a-z0-9-]{3,200}|data\/files\/[\w/-]{3,200}\.pdf)$/i,
+    lese: leseOcun,
+  },
+  {
+    // Direkt – Industrie-PSA: Die Liste führt alle Sparten (Gasmessung, Atemschutz, Helme). Übernommen
+    // wird nur die Absturzsicherung (titleMust), gezählt wird die ganze Liste. Alle Ziele sind PDF.
+    source: 'MSA', sourceLabel: 'MSA Safety', brandKey: 'msa', via: 'direct', base: 'https://de.msasafety.com',
+    url: 'https://de.msasafety.com/product-safety?locale=en', hostMust: 'assetlibrary.msasafety.com',
+    linkRe: /^https:\/\/assetlibrary\.msasafety\.com\/(?:m\/[0-9a-f]{6,24}\/original|asset\/[0-9a-f-]{36})\/[^?#]{3,300}\.pdf$/i,
+    titleMust: /\b(?:PFLs?|SRLs?|lifelines?|latchways|v-edge|v-shock|v-tec|uebss|harness(?:es)?|workman|lanyards?|fall arrest\w*)\b/i,
+    defaultCategory: 'PSAgA', lese: leseMsa,
+  },
+  {
+    // Direkt – zwei Karten mit PDF im Shopify-Speicher des Blue-Ice-Shops, ohne Datum. Das Jahr im
+    // Kartentext ist der Kaufzeitraum, nicht der Meldetag: Es wird kein Datum geraten.
+    source: 'BlueIce', sourceLabel: 'Blue Ice', brandKey: 'blueice', via: 'direct', base: 'https://www.blueice.com',
+    url: 'https://www.blueice.com/pages/safety-alerts', hostMust: 'cdn.shopify.com',
+    linkRe: /^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0564\/7381\/3103\/files\/[\w.-]{4,200}\.pdf(?:\?v=\d{1,12})?$/i,
+    lese: leseBlueIce,
+  },
+  {
+    // Direkt – deutsche Liste neben der Black-Diamond-Seite: Jahr als Zwischenüberschrift, darunter die Links.
+    source: 'Pieps', sourceLabel: 'PIEPS', brandKey: 'pieps', via: 'direct', base: 'https://www.pieps.com',
+    url: 'https://www.pieps.com/produktrueckrufe/', hostMust: 'www.pieps.com',
+    linkRe: /^https:\/\/www\.pieps\.com\/(?!(?:[a-z]{2}\/)?produktrueckrufe\/?(?:[?#]|$))[a-z0-9][^\s]{1,300}$/i,
+    lese: lesePieps,
   },
 ];
 
@@ -255,8 +305,147 @@ function scrapeSkylotec(hub, content) {
   return out;
 }
 
+// ---------------------------------------------------------------------------
+// Eigene Leser (CAMP, Grivel, Ocún, MSA Safety, Blue Ice, PIEPS)
+// ---------------------------------------------------------------------------
+const MONATE_EN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+// „Sept.“, „Nov“, „March“ -> Monatszahl, sonst 0.
+function monat(name) {
+  const n = String(name).toLowerCase();
+  return n.length < 3 ? 0 : MONATE_EN.findIndex((m) => m.startsWith(n)) + 1;
+}
+const tag = (jahr, mon, t) => (mon >= 1 && mon <= 12 && +t >= 1 && +t <= 31 ? { date: `${jahr}-${pad(mon)}-${pad(+t)}` } : null);
+
+// Erstes Datum in einem kurzen Text, in den Schreibweisen dieser Seiten. Eigene Muster statt
+// Date.parse: Das liest „05.08.2026“ als 8. Mai. Ohne Tag gilt der Monatserste (nurMonat).
+function datumAus(text) {
+  const t = String(text || '').slice(0, 200);
+  let m = t.match(/\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)\b/); // 20. 1. 2026
+  if (m) return tag(m[3], +m[2], m[1]);
+  m = t.match(/\b(\d{1,2}) ([A-Za-z]{3,9})\.? (20\d\d)\b/); // 29 September 2026, 21 Sep 2026
+  if (m && monat(m[2])) return tag(m[3], monat(m[2]), m[1]);
+  m = t.match(/\b([A-Za-z]{3,9})\.? (\d{1,2}), (20\d\d)\b/); // Jan. 4, 2021
+  if (m && monat(m[1])) return tag(m[3], monat(m[1]), m[2]);
+  m = t.match(/\b([A-Za-z]{3,9})\.?,? (20\d\d)\b/); // Nov., 2026
+  if (m && monat(m[1])) return { ...tag(m[2], monat(m[1]), 1), nurMonat: true };
+  return null;
+}
+
+// Nimmt Einträge an: nur Adressen dieser Seite (Host und Muster), jede Adresse einmal, mit Obergrenze.
+function sammler(hub) {
+  const out = [];
+  const seen = new Set();
+  const passt = (url) => !!url && hostOk(hub, url) && hub.linkRe.test(url) && !seen.has(kennung(url));
+  const nimm = (url, title, d) => {
+    if (!passt(url)) return;
+    if (out.length >= MAX_JE_HUB) throw new Error(`zu viele Einträge (über ${MAX_JE_HUB}), Seite verworfen`);
+    seen.add(kennung(url));
+    const r = recordFrom(hub, url, title, d?.date || null);
+    if (d?.nurMonat) r.nurMonat = true;
+    if (d?.nurJahr) r.nurJahr = true;
+    out.push(r);
+  };
+  return { out, passt, nimm };
+}
+
+// Letzte Überschrift vor einer Textstelle.
+function kopfVor(koepfe, pos) {
+  let text = '';
+  for (const k of koepfe) {
+    if (k.bis > pos) break;
+    text = k.text;
+  }
+  return text;
+}
+
+// CAMP (Markdown über den Proxy): „### [Titel](Adresse "Titel")“, darunter Rubrik, Text und Datumszeile.
+function leseCamp(hub, content) {
+  const s = sammler(hub);
+  const beitraege = [...content.matchAll(/^### \[([^\]\n]{1,300})\]\((https:\/\/[^)\s"]{1,300})(?: "[^"\n]{0,400}")?\)/gm)]
+    .filter((m) => hostOk(hub, m[2]) && hub.linkRe.test(m[2]));
+  beitraege.forEach((m, i) => {
+    const von = m.index + m[0].length;
+    const block = content.slice(von, Math.min(beitraege[i + 1]?.index ?? Infinity, von + 2500));
+    const titel = stripTags(m[1]);
+    if (!/^safety notices?\s*$/im.test(block) && !hub.titleMust.test(titel)) return;
+    const zeile = block.match(/^(\d{1,2} [A-Za-z]{3,9} 20\d\d)\s*$/m);
+    s.nimm(m[2], titel, zeile && datumAus(zeile[1]));
+  });
+  return { records: s.out, found: beitraege.length };
+}
+
+// Grivel: Meldung ist jeder Link, dessen Text mit dem Datum beginnt („29 September 2026, …“).
+function leseGrivel(hub, content) {
+  const s = sammler(hub);
+  const koepfe = extractHeadings(content);
+  for (const l of extractLinks(content, { ort: true })) {
+    const m = l.text.match(/^(\d{1,2} [A-Za-z]{3,9} 20\d\d),?\s+(.{3,})$/);
+    const d = m && datumAus(m[1]);
+    const url = absUrl(l.href, hub.base);
+    if (!d || !s.passt(url)) continue;
+    const art = m[2].replace(/\s*\(see official communication\)/i, '').trim();
+    const produkt = kopfVor(koepfe, l.von);
+    s.nimm(url, produkt ? `${produkt}: ${art}` : art, d);
+  }
+  return { records: s.out, found: s.out.length };
+}
+
+// Ocún: je Überschrift ein Eintrag. Datum steht direkt darunter, Meldung ist der erste passende Link
+// bis zur nächsten Überschrift. Ohne Datum zählt nur eine Rückrufseite (/sites/recall-…), kein PDF.
+function leseOcun(hub, content) {
+  const s = sammler(hub);
+  const koepfe = extractHeadings(content);
+  koepfe.forEach((k, i) => {
+    const block = content.slice(k.bis, Math.min(koepfe[i + 1]?.von ?? Infinity, k.bis + 6000));
+    const d = datumAus(stripTags(block.slice(0, 400)).slice(0, 16));
+    const url = extractLinks(block).map((l) => absUrl(l.href, hub.base)).find((u) => s.passt(u));
+    if (k.text && url && (d || /\/sites\/recall-/.test(url))) s.nimm(url, k.text, d);
+  });
+  return { records: s.out, found: s.out.length };
+}
+
+// MSA Safety: „<a href=PDF>Titel</a> - Nov., 2026“. Gezählt wird jede Meldung der Liste.
+function leseMsa(hub, content) {
+  const s = sammler(hub);
+  let found = 0;
+  for (const l of extractLinks(content, { ort: true })) {
+    const url = absUrl(l.href, hub.base);
+    if (!s.passt(url)) continue;
+    found++;
+    if (hub.titleMust.test(l.text)) s.nimm(url, l.text, datumAus(content.slice(l.bis, l.bis + 60).split('<')[0]));
+  }
+  return { records: s.out, found };
+}
+
+// Blue Ice: Titel steht in der Karte hinter dem Link (card__title), nicht im Linktext.
+function leseBlueIce(hub, content) {
+  const s = sammler(hub);
+  for (const l of extractLinks(content, { ort: true })) {
+    const url = absUrl(l.href, hub.base);
+    if (!s.passt(url)) continue;
+    const karte = content.slice(l.von, l.von + 1500).match(/<p\b[^<>]{0,200}card__title[^<>]{0,200}>([^<]{1,200})</);
+    s.nimm(url, (karte && stripTags(karte[1])) || titleFromSlug(url), null);
+  }
+  return { records: s.out, found: s.out.length };
+}
+
+// PIEPS: Abschnitt je Jahresüberschrift, bis zur nächsten Überschrift oder zum Ende des Hauptteils.
+function lesePieps(hub, content) {
+  const s = sammler(hub);
+  const koepfe = extractHeadings(content);
+  koepfe.forEach((k, i) => {
+    if (!/^20\d\d$/.test(k.text)) return;
+    const block = content.slice(k.bis, Math.min(koepfe[i + 1]?.von ?? Infinity, k.bis + 6000)).split(/<\/main|<footer|<aside/i)[0];
+    for (const l of extractLinks(block)) {
+      if (l.text.length > 10) s.nimm(absUrl(l.href, hub.base), l.text, { date: `${k.text}-01-01`, nurJahr: true });
+    }
+  });
+  return { records: s.out, found: s.out.length };
+}
+
 /** Wertet einen Hub-Inhalt aus. found = gelesene Einträge (0 = Ausfall/Seitenumbau). */
 export function parseHub(hub, content) {
+  if (hub.lese) return hub.lese(hub, String(content || ''));
   const records = hub.mode === 'skylotec' ? scrapeSkylotec(hub, content) : scrapeLinks(hub, content);
   const found = hub.meldungRe ? (content.match(hub.meldungRe) || []).length : records.length;
   return { records, found };
@@ -270,7 +459,7 @@ const PROXY_VERSUCHE = 4;
 const ZEITBUDGET_MS = 420000;
 
 export async function fetchHub(hub, { wiederholenBis = Infinity } = {}) {
-  const check = { key: hub.source, label: hub.sourceLabel, found: 0 };
+  const check = { key: hub.source, label: hub.sourceLabel, found: 0, ...(hub.rollend ? { rollend: true } : {}) };
   try {
     let records = [];
     let found = 0;

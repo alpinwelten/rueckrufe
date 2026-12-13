@@ -493,9 +493,9 @@ test('PIEPS: Einträge unter den Jahresüberschriften, Menü und Fußzeile nicht
 test('Neue Hersteller: fremde Hosts, http und Flut werden verworfen', () => {
   assert.equal(parseHub(hub('Pieps'), '<h2>2026</h2><p><a href="https://www.pieps.com.boese.example/recall/">PIEPS Rückruf</a></p>').records.length, 0);
   assert.equal(parseHub(hub('Pieps'), '<h2>2026</h2><p><a href="http://www.pieps.com/recall/">PIEPS Rückruf</a></p>').records.length, 0);
-  assert.equal(parseHub(hub('MSA'), '<li><a href="https://assetlibrary.msasafety.com.boese.example/m/1/original/Harness.pdf">Harness Notice</a> - Jan. 4, 2021</li>').records.length, 0);
+  assert.equal(parseHub(hub('MSA'), '<li><a href="https://assetlibrary.msasafety.com.boese.example/m/1f8854e250d660f1/original/Harness.pdf">Harness Notice</a> - Jan. 4, 2021</li>').records.length, 0);
   assert.equal(parseHub(hub('Ocun'), '<h2>Recall X</h2><p>1. 2. 2026</p><a href="https://boese.example/data/files/1/x.pdf">Mehr</a>').records.length, 0);
-  const flut = Array.from({ length: 250 }, (_, i) => `<li><a href="https://assetlibrary.msasafety.com/m/${i}/original/Harness-${i}.pdf">Harness Notice ${i}</a> - Jan. 4, 2021</li>`).join('');
+  const flut = Array.from({ length: 250 }, (_, i) => `<li><a href="https://assetlibrary.msasafety.com/m/${String(i).padStart(8, '0')}/original/Harness-${i}.pdf">Harness Notice ${i}</a> - Jan. 4, 2021</li>`).join('');
   assert.throws(() => parseHub(hub('MSA'), flut), /zu viele/);
   const t0 = Date.now();
   for (const s of ['Camp', 'Grivel', 'Ocun', 'MSA', 'BlueIce', 'Pieps']) {

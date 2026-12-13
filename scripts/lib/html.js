@@ -24,7 +24,8 @@ export function stripTags(s) {
 
 // Liefert [{ href, text }] aller <a>-Tags. Längen sind begrenzt und das Tag-Ende wird per
 // indexOf gesucht, damit eine präparierte Seite den Lauf nicht über die Laufzeit blockiert.
-export function extractLinks(html) {
+// Mit ort: true kommen die Stellen im Text dazu (von = Beginn des Tags, bis = hinter </a>).
+export function extractLinks(html, { ort = false } = {}) {
   const out = [];
   const re = /<a\b([^<>]{0,2000})>/gi;
   const schluss = /<\/a>/gi;
@@ -35,8 +36,24 @@ export function extractLinks(html) {
     schluss.lastIndex = re.lastIndex;
     const ende = schluss.exec(html);
     if (!ende) break;
-    out.push({ href: decodeEntities(href[1]), text: stripTags(html.slice(re.lastIndex, ende.index)) });
+    const link = { href: decodeEntities(href[1]), text: stripTags(html.slice(re.lastIndex, ende.index)) };
+    out.push(ort ? { ...link, von: m.index, bis: schluss.lastIndex } : link);
     re.lastIndex = schluss.lastIndex;
+  }
+  return out;
+}
+
+// Liefert [{ text, von, bis }] aller <h2>-Überschriften (bis = hinter </h2>). Das Ende wird nur in
+// einem begrenzten Fenster gesucht, damit viele offene Tags den Lauf nicht aufhalten.
+export function extractHeadings(html) {
+  const out = [];
+  const re = /<h2\b[^<>]{0,300}>/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    const ende = html.slice(re.lastIndex, re.lastIndex + 600).search(/<\/h2>/i);
+    if (ende < 0) continue;
+    out.push({ text: stripTags(html.slice(re.lastIndex, re.lastIndex + ende)), von: m.index, bis: re.lastIndex + ende + 5 });
+    re.lastIndex += ende + 5;
   }
   return out;
 }

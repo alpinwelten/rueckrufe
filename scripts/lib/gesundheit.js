@@ -27,7 +27,8 @@ export function gueltigesDatum(d, jetzt) {
  * in diesem Lauf in Ordnung war (`checks` aus bewerteQuellen, Schlüssel ist `source`, bei den
  * Hersteller-Seiten also der einzelne Hersteller). Bei einem Ausfall weiß niemand, ob die Meldung dort
  * noch steht: Sie bleibt ohne Vermerk. Ein Vermerk von vor dem Ausfall bleibt; einer, der erst im
- * Ausfall entstand (Stand vor dem 13.12.2026), fällt wieder weg.
+ * Ausfall entstand (Stand vor dem 13.12.2026), fällt wieder weg. Kein Vermerk auch bei einer Abrufstelle,
+ * die nur die neuesten Beiträge zeigt (`rollend`, CAMP): Dort fällt jede Meldung irgendwann heraus.
  */
 export function uebernehmeFehlende(aktuell, vorher, jetzt, checks = []) {
   const da = new Set(aktuell.flatMap((r) => [r.id, ...(r.sources || []).map((s) => s.id)]).filter(Boolean).map(kennung));
@@ -37,7 +38,7 @@ export function uebernehmeFehlende(aktuell, vorher, jetzt, checks = []) {
     .map((r) => {
       const c = stand.get(r.source);
       const n = { ...r };
-      if (c?.ok) n.fehltSeit = r.fehltSeit || jetzt;
+      if (c?.ok && !c.rollend) n.fehltSeit = r.fehltSeit || jetzt;
       else if (c && r.fehltSeit && r.fehltSeit >= c.failSince) delete n.fehltSeit;
       // Herstellerlinks auffrischen, sonst bliebe eine veraltete Adresse für immer stehen
       return attachKnownBrand(n, r.brandKey);
@@ -66,7 +67,8 @@ export function fuehreZusammen(raw, vorher, jetzt, checks = []) {
  */
 export function bewerteQuellen(checks, vorher, jetzt) {
   const alt = new Map((vorher || []).map((c) => [c.key, c]));
-  return checks.map(({ key, label, found, error, minAnteil = 0.5 }) => {
+  return checks.map(({ key, label, found, error, minAnteil = 0.5, rollend }) => {
+    const art = rollend ? { rollend: true } : {};
     const v = alt.get(key) || {};
     const ref = v.lastFound || 0;
     const sprung = ref > 0 && found > ref * 3 + 20;
@@ -74,9 +76,9 @@ export function bewerteQuellen(checks, vorher, jetzt) {
     if (!grund && found === 0) grund = 'keine Einträge gelesen (Seite umgebaut oder gesperrt)';
     const technisch = !!grund;
     if (!grund && (sprung || (found < ref && found <= ref * minAnteil))) grund = `${found} statt zuletzt ${ref} Einträge gelesen`;
-    if (!grund) return { key, label, ok: true, found, lastOk: jetzt, lastFound: Math.max(ref, found) };
+    if (!grund) return { key, label, ok: true, found, lastOk: jetzt, lastFound: Math.max(ref, found), ...art };
     return {
-      key, label, ok: false, found, error: grund, lastOk: v.lastOk || null, lastFound: v.lastFound || null, failSince: v.failSince || jetzt,
+      ...art, key, label, ok: false, found, error: grund, lastOk: v.lastOk || null, lastFound: v.lastFound || null, failSince: v.failSince || jetzt,
       ...(technisch ? {} : { nurMenge: true }), ...(sprung ? { verworfen: true } : {}),
     };
   });
