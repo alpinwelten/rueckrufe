@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generatedAt": "2026-12-13T10:41:17.997Z",
-    "total": 245,
+    "generatedAt": "2026-12-13T12:54:23.060Z",
+    "total": 242,
     "meldungen": 293,
-    "rawTotal": 293,
+    "rawTotal": 275,
     "scope": "eu-relevant",
-    "droppedUsOnly": 27,
+    "droppedUsOnly": 9,
     "uebernommen": 27,
     "sources": [
       {
@@ -13,16 +13,16 @@
         "label": "US CPSC",
         "count": 61,
         "ok": false,
-        "ms": 249137,
+        "ms": 247753,
         "error": "US CPSC",
-        "fetched": 62
+        "fetched": 44
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 78,
         "ok": true,
-        "ms": 17594,
+        "ms": 53672,
         "fetched": 77
       },
       {
@@ -30,7 +30,7 @@
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 7190,
+        "ms": 17016,
         "fetched": 98
       },
       {
@@ -38,7 +38,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 8340,
+        "ms": 8482,
         "fetched": 56
       },
       {
@@ -46,7 +46,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 934,
+        "ms": 14760,
         "fetched": 0
       }
     ],
@@ -55,8 +55,8 @@
         "key": "CPSC",
         "label": "US CPSC",
         "ok": false,
-        "found": 62,
-        "error": "15 von 32 Abfragen fehlgeschlagen: Zeitbudget überschritten",
+        "found": 44,
+        "error": "14 von 32 Abfragen fehlgeschlagen: Zeitbudget überschritten",
         "lastOk": "2026-12-13T07:05:46.452Z",
         "lastFound": 137,
         "failSince": "2026-12-13T09:16:01.036Z"
@@ -66,7 +66,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 16
       },
       {
@@ -74,7 +74,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 2
       },
       {
@@ -82,7 +82,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 9
       },
       {
@@ -90,7 +90,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 13
       },
       {
@@ -98,7 +98,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 8
       },
       {
@@ -106,7 +106,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 2
       },
       {
@@ -114,7 +114,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 7
       },
       {
@@ -122,7 +122,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 1
       },
       {
@@ -130,7 +130,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 2
       },
       {
@@ -138,7 +138,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -147,7 +147,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 5
       },
       {
@@ -155,7 +155,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 54,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 54
       },
       {
@@ -163,7 +163,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 2
       },
       {
@@ -171,7 +171,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 3
       },
       {
@@ -179,7 +179,7 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 98
       },
       {
@@ -187,7 +187,7 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 56,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 56
       },
       {
@@ -195,7 +195,7 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastOk": "2026-12-13T12:54:23.060Z",
         "lastFound": 9
       }
     ],
@@ -219,14 +219,14 @@
       "Sterling": 1
     },
     "byCategory": {
-      "Bergsport": 194,
+      "Bergsport": 191,
       "PSAgA": 54,
       "Arbeitssicherheit": 2,
       "Sonstiges": 4
     },
     "bySeverity": {
       "info": 43,
-      "medium": 163,
+      "medium": 160,
       "high": 39
     },
     "abdeckung": {
@@ -415,6 +415,7 @@
       "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
       "manufacturerHome": "https://www.grivel.com",
       "brandKey": "grivel",
+      "ueberschrift": "BI-FOLD BAR 16 / 19 / 22 crampon bar",
       "sources": [
         {
           "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778",
@@ -445,6 +446,7 @@
       "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
       "manufacturerHome": "https://www.grivel.com",
       "brandKey": "grivel",
+      "ueberschrift": "BI-FOLD BAR 16 / 19 / 22 crampon bar",
       "sources": [
         {
           "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838",
@@ -452,7 +454,8 @@
           "sourceLabel": "Grivel",
           "url": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838"
         }
-      ]
+      ],
+      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778"
     },
     {
       "id": "DAV:175b8b83-e80b-405e-8e44-9188cbb5e470",
@@ -608,41 +611,6 @@
       ]
     },
     {
-      "id": "CPSC:10774",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2026-05-14",
-      "manufacturer": "Petzl America",
-      "title": "Petzl America Recalls SIMBA and SWAN EASYFIT Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
-      "summary": "This recall involves Petzl harnesses sold individually and in packs of five. Serial numbers are printed on plastic cards on the interior of the harnesses. All harnesses are offered in gray/orange color combinations. Harnesses included in the recall include: Recalled Harness Name Harness Serial Number/Size SIMBA…",
-      "hazard": "The recalled harnesses are missing rivets in the FAST LT PIN-LOCK buckles, causing the buckles to open, posing a risk of serious injury or death from a fall hazard.",
-      "severity": "high",
-      "category": "PSAgA",
-      "products": [
-        "Petzl SIMBA CLIMBING and SIMBA PARK Children's Harnesses, SWAN EASYFIT STEEL and SWAN EASYFIT STAINLESS Harnesses"
-      ],
-      "countries": [
-        "Romania"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Picture1_166.png",
-        "https://www.cpsc.gov/s3fs-public/Picture2_132.png"
-      ],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "sources": [
-        {
-          "id": "CPSC:10774",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
-        }
-      ]
-    },
-    {
       "id": "CPSC:10775",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -674,6 +642,41 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
+        }
+      ]
+    },
+    {
+      "id": "CPSC:10774",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2026-05-14",
+      "manufacturer": "Petzl America",
+      "title": "Petzl America Recalls SIMBA and SWAN EASYFIT Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
+      "summary": "This recall involves Petzl harnesses sold individually and in packs of five. Serial numbers are printed on plastic cards on the interior of the harnesses. All harnesses are offered in gray/orange color combinations. Harnesses included in the recall include: Recalled Harness Name Harness Serial Number/Size SIMBA…",
+      "hazard": "The recalled harnesses are missing rivets in the FAST LT PIN-LOCK buckles, causing the buckles to open, posing a risk of serious injury or death from a fall hazard.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "Petzl SIMBA CLIMBING and SIMBA PARK Children's Harnesses, SWAN EASYFIT STEEL and SWAN EASYFIT STAINLESS Harnesses"
+      ],
+      "countries": [
+        "Romania"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Picture1_166.png",
+        "https://www.cpsc.gov/s3fs-public/Picture2_132.png"
+      ],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "CPSC:10774",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
         }
       ]
     },
@@ -1264,6 +1267,7 @@
       "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
       "manufacturerHome": "https://www.grivel.com",
       "brandKey": "grivel",
+      "ueberschrift": "RAMBO4 CRAMP-O-MATIC EVO",
       "sources": [
         {
           "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622",
@@ -1294,6 +1298,7 @@
       "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
       "manufacturerHome": "https://www.grivel.com",
       "brandKey": "grivel",
+      "ueberschrift": "RAMBO4 CRAMP-O-MATIC EVO",
       "sources": [
         {
           "id": "Grivel:https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
@@ -1301,7 +1306,8 @@
           "sourceLabel": "Grivel",
           "url": "https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo"
         }
-      ]
+      ],
+      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
     },
     {
       "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/3b/b3/a5/1768490926/Product_recall_BREASEY_20260115_DE_EN.pdf?ts=1768490926",
@@ -1354,6 +1360,7 @@
       "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
       "manufacturerHome": "https://www.grivel.com",
       "brandKey": "grivel",
+      "ueberschrift": "RAMBO4 CRAMP-O-MATIC EVO",
       "sources": [
         {
           "id": "Grivel:https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
@@ -1361,7 +1368,8 @@
           "sourceLabel": "Grivel",
           "url": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
         }
-      ]
+      ],
+      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
     },
     {
       "id": "DAV:25a4766d-cdd5-4f96-823c-45e1223927e5",
@@ -7063,26 +7071,27 @@
       ]
     },
     {
-      "id": "CPSC:6738",
+      "id": "CPSC:6739",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
       "date": "2016-05-19",
       "manufacturer": "Black Diamond",
-      "title": "Black Diamond Recalls Camming Climbing Devices Due to Fall Hazard",
-      "summary": "This recall involves all sizes of Black Diamond Camalot and Camalot Ultralight camming devices. The climbing devices are used to secure ropes while rock climbing. The Camalots were sold in sizes 0.3 to 6 and have manufacturing codes from 5133 to 6067. The Camalot Ultralights were sold in sizes 0.4 to 4 and have…",
-      "hazard": "The camming devices can come apart during use and fail, posing a fall hazard to the consumer.",
-      "severity": "medium",
+      "title": "Black Diamond Recalls Via Ferrata Climbing Equipment Due to Fall Hazard",
+      "summary": "This recall involves Black Diamond Easy Rider and Iron Cruiser via ferrata climbing sets with manufacturing codes between 5293 and 5350. The manufacturing code is located on a sewn-in fabric label located inside the zippered cover. \"Easy Rider\" or \"Iron Cruiser\" and \"Black Diamond\" are printed on the black nylon cover.",
+      "hazard": "Climbing sets sold without the orange safety stitching on the lanyards can allow the ends to unexpectedly detach, posing a risk of injury or death to climbers from a fall.",
+      "severity": "high",
       "category": "PSAgA",
       "products": [
-        "Black Diamond Camalot climbing devices"
+        "Black Diamond via ferrata climbing sets"
       ],
       "countries": [
         "United States"
       ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Camming-Climbing-Devices",
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment",
       "images": [
-        "https://www.cpsc.gov/s3fs-public/16168a.jpg",
-        "https://www.cpsc.gov/s3fs-public/16168b.jpg"
+        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169a.jpg",
+        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169b.jpg",
+        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169c.jpg"
       ],
       "manufacturerName": "Black Diamond",
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
@@ -7090,10 +7099,10 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
-          "id": "CPSC:6738",
+          "id": "CPSC:6739",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Camming-Climbing-Devices"
+          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment"
         }
       ]
     },
@@ -7134,27 +7143,26 @@
       ]
     },
     {
-      "id": "CPSC:6739",
+      "id": "CPSC:6738",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
       "date": "2016-05-19",
       "manufacturer": "Black Diamond",
-      "title": "Black Diamond Recalls Via Ferrata Climbing Equipment Due to Fall Hazard",
-      "summary": "This recall involves Black Diamond Easy Rider and Iron Cruiser via ferrata climbing sets with manufacturing codes between 5293 and 5350. The manufacturing code is located on a sewn-in fabric label located inside the zippered cover. \"Easy Rider\" or \"Iron Cruiser\" and \"Black Diamond\" are printed on the black nylon cover.",
-      "hazard": "Climbing sets sold without the orange safety stitching on the lanyards can allow the ends to unexpectedly detach, posing a risk of injury or death to climbers from a fall.",
-      "severity": "high",
+      "title": "Black Diamond Recalls Camming Climbing Devices Due to Fall Hazard",
+      "summary": "This recall involves all sizes of Black Diamond Camalot and Camalot Ultralight camming devices. The climbing devices are used to secure ropes while rock climbing. The Camalots were sold in sizes 0.3 to 6 and have manufacturing codes from 5133 to 6067. The Camalot Ultralights were sold in sizes 0.4 to 4 and have…",
+      "hazard": "The camming devices can come apart during use and fail, posing a fall hazard to the consumer.",
+      "severity": "medium",
       "category": "PSAgA",
       "products": [
-        "Black Diamond via ferrata climbing sets"
+        "Black Diamond Camalot climbing devices"
       ],
       "countries": [
         "United States"
       ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment",
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Camming-Climbing-Devices",
       "images": [
-        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169a.jpg",
-        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169b.jpg",
-        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169c.jpg"
+        "https://www.cpsc.gov/s3fs-public/16168a.jpg",
+        "https://www.cpsc.gov/s3fs-public/16168b.jpg"
       ],
       "manufacturerName": "Black Diamond",
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
@@ -7162,10 +7170,10 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
-          "id": "CPSC:6739",
+          "id": "CPSC:6738",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment"
+          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Camming-Climbing-Devices"
         }
       ]
     },
