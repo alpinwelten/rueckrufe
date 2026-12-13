@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/**' # bei Pipeline-Änderungen Daten neu erzeugen
+      - 'data/kurztitel.json' # neue oder geänderte Kurztitel übernehmen
 
 permissions:
   contents: write

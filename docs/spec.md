@@ -121,6 +121,7 @@ Schema eines Recall-Objekts:
 | `reference` | string | nur Safety Gate: Meldungsreferenz (z. B. `A12/0318/13`) |
 | `nurJahr`, `nurMonat` | boolean | `date` ist ein Platzhalter, die App zeigt nur Jahr bzw. Monat und Jahr |
 | `zuId` | string | `id` der Karte, zu der diese Meldung gehört |
+| `kurztitel` | string | geprüfter deutscher Titel „Produkt: Mangel“ aus `data/kurztitel.json`; die App zeigt ihn statt `title` |
 | `ueberschrift` | string | Produktüberschrift der Herstellerseite, unter der die Meldung steht (nur Grivel); Maßstab für „eine Karte je Produkt“ |
 | `weitereMarken` | object[] | außer `brandKey` genannte Marken `{ key, name }` („Atomic, Salomon“), für Herstellerfilter und Abdeckung |
 | `suchworte` | string | nur DAV: Wörter der Adresse, für Suche und Zuordnung; die App zeigt sie bei gekürzten Titeln, wenn sie etwas Neues sagen |
@@ -159,6 +160,14 @@ Quellenübergreifend über einen stabilen Schlüssel `dedupeKey()` = `brand | da
 - alle **Quellen** in `sources[]` (kein Verlust der Herkunft),
 - die **längere** `summary`, vorhandene `images`, fehlende Hersteller-Links,
 - die **höchste** `severity` (`high` > `medium` > `info`).
+
+## Kurztitel
+
+`data/kurztitel.json` ist von Hand gepflegt: je Meldung `id`, `original` (Originaltitel zum Zeitpunkt der Prüfung) und `kurz` („Produkt: Mangel“). `setzeKurztitel()` (`scripts/lib/kurztitel.js`) überträgt sie bei jedem Lauf als `kurztitel` in die Rückrufdaten. Die App zeigt ihn als Titel, das Original steht aufgeklappt darunter; die Suche findet beide.
+
+- **Nur geprüft:** Jeder Kurztitel ist gegen die Originalmeldung geprüft. Ist der Mangel dort unklar, gibt es keinen.
+- **Nur für diesen Titel:** Ändert die Quelle den Titel oder führt eine neuere Meldung die Karte an, erscheint wieder der Originaltitel, bis ein neuer Kurztitel geprüft ist. Das gilt auch für neue akute Rückrufe.
+- **Im Log des Laufs:** akute Karten ohne Kurztitel und Einträge, deren Originaltitel sich geändert hat. Eine unlesbare Liste hält den Lauf nicht an.
 
 ## Zuordnung
 
@@ -201,7 +210,7 @@ Die Logik ohne DOM (Karten bilden, filtern, zählen, suchen, Datum, Markenregist
 
 ## PWA / Offline
 
-Web-App-Manifest und Icons (`icons/`: 192/512, maskable, Apple-Touch, Favicon; erzeugt mit `python3 scripts/make-icons.py`, braucht Pillow) machen die App installierbar. Ein Service Worker (`sw.js`, Cache `rueckrufe-v8`) hält die statischen Dateien samt beiden Schriften und allen Icons (auch dem maskable-Icon) und die zuletzt geladene `data/recalls.json` vor, sodass die App offline mit dem letzten Stand läuft. Beim Installieren lädt er die statischen Dateien am HTTP-Cache vorbei (`cache: 'reload'`), damit alte und neue Dateien nicht gemischt im neuen Cache landen. Beim Wechsel der Cache-Version nimmt er die Rückrufdaten in den neuen Cache mit und räumt nur eigene Caches auf (Vorsilbe `rueckrufe-`); Caches anderer Anwendungen unter derselben Domain bleiben stehen. Ändern sich statische Dateien, muss die Cache-Version in `sw.js` hochgezählt werden. `.nojekyll` verhindert die Jekyll-Verarbeitung auf GitHub Pages.
+Web-App-Manifest und Icons (`icons/`: 192/512, maskable, Apple-Touch, Favicon; erzeugt mit `python3 scripts/make-icons.py`, braucht Pillow) machen die App installierbar. Ein Service Worker (`sw.js`, Cache `rueckrufe-v9`) hält die statischen Dateien samt beiden Schriften und allen Icons (auch dem maskable-Icon) und die zuletzt geladene `data/recalls.json` vor, sodass die App offline mit dem letzten Stand läuft. Beim Installieren lädt er die statischen Dateien am HTTP-Cache vorbei (`cache: 'reload'`), damit alte und neue Dateien nicht gemischt im neuen Cache landen. Beim Wechsel der Cache-Version nimmt er die Rückrufdaten in den neuen Cache mit und räumt nur eigene Caches auf (Vorsilbe `rueckrufe-`); Caches anderer Anwendungen unter derselben Domain bleiben stehen. Ändern sich statische Dateien, muss die Cache-Version in `sw.js` hochgezählt werden. `.nojekyll` verhindert die Jekyll-Verarbeitung auf GitHub Pages.
 
 ## CI / Deploy
 

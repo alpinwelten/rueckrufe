@@ -10,7 +10,7 @@
    http/https geprüft (sicherUrl).
    ============================================================ */
 
-import { adressHinweis, auchHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, teileAuch, zaehle, zaehleMarken } from './karten.js';
+import { adressHinweis, auchHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, kartenTitel, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, teileAuch, zaehle, zaehleMarken } from './karten.js';
 
 /* ---------- Konfiguration / Konstanten ---------- */
 
@@ -771,7 +771,7 @@ function renderZeile(r) {
   const oben = erstelle('span', 'z-oben');
   oben.append(erstelle('span', 'z-stufe', def.label), erstelle('span', 'z-hersteller', herstellerName(r)));
   if (neu) oben.append(erstelle('span', 'z-neu', 'Neu'));
-  text.append(oben, erstelle('span', 'z-titel', r.title || 'Ohne Titel'));
+  text.append(oben, erstelle('span', 'z-titel', kartenTitel(r).titel));
   const weitere = auchHinweis(r);
   if (weitere) text.append(erstelle('span', 'z-auch-hinweis', weitere));
   sum.append(text);
@@ -808,6 +808,9 @@ function renderEinzelheiten(r) {
   if (typeof r.category === 'string' && r.category) angabe('Bereich', r.category);
   if (typeof r.sourceLabel === 'string' && r.sourceLabel) angabe('Quelle', r.sourceLabel);
   box.append(angaben);
+
+  const { original } = kartenTitel(r);
+  if (original) box.append(erstelle('p', 'z-klein', `Originaltitel: ${original}`));
 
   const hinweis = adressHinweis(r);
   if (hinweis) box.append(erstelle('p', 'z-klein', `Stichworte aus der Webadresse: ${hinweis}`));

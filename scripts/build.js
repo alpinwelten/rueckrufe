@@ -15,9 +15,11 @@ import { weitereMarken } from './lib/taxonomy.js';
 import { bildeKarten, zaehle } from '../karten.js';
 import { einzeilig } from './lib/log.js';
 import { fuehreZusammen, bewerteQuellen } from './lib/gesundheit.js';
+import { leseKurztitel, setzeKurztitel } from './lib/kurztitel.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, '..', 'data', 'recalls.json');
+const KURZTITEL = join(__dirname, '..', 'data', 'kurztitel.json');
 
 const SOURCES = [
   { key: 'CPSC', label: 'US CPSC', fn: fetchCpsc },
@@ -54,6 +56,15 @@ function ladeVorherige() {
   const d = JSON.parse(text);
   if (!Array.isArray(d.recalls)) throw new Error('data/recalls.json ohne recalls-Liste');
   return d;
+}
+
+// Fehlt die Liste, zeigt die App die Originaltitel; der Lauf geht weiter.
+function ladeKurztitel() {
+  try {
+    return leseKurztitel(readFileSync(KURZTITEL, 'utf8'));
+  } catch (e) {
+    return { liste: [], fehler: [e.message] };
+  }
 }
 
 async function main() {
@@ -95,6 +106,8 @@ async function main() {
     if (weitere.length) r.weitereMarken = weitere;
     else delete r.weitereMarken; // steht bei übernommenen Meldungen aus dem letzten Lauf
   }
+  const kurz = ladeKurztitel();
+  const { veraltet } = setzeKurztitel(records, kurz.liste);
   const karten = bildeKarten(records); // zugeordnete Meldungen stehen mit auf der Karte
 
   // Quellen-Zähler auf das TATSÄCHLICH angezeigte (gefilterte) Ergebnis ausrichten,
@@ -144,6 +157,9 @@ async function main() {
   console.log(`[build] Kategorien:`, data.meta.byCategory);
   for (const c of checks) if (!c.ok) console.warn(`[build] Ausfall ${c.label}: ${einzeilig(c.error)}`);
   for (const g of titelGeaendert) console.warn(`[build] Titel geändert: ${einzeilig(`${g.alt} -> ${g.neu}`)}`);
+  for (const f of kurz.fehler) console.warn(`[build] Kurztitel: ${einzeilig(f)}`);
+  for (const v of veraltet) console.warn(`[build] Kurztitel neu prüfen, Originaltitel geändert: ${einzeilig(`${v.kurz} -> ${v.neu}`)}`);
+  for (const k of karten) if (k.severity === 'high' && !k.kurztitel) console.log(`[build] Akut ohne Kurztitel: ${einzeilig(`${k.id} ${k.title}`)}`);
   if (uebernommen) console.log(`[build] ${uebernommen} bekannte Rückrufe aus dem letzten Stand übernommen`);
 }
 
