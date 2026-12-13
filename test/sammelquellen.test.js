@@ -386,6 +386,12 @@ test('Mitgenannte Marken: für den Herstellerfilter, mehrdeutige nur in den Berg
   assert.deepEqual(namen({ source: 'CPSC', brandKey: 'petzl', title: 'Petzl Marker Recall' }), []);
 });
 
+test('HONOR AdventureTech wird an Firma und Gerätename erkannt, das Handy von Honor nicht', () => {
+  assert.equal(ersteMarke('Rückruf HONOR AdventureTech Selbstsicherungsautomat')?.key, 'honor');
+  assert.equal(ersteMarke('STAR®-belay CWD16 Auto Belay – Sicherheitshinweis')?.key, 'honor');
+  assert.equal(ersteMarke('Rückruf: Honor Magic Smartphone'), null);
+});
+
 test('Ocún wird mit Akzent erkannt', () => {
   assert.equal(ersteMarke('Rückruf Ocún Captur')?.key, 'ocun');
 });

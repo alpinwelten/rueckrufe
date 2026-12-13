@@ -59,6 +59,8 @@ export const BRANDS = [
   { key: 'lacd', name: 'LACD', home: 'https://www.lacd.de', recall: 'https://www.lacd.de', aliases: ['lacd'] },
   { key: 'perfectdescent', name: 'Perfect Descent', home: 'https://perfectdescent.com', recall: 'https://perfectdescent.com', aliases: ['perfect descent'] },
   { key: 'trublue', name: 'TRUBLUE', home: 'https://www.headrushtech.com', recall: 'https://www.headrushtech.com', aliases: ['trublue', 'true blue', 'head rush', 'headrush'] },
+  // Nur mit Zusatz: „Honor“ allein ist auch ein Handyhersteller.
+  { key: 'honor', name: 'HONOR AdventureTech', home: 'https://honor-adventuretech.com', recall: 'https://honor-adventuretech.com', aliases: ['honor adventuretech', 'honor adventure tech', 'honor safety', 'star belay', 'starbelay'] },
   { key: 'marker', name: 'Marker', home: 'https://markerbindings.com', recall: 'https://markerbindings.com/de-de/recall', aliases: ['marker'], ambiguous: true },
   { key: 'atomic', name: 'Atomic', home: 'https://www.atomic.com', recall: 'https://www.atomic.com/de-de/pages/policies/safety-notice', aliases: ['atomic'], ambiguous: true },
   { key: 'salomon', name: 'Salomon', home: 'https://www.salomon.com', recall: 'https://www.salomon.com/de-de/safety-notice', aliases: ['salomon'] },
