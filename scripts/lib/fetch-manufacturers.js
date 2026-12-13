@@ -99,7 +99,7 @@ export const HUBS = [
     // das Produkt in der Überschrift darüber. PDF liegen im Shopify-Speicher des Grivel-Shops.
     source: 'Grivel', sourceLabel: 'Grivel', brandKey: 'grivel', via: 'direct', base: 'https://grivel.com',
     url: 'https://grivel.com/pages/safety-alerts', hostMust: ['grivel.com', 'cdn.shopify.com'],
-    linkRe: /^https:\/\/(?:(?:www\.)?grivel\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?blogs\/communication\/[a-z0-9-]{4,200}|cdn\.shopify\.com\/s\/files\/1\/0030\/4044\/4451\/files\/[\w.-]{4,200}\.pdf(?:\?v=\d{1,12})?)$/i,
+    linkRe: /^https:\/\/(?:(?:www\.)?grivel\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?blogs\/communication\/[a-z0-9-]{4,200}|cdn\.shopify\.com\/s\/files\/1\/0030\/4044\/4451\/files\/(?:[\w.-]|%20){4,200}\.pdf(?:\?v=\d{1,12})?)$/i,
     lese: leseGrivel,
   },
   {
@@ -124,7 +124,7 @@ export const HUBS = [
     // Kartentext ist der Kaufzeitraum, nicht der Meldetag: Es wird kein Datum geraten.
     source: 'BlueIce', sourceLabel: 'Blue Ice', brandKey: 'blueice', via: 'direct', base: 'https://www.blueice.com',
     url: 'https://www.blueice.com/pages/safety-alerts', hostMust: 'cdn.shopify.com',
-    linkRe: /^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0564\/7381\/3103\/files\/[\w.-]{4,200}\.pdf(?:\?v=\d{1,12})?$/i,
+    linkRe: /^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0564\/7381\/3103\/files\/(?:[\w.-]|%20){4,200}\.pdf(?:\?v=\d{1,12})?$/i,
     lese: leseBlueIce,
   },
   {
@@ -370,14 +370,15 @@ function sammler(hub) {
   return { out, verworfen, gehoert, nimm, verwirf };
 }
 
-// Letzte Überschrift vor einer Textstelle.
-function kopfVor(koepfe, pos) {
+// Liefert zu einer Textstelle die letzte Überschrift davor. Die Stellen müssen aufsteigend kommen:
+// Jede Überschrift wird nur einmal angesehen, sonst wächst die Laufzeit mit Überschriften mal Links.
+function kopfSucher(koepfe) {
+  let i = 0;
   let text = '';
-  for (const k of koepfe) {
-    if (k.bis > pos) break;
-    text = k.text;
-  }
-  return text;
+  return (pos) => {
+    for (; i < koepfe.length && koepfe[i].bis <= pos; i++) text = koepfe[i].text;
+    return text;
+  };
 }
 
 // CAMP (Markdown über den Proxy): „### [Titel](Adresse "Titel")“, darunter Rubrik, Text und Datumszeile.
@@ -403,7 +404,7 @@ function leseCamp(hub, content) {
 // Grivel: Meldung ist jeder Link, dessen Text mit dem Datum beginnt („29 September 2026, …“).
 function leseGrivel(hub, content) {
   const s = sammler(hub);
-  const koepfe = extractHeadings(content, '1-6');
+  const kopfVor = kopfSucher(extractHeadings(content, '1-6'));
   for (const l of extractLinks(content, { ort: true })) {
     const m = l.text.match(/^(\d{1,2} [A-Za-z]{3,9}\.? 20\d\d|[A-Za-z]{3,9}\.? \d{1,2}, 20\d\d)\s?[,:;–-]?\s+(.{3,})$/);
     const d = m && datumAus(m[1]);
@@ -411,7 +412,7 @@ function leseGrivel(hub, content) {
     const url = absUrl(l.href, hub.base);
     if (!s.gehoert(url)) { s.verwirf(l.text); continue; }
     const art = m[2].replace(/\s*\(see official communication\)/i, '').trim();
-    const produkt = kopfVor(koepfe, l.von);
+    const produkt = kopfVor(l.von);
     s.nimm(url, produkt ? `${produkt}: ${art}` : art, d);
   }
   return { records: s.out, found: s.out.length, verworfen: s.verworfen };
@@ -460,8 +461,10 @@ function leseMsa(hub, content) {
 // Gesucht wird nur bis zum Link der Nachbarkarte; ohne Titel bleibt der Dateiname.
 function leseBlueIce(hub, content) {
   const s = sammler(hub);
-  const links = extractLinks(content, { ort: true })
-    .map((l) => ({ ...l, url: absUrl(l.href, hub.base) })).filter((l) => s.gehoert(l.url));
+  const alle = extractLinks(content, { ort: true }).map((l) => ({ ...l, url: absUrl(l.href, hub.base) }));
+  const links = alle.filter((l) => s.gehoert(l.url));
+  // Ein PDF, dessen Adresse nicht passt, ist vermutlich eine Meldung: ins Log statt still übergehen.
+  for (const l of alle) if (l.url && !s.gehoert(l.url) && /\.pdf(?:[?#]|$)/i.test(l.url)) s.verwirf(`${l.text} ${l.url}`);
   const karten = links.filter((l, i) => i === 0 || kennung(l.url) !== kennung(links[i - 1].url));
   const titelIn = (von, bis) => [...content.slice(Math.max(0, von), bis)
     .matchAll(/<(p|h[1-6]|div|span)\b[^<>]{0,200}card__title[^<>]{0,200}>([\s\S]{1,600}?)<\/\1\s*>/gi)].map((m) => stripTags(m[2])).filter(Boolean);
