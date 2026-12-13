@@ -716,3 +716,36 @@ test('Log: fremder Text kann auch mitten in der Zeile kein Kommando auslösen', 
   assert.doesNotMatch(t, /##\[|::|\n/);
   assert.match(einzeilig('Fehler: 503 bei https://www.grivel.com/a'), /^Fehler: 503 bei https:\/\/www\.grivel\.com\/a$/);
 });
+
+// Befunde des Angriffstests vom 13.12.2026
+test('Grivel und Blue Ice: PDF mit Leerzeichen im Dateinamen gehen nicht verloren', () => {
+  const grivel = 'https://cdn.shopify.com/s/files/1/0030/4044/4451/files/';
+  for (const name of ['Stop%20Use_Harness.pdf?v=1', 'Stop Use_Harness.pdf?v=1']) {
+    const r = parseHub(hub('Grivel'), `<h2>HARNESS</h2><a href="${grivel}${name}">29 September 2026, SAFETY NOTICE</a>`);
+    assert.equal(r.records.length, 1, name);
+    assert.equal(r.records[0].sourceUrl, `${grivel}Stop%20Use_Harness.pdf?v=1`);
+    assert.equal(r.records[0].severity, 'high');
+  }
+  const blau = 'https://cdn.shopify.com/s/files/1/0564/7381/3103/files/';
+  const b = parseHub(hub('BlueIce'), `<a href="${blau}New%20Recall%20Notice.pdf?v=1">Download</a>`);
+  assert.equal(b.records.length, 1);
+  assert.equal(b.records[0].title.includes('%20'), false);
+  for (const boese of ['..%2fevil.pdf', '%2e%2e%2fevil.pdf', 'a%00b-evil.pdf', 'a%5cevil.pdf']) {
+    assert.equal(parseHub(hub('Grivel'), `<a href="${grivel}${boese}">29 September 2026, SAFETY NOTICE</a>`).records.length, 0, boese);
+    assert.equal(parseHub(hub('BlueIce'), `<a href="${blau}${boese}">Download</a>`).records.length, 0, boese);
+  }
+});
+
+test('Blue Ice: ein PDF mit unerwarteter Adresse steht im Log', () => {
+  const r = parseHub(hub('BlueIce'), '<a href="https://cdn.shopify.com/s/files/1/0564/7381/3103/files/Recall%C3%A9.pdf">Download</a><a href="https://www.blueice.com/products/aero">Aero</a>');
+  assert.equal(r.records.length, 0);
+  assert.equal(r.verworfen.length, 1);
+});
+
+test('Grivel: viele Überschriften mal viele Links bremsen den Lauf nicht', () => {
+  const seite = '<h2'.repeat(200000) + '<a href="/blogs/communication/abcd">1 May 2026 xxx</a>'.repeat(40000);
+  const start = Date.now();
+  parseHub(hub('Grivel'), seite);
+  const ms = Date.now() - start;
+  assert.ok(ms < 2500, `${ms} ms`);
+});
