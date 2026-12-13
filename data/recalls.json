@@ -1,35 +1,37 @@
 {
   "meta": {
-    "generatedAt": "2026-12-13T07:05:46.452Z",
-    "total": 222,
-    "meldungen": 267,
-    "rawTotal": 297,
+    "generatedAt": "2026-12-13T09:16:01.036Z",
+    "total": 245,
+    "meldungen": 293,
+    "rawTotal": 231,
     "scope": "eu-relevant",
-    "droppedUsOnly": 31,
-    "uebernommen": 1,
+    "droppedUsOnly": 0,
+    "uebernommen": 62,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
-        "ok": true,
-        "ms": 17288,
-        "fetched": 92
+        "ok": false,
+        "ms": 245126,
+        "error": "US CPSC",
+        "fetched": 0
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
-        "count": 52,
-        "ok": true,
-        "ms": 13805,
-        "fetched": 51
+        "count": 78,
+        "ok": false,
+        "ms": 64802,
+        "error": "Ocún",
+        "fetched": 77
       },
       {
         "key": "DAV",
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 8311,
+        "ms": 27004,
         "fetched": 98
       },
       {
@@ -37,7 +39,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 8757,
+        "ms": 8678,
         "fetched": 56
       },
       {
@@ -45,7 +47,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 930,
+        "ms": 12795,
         "fetched": 0
       }
     ],
@@ -53,17 +55,19 @@
       {
         "key": "CPSC",
         "label": "US CPSC",
-        "ok": true,
-        "found": 137,
+        "ok": false,
+        "found": 0,
+        "error": "30 von 32 Abfragen fehlgeschlagen: Zeitlimit 30000 ms für https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=lanyard",
         "lastOk": "2026-12-13T07:05:46.452Z",
-        "lastFound": 137
+        "lastFound": 137,
+        "failSince": "2026-12-13T09:16:01.036Z"
       },
       {
         "key": "Edelrid",
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 16
       },
       {
@@ -71,7 +75,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 2
       },
       {
@@ -79,7 +83,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 9
       },
       {
@@ -87,7 +91,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 13
       },
       {
@@ -95,7 +99,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 8
       },
       {
@@ -103,7 +107,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 2
       },
       {
@@ -111,7 +115,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 7
       },
       {
@@ -119,7 +123,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 1
       },
       {
@@ -127,15 +131,66 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 2
+      },
+      {
+        "key": "Camp",
+        "label": "CAMP",
+        "ok": true,
+        "found": 3,
+        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastFound": 3,
+        "rollend": true
+      },
+      {
+        "key": "Grivel",
+        "label": "Grivel",
+        "ok": true,
+        "found": 5,
+        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastFound": 5
+      },
+      {
+        "key": "Ocun",
+        "label": "Ocún",
+        "ok": false,
+        "found": 0,
+        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
+        "lastOk": null,
+        "lastFound": null,
+        "failSince": "2026-12-13T09:16:01.036Z"
+      },
+      {
+        "key": "MSA",
+        "label": "MSA Safety",
+        "ok": true,
+        "found": 54,
+        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastFound": 54
+      },
+      {
+        "key": "BlueIce",
+        "label": "Blue Ice",
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastFound": 2
+      },
+      {
+        "key": "Pieps",
+        "label": "PIEPS",
+        "ok": true,
+        "found": 3,
+        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastFound": 3
       },
       {
         "key": "DAV",
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 98
       },
       {
@@ -143,7 +198,7 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 56,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 56
       },
       {
@@ -151,44 +206,55 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-13T07:05:46.452Z",
+        "lastOk": "2026-12-13T09:16:01.036Z",
         "lastFound": 9
       }
     ],
     "bySource": {
       "DAV": 98,
+      "MSA": 13,
+      "Grivel": 5,
+      "Camp": 3,
       "Produktwarnung": 56,
       "CPSC": 61,
       "Petzl": 2,
       "Skylotec": 2,
       "BlackDiamond": 8,
+      "Pieps": 3,
       "ClimbingTechnology": 13,
       "DMM": 7,
       "Beal": 2,
       "Edelrid": 16,
+      "BlueIce": 2,
       "Mammut": 1,
       "Sterling": 1
     },
     "byCategory": {
-      "Bergsport": 185,
-      "PSAgA": 40,
+      "Bergsport": 194,
+      "PSAgA": 54,
       "Arbeitssicherheit": 2,
       "Sonstiges": 4
     },
     "bySeverity": {
-      "info": 29,
-      "medium": 156,
-      "high": 37
+      "info": 43,
+      "medium": 163,
+      "high": 39
     },
     "abdeckung": {
       "direkt": [
         "Beal",
         "Black Diamond",
+        "Blue Ice",
+        "CAMP",
         "Climbing Technology",
         "DMM",
         "EDELRID",
+        "Grivel",
         "Mammut",
+        "MSA Safety",
+        "Ocún",
         "Petzl",
+        "PIEPS",
         "SKYLOTEC",
         "Sterling Rope"
       ],
@@ -198,24 +264,18 @@
         "Atomic",
         "AustriAlpin",
         "Backcountry Access",
-        "Blue Ice",
-        "CAMP",
         "Deuter",
         "Fixe",
-        "Grivel",
         "KONG",
         "Lappas",
         "Lupine",
         "Marker",
-        "MSA Safety",
         "Namah",
-        "Ocún",
         "Omega Pacific",
         "ORTOVOX",
         "Osprey",
         "Peguet (Maillon Rapide)",
         "Perfect Descent",
-        "PIEPS",
         "Rock Empire",
         "Salewa",
         "Salomon",
@@ -269,7 +329,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/sicherheitshinweis-softwareupdate-pieps-mini-ips_12d9d94b-351e-49fc-858c-cc1b754f5e65",
       "images": [],
       "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
       "suchworte": "sicherheitshinweis softwareupdate pieps mini ips",
@@ -314,6 +374,97 @@
       ]
     },
     {
+      "id": "MSA:https://assetlibrary.msasafety.com/asset/6aa1605d-f5c3-4b14-9cd5-8c36ec69a715/Inspection-Advisory-MSA-V-SHOCK-and-V-SHOCK-EDGE-Single-and-Twin-Leg-PFLs.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2026-11-01",
+      "manufacturer": "MSA Safety",
+      "title": "Inspection Advisory - MSA V-SHOCK® and V-SHOCK® EDGE Single and Twin Leg PFLs",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/asset/6aa1605d-f5c3-4b14-9cd5-8c36ec69a715/Inspection-Advisory-MSA-V-SHOCK-and-V-SHOCK-EDGE-Single-and-Twin-Leg-PFLs.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "nurMonat": true,
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/asset/6aa1605d-f5c3-4b14-9cd5-8c36ec69a715/Inspection-Advisory-MSA-V-SHOCK-and-V-SHOCK-EDGE-Single-and-Twin-Leg-PFLs.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/asset/6aa1605d-f5c3-4b14-9cd5-8c36ec69a715/Inspection-Advisory-MSA-V-SHOCK-and-V-SHOCK-EDGE-Single-and-Twin-Leg-PFLs.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778",
+      "source": "Grivel",
+      "sourceLabel": "Grivel",
+      "date": "2026-10-06",
+      "manufacturer": "Grivel",
+      "title": "BI-FOLD BAR 16 / 19 / 22 crampon bar: CORRECTIVE ACTION NOTICE",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778",
+      "images": [],
+      "manufacturerName": "Grivel",
+      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
+      "manufacturerHome": "https://www.grivel.com",
+      "brandKey": "grivel",
+      "sources": [
+        {
+          "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778",
+          "source": "Grivel",
+          "sourceLabel": "Grivel",
+          "url": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778"
+        }
+      ]
+    },
+    {
+      "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838",
+      "source": "Grivel",
+      "sourceLabel": "Grivel",
+      "date": "2026-09-29",
+      "manufacturer": "Grivel",
+      "title": "BI-FOLD BAR 16 / 19 / 22 crampon bar: PRELIMINARY SAFETY NOTICE Bi-FOLD BARS",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838",
+      "images": [],
+      "manufacturerName": "Grivel",
+      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
+      "manufacturerHome": "https://www.grivel.com",
+      "brandKey": "grivel",
+      "sources": [
+        {
+          "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838",
+          "source": "Grivel",
+          "sourceLabel": "Grivel",
+          "url": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838"
+        }
+      ]
+    },
+    {
       "id": "DAV:175b8b83-e80b-405e-8e44-9188cbb5e470",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -331,7 +482,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/sicherheitswarnung-camp-eisgeraete-rueckruf-schraubverbindung_175b8b83-e80b-405e-8e44-9188cbb5e470",
       "images": [],
       "manufacturerName": "CAMP",
-      "manufacturerUrl": "https://www.camp.it/en/safety-notice",
+      "manufacturerUrl": "https://www.camp.it",
       "manufacturerHome": "https://www.camp.it",
       "brandKey": "camp",
       "suchworte": "sicherheitswarnung camp eisgeraete rueckruf schraubverbindung",
@@ -341,6 +492,36 @@
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitswarnung-camp-eisgeraete-rueckruf-schraubverbindung_175b8b83-e80b-405e-8e44-9188cbb5e470"
+        }
+      ]
+    },
+    {
+      "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3168",
+      "source": "Camp",
+      "sourceLabel": "CAMP",
+      "date": "2026-09-21",
+      "manufacturer": "CAMP",
+      "title": "SAFETY NOTICE: REPLACEMENT OF SCREWS AND NUTS ON X-DREAM, X-DREAM TOTAL DRY AND X-ALL MOUNTAIN ICE AXES",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.camp.it/d/ot/en/corporate/content/3168",
+      "images": [],
+      "manufacturerName": "CAMP",
+      "manufacturerUrl": "https://www.camp.it",
+      "manufacturerHome": "https://www.camp.it",
+      "brandKey": "camp",
+      "sources": [
+        {
+          "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3168",
+          "source": "Camp",
+          "sourceLabel": "CAMP",
+          "url": "https://www.camp.it/d/ot/en/corporate/content/3168"
         }
       ]
     },
@@ -423,7 +604,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/sicherheitswarnung-grivel-steigeisen_c29c557f-020f-4148-8614-37df6df1ceee",
       "images": [],
       "manufacturerName": "Grivel",
-      "manufacturerUrl": "https://www.grivel.com",
+      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
       "manufacturerHome": "https://www.grivel.com",
       "brandKey": "grivel",
       "suchworte": "sicherheitswarnung grivel steigeisen",
@@ -433,6 +614,66 @@
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitswarnung-grivel-steigeisen_c29c557f-020f-4148-8614-37df6df1ceee"
+        }
+      ]
+    },
+    {
+      "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
+      "source": "Camp",
+      "sourceLabel": "CAMP",
+      "date": "2026-05-14",
+      "manufacturer": "CAMP",
+      "title": "PRODUCT RECALL - WIZARD PRO (ref. 3500) AND WIZARD PRO BLACK DESCENDERS (ref. 350003)",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.camp.it/d/ot/en/corporate/content/3098",
+      "images": [],
+      "manufacturerName": "CAMP",
+      "manufacturerUrl": "https://www.camp.it",
+      "manufacturerHome": "https://www.camp.it",
+      "brandKey": "camp",
+      "sources": [
+        {
+          "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
+          "source": "Camp",
+          "sourceLabel": "CAMP",
+          "url": "https://www.camp.it/d/ot/en/corporate/content/3098"
+        }
+      ]
+    },
+    {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2026-05-14",
+      "manufacturer": "EDELRID",
+      "title": "Dringende Sicherheitsinformation zu EDELRID OHM II, OHMEGA und FUSE Auffanggeräten",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
         }
       ]
     },
@@ -507,36 +748,6 @@
       ]
     },
     {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2026-05-14",
-      "manufacturer": "EDELRID",
-      "title": "Dringende Sicherheitsinformation zu EDELRID OHM II, OHMEGA und FUSE Auffanggeräten",
-      "summary": "",
-      "hazard": null,
-      "severity": "info",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "sources": [
-        {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
-        }
-      ]
-    },
-    {
       "id": "DAV:8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -600,38 +811,32 @@
       ]
     },
     {
-      "id": "CPSC:10684",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2026-04-02",
-      "manufacturer": "OCUN NA",
-      "title": "OCUN NA Recalls Condor HMS Triple Carabiners Due to Risk of Serious Injury or Death from Fall Hazard",
-      "summary": "This recall involves Ocun Condor HMS Triple Carabiners sold in dark gray and blue. The carabiners have an independent internal wire gate for belaying and rappelling and a triple locking action gate. The affected carabiners have the following batch numbers 24003xx, 24004xx, 24010xx, 24023xx, 24024xx, 24025xx, 25005xx,…",
-      "hazard": "The carabiner's gate can malfunction where the gate does not close automatically and has to be closed manually by hand, posing a risk of serious injury or death due to falling.",
-      "severity": "high",
+      "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3091",
+      "source": "Camp",
+      "sourceLabel": "CAMP",
+      "date": "2026-04-29",
+      "manufacturer": "CAMP",
+      "title": "CALL FOR INSPECTION - AIR RESCUE EVO SIT HARNESS",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
       "category": "PSAgA",
-      "products": [
-        "Ocun Condor HMS Triple Locking Carabiners"
-      ],
+      "products": [],
       "countries": [
-        "Taiwan"
+        "EU"
       ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Picture24_1.png",
-        "https://www.cpsc.gov/s3fs-public/Picture25_1.png",
-        "https://www.cpsc.gov/s3fs-public/Picture26_1.png"
-      ],
-      "manufacturerName": "Ocún",
-      "manufacturerUrl": "https://www.ocun.com",
-      "manufacturerHome": "https://www.ocun.com",
-      "brandKey": "ocun",
+      "sourceUrl": "https://www.camp.it/d/ot/en/corporate/content/3091",
+      "images": [],
+      "manufacturerName": "CAMP",
+      "manufacturerUrl": "https://www.camp.it",
+      "manufacturerHome": "https://www.camp.it",
+      "brandKey": "camp",
       "sources": [
         {
-          "id": "CPSC:10684",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
+          "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3091",
+          "source": "Camp",
+          "sourceLabel": "CAMP",
+          "url": "https://www.camp.it/d/ot/en/corporate/content/3091"
         }
       ]
     },
@@ -667,39 +872,38 @@
       ]
     },
     {
-      "id": "CPSC:10677",
+      "id": "CPSC:10684",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
-      "date": "2026-03-26",
-      "manufacturer": "Petzl America",
-      "title": "Petzl America Recalls Nomic and Ergonomic Ice Climbing Axes Due to Fall Hazard; Risk of Serious Injury or Death",
-      "summary": "This recall involves the Petzl Nomic ice climbing axes (model U021AA00, serial numbers 17L 0000000 000 to 20F 9999999 999) and Ergonomic ice climbing axes (model U022AA00, serial numbers 18F 0000000 000 to 21L 9999999 999). The axes are made from an aluminum shaft, steel pick and reinforced plastic grip. Nomic axes…",
-      "hazard": "The ice axe shaft can break at the handle during use, posing a fall hazard, which can result in serious injury or death.",
+      "date": "2026-04-02",
+      "manufacturer": "OCUN NA",
+      "title": "OCUN NA Recalls Condor HMS Triple Carabiners Due to Risk of Serious Injury or Death from Fall Hazard",
+      "summary": "This recall involves Ocun Condor HMS Triple Carabiners sold in dark gray and blue. The carabiners have an independent internal wire gate for belaying and rappelling and a triple locking action gate. The affected carabiners have the following batch numbers 24003xx, 24004xx, 24010xx, 24023xx, 24024xx, 24025xx, 25005xx,…",
+      "hazard": "The carabiner's gate can malfunction where the gate does not close automatically and has to be closed manually by hand, posing a risk of serious injury or death due to falling.",
       "severity": "high",
       "category": "PSAgA",
       "products": [
-        "Nomic and Ergonomic Ice Climbing Axes"
+        "Ocun Condor HMS Triple Locking Carabiners"
       ],
       "countries": [
-        "France"
+        "Taiwan"
       ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
       "images": [
-        "https://www.cpsc.gov/s3fs-public/Updated_U021AA00-NOMIC_HighRes.jpg",
-        "https://www.cpsc.gov/s3fs-public/Updated_U022AA00-ERGONOMIC_HighRes.jpg",
-        "https://www.cpsc.gov/s3fs-public/nomic-3.gif",
-        "https://www.cpsc.gov/s3fs-public/nomic-4.gif"
+        "https://www.cpsc.gov/s3fs-public/Picture24_1.png",
+        "https://www.cpsc.gov/s3fs-public/Picture25_1.png",
+        "https://www.cpsc.gov/s3fs-public/Picture26_1.png"
       ],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
+      "manufacturerName": "Ocún",
+      "manufacturerUrl": "https://www.ocun.com/de/service/recalls",
+      "manufacturerHome": "https://www.ocun.com",
+      "brandKey": "ocun",
       "sources": [
         {
-          "id": "CPSC:10677",
+          "id": "CPSC:10684",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death"
+          "url": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
         }
       ]
     },
@@ -766,6 +970,43 @@
       "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
     },
     {
+      "id": "CPSC:10677",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2026-03-26",
+      "manufacturer": "Petzl America",
+      "title": "Petzl America Recalls Nomic and Ergonomic Ice Climbing Axes Due to Fall Hazard; Risk of Serious Injury or Death",
+      "summary": "This recall involves the Petzl Nomic ice climbing axes (model U021AA00, serial numbers 17L 0000000 000 to 20F 9999999 999) and Ergonomic ice climbing axes (model U022AA00, serial numbers 18F 0000000 000 to 21L 9999999 999). The axes are made from an aluminum shaft, steel pick and reinforced plastic grip. Nomic axes…",
+      "hazard": "The ice axe shaft can break at the handle during use, posing a fall hazard, which can result in serious injury or death.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "Nomic and Ergonomic Ice Climbing Axes"
+      ],
+      "countries": [
+        "France"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Updated_U021AA00-NOMIC_HighRes.jpg",
+        "https://www.cpsc.gov/s3fs-public/Updated_U022AA00-ERGONOMIC_HighRes.jpg",
+        "https://www.cpsc.gov/s3fs-public/nomic-3.gif",
+        "https://www.cpsc.gov/s3fs-public/nomic-4.gif"
+      ],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "CPSC:10677",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death"
+        }
+      ]
+    },
+    {
       "id": "DAV:339636fc-46e4-4b3f-8571-7e8048dd34b5",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -783,7 +1024,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-karabiner-ocun-condor-hms-triple_339636fc-46e4-4b3f-8571-7e8048dd34b5",
       "images": [],
       "manufacturerName": "Ocún",
-      "manufacturerUrl": "https://www.ocun.com",
+      "manufacturerUrl": "https://www.ocun.com/de/service/recalls",
       "manufacturerHome": "https://www.ocun.com",
       "brandKey": "ocun",
       "suchworte": "rueckruf karabiner ocun condor hms triple",
@@ -1013,6 +1254,66 @@
       ]
     },
     {
+      "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622",
+      "source": "Grivel",
+      "sourceLabel": "Grivel",
+      "date": "2026-01-29",
+      "manufacturer": "Grivel",
+      "title": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION INSTRUCTIONS",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622",
+      "images": [],
+      "manufacturerName": "Grivel",
+      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
+      "manufacturerHome": "https://www.grivel.com",
+      "brandKey": "grivel",
+      "sources": [
+        {
+          "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622",
+          "source": "Grivel",
+          "sourceLabel": "Grivel",
+          "url": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
+        }
+      ]
+    },
+    {
+      "id": "Grivel:https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
+      "source": "Grivel",
+      "sourceLabel": "Grivel",
+      "date": "2026-01-16",
+      "manufacturer": "Grivel",
+      "title": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION NOTICE",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
+      "images": [],
+      "manufacturerName": "Grivel",
+      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
+      "manufacturerHome": "https://www.grivel.com",
+      "brandKey": "grivel",
+      "sources": [
+        {
+          "id": "Grivel:https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
+          "source": "Grivel",
+          "sourceLabel": "Grivel",
+          "url": "https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo"
+        }
+      ]
+    },
+    {
       "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/3b/b3/a5/1768490926/Product_recall_BREASEY_20260115_DE_EN.pdf?ts=1768490926",
       "source": "Skylotec",
       "sourceLabel": "SKYLOTEC",
@@ -1039,6 +1340,36 @@
           "source": "Skylotec",
           "sourceLabel": "SKYLOTEC",
           "url": "https://cdn-dotcom-prod.skylotec.com/media/3b/b3/a5/1768490926/Product_recall_BREASEY_20260115_DE_EN.pdf?ts=1768490926"
+        }
+      ]
+    },
+    {
+      "id": "Grivel:https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
+      "source": "Grivel",
+      "sourceLabel": "Grivel",
+      "date": "2026-01-13",
+      "manufacturer": "Grivel",
+      "title": "RAMBO4 CRAMP-O-MATIC EVO: PRELIMINARY SAFETY RECALL",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
+      "images": [],
+      "manufacturerName": "Grivel",
+      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
+      "manufacturerHome": "https://www.grivel.com",
+      "brandKey": "grivel",
+      "sources": [
+        {
+          "id": "Grivel:https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
+          "source": "Grivel",
+          "sourceLabel": "Grivel",
+          "url": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
         }
       ]
     },
@@ -1160,7 +1491,7 @@
         "https://www.cpsc.gov/s3fs-public/Nimbus-4.png"
       ],
       "manufacturerName": "CAMP",
-      "manufacturerUrl": "https://www.camp.it/en/safety-notice",
+      "manufacturerUrl": "https://www.camp.it",
       "manufacturerHome": "https://www.camp.it",
       "brandKey": "camp",
       "sources": [
@@ -1204,6 +1535,37 @@
       ]
     },
     {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/68ee664348e22a2f/original/User-Inspection-Notice-MSA-V-EDGE-Web-PFLs-Aug-2025.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2025-08-01",
+      "manufacturer": "MSA Safety",
+      "title": "User Inspection Notice - MSA V-EDGE Web PFLs",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/68ee664348e22a2f/original/User-Inspection-Notice-MSA-V-EDGE-Web-PFLs-Aug-2025.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "nurMonat": true,
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/68ee664348e22a2f/original/User-Inspection-Notice-MSA-V-EDGE-Web-PFLs-Aug-2025.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/68ee664348e22a2f/original/User-Inspection-Notice-MSA-V-EDGE-Web-PFLs-Aug-2025.pdf"
+        }
+      ]
+    },
+    {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2025/07/27/rueckruf-c-a-m-p-startet-sicherheitsrueckruf-zu-bestimmten-nimbus-lock-karabinern/34871",
       "source": "Produktwarnung",
       "sourceLabel": "produktwarnung.eu",
@@ -1221,7 +1583,7 @@
       "sourceUrl": "https://www.produktwarnung.eu/2025/07/27/rueckruf-c-a-m-p-startet-sicherheitsrueckruf-zu-bestimmten-nimbus-lock-karabinern/34871",
       "images": [],
       "manufacturerName": "CAMP",
-      "manufacturerUrl": "https://www.camp.it/en/safety-notice",
+      "manufacturerUrl": "https://www.camp.it",
       "manufacturerHome": "https://www.camp.it",
       "brandKey": "camp",
       "sources": [
@@ -1426,6 +1788,38 @@
       "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
     },
     {
+      "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2025-03-13",
+      "manufacturer": "Petzl",
+      "title": "Petzl Gurte Newton, Fast und Easyfit – Rückruf",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071",
+      "images": [],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "suchworte": "rueckruf der petzl gurtreihe newton",
+      "sources": [
+        {
+          "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071"
+        }
+      ],
+      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
+    },
+    {
       "id": "CPSC:10200",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -1459,38 +1853,6 @@
           "url": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Vision-Climbing-Harnesses-Due-to-Fall-Hazard-Risk-of-Serious-Injury-and-Death"
         }
       ]
-    },
-    {
-      "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2025-03-13",
-      "manufacturer": "Petzl",
-      "title": "Petzl Gurte Newton, Fast und Easyfit – Rückruf",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071",
-      "images": [],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "suchworte": "rueckruf der petzl gurtreihe newton",
-      "sources": [
-        {
-          "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071"
-        }
-      ],
-      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
     },
     {
       "id": "CPSC:10189",
@@ -1621,6 +1983,37 @@
       "zuId": "CPSC:10200"
     },
     {
+      "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2025-02-27",
+      "manufacturer": "EDELRID",
+      "title": "Überprüfung: Klettersteigset von Edelrid – Technische Mängel",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "suchworte": "edelrid aufruf zur ueberpruefung des klettersteigsets cable comfort tri",
+      "sources": [
+        {
+          "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871"
+        }
+      ]
+    },
+    {
       "id": "CPSC:10186",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -1690,37 +2083,6 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death"
-        }
-      ]
-    },
-    {
-      "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2025-02-27",
-      "manufacturer": "EDELRID",
-      "title": "Überprüfung: Klettersteigset von Edelrid – Technische Mängel",
-      "summary": "",
-      "hazard": null,
-      "severity": "info",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "suchworte": "edelrid aufruf zur ueberpruefung des klettersteigsets cable comfort tri",
-      "sources": [
-        {
-          "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871"
         }
       ]
     },
@@ -1806,7 +2168,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-von-blue-ice-eisschrauben_14fb5bb0-80a8-4aa1-b445-c3337441b962",
       "images": [],
       "manufacturerName": "Blue Ice",
-      "manufacturerUrl": "https://www.blueice.com",
+      "manufacturerUrl": "https://www.blueice.com/pages/safety-alerts",
       "manufacturerHome": "https://www.blueice.com",
       "brandKey": "blueice",
       "suchworte": "rueckruf von blue ice eisschrauben",
@@ -1817,7 +2179,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-von-blue-ice-eisschrauben_14fb5bb0-80a8-4aa1-b445-c3337441b962"
         }
-      ]
+      ],
+      "zuId": "BlueIce:https://cdn.shopify.com/s/files/1/0564/7381/3103/files/BLUE_ICE_AERO_Recall_CONSO_EN.pdf?v=1736506835"
     },
     {
       "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/recon-lt-recall-2025",
@@ -1941,7 +2304,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-lvs-pieps-pro-ips_082c840c-cb3f-4fa2-a343-20611b59749b",
       "images": [],
       "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
       "suchworte": "rueckruf lvs pieps pro ips",
@@ -1952,7 +2315,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-lvs-pieps-pro-ips_082c840c-cb3f-4fa2-a343-20611b59749b"
         }
-      ]
+      ],
+      "zuId": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/22/rueckruf-bestimmter-lawinenverschuettetensuchgeraete-pieps-pro-ips/32778",
@@ -1972,7 +2336,7 @@
       "sourceUrl": "https://www.produktwarnung.eu/2024/11/22/rueckruf-bestimmter-lawinenverschuettetensuchgeraete-pieps-pro-ips/32778",
       "images": [],
       "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
       "sources": [
@@ -1983,7 +2347,7 @@
           "url": "https://www.produktwarnung.eu/2024/11/22/rueckruf-bestimmter-lawinenverschuettetensuchgeraete-pieps-pro-ips/32778"
         }
       ],
-      "zuId": "DAV:082c840c-cb3f-4fa2-a343-20611b59749b"
+      "zuId": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/14/rueckruf-edelrid-ruft-klettersteigsets-cable-comfort-tri-zurueck/32678",
@@ -2327,6 +2691,37 @@
       "zuId": "CPSC:9969"
     },
     {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/48e405f935401ff5/original/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester-Feb-2024.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2024-02-01",
+      "manufacturer": "MSA Safety",
+      "title": "Inspection Notice - MSA Latchways Guided Type Fall Arrester",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/48e405f935401ff5/original/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester-Feb-2024.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "nurMonat": true,
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/48e405f935401ff5/original/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester-Feb-2024.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/48e405f935401ff5/original/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester-Feb-2024.pdf"
+        }
+      ]
+    },
+    {
       "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
       "source": "BlackDiamond",
       "sourceLabel": "Black Diamond",
@@ -2364,6 +2759,37 @@
       ]
     },
     {
+      "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+      "source": "Pieps",
+      "sourceLabel": "PIEPS",
+      "date": "2024-01-01",
+      "manufacturer": "PIEPS",
+      "title": "PIEPS PRO IPS – Freiwilliger Produktrückruf",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.pieps.com/2024-pieps-pro-ips-recall/",
+      "images": [],
+      "manufacturerName": "PIEPS",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
+      "manufacturerHome": "https://www.pieps.com",
+      "brandKey": "pieps",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+          "source": "Pieps",
+          "sourceLabel": "PIEPS",
+          "url": "https://www.pieps.com/2024-pieps-pro-ips-recall/"
+        }
+      ]
+    },
+    {
       "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -2381,7 +2807,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/wichtiges-firmwareupdate-jetforce-bt-pieps-black-diamond_09f0e89a-666c-40e7-80c8-961346811c38",
       "images": [],
       "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
       "suchworte": "wichtiges firmwareupdate jetforce bt pieps black diamond",
@@ -2689,6 +3115,37 @@
         {
           "key": "wildcountry",
           "name": "Wild Country"
+        }
+      ]
+    },
+    {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/8a549337127ceb2/original/Inspection-Notice-V-TEC-and-V-EDGE-Self-Retracting-Lifelines-July-2023.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2023-07-01",
+      "manufacturer": "MSA Safety",
+      "title": "Inspection Notice - V-TEC™ and V-EDGE™ Self-Retracting Lifelines",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/8a549337127ceb2/original/Inspection-Notice-V-TEC-and-V-EDGE-Self-Retracting-Lifelines-July-2023.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "nurMonat": true,
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/8a549337127ceb2/original/Inspection-Notice-V-TEC-and-V-EDGE-Self-Retracting-Lifelines-July-2023.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/8a549337127ceb2/original/Inspection-Notice-V-TEC-and-V-EDGE-Self-Retracting-Lifelines-July-2023.pdf"
         }
       ]
     },
@@ -3153,7 +3610,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/sicherheitshinweis-pieps-micro-serie_8894309f-26ed-42bd-ad6d-6cf7fe7fa946",
       "images": [],
       "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
       "suchworte": "sicherheitshinweis pieps micro serie",
@@ -3164,7 +3621,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/sicherheitshinweis-pieps-micro-serie_8894309f-26ed-42bd-ad6d-6cf7fe7fa946"
         }
-      ]
+      ],
+      "zuId": "Pieps:https://www.pieps.com/safety-check-mode-failure/?lang=de"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2022/11/09/rueckruf-verletzungsrisiko-salewa-ruft-alp-trainer-2-mid-gtx-wanderstiefel-zurueck/27904",
@@ -3386,7 +3844,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-klettersteigset-ocun-captur_83b71d8e-ff67-4941-b221-0362ca32b79e",
       "images": [],
       "manufacturerName": "Ocún",
-      "manufacturerUrl": "https://www.ocun.com",
+      "manufacturerUrl": "https://www.ocun.com/de/service/recalls",
       "manufacturerHome": "https://www.ocun.com",
       "brandKey": "ocun",
       "suchworte": "rueckruf klettersteigset ocun captur",
@@ -3690,6 +4148,37 @@
       ]
     },
     {
+      "id": "Pieps:https://www.pieps.com/safety-check-mode-failure/?lang=de",
+      "source": "Pieps",
+      "sourceLabel": "PIEPS",
+      "date": "2022-01-01",
+      "manufacturer": "PIEPS",
+      "title": "PIEPS PRO BT | PIEPS POWDER BT | PIEPS MICRO – Aufruf zur Produktüberprüfung",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.pieps.com/safety-check-mode-failure/?lang=de",
+      "images": [],
+      "manufacturerName": "PIEPS",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
+      "manufacturerHome": "https://www.pieps.com",
+      "brandKey": "pieps",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "Pieps:https://www.pieps.com/safety-check-mode-failure/?lang=de",
+          "source": "Pieps",
+          "sourceLabel": "PIEPS",
+          "url": "https://www.pieps.com/safety-check-mode-failure/?lang=de"
+        }
+      ]
+    },
+    {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2021/11/17/rueckruf-petzl-ruft-verbindungsmittel-fuer-klettersteige-scorpio-eashook-zurueck/24725",
       "source": "Produktwarnung",
       "sourceLabel": "produktwarnung.eu",
@@ -3984,6 +4473,37 @@
       ]
     },
     {
+      "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2021-03-24",
+      "manufacturer": "PIEPS",
+      "title": "PIEPS DSP-Serie – Freiwilliger Austausch des Tragesystems",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198",
+      "images": [],
+      "manufacturerName": "PIEPS",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
+      "manufacturerHome": "https://www.pieps.com",
+      "brandKey": "pieps",
+      "suchworte": "pieps dsp serie freiwilliger austausch des tragesystems",
+      "sources": [
+        {
+          "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198"
+        }
+      ]
+    },
+    {
       "id": "CPSC:9024",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -4018,37 +4538,6 @@
       ]
     },
     {
-      "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2021-03-24",
-      "manufacturer": "PIEPS",
-      "title": "PIEPS DSP-Serie – Freiwilliger Austausch des Tragesystems",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198",
-      "images": [],
-      "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
-      "manufacturerHome": "https://www.pieps.com",
-      "brandKey": "pieps",
-      "suchworte": "pieps dsp serie freiwilliger austausch des tragesystems",
-      "sources": [
-        {
-          "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198"
-        }
-      ]
-    },
-    {
       "id": "DAV:8920f813-7228-4dc7-b9e1-906193c0f14e",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -4076,6 +4565,36 @@
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-von-salewa-ringhaken_8920f813-7228-4dc7-b9e1-906193c0f14e"
+        }
+      ]
+    },
+    {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/2957f4ac222ddfce/original/User-Safety-Notice-Latchways-Standard-Self-Retracting-Lifeline-Jan-4-2021.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2021-01-04",
+      "manufacturer": "MSA Safety",
+      "title": "User Safety Notice - Latchways Standard Self-Retracting Lifeline",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/2957f4ac222ddfce/original/User-Safety-Notice-Latchways-Standard-Self-Retracting-Lifeline-Jan-4-2021.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/2957f4ac222ddfce/original/User-Safety-Notice-Latchways-Standard-Self-Retracting-Lifeline-Jan-4-2021.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/2957f4ac222ddfce/original/User-Safety-Notice-Latchways-Standard-Self-Retracting-Lifeline-Jan-4-2021.pdf"
         }
       ]
     },
@@ -4169,6 +4688,36 @@
           "source": "Beal",
           "sourceLabel": "Beal",
           "url": "https://www.beal-planet.com/cdn/shop/files/Inspection-BIRDIE-2021-FR-2_d46b3223-ff80-4084-babb-b67f1a35308f.pdf?v=163408369011342614"
+        }
+      ]
+    },
+    {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/34feab9088b9b456/original/Inspection-Notice-V-EDGE-Leading-Edge-Self-Retracting-Lifeline-Nov-30-2020.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2020-11-30",
+      "manufacturer": "MSA Safety",
+      "title": "Inspection Notice - V-EDGE™ Leading Edge Self-Retracting Lifeline",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/34feab9088b9b456/original/Inspection-Notice-V-EDGE-Leading-Edge-Self-Retracting-Lifeline-Nov-30-2020.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/34feab9088b9b456/original/Inspection-Notice-V-EDGE-Leading-Edge-Self-Retracting-Lifeline-Nov-30-2020.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/34feab9088b9b456/original/Inspection-Notice-V-EDGE-Leading-Edge-Self-Retracting-Lifeline-Nov-30-2020.pdf"
         }
       ]
     },
@@ -4458,6 +5007,36 @@
       ]
     },
     {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/238cc5b4cd5967ec/original/Safety-Notice-MSA-V-EDGE-Mini-PFL-User-Instructions-July-14-2020.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2020-07-14",
+      "manufacturer": "MSA Safety",
+      "title": "Safety Notice - MSA V-EDGE® Mini PFL User Instructions",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/238cc5b4cd5967ec/original/Safety-Notice-MSA-V-EDGE-Mini-PFL-User-Instructions-July-14-2020.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/238cc5b4cd5967ec/original/Safety-Notice-MSA-V-EDGE-Mini-PFL-User-Instructions-July-14-2020.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/238cc5b4cd5967ec/original/Safety-Notice-MSA-V-EDGE-Mini-PFL-User-Instructions-July-14-2020.pdf"
+        }
+      ]
+    },
+    {
       "id": "DAV:0a8e63dd-b2ac-4139-a9af-ce5374fa85e4",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -4554,6 +5133,37 @@
       ]
     },
     {
+      "id": "Pieps:https://www.pieps.com/dsp/",
+      "source": "Pieps",
+      "sourceLabel": "PIEPS",
+      "date": "2020-01-01",
+      "manufacturer": "PIEPS",
+      "title": "PIEPS DSP SPORT – PIEPS DSP PRO – PIEPS DSP PRO ICE – Freiwilliger Produktrückruf Tragesystem",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.pieps.com/dsp/",
+      "images": [],
+      "manufacturerName": "PIEPS",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
+      "manufacturerHome": "https://www.pieps.com",
+      "brandKey": "pieps",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "Pieps:https://www.pieps.com/dsp/",
+          "source": "Pieps",
+          "sourceLabel": "PIEPS",
+          "url": "https://www.pieps.com/dsp/"
+        }
+      ]
+    },
+    {
       "id": "DAV:9839a545-4c53-49da-9583-4bf5c64c2ed8",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -4584,6 +5194,36 @@
         }
       ],
       "zuId": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
+    },
+    {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/753055588d44f21d/original/Inspection-Notice-MSA-WORKMAN-MINI-PFL-MSA-V-EDGETM-WEB-8ft-2-4m-PFL-October-30-2019.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2019-10-30",
+      "manufacturer": "MSA Safety",
+      "title": "Inspection Notice - MSA WORKMAN® MINI PFL MSA V-EDGE™ WEB 8ft/2.4m PFL",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/753055588d44f21d/original/Inspection-Notice-MSA-WORKMAN-MINI-PFL-MSA-V-EDGETM-WEB-8ft-2-4m-PFL-October-30-2019.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/753055588d44f21d/original/Inspection-Notice-MSA-WORKMAN-MINI-PFL-MSA-V-EDGETM-WEB-8ft-2-4m-PFL-October-30-2019.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/753055588d44f21d/original/Inspection-Notice-MSA-WORKMAN-MINI-PFL-MSA-V-EDGETM-WEB-8ft-2-4m-PFL-October-30-2019.pdf"
+        }
+      ]
     },
     {
       "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
@@ -5023,6 +5663,36 @@
       ]
     },
     {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/440693a5d7936d1d/original/Inspection-Notice-MSA-PFL-SRL-Rivets-2-4m-and-2-7m-V-Edge-Cable-PFL-6m-V-Edge-Cable-SRL-June-4-2019.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2019-06-04",
+      "manufacturer": "MSA Safety",
+      "title": "Inspection Notice - MSA PFL / SRL Rivets 2.4m and 2.7m V-Edge™ Cable PFL, 6m V-Edge™ Cable SRL",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/440693a5d7936d1d/original/Inspection-Notice-MSA-PFL-SRL-Rivets-2-4m-and-2-7m-V-Edge-Cable-PFL-6m-V-Edge-Cable-SRL-June-4-2019.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/440693a5d7936d1d/original/Inspection-Notice-MSA-PFL-SRL-Rivets-2-4m-and-2-7m-V-Edge-Cable-PFL-6m-V-Edge-Cable-SRL-June-4-2019.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/440693a5d7936d1d/original/Inspection-Notice-MSA-PFL-SRL-Rivets-2-4m-and-2-7m-V-Edge-Cable-PFL-6m-V-Edge-Cable-SRL-June-4-2019.pdf"
+        }
+      ]
+    },
+    {
       "id": "DAV:0de44e26-8cc3-4312-bd03-9f449376ca0f",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -5050,6 +5720,36 @@
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/kontrollaufruf-airbag-30-von-mammut_0de44e26-8cc3-4312-bd03-9f449376ca0f"
+        }
+      ]
+    },
+    {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/4687e9111c6258f1/original/Inspection-Notice-MSA-Latchways-Web-PFLs-April-29-2019.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2019-04-29",
+      "manufacturer": "MSA Safety",
+      "title": "Inspection Notice - MSA Latchways Web PFLs",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/4687e9111c6258f1/original/Inspection-Notice-MSA-Latchways-Web-PFLs-April-29-2019.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/4687e9111c6258f1/original/Inspection-Notice-MSA-Latchways-Web-PFLs-April-29-2019.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/4687e9111c6258f1/original/Inspection-Notice-MSA-Latchways-Web-PFLs-April-29-2019.pdf"
         }
       ]
     },
@@ -5134,7 +5834,7 @@
       "sourceUrl": "https://www.produktwarnung.eu/2019/03/13/rueckruf-rp-climbing-ruft-ocun-via-ferrata-torq-2-klettersteig-set-zurueck/13101",
       "images": [],
       "manufacturerName": "Ocún",
-      "manufacturerUrl": "https://www.ocun.com",
+      "manufacturerUrl": "https://www.ocun.com/de/service/recalls",
       "manufacturerHome": "https://www.ocun.com",
       "brandKey": "ocun",
       "sources": [
@@ -5165,7 +5865,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-klettersteigset-torq-2-von-ocun_4285e099-8063-4b5e-afad-12daa1f5e7d4",
       "images": [],
       "manufacturerName": "Ocún",
-      "manufacturerUrl": "https://www.ocun.com",
+      "manufacturerUrl": "https://www.ocun.com/de/service/recalls",
       "manufacturerHome": "https://www.ocun.com",
       "brandKey": "ocun",
       "suchworte": "rueckruf klettersteigset torq 2 von ocun",
@@ -5753,7 +6453,7 @@
       "sourceUrl": "https://www.alpenverein.de/artikel/pieps-jetforce-lawinenairbag-achtung-bei-update-aelterer-modelle_53b23674-559a-4a96-b2b4-8e7e2afb198c",
       "images": [],
       "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/en/produktrueckrufe/",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
       "manufacturerHome": "https://www.pieps.com",
       "brandKey": "pieps",
       "suchworte": "pieps jetforce lawinenairbag achtung bei update aelterer modelle",
@@ -5763,6 +6463,36 @@
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/pieps-jetforce-lawinenairbag-achtung-bei-update-aelterer-modelle_53b23674-559a-4a96-b2b4-8e7e2afb198c"
+        }
+      ]
+    },
+    {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/48f5b11dac2edb45/original/Safety-Notice-Stop-Use-MSA-Gravity-Welder-Harness-Jan-29-2018.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2018-01-29",
+      "manufacturer": "MSA Safety",
+      "title": "Safety Notice – Stop Use - MSA Gravity® Welder Harness",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/48f5b11dac2edb45/original/Safety-Notice-Stop-Use-MSA-Gravity-Welder-Harness-Jan-29-2018.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/48f5b11dac2edb45/original/Safety-Notice-Stop-Use-MSA-Gravity-Welder-Harness-Jan-29-2018.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/48f5b11dac2edb45/original/Safety-Notice-Stop-Use-MSA-Gravity-Welder-Harness-Jan-29-2018.pdf"
         }
       ]
     },
@@ -6959,6 +7689,66 @@
       ]
     },
     {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/1f8854e250d660f1/original/User-Safety-Notice-30-ft-9-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2015-10-28",
+      "manufacturer": "MSA Safety",
+      "title": "User Safety Notice - 30 ft. / 9 m. Workman® Self-Retracting Lanyard",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/1f8854e250d660f1/original/User-Safety-Notice-30-ft-9-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/1f8854e250d660f1/original/User-Safety-Notice-30-ft-9-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/1f8854e250d660f1/original/User-Safety-Notice-30-ft-9-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf"
+        }
+      ]
+    },
+    {
+      "id": "MSA:https://assetlibrary.msasafety.com/m/6d752a9ecb0fb4fb/original/User-Safety-Notice-50-ft-15-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2015-10-28",
+      "manufacturer": "MSA Safety",
+      "title": "User Safety Notice - 50 ft. / 15 m. Workman® Self-Retracting Lanyard",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/m/6d752a9ecb0fb4fb/original/User-Safety-Notice-50-ft-15-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/m/6d752a9ecb0fb4fb/original/User-Safety-Notice-50-ft-15-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/m/6d752a9ecb0fb4fb/original/User-Safety-Notice-50-ft-15-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf"
+        }
+      ]
+    },
+    {
       "id": "DAV:7d15ee73-2d25-42c5-a2fe-4fae420ff4be",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -7072,7 +7862,7 @@
         "https://www.cpsc.gov/s3fs-public/Recall.2015.15225.CassinBladeRunnerAlpineCram.jpg"
       ],
       "manufacturerName": "CAMP",
-      "manufacturerUrl": "https://www.camp.it/en/safety-notice",
+      "manufacturerUrl": "https://www.camp.it",
       "manufacturerHome": "https://www.camp.it",
       "brandKey": "camp",
       "sources": [
@@ -7107,7 +7897,7 @@
         "https://www.cpsc.gov/s3fs-public/Recall.2015.15226.CAMPTourNanotechSemiAutomat.jpg"
       ],
       "manufacturerName": "CAMP",
-      "manufacturerUrl": "https://www.camp.it/en/safety-notice",
+      "manufacturerUrl": "https://www.camp.it",
       "manufacturerHome": "https://www.camp.it",
       "brandKey": "camp",
       "sources": [
@@ -7682,7 +8472,7 @@
         "https://www.cpsc.gov/s3fs-public/Recall.2011.11050.11050b.jpg"
       ],
       "manufacturerName": "CAMP",
-      "manufacturerUrl": "https://www.camp.it/en/safety-notice",
+      "manufacturerUrl": "https://www.camp.it",
       "manufacturerHome": "https://www.camp.it",
       "brandKey": "camp",
       "sources": [
@@ -7961,7 +8751,7 @@
         "https://www.cpsc.gov/~/link/e2154693b51142408e256322db4331af.jpg"
       ],
       "manufacturerName": "MSA Safety",
-      "manufacturerUrl": "https://www.msasafety.com/recalls",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
       "manufacturerHome": "https://www.msasafety.com",
       "brandKey": "msa",
       "sources": [
@@ -8112,6 +8902,36 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2003/CPSC-Black-Diamond-Equipment-Announce-Recall-of-Bionic-Crampons"
+        }
+      ]
+    },
+    {
+      "id": "BlueIce:https://cdn.shopify.com/s/files/1/0564/7381/3103/files/BLUE_ICE_AERO_Recall_CONSO_EN.pdf?v=1736506835",
+      "source": "BlueIce",
+      "sourceLabel": "Blue Ice",
+      "date": null,
+      "manufacturer": "Blue Ice",
+      "title": "AERO ice screws",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0564/7381/3103/files/BLUE_ICE_AERO_Recall_CONSO_EN.pdf?v=1736506835",
+      "images": [],
+      "manufacturerName": "Blue Ice",
+      "manufacturerUrl": "https://www.blueice.com/pages/safety-alerts",
+      "manufacturerHome": "https://www.blueice.com",
+      "brandKey": "blueice",
+      "sources": [
+        {
+          "id": "BlueIce:https://cdn.shopify.com/s/files/1/0564/7381/3103/files/BLUE_ICE_AERO_Recall_CONSO_EN.pdf?v=1736506835",
+          "source": "BlueIce",
+          "sourceLabel": "Blue Ice",
+          "url": "https://cdn.shopify.com/s/files/1/0564/7381/3103/files/BLUE_ICE_AERO_Recall_CONSO_EN.pdf?v=1736506835"
         }
       ]
     },
@@ -8502,6 +9322,36 @@
           "source": "ClimbingTechnology",
           "sourceLabel": "Climbing Technology",
           "url": "https://www.climbingtechnology.com/en/alerts/finch-instructions-for-use"
+        }
+      ]
+    },
+    {
+      "id": "BlueIce:https://cdn.shopify.com/s/files/1/0564/7381/3103/files/harfang-alpine-100349-recall-dtc-eng-2.pdf?v=1710495841",
+      "source": "BlueIce",
+      "sourceLabel": "Blue Ice",
+      "date": null,
+      "manufacturer": "Blue Ice",
+      "title": "Harfang alpine crampons",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0564/7381/3103/files/harfang-alpine-100349-recall-dtc-eng-2.pdf?v=1710495841",
+      "images": [],
+      "manufacturerName": "Blue Ice",
+      "manufacturerUrl": "https://www.blueice.com/pages/safety-alerts",
+      "manufacturerHome": "https://www.blueice.com",
+      "brandKey": "blueice",
+      "sources": [
+        {
+          "id": "BlueIce:https://cdn.shopify.com/s/files/1/0564/7381/3103/files/harfang-alpine-100349-recall-dtc-eng-2.pdf?v=1710495841",
+          "source": "BlueIce",
+          "sourceLabel": "Blue Ice",
+          "url": "https://cdn.shopify.com/s/files/1/0564/7381/3103/files/harfang-alpine-100349-recall-dtc-eng-2.pdf?v=1710495841"
         }
       ]
     },
