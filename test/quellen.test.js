@@ -57,17 +57,79 @@ test('Safety Gate: gelesene Meldungen zählen, auch wenn keine passt', () => {
   assert.equal(parseSafetyGate('Access denied').found, 0);
 });
 
+// Bewertete Prüfungen eines Laufs (wie aus bewerteQuellen): in Ordnung oder ausgefallen
+const inOrdnung = (...keys) => keys.map((key) => ({ key, label: key, ok: true }));
+const ausgefallen = (key, failSince, extra = {}) => ({ key, label: key, ok: false, error: 'HTTP 401', failSince, ...extra });
+
 test('Bekannte Rückrufe bleiben stehen, wenn die Quelle sie nicht liefert', () => {
   const alt = [rec('a'), rec('b')];
-  const r = uebernehmeFehlende([rec('a')], alt, iso(0));
+  const r = uebernehmeFehlende([rec('a')], alt, iso(0), inOrdnung('Petzl'));
   assert.deepEqual(r.map((x) => x.id), ['b']);
   assert.equal(r[0].fehltSeit, iso(0));
   // zweiter Lauf: Beginn bleibt erhalten
-  assert.equal(uebernehmeFehlende([rec('a')], r, iso(9))[0].fehltSeit, iso(0));
+  assert.equal(uebernehmeFehlende([rec('a')], r, iso(9), inOrdnung('Petzl'))[0].fehltSeit, iso(0));
 });
 
 test('Wieder gelieferter Rückruf verliert die Markierung, keine Dublette', () => {
-  assert.deepEqual(uebernehmeFehlende([rec('b')], [rec('b', { fehltSeit: iso(0) })], iso(9)), []);
+  assert.deepEqual(uebernehmeFehlende([rec('b')], [rec('b', { fehltSeit: iso(0) })], iso(9), inOrdnung('Petzl')), []);
+});
+
+// --- Falscher Hinweis bei Ausfall (13.12.2026): fehltSeit nur, wenn die Quelle im selben Lauf in Ordnung war ---
+
+test('Ausfall der Quelle: ihre Rückrufe bleiben stehen, aber ohne Vermerk', () => {
+  const r = uebernehmeFehlende([], [rec('a'), rec('b')], iso(6), [ausgefallen('Petzl', iso(6))]);
+  assert.deepEqual(r.map((x) => x.id), ['a', 'b']);
+  assert.deepEqual(r.map((x) => 'fehltSeit' in x), [false, false]);
+});
+
+test('Einbruch der Menge und verworfene Quelle gelten ebenfalls als Ausfall, kein Vermerk', () => {
+  const menge = uebernehmeFehlende([rec('a')], [rec('a'), rec('b')], iso(6), [ausgefallen('Petzl', iso(6), { nurMenge: true })]);
+  assert.equal('fehltSeit' in menge[0], false);
+  const verworfen = uebernehmeFehlende([], [rec('a')], iso(6), [ausgefallen('Petzl', iso(6), { nurMenge: true, verworfen: true })]);
+  assert.equal('fehltSeit' in verworfen[0], false);
+});
+
+test('Maßgeblich ist die Prüfung des einzelnen Herstellers, nicht die Sammelquelle', () => {
+  const edelrid = rec('e', { source: 'Edelrid', brandKey: 'edelrid', title: 'Rückruf Klettersteigset' });
+  const r = uebernehmeFehlende([], [rec('a'), edelrid], iso(6), [ausgefallen('Petzl', iso(6)), ...inOrdnung('Edelrid')]);
+  assert.equal('fehltSeit' in r.find((x) => x.id === 'a'), false);
+  assert.equal(r.find((x) => x.id === 'e').fehltSeit, iso(6));
+});
+
+test('Ohne Prüfung der Quelle im Lauf kein Vermerk (ganze Sammelquelle gescheitert)', () => {
+  // build.js meldet dann nur die Gruppe „Hersteller“, keine Prüfung je Hersteller
+  const r = uebernehmeFehlende([], [rec('a')], iso(6), [{ key: 'Hersteller', label: 'Hersteller-Seiten', ok: false, error: 'x', failSince: iso(6) }]);
+  assert.equal('fehltSeit' in r[0], false);
+  assert.equal('fehltSeit' in uebernehmeFehlende([], [rec('a')], iso(6))[0], false);
+});
+
+test('Vermerk aus der Zeit vor dem Ausfall bleibt stehen', () => {
+  const [r] = uebernehmeFehlende([], [rec('b', { fehltSeit: iso(0) })], iso(12), [ausgefallen('Petzl', iso(6))]);
+  assert.equal(r.fehltSeit, iso(0));
+});
+
+test('Vermerk, der im Ausfall gesetzt wurde, verschwindet wieder (Petzl am 12.12.)', () => {
+  const alt = [rec('a', { fehltSeit: iso(6) }), rec('b', { fehltSeit: iso(12) })];
+  const r = uebernehmeFehlende([], alt, iso(18), [ausgefallen('Petzl', iso(6))]);
+  assert.deepEqual(r.map((x) => x.id), ['a', 'b']);
+  assert.deepEqual(r.map((x) => 'fehltSeit' in x), [false, false]);
+});
+
+test('Ablauf über drei Läufe: Ausfall setzt nichts, der Lauf danach vermerkt nur wirklich Fehlendes', () => {
+  const roh = (found) => [{ key: 'Petzl', label: 'Petzl', found }];
+  // Lauf 1: beide Meldungen da
+  let checks = bewerteQuellen(roh(2), [], iso(0));
+  let stand = fuehreZusammen([rec('a'), rec('b')], [], iso(0), checks).records;
+  // Lauf 2: Petzl liefert nichts
+  checks = bewerteQuellen(roh(0), checks, iso(6));
+  stand = fuehreZusammen([], stand, iso(6), checks).records;
+  assert.deepEqual(stand.map((x) => [x.id, x.fehltSeit]), [['a', undefined], ['b', undefined]]);
+  // Lauf 3: Petzl liefert wieder, führt aber nur noch eine Meldung
+  checks = bewerteQuellen(roh(1), checks, iso(12));
+  assert.equal(checks[0].ok, false); // 1 statt 2: Einbruch, noch kein Vermerk
+  checks = quittiere(checks, 'Petzl', iso(12));
+  stand = fuehreZusammen([rec('a')], stand, iso(12), checks).records;
+  assert.deepEqual(stand.map((x) => [x.id, x.fehltSeit]), [['a', undefined], ['b', iso(12)]]);
 });
 
 test('Ausfall: Zeitpunkt des letzten Erfolgs bleibt stehen', () => {
@@ -132,9 +194,10 @@ test('Gleicher Rückruf aus zwei Quellen wird zusammengeführt und bleibt erhalt
   // Vorher nur beim Hersteller, jetzt zusammengeführt: keine zweite Karte
   assert.equal(fuehreZusammen([cpsc(), hubR()], [hubR()], iso(0)).records.length, 1);
   // CPSC fällt aus: die vollständige Fassung bleibt stehen
-  const r = fuehreZusammen([hubR()], beide, iso(9)).records.find((x) => x.id === 'CPSC:1');
+  const r = fuehreZusammen([hubR()], beide, iso(9), [ausgefallen('CPSC', iso(9)), ...inOrdnung('Petzl')]).records.find((x) => x.id === 'CPSC:1');
   assert.equal(r.severity, 'high');
   assert.equal(r.summary, 'Text');
+  assert.equal('fehltSeit' in r, false);
 });
 
 test('Bekannter CPSC-Rückruf bleibt, wenn die Marke nicht mehr erkannt wird', () => {
