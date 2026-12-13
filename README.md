@@ -130,7 +130,7 @@ Hersteller, DAV und produktwarnung.eu liefern dem Datenlauf nur den Titel. Verla
 
 - **Regel:** Rot („Akute Gefahr“) wird eine Meldung bei sofortigem Nutzungsstopp (`ja` oder `bis-pruefung`) **und** genannter Lebensgefahr oder schwerer Verletzung. Ein Stopp ohne genannte Lebensgefahr ändert die Stufe nicht, aufgeklappt steht dann der Satz „Nutzungsstopp“.
 - **`stopp`:** `ja` (sofort nicht mehr benutzen), `bis-pruefung` (sofort nicht mehr, bis eine Prüfung bestanden ist), `erst-pruefen` (vor der nächsten Benutzung prüfen), `nein`, `unklar`.
-- **Zwei Quellen, ein Rückruf:** Nennt nur eine die Lebensgefahr, gilt sie auch für die andere; `gefahrAus` nennt die Meldung. Widerspricht eine Sammelquelle dem Hersteller, gilt der Hersteller (`notiz`).
+- **Zwei Quellen, ein Rückruf:** Nennt nur eine die Lebensgefahr, gilt sie auch für die andere; `gefahrAus` nennt die Meldung. Widersprechen sich die Quellen beim Stopp, gilt der europäische Text des Herstellers vor Sammelquellen und CPSC (`notiz`).
 - **Neue Meldungen** stehen im Log des Datenlaufs unter „Gefahrenstufe nur aus dem Titel“, geänderte unter „Gefahrenstufe neu prüfen“. Vor dem Push `node scripts/pruefe-stufen.js` ausführen.
 
 ## Datenschema

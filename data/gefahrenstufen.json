@@ -482,8 +482,9 @@
     "original": "August 2012 Via Ferrata",
     "stopp": "ja",
     "beleg": "Do not use the product.",
-    "lebensgefahr": true,
-    "belegGefahr": "The consequences could result in severe injury or even death."
+    "lebensgefahr": false,
+    "belegGefahr": "",
+    "notiz": "„severe injury or even death“ steht auf der Seite nur zu Sets mit Seilbremse, nicht zu den zurückgerufenen Spring-Sets."
   },
   {
     "id": "DMM:https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
@@ -620,7 +621,8 @@
     "stopp": "ja",
     "beleg": "If you have a NAMAH Lynx 8.4 mm or Genius 8.4 mm dynamic climbing rope, stop using it now.",
     "lebensgefahr": true,
-    "belegGefahr": "A rope that breaks during a fall can cause serious injury or casualty."
+    "belegGefahr": "A rope that breaks during a fall can cause serious injury or casualty.",
+    "notiz": "Zitate aus der Meldung der UIAA, der DAV verweist darauf."
   },
   {
     "id": "DAV:175b8b83-e80b-405e-8e44-9188cbb5e470",
@@ -710,8 +712,9 @@
     "original": "Defekte Verschlüsse an OCUN Karabinern – Rückruf",
     "stopp": "ja",
     "beleg": "Die Verwendung ist sofort einzustellen und das Produkt zu prüfen",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner's gate can malfunction where the gate does not close automatically and has to be closed manually by hand, posing a risk of serious injury or death due to falling.",
+    "gefahrAus": "CPSC:10684"
   },
   {
     "id": "DAV:f56edf3a-4907-460a-9ead-e14143fdf8fd",
@@ -790,8 +793,9 @@
     "original": "Rückruf: C.A.M.P. startet Sicherheitsrückruf zu bestimmten Nimbus Lock-Karabinern",
     "stopp": "bis-pruefung",
     "beleg": "Stellen Sie die Verwendung von Nimbus Lock-Karabinern sofort ein und überprüfen Sie sie auf die betroffenen Chargennummern .",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner's automatic closing mechanism can break and prevent the gate from closing, posing a risk of serious injury or death due to falling.",
+    "gefahrAus": "CPSC:10389"
   },
   {
     "id": "DAV:bdf27bc4-8f02-4efb-bf61-6de5df8ada33",
@@ -880,8 +884,9 @@
     "original": "ARVA ruft LVS-Gerät NEO BT PRO zurück – Freiwilliger Rückruf LVS-Gerät",
     "stopp": "ja",
     "beleg": "Wer im Besitz eines ARVA NEO BT PRO ist, bitte die Nutzung sofort einstellen und das Gerät einschicken.",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "A fuse within the avalanche transceiver can be defective and cause power to drain from the battery, posing a risk of loss of emergency communication which could result in serious injury or death.",
+    "gefahrAus": "CPSC:10185"
   },
   {
     "id": "DAV:14fb5bb0-80a8-4aa1-b445-c3337441b962",
@@ -924,7 +929,8 @@
     "stopp": "bis-pruefung",
     "beleg": "EDELRID ruft die Besitzer*innen eines Klettersteigsets CABLE COMFORT TRI dazu auf, die Verwendung des Produkts sofort einzustellen und es zur Überprüfung an EDELRID zurückzuschicken.",
     "lebensgefahr": true,
-    "belegGefahr": "ACHTUNG: Die Benutzung eines Klettersteigsets mit einem defekten Drehwirbel kann zum Absturz mit Todesfolgen führen."
+    "belegGefahr": "ACHTUNG: Die Benutzung eines Klettersteigsets mit einem defekten Drehwirbel kann zum Absturz mit Todesfolgen führen.",
+    "notiz": "Zitate aus der Meldung von EDELRID zum selben Rückruf."
   },
   {
     "id": "DAV:7598cc37-5307-4d83-a814-832979e09326",
@@ -993,10 +999,11 @@
   {
     "id": "DAV:e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
     "original": "Gurte Astro und Canyon Guide – Überprüfungsaufruf Petzl Gurtsysteme",
-    "stopp": "unklar",
-    "beleg": "",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "stopp": "bis-pruefung",
+    "beleg": "we ask you to stop any use of these harnesses and to carry out immediately the following inspection",
+    "lebensgefahr": true,
+    "belegGefahr": "a risk of death due to strangulation or falling from a height",
+    "notiz": "Zitate aus der englischen Petzl-Meldung von 2023, die deutsche ist nicht mehr abrufbar."
   },
   {
     "id": "Produktwarnung:https://www.produktwarnung.eu/2023/10/17/rueckruf-vorzeitiger-verschleiss-decathlon-ruft-kletterseil-edge-zurueck/29867",
@@ -1067,8 +1074,9 @@
     "original": "Black Diamond Recon LT – Freiwilliger Rückruf",
     "stopp": "ja",
     "beleg": "Personen, die das Recon LT LVS-Gerät von Black Diamond besitzen, sollten es sofort außer Betrieb nehmen und eine der folgenden Instruktionen befolgen:",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "The recalled transceivers can unexpectedly enter search mode due to interference from other beacons. If this occurs, the device could fail to transmit the position of survivors of an avalanche, resulting in delayed search and rescue operations, which could result in severe bodily harm or death if th",
+    "gefahrAus": "CPSC:9604"
   },
   {
     "id": "DAV:c0248998-a992-480a-bce7-3aac985a3f7f",
@@ -1083,8 +1091,10 @@
     "original": "Mammut Lawinenschaufel – Überprüfungsaufruf",
     "stopp": "erst-pruefen",
     "beleg": "Wenn die Schaufel aus einer der oben genannten Produktionsbatches stammt, führe eine Funktionskontrolle durch.",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "The spring locking mechanism on the recalled avalanche shovels can fail in an emergency excavation of a person buried by an avalanche, posing a risk of injury or death for the buried person.",
+    "gefahrAus": "CPSC:9586",
+    "notiz": "Der DAV verlangt nur eine Prüfung; den sofortigen Stopp nennt nur die US-Meldung CPSC:9586."
   },
   {
     "id": "Produktwarnung:https://www.produktwarnung.eu/2023/02/02/rueckruf-sturzrisiko-sidas-ruft-bestimmte-walk-traction-in-der-groesse-s-zurueck/28100",
@@ -1163,8 +1173,9 @@
     "original": "LVS-Geräte Tracker4 von BCA – Freiwilliger Rückruf",
     "stopp": "ja",
     "beleg": "Verbraucher*innen sollten die Verwendung von Tracker4 LVS-Geräten, deren Seriennummern mit 21H05 (nicht in Europa) oder 21H06 beginnen, sofort einstellen.",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "The toggle switch can separate from the transceiver, and prevent the transceiver from switching to search mode, making it difficult to locate a skier in an avalanche, which can result in severe bodily harm or death if a skier is buried under snow.",
+    "gefahrAus": "CPSC:9317"
   },
   {
     "id": "DAV:83492699-ec0c-47cc-9243-87e4a6abdba0",
@@ -1374,8 +1385,9 @@
     "original": "Decathlon Schraubkarabiner Rocky – Rückruf",
     "stopp": "bis-pruefung",
     "beleg": "Decathlon bittet darum, das Produkt nicht weiter zu verwenden. Vor der weiteren Verwendung muss es anhand der folgenden Anleitung überprüft werden:",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "Incorrect assembly can cause the carabiner to unlock while in use, posing a risk of serious injury or death to the user.",
+    "gefahrAus": "CPSC:8649"
   },
   {
     "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638",
@@ -1390,8 +1402,9 @@
     "original": "Rückruf: Unfallgefahr – Decathlon ruft Schraubkarabiner Rocky der Marke Simond zurück",
     "stopp": "ja",
     "beleg": "Es besteht erhebliche Verletzungsgefahr , Kunden sollten betroffene Schraubkarabiner auf keinen Fall weiter nutzen.",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "Incorrect assembly can cause the carabiner to unlock while in use, posing a risk of serious injury or death to the user.",
+    "gefahrAus": "CPSC:8649"
   },
   {
     "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/19/rueckruf-chrom-vi-globetrotter-ruft-scarpa-kletterschuh-feroce-zurueck/14538",
@@ -1736,7 +1749,8 @@
     "stopp": "bis-pruefung",
     "beleg": "möchte Black Diamond Sie dazu auffordern, deren VERWENDUNG UMGEHEND EINZUSTELLEN und sie anhand des nachfolgenden Prüfverfahrens zu überprüfen.",
     "lebensgefahr": true,
-    "belegGefahr": "was schwere oder tödliche Verletzungen zufolge haben kann"
+    "belegGefahr": "was schwere oder tödliche Verletzungen zufolge haben kann",
+    "notiz": "Zitate aus den auf der DAV-Seite verlinkten PDF von Black Diamond."
   },
   {
     "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-black-diamond-ruft-camalots-wegen-moeglichem-herstellungsfehler-zurueck/2449",
