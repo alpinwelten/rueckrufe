@@ -193,5 +193,30 @@
     "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778",
     "original": "BI-FOLD BAR 16 / 19 / 22 crampon bar: CORRECTIVE ACTION NOTICE",
     "kurz": "Steigeisensteg BI-FOLD BAR 16/19/22, auch an GX LT: kann durch Ermüdung brechen, Steigeisen kann sich teilen"
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/asset/6aa1605d-f5c3-4b14-9cd5-8c36ec69a715/Inspection-Advisory-MSA-V-SHOCK-and-V-SHOCK-EDGE-Single-and-Twin-Leg-PFLs.pdf",
+    "original": "Inspection Advisory - MSA V-SHOCK® and V-SHOCK® EDGE Single and Twin Leg PFLs",
+    "kurz": "Höhensicherungsgeräte V-SHOCK und V-SHOCK EDGE: Niet am Wirbel kann sich lösen, Sturz wird dann nicht gehalten"
+  },
+  {
+    "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3168",
+    "original": "SAFETY NOTICE: REPLACEMENT OF SCREWS AND NUTS ON X-DREAM, X-DREAM TOTAL DRY AND X-ALL MOUNTAIN ICE AXES",
+    "kurz": "Eisgeräte X-DREAM, X-DREAM TOTAL DRY, X-ALL MOUNTAIN, Schraubenset X-BOLT: Griff oder Haue kann sich lösen"
+  },
+  {
+    "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
+    "original": "PRODUCT RECALL - WIZARD PRO (ref. 3500) AND WIZARD PRO BLACK DESCENDERS (ref. 350003)",
+    "kurz": "Abseilgeräte WIZARD PRO und WIZARD PRO BLACK: Nocken kann offen klemmen, unkontrolliertes Abseilen möglich"
+  },
+  {
+    "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3091",
+    "original": "CALL FOR INSPECTION - AIR RESCUE EVO SIT HARNESS",
+    "kurz": "Sitzgurt AIR RESCUE EVO SIT: Sicherheitsnaht am Hüftgurt kann fehlen, Gurt kann reißen"
+  },
+  {
+    "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html",
+    "original": "ASTRO and CANYON GUIDE harness safety alert: Replacement of the ventral D-ring",
+    "kurz": "Gurte ASTRO BOD FAST, ASTRO SIT FAST, CANYON GUIDE: ventrale Öse kann sich durch Schraubenverschleiß öffnen"
   }
 ]
