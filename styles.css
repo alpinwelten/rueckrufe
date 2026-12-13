@@ -859,3 +859,13 @@ a:hover { text-decoration-thickness: 2px; }
   .z-titel { font-size: 1.0625rem; }
   .z-einzel { padding-left: 14px; }
 }
+
+/* ---------- iPhone und iPad, vom Startbildschirm geöffnet ---------- */
+
+/* iOS zeichnet unter der Statusleiste einen Streifen weich. Die Seite beginnt direkt unter der Leiste,
+   env(safe-area-inset-top) ist dort 0. Der Name rückt deshalb aus dem Streifen heraus. */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    .kopf { padding-top: calc(env(safe-area-inset-top) + 40px); }
+  }
+}
