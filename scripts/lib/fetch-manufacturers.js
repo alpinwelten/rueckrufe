@@ -99,7 +99,7 @@ export const HUBS = [
     // das Produkt in der Überschrift darüber. PDF liegen im Shopify-Speicher des Grivel-Shops.
     source: 'Grivel', sourceLabel: 'Grivel', brandKey: 'grivel', via: 'direct', base: 'https://grivel.com',
     url: 'https://grivel.com/pages/safety-alerts', hostMust: ['grivel.com', 'cdn.shopify.com'],
-    linkRe: /^https:\/\/(?:grivel\.com\/blogs\/communication\/[a-z0-9-]{4,200}|cdn\.shopify\.com\/s\/files\/1\/0030\/4044\/4451\/files\/[\w.-]{4,200}\.pdf(?:\?v=\d{1,12})?)$/i,
+    linkRe: /^https:\/\/(?:(?:www\.)?grivel\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?blogs\/communication\/[a-z0-9-]{4,200}|cdn\.shopify\.com\/s\/files\/1\/0030\/4044\/4451\/files\/[\w.-]{4,200}\.pdf(?:\?v=\d{1,12})?)$/i,
     lese: leseGrivel,
   },
   {
@@ -115,8 +115,9 @@ export const HUBS = [
     source: 'MSA', sourceLabel: 'MSA Safety', brandKey: 'msa', via: 'direct', base: 'https://de.msasafety.com',
     url: 'https://de.msasafety.com/product-safety?locale=en', hostMust: 'assetlibrary.msasafety.com',
     linkRe: /^https:\/\/assetlibrary\.msasafety\.com\/(?:m\/[0-9a-f]{6,24}\/original|asset\/[0-9a-f-]{36})\/[^?#]{3,300}\.pdf$/i,
-    titleMust: /\b(?:PFLs?|SRLs?|lifelines?|latchways|v-edge|v-shock|v-tec|uebss|harness(?:es)?|workman|lanyards?|fall arrest\w*)\b/i,
-    defaultCategory: 'PSAgA', lese: leseMsa,
+    // UEBSS gehört nicht dazu: Das ist das Notatemsystem der Atemschutzgeräte.
+    titleMust: /\b(?:PFLs?|SRLs?|lifelines?|latchways|v-edge|v-shock|v-tec|harness(?:es)?|workman|lanyards?|fall (?:arrest\w*|protection|limiters?)|self-retracting|energy absorbers?|anchor(?:s|ages?)?|carabiners?|descenders?|rescuers?|rope grabs?)\b/i,
+    category: 'PSAgA', lese: leseMsa,
   },
   {
     // Direkt – zwei Karten mit PDF im Shopify-Speicher des Blue-Ice-Shops, ohne Datum. Das Jahr im
@@ -131,6 +132,7 @@ export const HUBS = [
     source: 'Pieps', sourceLabel: 'PIEPS', brandKey: 'pieps', via: 'direct', base: 'https://www.pieps.com',
     url: 'https://www.pieps.com/produktrueckrufe/', hostMust: 'www.pieps.com',
     linkRe: /^https:\/\/www\.pieps\.com\/(?!(?:[a-z]{2}\/)?produktrueckrufe\/?(?:[?#]|$))[a-z0-9][^\s]{1,300}$/i,
+    titleMust: /pieps|recall|rückruf|prüf|check|austausch|sicherheit|safety|warn/i,
     lese: lesePieps,
   },
 ];
@@ -193,8 +195,9 @@ function recordFrom(hub, url, title, date) {
   // Hub-Einträge stammen von Kletter-/Bergsport-/PSA-Marken. Greift kein
   // Schlagwort (deutsche Produktnamen wie „OHMEGA", „Mega Jul", „Conecto"),
   // wäre „Sonstiges" irreführend -> sinnvoller Default für den Hub.
-  let category = classifyCategory(text);
-  if (category === 'Sonstiges') category = hub.defaultCategory || 'Bergsport';
+  // Führt die Seite nur eine Sparte (MSA: Absturzsicherung), steht die Kategorie am Hub fest.
+  let category = hub.category || classifyCategory(text);
+  if (category === 'Sonstiges') category = 'Bergsport';
   const rec = {
     id: `${hub.source}:${url}`,
     source: hub.source,
@@ -308,11 +311,15 @@ function scrapeSkylotec(hub, content) {
 // ---------------------------------------------------------------------------
 // Eigene Leser (CAMP, Grivel, Ocún, MSA Safety, Blue Ice, PIEPS)
 // ---------------------------------------------------------------------------
-const MONATE_EN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
-// „Sept.“, „Nov“, „March“ -> Monatszahl, sonst 0.
+const MONATE = [
+  ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'],
+  ['januar', 'februar', 'märz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'],
+];
+// „Sept.“, „Nov“, „March“, „März“ -> Monatszahl, sonst 0.
 function monat(name) {
   const n = String(name).toLowerCase();
-  return n.length < 3 ? 0 : MONATE_EN.findIndex((m) => m.startsWith(n)) + 1;
+  if (n.length < 3) return 0;
+  return Math.max(...MONATE.map((namen) => namen.findIndex((m) => m.startsWith(n)) + 1));
 }
 const tag = (jahr, mon, t) => (mon >= 1 && mon <= 12 && +t >= 1 && +t <= 31 ? { date: `${jahr}-${pad(mon)}-${pad(+t)}` } : null);
 
@@ -322,32 +329,45 @@ function datumAus(text) {
   const t = String(text || '').slice(0, 200);
   let m = t.match(/\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)\b/); // 20. 1. 2026
   if (m) return tag(m[3], +m[2], m[1]);
-  m = t.match(/\b(\d{1,2}) ([A-Za-z]{3,9})\.? (20\d\d)\b/); // 29 September 2026, 21 Sep 2026
+  m = t.match(/\b(\d{1,2})\.? ([A-Za-zä]{3,9})\.? (20\d\d)\b/); // 29 September 2026, 21 Sep 2026, 20. März 2026
   if (m && monat(m[2])) return tag(m[3], monat(m[2]), m[1]);
-  m = t.match(/\b([A-Za-z]{3,9})\.? (\d{1,2}), (20\d\d)\b/); // Jan. 4, 2021
+  m = t.match(/\b([A-Za-zä]{3,9})\.? (\d{1,2}), (20\d\d)\b/); // Jan. 4, 2021
   if (m && monat(m[1])) return tag(m[3], monat(m[1]), m[2]);
-  m = t.match(/\b([A-Za-z]{3,9})\.?,? (20\d\d)\b/); // Nov., 2026
+  m = t.match(/\b([A-Za-zä]{3,9})\.?,? (20\d\d)\b/); // Nov., 2026
   if (m && monat(m[1])) return { ...tag(m[2], monat(m[1]), 1), nurMonat: true };
   return null;
 }
 
+// Dateiname als Text: „Stop%20Use_Harness.pdf“ -> „Stop Use Harness pdf“.
+function dateiWorte(url) {
+  let name = new URL(url).pathname.split('/').pop();
+  try { name = decodeURIComponent(name); } catch { /* kaputte Kodierung: roh prüfen */ }
+  return name.replace(/[_.\s-]+/g, ' ');
+}
+
 // Nimmt Einträge an: nur Adressen dieser Seite (Host und Muster), jede Adresse einmal, mit Obergrenze.
+// Was wie eine Meldung aussieht und trotzdem nicht übernommen wird, kommt nach `verworfen` (Log):
+// `found` allein verrät nicht, dass eine Meldung fehlt.
 function sammler(hub) {
   const out = [];
+  const verworfen = [];
   const seen = new Set();
-  const passt = (url) => !!url && hostOk(hub, url) && hub.linkRe.test(url) && !seen.has(kennung(url));
-  const nimm = (url, title, d) => {
-    if (!passt(url)) return;
+  const gehoert = (url) => !!url && hostOk(hub, url) && hub.linkRe.test(url);
+  const neu = (url) => !seen.has(kennung(url));
+  const nimm = (adresse, title, d) => {
+    const url = adresse && adresse.split('#')[0]; // ein Anker ist keine eigene Meldung
+    if (!gehoert(url) || !neu(url)) return;
     if (out.length >= MAX_JE_HUB) throw new Error(`zu viele Einträge (über ${MAX_JE_HUB}), Seite verworfen`);
     seen.add(kennung(url));
     const r = recordFrom(hub, url, title, d?.date || null);
     // Der Dateiname nennt die Art manchmal deutlicher als der Linktext (Grivel: „…Safety_Notice_Stop_Use…“).
-    if (NUTZUNGSVERBOT.test(new URL(url).pathname.split('/').pop().replace(/[_.-]+/g, ' '))) r.severity = 'high';
+    if (NUTZUNGSVERBOT.test(dateiWorte(url))) r.severity = 'high';
     if (d?.nurMonat) r.nurMonat = true;
     if (d?.nurJahr) r.nurJahr = true;
     out.push(r);
   };
-  return { out, passt, nimm };
+  const verwirf = (text) => { if (verworfen.length < MAX_JE_HUB) verworfen.push(String(text).slice(0, 200)); };
+  return { out, verworfen, gehoert, nimm, verwirf };
 }
 
 // Letzte Überschrift vor einer Textstelle.
@@ -361,88 +381,115 @@ function kopfVor(koepfe, pos) {
 }
 
 // CAMP (Markdown über den Proxy): „### [Titel](Adresse "Titel")“, darunter Rubrik, Text und Datumszeile.
+// Grenze ist jede Überschrift, auch eine nicht lesbare: Sonst fiele deren Text dem Beitrag davor zu.
 function leseCamp(hub, content) {
   const s = sammler(hub);
-  const beitraege = [...content.matchAll(/^### \[([^\]\n]{1,300})\]\((https:\/\/[^)\s"]{1,300})(?: "[^"\n]{0,400}")?\)/gm)]
-    .filter((m) => hostOk(hub, m[2]) && hub.linkRe.test(m[2]));
-  beitraege.forEach((m, i) => {
-    const von = m.index + m[0].length;
-    const block = content.slice(von, Math.min(beitraege[i + 1]?.index ?? Infinity, von + 2500));
-    const titel = stripTags(m[1]);
-    if (!/^safety notices?\s*$/im.test(block) && !hub.titleMust.test(titel)) return;
+  const koepfe = [...content.matchAll(/^### .*$/gm)];
+  const beitraege = new Set();
+  koepfe.forEach((k, i) => {
+    const m = k[0].slice(0, 1000).match(/^### \[(.{1,300}?)\]\((https:\/\/[^)\s"]{1,300})[)\s]/);
+    if (!m || !s.gehoert(m[2])) return;
+    beitraege.add(m[2]);
+    const von = k.index + k[0].length;
+    const block = content.slice(von, Math.min(koepfe[i + 1]?.index ?? Infinity, von + 2500));
+    const titel = stripTags(m[1].replace(/\\([[\]"*_()])/g, '$1'));
+    if (!/^safety notices?\s*$/im.test(block) && !hub.titleMust.test(titel)) return s.verwirf(titel);
     const zeile = block.match(/^(\d{1,2} [A-Za-z]{3,9} 20\d\d)\s*$/m);
     s.nimm(m[2], titel, zeile && datumAus(zeile[1]));
   });
-  return { records: s.out, found: beitraege.length };
+  return { records: s.out, found: beitraege.size, verworfen: s.verworfen };
 }
 
 // Grivel: Meldung ist jeder Link, dessen Text mit dem Datum beginnt („29 September 2026, …“).
 function leseGrivel(hub, content) {
   const s = sammler(hub);
-  const koepfe = extractHeadings(content);
+  const koepfe = extractHeadings(content, '1-6');
   for (const l of extractLinks(content, { ort: true })) {
-    const m = l.text.match(/^(\d{1,2} [A-Za-z]{3,9} 20\d\d),?\s+(.{3,})$/);
+    const m = l.text.match(/^(\d{1,2} [A-Za-z]{3,9}\.? 20\d\d|[A-Za-z]{3,9}\.? \d{1,2}, 20\d\d)\s?[,:;–-]?\s+(.{3,})$/);
     const d = m && datumAus(m[1]);
+    if (!d) continue;
     const url = absUrl(l.href, hub.base);
-    if (!d || !s.passt(url)) continue;
+    if (!s.gehoert(url)) { s.verwirf(l.text); continue; }
     const art = m[2].replace(/\s*\(see official communication\)/i, '').trim();
     const produkt = kopfVor(koepfe, l.von);
     s.nimm(url, produkt ? `${produkt}: ${art}` : art, d);
   }
-  return { records: s.out, found: s.out.length };
+  return { records: s.out, found: s.out.length, verworfen: s.verworfen };
 }
 
-// Ocún: je Überschrift ein Eintrag. Datum steht direkt darunter, Meldung ist der erste passende Link
-// bis zur nächsten Überschrift. Ohne Datum zählt nur eine Rückrufseite (/sites/recall-…), kein PDF.
+// Ocún: je Überschrift ein Eintrag. Das Datum steht direkt darunter (ein späteres im Text ist oft die
+// Produktionsgrenze), Meldung ist der erste passende Link bis zur nächsten Überschrift. Ohne Datum
+// zählt nur eine Rückrufseite (/sites/recall-…), kein PDF.
 function leseOcun(hub, content) {
   const s = sammler(hub);
   const koepfe = extractHeadings(content);
   koepfe.forEach((k, i) => {
     const block = content.slice(k.bis, Math.min(koepfe[i + 1]?.von ?? Infinity, k.bis + 6000));
-    const d = datumAus(stripTags(block.slice(0, 400)).slice(0, 16));
-    const url = extractLinks(block).map((l) => absUrl(l.href, hub.base)).find((u) => s.passt(u));
-    if (k.text && url && (d || /\/sites\/recall-/.test(url))) s.nimm(url, k.text, d);
+    const oben = stripTags(block).match(/^(?:\d{1,2}\. ?\d{1,2}\. ?|(?:\d{1,2}\.? )?[A-Za-zä]{3,9}\.? )20\d\d\b/);
+    const d = oben && datumAus(oben[0]);
+    const links = extractLinks(block).map((l) => absUrl(l.href, hub.base)).filter((u) => s.gehoert(u));
+    const url = links.find((u) => d || /\/sites\/recall-/.test(u));
+    if (k.text && url) s.nimm(url, k.text, d);
+    else if (links.length) s.verwirf(k.text || links[0]);
   });
-  return { records: s.out, found: s.out.length };
+  return { records: s.out, found: s.out.length, verworfen: s.verworfen };
 }
 
-// MSA Safety: „<a href=PDF>Titel</a> - Nov., 2026“. Gezählt wird jede Meldung der Liste.
+// MSA Safety: „<a href=PDF>Titel</a> - Nov., 2026“. Gezählt wird jede Meldung der Liste, die einen
+// Titel hat; sonst sähe ein Umbau auf „Download“-Knöpfe wie eine gesunde Liste ohne Treffer aus.
 function leseMsa(hub, content) {
   const s = sammler(hub);
-  let found = 0;
+  const meldungen = new Set();
   for (const l of extractLinks(content, { ort: true })) {
     const url = absUrl(l.href, hub.base);
-    if (!s.passt(url)) continue;
-    found++;
-    if (hub.titleMust.test(l.text)) s.nimm(url, l.text, datumAus(content.slice(l.bis, l.bis + 60).split('<')[0]));
+    if (!s.gehoert(url) || l.text.length <= 10 || CTA.test(l.text) || meldungen.has(url)) continue;
+    meldungen.add(url);
+    if (!hub.titleMust.test(l.text)) { s.verwirf(l.text); continue; }
+    const dahinter = stripTags(content.slice(l.bis, l.bis + 300).split(/<\/li|<li\b|<a\b/i)[0]);
+    s.nimm(url, l.text, datumAus(dahinter.slice(0, 40)));
   }
-  return { records: s.out, found };
+  const found = meldungen.size;
+  if (found >= 10 && !s.out.length) throw new Error(`keine von ${found} Meldungen zur Absturzsicherung (Titel umgestellt?)`);
+  const ohne = s.out.filter((r) => !r.date).length;
+  if (s.out.length >= 5 && ohne > s.out.length / 2) throw new Error(`${ohne} von ${s.out.length} Meldungen ohne Datum (Schreibweise geändert?)`);
+  return { records: s.out, found, verworfen: s.verworfen };
 }
 
-// Blue Ice: Titel steht in der Karte hinter dem Link (card__title), nicht im Linktext.
+// Blue Ice: Der Titel steht in der Karte (card__title), nicht im Linktext, und zwar hinter dem ersten
+// Link der Karte. Steht schon vor dem allerersten Link ein Titel, ist die Reihenfolge umgekehrt.
+// Gesucht wird nur bis zum Link der Nachbarkarte; ohne Titel bleibt der Dateiname.
 function leseBlueIce(hub, content) {
   const s = sammler(hub);
-  for (const l of extractLinks(content, { ort: true })) {
-    const url = absUrl(l.href, hub.base);
-    if (!s.passt(url)) continue;
-    const karte = content.slice(l.von, l.von + 1500).match(/<p\b[^<>]{0,200}card__title[^<>]{0,200}>([^<]{1,200})</);
-    s.nimm(url, (karte && stripTags(karte[1])) || titleFromSlug(url), null);
-  }
-  return { records: s.out, found: s.out.length };
+  const links = extractLinks(content, { ort: true })
+    .map((l) => ({ ...l, url: absUrl(l.href, hub.base) })).filter((l) => s.gehoert(l.url));
+  const karten = links.filter((l, i) => i === 0 || kennung(l.url) !== kennung(links[i - 1].url));
+  const titelIn = (von, bis) => [...content.slice(Math.max(0, von), bis)
+    .matchAll(/<(p|h[1-6]|div|span)\b[^<>]{0,200}card__title[^<>]{0,200}>([\s\S]{1,600}?)<\/\1\s*>/gi)].map((m) => stripTags(m[2])).filter(Boolean);
+  const davor = karten.length > 0 && titelIn(karten[0].von - 1500, karten[0].von).length > 0;
+  karten.forEach((l, i) => {
+    const titel = davor
+      ? titelIn(Math.max(l.von - 1500, karten[i - 1]?.bis ?? 0), l.von).pop()
+      : titelIn(l.bis, Math.min(l.von + 1500, karten[i + 1]?.von ?? Infinity))[0];
+    s.nimm(l.url, titel || titleFromSlug(l.url), null);
+  });
+  return { records: s.out, found: s.out.length, verworfen: s.verworfen };
 }
 
-// PIEPS: Abschnitt je Jahresüberschrift, bis zur nächsten Überschrift oder zum Ende des Hauptteils.
+// PIEPS: Abschnitt je Jahresüberschrift, nur im Hauptteil. Allgemeine Links („Mehr Informationen“) zählen nicht.
 function lesePieps(hub, content) {
   const s = sammler(hub);
-  const koepfe = extractHeadings(content);
+  const haupt = content.slice(Math.max(0, content.search(/<main\b/i))).split(/<\/main|<footer|<aside/i, 1)[0];
+  const koepfe = extractHeadings(haupt);
   koepfe.forEach((k, i) => {
-    if (!/^20\d\d$/.test(k.text)) return;
-    const block = content.slice(k.bis, Math.min(koepfe[i + 1]?.von ?? Infinity, k.bis + 6000)).split(/<\/main|<footer|<aside/i)[0];
+    const jahr = (k.text.match(/^(20\d\d):?$/) || [])[1];
+    if (!jahr) return;
+    const block = haupt.slice(k.bis, Math.min(koepfe[i + 1]?.von ?? Infinity, k.bis + 6000));
     for (const l of extractLinks(block)) {
-      if (l.text.length > 10) s.nimm(absUrl(l.href, hub.base), l.text, { date: `${k.text}-01-01`, nurJahr: true });
+      if (l.text.length > 10 && hub.titleMust.test(l.text)) s.nimm(absUrl(l.href, hub.base), l.text, { date: `${jahr}-01-01`, nurJahr: true });
+      else if (l.text) s.verwirf(l.text);
     }
   });
-  return { records: s.out, found: s.out.length };
+  return { records: s.out, found: s.out.length, verworfen: s.verworfen };
 }
 
 /** Wertet einen Hub-Inhalt aus. found = gelesene Einträge (0 = Ausfall/Seitenumbau). */
@@ -460,20 +507,25 @@ const PROXY_VERSUCHE = 4;
 // trotzdem drankommen: erst fallen die Wiederholungen weg, dann die restlichen Hubs.
 const ZEITBUDGET_MS = 420000;
 
+const leererCheck = (hub) => ({ key: hub.source, label: hub.sourceLabel, found: 0, ...(hub.rollend ? { rollend: true } : {}) });
+
 export async function fetchHub(hub, { wiederholenBis = Infinity } = {}) {
-  const check = { key: hub.source, label: hub.sourceLabel, found: 0, ...(hub.rollend ? { rollend: true } : {}) };
+  const check = leererCheck(hub);
   try {
     let records = [];
     let found = 0;
+    let verworfen = [];
     for (let v = 1; v <= (hub.via === 'proxy' ? PROXY_VERSUCHE : 1) && !found; v++) {
       if (v > 1 && Date.now() > wiederholenBis) break;
       if (v > 1) await sleep(10000);
       const content = hub.via === 'proxy'
         ? await fetchViaProxy(hub.url, v > 1 ? { headers: { 'X-No-Cache': 'true' } } : {})
         : await fetchText(hub.url, { timeout: 30000, retries: 1 });
-      ({ records, found } = parseHub(hub, content));
+      ({ records, found, verworfen = [] } = parseHub(hub, content));
     }
     console.log(`[hersteller] ${hub.source}: ${records.length} Einträge (${hub.via})`);
+    // Neueste stehen oben: Die ersten genügen, um eine fehlende Meldung zu bemerken.
+    if (verworfen.length) console.log(`[hersteller] ${hub.source}: ${verworfen.length} nicht übernommen, zuerst: ${einzeilig(verworfen.slice(0, 5).join(' | '))}`);
     return { records, check: { ...check, found } };
   } catch (e) {
     console.warn(`[hersteller] ${hub.source} fehlgeschlagen (${hub.url}): ${einzeilig(e.message)}`);
@@ -483,17 +535,16 @@ export async function fetchHub(hub, { wiederholenBis = Infinity } = {}) {
 
 export async function fetchManufacturers({ budget = ZEITBUDGET_MS } = {}) {
   const start = Date.now();
-  const records = [];
-  const checks = [];
-  for (const hub of HUBS) {
+  const ergebnis = new Map();
+  // Direkte Seiten zuerst: Hängt der Proxy, verbraucht er sonst das Zeitbudget, das sie gar nicht brauchen.
+  for (const hub of [...HUBS].sort((a, b) => (a.via === 'proxy') - (b.via === 'proxy'))) {
     if (Date.now() > start + budget) {
-      checks.push({ key: hub.source, label: hub.sourceLabel, found: 0, error: 'Zeitbudget überschritten' });
+      ergebnis.set(hub, { records: [], check: { ...leererCheck(hub), error: 'Zeitbudget überschritten' } });
       continue;
     }
-    const r = await fetchHub(hub, { wiederholenBis: start + budget / 2 });
-    records.push(...r.records);
-    checks.push(r.check);
+    ergebnis.set(hub, await fetchHub(hub, { wiederholenBis: start + budget / 2 }));
     await sleep(500); // höflich zum Proxy bleiben
   }
-  return { records, checks };
+  const alle = HUBS.map((h) => ergebnis.get(h));
+  return { records: alle.flatMap((r) => r.records), checks: alle.map((r) => r.check) };
 }

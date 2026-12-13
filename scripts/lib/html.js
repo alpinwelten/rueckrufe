@@ -3,6 +3,7 @@ const ENTITIES = {
   '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'",
   '&nbsp;': ' ', '&shy;': '', '&auml;': 'ä', '&ouml;': 'ö', '&uuml;': 'ü', '&Auml;': 'Ä',
   '&Ouml;': 'Ö', '&Uuml;': 'Ü', '&szlig;': 'ß', '&eacute;': 'é', '&ndash;': '–', '&mdash;': '—',
+  '&reg;': '®', '&trade;': '™', '&copy;': '©', '&deg;': '°', '&hellip;': '…', '&bdquo;': '„', '&ldquo;': '“', '&rdquo;': '”', '&lsquo;': '‘', '&rsquo;': '’',
 };
 
 const zeichen = (n) => (n <= 0x10ffff ? String.fromCodePoint(n) : '');
@@ -28,7 +29,7 @@ export function stripTags(s) {
 export function extractLinks(html, { ort = false } = {}) {
   const out = [];
   const re = /<a\b([^<>]{0,2000})>/gi;
-  const schluss = /<\/a>/gi;
+  const schluss = /<\/a\s*>/gi; // Blue Ice schreibt „</a >“
   let m;
   while ((m = re.exec(html))) {
     const href = m[1].match(/\bhref\s*=\s*["']([^"']+)["']/i);
@@ -43,17 +44,26 @@ export function extractLinks(html, { ort = false } = {}) {
   return out;
 }
 
-// Liefert [{ text, von, bis }] aller <h2>-Überschriften (bis = hinter </h2>). Das Ende wird nur in
-// einem begrenzten Fenster gesucht, damit viele offene Tags den Lauf nicht aufhalten.
-export function extractHeadings(html) {
+// Liefert [{ text, von, bis }] aller Überschriften der genannten Stufen (bis = hinter dem Endtag).
+// Ist eine nicht lesbar (Tag oder Inhalt zu lang, kein Ende), kommt sie mit leerem Text: Sie beendet
+// trotzdem den Abschnitt davor, sonst bekäme ihre Meldung den Titel des vorigen Produkts.
+export function extractHeadings(html, stufen = '2') {
   const out = [];
-  const re = /<h2\b[^<>]{0,300}>/gi;
+  const re = new RegExp(`<h[${stufen}]\\b(?:[^<>]{0,2000}>)?`, 'gi');
+  const schluss = new RegExp(`</h[${stufen}]\\s*>`, 'gi');
+  let ende = null; // nächstes Endtag; wird nur weitergesucht, wenn es überholt ist (sonst quadratisch)
   let m;
   while ((m = re.exec(html))) {
-    const ende = html.slice(re.lastIndex, re.lastIndex + 600).search(/<\/h2>/i);
-    if (ende < 0) continue;
-    out.push({ text: stripTags(html.slice(re.lastIndex, re.lastIndex + ende)), von: m.index, bis: re.lastIndex + ende + 5 });
-    re.lastIndex += ende + 5;
+    if (ende !== false && (!ende || ende.index < re.lastIndex)) {
+      schluss.lastIndex = re.lastIndex;
+      ende = schluss.exec(html) || false;
+    }
+    const lesbar = m[0].endsWith('>') && ende && ende.index - re.lastIndex <= 3000;
+    if (lesbar) {
+      const text = stripTags(html.slice(re.lastIndex, ende.index));
+      re.lastIndex = ende.index + ende[0].length;
+      out.push({ text, von: m.index, bis: re.lastIndex });
+    } else out.push({ text: '', von: m.index, bis: re.lastIndex });
   }
   return out;
 }

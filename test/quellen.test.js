@@ -292,7 +292,7 @@ test('Abruf: Größe begrenzt, Zeitlimit gilt auch für den Inhalt', async (t) =
 });
 
 test('Fremder Text im Log bleibt einzeilig', () => {
-  assert.equal(einzeilig('a\n::error::b'), 'a ::error::b');
+  assert.equal(einzeilig('a\n::error::b'), 'a :error:b');
 });
 
 // --- Befunde des Codex-Gegenlesers vom 12.12.2026 ---
@@ -673,7 +673,7 @@ test('CAMP hat keine Rückrufliste: die App verlinkt die Startseite als Startsei
 // --- Befunde der Abnahme vom 13.12.2026 (Prüfung als Angreifer) ---
 
 test('Verworfene Einträge stehen im Ergebnis, damit der Lauf sie ins Log schreiben kann', () => {
-  const msa = parseHub(hub('MSA'), msaZeile('a', 'Safety Notice - Harness A') + msaZeile('b', 'Safety Notice - Gas Detector B'));
+  const msa = parseHub(hub('MSA'), msaZeile('Datei-a', 'Safety Notice - Harness A') + msaZeile('Datei-b', 'Safety Notice - Gas Detector B'));
   assert.deepEqual(msa.verworfen, ['Safety Notice - Gas Detector B']);
   const ocun = parseHub(hub('Ocun'), '<h2>Recall ohne Datum</h2><p>Bald</p><a href="/data/files/one.pdf">Mehr</a>');
   assert.deepEqual(ocun.verworfen, ['Recall ohne Datum']);
@@ -684,7 +684,7 @@ test('Verworfene Einträge stehen im Ergebnis, damit der Lauf sie ins Log schrei
 });
 
 test('MSA Safety: derselbe Link zählt einmal', () => {
-  assert.equal(parseHub(hub('MSA'), msaZeile('a', 'Safety Notice - Harness A').repeat(5)).found, 1);
+  assert.equal(parseHub(hub('MSA'), msaZeile('Datei-a', 'Safety Notice - Harness A').repeat(5)).found, 1);
 });
 
 test('Lange Absatz-Auszeichnung und Überschrift-Varianten verlieren keine Meldung', () => {
@@ -709,4 +709,10 @@ test('Überschriften: Flut offener Tags hält den Lauf nicht auf', () => {
     }
   }
   assert.ok(Date.now() - t0 < 5000, `${Date.now() - t0} ms`);
+});
+
+test('Log: fremder Text kann auch mitten in der Zeile kein Kommando auslösen', () => {
+  const t = einzeilig('x ##[error]a ::add-mask::b\n::error::c');
+  assert.doesNotMatch(t, /##\[|::|\n/);
+  assert.match(einzeilig('Fehler: 503 bei https://www.grivel.com/a'), /^Fehler: 503 bei https:\/\/www\.grivel\.com\/a$/);
 });

@@ -93,7 +93,7 @@ export function ordneZu(records) {
         let von = -Infinity;
         let bis = Infinity;
         for (const x of datierte) {
-          if ((k.r.nurJahr && x.r.date.slice(0, 4) !== k.r.date.slice(0, 4)) || !gleichesModell(x.m, k.m)) continue;
+          if ((k.r.nurJahr && x.r.date.slice(0, 4) !== k.r.date?.slice(0, 4)) || !gleichesModell(x.m, k.m)) continue;
           von = Math.max(von, beginn(x.r));
           bis = Math.min(bis, ende(x.r));
         }
@@ -108,7 +108,7 @@ export function ordneZu(records) {
         const datiert = passend.filter((k) => genau(k.r) && abstand(k.r, e.r) <= TAGE * TAG)
           .sort((a, b) => Math.abs(beginn(a.r) - beginn(e.r)) - Math.abs(beginn(b.r) - beginn(e.r)))[0];
         const bester = datiert || passend.find((k) => !genau(k.r) && rang(k.r) < 0
-          && (!k.r.nurJahr || k.r.date.slice(0, 4) === e.r.date.slice(0, 4)) && einVorgang(k));
+          && (!k.r.nurJahr || k.r.date?.slice(0, 4) === e.r.date.slice(0, 4)) && einVorgang(k));
         if (bester) { e.r.zuId = bester.r.id; continue; }
       }
       karten.push(e);

@@ -18,7 +18,7 @@ export const BRANDS = [
   { key: 'mammut', name: 'Mammut', home: 'https://www.mammut.com', recall: 'https://www.mammut.com', aliases: ['mammut'] },
   { key: 'blackdiamond', name: 'Black Diamond', home: 'https://www.blackdiamondequipment.com', recall: 'https://www.blackdiamondequipment.com/pages/product-recalls', aliases: ['black diamond', 'blackdiamond', 'black diamond equipment'] },
   { key: 'beal', name: 'Beal', home: 'https://www.beal-planet.com', recall: 'https://www.beal-planet.com', aliases: ['beal'] },
-  { key: 'camp', name: 'CAMP', home: 'https://www.camp.it', recall: 'https://www.camp.it/d/ot/en/corporate', aliases: ['camp', 'c a m p', 'camp safety'], ambiguous: true },
+  { key: 'camp', name: 'CAMP', home: 'https://www.camp.it', recall: 'https://www.camp.it', aliases: ['camp', 'c a m p', 'camp safety'], ambiguous: true },
   { key: 'skylotec', name: 'SKYLOTEC', home: 'https://www.skylotec.com', recall: 'https://www.skylotec.com/int_de/Retouren-und-Rueckrufe/', aliases: ['skylotec'] },
   { key: 'austrialpin', name: 'AustriAlpin', home: 'https://www.austrialpin.at', recall: 'https://www.austrialpin.at', aliases: ['austrialpin', 'austri alpin'] },
   { key: 'singingrock', name: 'Singing Rock', home: 'https://www.singingrock.com', recall: 'https://www.singingrock.com', aliases: ['singing rock', 'singingrock'] },
