@@ -7,6 +7,7 @@ import { classifyCategory, dedupe, ersteMarke, isRelevant, weitereMarken } from 
 import { stripTags } from '../scripts/lib/html.js';
 import { abdeckung } from '../scripts/lib/abdeckung.js';
 import { HUBS, parseHub, fetchHub, fetchManufacturers } from '../scripts/lib/fetch-manufacturers.js';
+import { bewerteQuellen, fuehreZusammen } from '../scripts/lib/gesundheit.js';
 
 process.env.RUECKRUFE_OHNE_PAUSE = '1';
 
@@ -403,4 +404,49 @@ test('Endloses Blättern mit wenigen Einträgen je Seite wird verworfen', async 
   const r = await fetchDav();
   assert.equal(r.records.length, 0);
   assert.match(r.checks[0].error, /40 Seiten/);
+});
+
+// --- DAV-Datum (13.12.2026): zweite Schreibweise lesen, verlorenes Datum als Ausfall melden ---
+
+test('DAV: Datum auch mit Bindestrich und mit Uhrzeit', () => {
+  const datum = (d) => parseDav(davArtikel('a', d, 'Titel A')).records[0].date;
+  assert.equal(datum('2026.11.17'), '2026-11-17');
+  assert.equal(datum('2026-11-17'), '2026-11-17');
+  assert.equal(datum('2026-11-17T08:30:00+01:00'), '2026-11-17');
+  assert.equal(datum('2026-11-17 08:30'), '2026-11-17');
+  assert.equal(datum('2026-13-45'), null);
+  assert.equal(datum('2026-11-171'), null);
+});
+
+test('DAV: weitere Angaben vor datetime stören nicht', () => {
+  const html = davArtikel('a', '2026-11-17', 'Titel A').replace('<time datetime=', '<time class="x" datetime=');
+  assert.equal(parseDav(html).records[0].date, '2026-11-17');
+});
+
+test('Sammelquellen: die meisten Meldungen ohne Datum ist ein Ausfall, bekannte Meldungen behalten ihr Datum', async (t) => {
+  const seite = (schreibweise) => [1, 2, 3].map((n) => davArtikel(`a${n}`, schreibweise(n), `Titel ${n}`, '', uuid(n))).join('');
+  // Unbekannte Schreibweise bei allen: Quelle verworfen statt 3 Meldungen ohne Datum
+  mitNetz(t, antwort([seite((n) => `1${n}.11.2026`), davEnde]));
+  const kaputt = await fetchDav();
+  assert.equal(kaputt.records.length, 0);
+  assert.match(kaputt.checks[0].error, /3 von 3 Meldungen ohne Datum/);
+  // Nur eine von dreien ohne Datum: kein Ausfall
+  mitNetz(t, antwort([seite((n) => (n === 1 ? 'unbekannt' : `2026.11.1${n}`)), davEnde]));
+  const gut = await fetchDav();
+  assert.equal(gut.records.length, 3);
+  assert.equal(gut.checks[0].error, undefined);
+  // Im Datenlauf: Die Meldungen aus dem guten Lauf bleiben mit Datum stehen, ohne Vermerk
+  let checks = bewerteQuellen(gut.checks, [], '2026-12-13T00:00:00.000Z');
+  const stand = fuehreZusammen(gut.records, [], '2026-12-13T00:00:00.000Z', checks).records;
+  checks = bewerteQuellen(kaputt.checks, checks, '2026-12-13T06:00:00.000Z');
+  assert.equal(checks[0].ok, false);
+  const danach = fuehreZusammen(kaputt.records, stand, '2026-12-13T06:00:00.000Z', checks).records;
+  assert.deepEqual(danach.map((r) => [r.date, 'fehltSeit' in r]), [[null, false], ['2026-11-12', false], ['2026-11-13', false]]);
+});
+
+test('produktwarnung.eu: unlesbares Datum bei den meisten Meldungen ist ebenfalls ein Ausfall', async (t) => {
+  mitNetz(t, antwort([pwItem('Meldung A', 'vorgestern', 1) + pwItem('Meldung B', 'gestern', 2)]));
+  const r = await fetchProduktwarnung();
+  assert.equal(r.records.length, 0);
+  assert.match(r.checks[0].error, /ohne Datum/);
 });
