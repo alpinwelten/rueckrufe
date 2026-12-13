@@ -1,74 +1,68 @@
 #!/usr/bin/env python3
-"""Erzeugt die App-Icons: weißes Schild mit rotem Ausrufezeichen auf Schiefer (Farben wie styles.css).
+"""Erzeugt die App-Icons: Berg, vom Gipfel geht ein rotes Signal aus (Farben wie styles.css).
 Aufruf: python3 scripts/make-icons.py (braucht Pillow)"""
+import math
 import os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICONS = os.path.join(ROOT, "icons")
-os.makedirs(ICONS, exist_ok=True)
 
+FIRN = (245, 247, 249, 255)       # #F5F7F9  (--firn)
 SCHIEFER = (20, 32, 43, 255)      # #14202B  (--schiefer)
 ROT = (196, 22, 28, 255)          # #C4161C  (--stufe-3)
-WHITE = (255, 255, 255, 255)
 GLATT = 4                         # in vierfacher Größe zeichnen und verkleinern: glatte Kanten
 
+# Gezeichnet auf 512 x 512. Punkt: (x, y, Radius). Bögen: (x, y, Radius), je 38 Grad nach oben und unten.
+BERG = [(104, 396), (228, 206), (304, 318), (334, 284), (412, 396)]
+NORMAL = {"kante": 30, "punkt": (228, 142, 25), "boegen": [(228, 142, 80), (228, 142, 138)], "bogen": 26, "versatz": 16}
+# Unter 64 px: ein Bogen statt zwei und alles kräftiger, sonst verschmelzen die Bögen
+KLEIN = {"kante": 34, "punkt": (228, 126, 34), "boegen": [(228, 126, 112)], "bogen": 44, "versatz": 19}
 
-def rounded(draw, box, r, fill):
-    draw.rounded_rectangle(box, radius=r, fill=fill)
 
-
-def draw_icon(ziel, pad_ratio=0.0, randlos=False):
-    """pad_ratio: Abstand des Zeichens zum Rand. randlos: Grund füllt das ganze Quadrat ohne runde Ecken
+def draw_icon(ziel, mass=1.0, randlos=False):
+    """mass: Größe des Zeichens um die Mitte. randlos: Grund füllt das ganze Quadrat ohne runde Ecken
     (maskable schneidet Android selbst zu, beim Apple-Icon würde Durchsichtiges schwarz)."""
+    form = KLEIN if ziel < 64 else NORMAL
     size = ziel * GLATT
-    img = Image.new("RGBA", (size, size), SCHIEFER if randlos else (0, 0, 0, 0))
+    f = size / 512
+    img = Image.new("RGBA", (size, size), FIRN if randlos else (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    pad = int(size * pad_ratio)
-    inner = size - 2 * pad
     if not randlos:
-        rounded(d, [pad, pad, pad + inner, pad + inner], int(inner * 0.22), SCHIEFER)
+        d.rounded_rectangle([0, 0, size - 1, size - 1], radius=int(size * 0.22), fill=FIRN)
 
-    # Schild (Wappen) zentriert
-    cx = size / 2
-    top = pad + inner * 0.16
-    bot = pad + inner * 0.86
-    w = inner * 0.52
-    shoulder = top + (bot - top) * 0.30
-    pts = [
-        (cx, top),
-        (cx + w / 2, shoulder - (bot - top) * 0.12),
-        (cx + w / 2, shoulder + (bot - top) * 0.18),
-        (cx, bot),
-        (cx - w / 2, shoulder + (bot - top) * 0.18),
-        (cx - w / 2, shoulder - (bot - top) * 0.12),
-    ]
-    d.polygon(pts, fill=WHITE)
+    def p(x, y):
+        return ((256 + (x - 256) * mass) * f, (256 + (y + form["versatz"] - 256) * mass) * f)
 
-    # Ausrufezeichen (rot) im Schild
-    # Unter 64 px kräftiger und mit größerer Lücke, sonst verschmelzen Strich und Punkt
-    klein = ziel < 64
-    bar_w = inner * (0.11 if klein else 0.075)
-    bar_top = top + (bot - top) * (0.22 if klein else 0.26)
-    bar_bot = top + (bot - top) * (0.52 if klein else 0.60)
-    rounded(d, [cx - bar_w / 2, bar_top, cx + bar_w / 2, bar_bot], int(bar_w / 2), ROT)
-    dot_r = bar_w * (0.62 if klein else 0.72)
-    dot_cy = top + (bot - top) * (0.71 if klein else 0.70)
-    d.ellipse([cx - dot_r, dot_cy - dot_r, cx + dot_r, dot_cy + dot_r], fill=ROT)
+    def kreis(x, y, r, farbe):
+        cx, cy = p(x, y)
+        r *= mass * f
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=farbe)
+
+    def linie(punkte, breite, farbe):
+        d.line([p(*q) for q in punkte], fill=farbe, width=round(breite * mass * f))
+        for q in punkte:
+            kreis(*q, breite / 2, farbe)
+
+    d.polygon([p(*q) for q in BERG], fill=SCHIEFER)
+    linie(BERG + BERG[:1], form["kante"], SCHIEFER)
+    for x, y, r in form["boegen"]:
+        linie([(x + r * math.cos(math.radians(w)), y + r * math.sin(math.radians(w))) for w in range(-38, 39)], form["bogen"], ROT)
+    kreis(*form["punkt"], ROT)
     return img.resize((ziel, ziel), Image.LANCZOS)
 
 
 def main():
+    os.makedirs(ICONS, exist_ok=True)
     specs = [
-        ("icon-192.png", 192, 0.0, False),
-        ("icon-512.png", 512, 0.0, False),
-        ("icon-maskable-512.png", 512, 0.14, True),  # Zeichen in der sicheren Mitte, Grund bis zum Rand
-        ("apple-touch-icon.png", 180, 0.04, True),
-        ("favicon-32.png", 32, 0.0, False),
+        ("icon-192.png", 192, 1.0, False),
+        ("icon-512.png", 512, 1.0, False),
+        ("icon-maskable-512.png", 512, 0.80, True),  # ganz im sicheren Kreis (Radius 40 % der Breite)
+        ("apple-touch-icon.png", 180, 0.96, True),
+        ("favicon-32.png", 32, 1.0, False),
     ]
-    for name, size, pad, randlos in specs:
-        img = draw_icon(size, pad, randlos)
-        img.save(os.path.join(ICONS, name))
+    for name, size, mass, randlos in specs:
+        draw_icon(size, mass, randlos).save(os.path.join(ICONS, name))
         print("wrote", name, f"{size}x{size}")
 
 
