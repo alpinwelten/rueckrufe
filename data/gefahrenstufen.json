@@ -384,7 +384,8 @@
     "stopp": "erst-pruefen",
     "beleg": "it can no longer be used under any circumstances and it must be returned to the company.",
     "lebensgefahr": false,
-    "belegGefahr": "the lever may inadvertently engage the pin suddenly disabling the locking function and releasing the load or person."
+    "belegGefahr": "the lever may inadvertently engage the pin suddenly disabling the locking function and releasing the load or person.",
+    "notiz": "Das Verbot gilt für Geräte, die die Prüfung nicht bestehen."
   },
   {
     "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/04-may-2021-easy-speed",
@@ -457,7 +458,8 @@
     "stopp": "erst-pruefen",
     "beleg": "risk of dysfunction - DO NOT USE",
     "lebensgefahr": false,
-    "belegGefahr": "may cause the gate pusher to displace, potentially preventing the gate from closing or the mechanism from locking completely."
+    "belegGefahr": "may cause the gate pusher to displace, potentially preventing the gate from closing or the mechanism from locking completely.",
+    "notiz": "„DO NOT USE“ gilt nur für Gate-Pusher ohne Formnaht, also nach der Prüfung durch den Besitzer."
   },
   {
     "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/february-2015-ice-crampons",
@@ -643,7 +645,8 @@
     "stopp": "bis-pruefung",
     "beleg": "Das Unternehmen bittet betroffene Kund:innen darum, das Produkt nicht weiterzuverwenden.",
     "lebensgefahr": false,
-    "belegGefahr": ""
+    "belegGefahr": "",
+    "notiz": "Der Text verlangt zugleich eine Überprüfung vor der nächsten Nutzung; der DAV schreibt „sofort einzustellen“."
   },
   {
     "id": "DAV:c29c557f-020f-4148-8614-37df6df1ceee",
@@ -1845,6 +1848,30 @@
     "original": "Rückruf: Kletterausrüster DMM Wales ruft Karabiner zurück",
     "stopp": "ja",
     "beleg": "Betroffene Karabiner sollten nicht mehr eingesetzt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/48f5b11dac2edb45/original/Safety-Notice-Stop-Use-MSA-Gravity-Welder-Harness-Jan-29-2018.pdf",
+    "original": "Safety Notice – Stop Use - MSA Gravity® Welder Harness",
+    "stopp": "ja",
+    "beleg": "MSA is advising all MSA Gravity Welder Harness customers to immediately stop use of affected MSA Gravity Welder Harnesses produced from July 2015 through and including January 2018.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838",
+    "original": "BI-FOLD BAR 16 / 19 / 22 crampon bar: PRELIMINARY SAFETY NOTICE Bi-FOLD BARS",
+    "stopp": "ja",
+    "beleg": "STOP USING THE BI-FOLD BAR IMMEDIATELY, whether bought separately or fitted to your crampon",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Beal:https://www.beal-planet.com/cdn/shop/files/Inspection-BIRDIE-2021-FR-2_d46b3223-ff80-4084-babb-b67f1a35308f.pdf?v=163408369011342614",
+    "original": "BIRDIE appel à vérification Février 2021 (PDF)",
+    "stopp": "erst-pruefen",
+    "beleg": "APPEL à vérification BIRDIE (1ère génération)",
     "lebensgefahr": false,
     "belegGefahr": ""
   }

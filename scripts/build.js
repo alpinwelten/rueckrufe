@@ -16,7 +16,7 @@ import { bildeKarten, zaehle } from '../karten.js';
 import { einzeilig } from './lib/log.js';
 import { fuehreZusammen, bewerteQuellen } from './lib/gesundheit.js';
 import { leseKurztitel, setzeKurztitel } from './lib/kurztitel.js';
-import { leseStufen, mitLetztemStand, setzeStufen } from './lib/stufen.js';
+import { leseStufen, mitLetztemStand, setzeStufen, verwaiste } from './lib/stufen.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, '..', 'data', 'recalls.json');
@@ -103,6 +103,7 @@ async function main() {
   const { records: gelesen, uebernommen, verworfen: droppedUsOnly, titelGeaendert } =
     fuehreZusammen(raw.filter((r) => !gesperrt.has(r.source)), vorher.recalls, jetzt, checks);
   const stufen = ladeListe(STUFEN, leseStufen);
+  for (const e of verwaiste(stufen.liste, gelesen)) stufen.fehler.push(`keine Meldung zur Kennung: ${e.id}`);
   const geprueft = setzeStufen(gelesen, mitLetztemStand(stufen, vorher.recalls)); // vor der Zuordnung, sie vergleicht Stufen
   const records = ordneZu(gelesen).sort(sortRecords);
   for (const r of records) {

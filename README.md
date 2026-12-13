@@ -145,7 +145,7 @@ Ein Recall-Objekt in `data/recalls.json`:
 | `manufacturer` | string | Rohname aus der Quelle |
 | `title` | string | Titel des Rückrufs |
 | `kurztitel` | string | Geprüfter deutscher Titel „Produkt: Mangel“ aus `data/kurztitel.json`, fehlt sonst; die App zeigt ihn statt `title` |
-| `nutzungsstopp` | string | `ja` oder `bis-pruefung` laut `data/gefahrenstufen.json`, fehlt sonst |
+| `nutzungsstopp` | string | `ja` oder `bis-pruefung` laut `data/gefahrenstufen.json`, bei CPSC aus der Meldung; fehlt sonst |
 | `stufeQuelle` | string | Stufe laut Titel, wenn die Liste sie auf `high` angehoben hat, fehlt sonst |
 | `summary` | string | Gekürzte Beschreibung |
 | `hazard` | string\|null | Art der Gefahr |

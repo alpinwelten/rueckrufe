@@ -158,8 +158,9 @@ Die gesamte Klassifikation lebt in `scripts/lib/taxonomy.js` und wird von allen 
 **Geprüfte Gefahrenstufen.** Bei Herstellern, DAV und produktwarnung.eu sieht `classifySeverity()` nur den Titel. `data/gefahrenstufen.json` hält je Meldung mit Zitat fest, ob der Text einen Nutzungsstopp verlangt und Lebensgefahr oder schwere Verletzung nennt; `setzeStufen()` (`scripts/lib/stufen.js`) wendet das bei jedem Lauf vor der Zuordnung an.
 
 - **Regel:** Stopp und Lebensgefahr zusammen ergeben `high`. Der bloße Stopp steht in fast jedem zweiten Rückruf, allein würde er Rot entwerten. Er erscheint deshalb als Satz in der aufgeklappten Zeile (`stoppHinweis()` in `karten.js`), auf der Karte auch dann, wenn er nur in einer zugeordneten Meldung steht.
-- **Nur anheben:** Die Liste senkt eine Stufe nie. CPSC-Meldungen bleiben außen vor: Ihr Text liegt dem Lauf vor, und die Aufforderung, das Produkt nicht mehr zu benutzen, steht dort in fast jeder Meldung.
-- **Im Zweifel warnen:** Ändert die Quelle Titel oder Datei, bleibt die Einstufung und das Log meldet „neu prüfen“. Ist die Liste fehlerhaft, gelten die Einstufungen des letzten Laufs weiter, der Lauf wird nach dem Speichern rot (`scripts/pruefe-stufen.js`).
+- **Nur anheben:** Die Liste senkt eine Stufe nie. CPSC-Meldungen brauchen keinen Eintrag: Ihr Text liegt dem Lauf vor. `nutzungsstopp` kommt dort aus dem Feld `Remedies`, ändert aber die Stufe nicht, weil fast jede Meldung den Stopp verlangt.
+- **Im Zweifel warnen:** Ändert die Quelle Titel oder Datei, bleibt die Einstufung und das Log meldet „neu prüfen“. Ist die Liste fehlerhaft, leer oder nennt sie eine unbekannte Kennung, gelten die Einstufungen des letzten Laufs weiter, der Lauf wird nach dem Speichern rot (`scripts/pruefe-stufen.js`).
+- **Verschmolzene Meldungen:** Legt `dedupe()` zwei Quellen zusammen, gilt der Eintrag über `sources` weiter; von mehreren Einträgen gilt je Angabe die strengere.
 - **Grenze:** Eine neue Meldung zeigt bis zur Prüfung die Stufe laut Titel.
 
 ## Deduplizierung
