@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { HUBS, parseHub } from '../scripts/lib/fetch-manufacturers.js';
 import { parseSafetyGate, fetchSafetyGate } from '../scripts/lib/fetch-safetygate.js';
 import { uebernehmeFehlende, bewerteQuellen, ueberfaellige, fuehreZusammen, gueltigesDatum, quittiere } from '../scripts/lib/gesundheit.js';
-import { dedupe, kennung, classifySeverity } from '../scripts/lib/taxonomy.js';
+import { BRANDS, dedupe, kennung, classifySeverity } from '../scripts/lib/taxonomy.js';
 import { ordneZu } from '../scripts/lib/zuordnung.js';
 import { extractLinks, stripTags, titleFromSlug } from '../scripts/lib/html.js';
 import { normalizeCpsc, fetchCpsc } from '../scripts/lib/fetch-cpsc.js';
@@ -551,4 +551,162 @@ test('Zuordnung Blue Ice Aero: die DAV-Meldung steht auf der Herstellerkarte ohn
   const andere = meldung('BlueIce', 'Harfang alpine crampons', null, 'blueice', 'https://cdn.shopify.com/s/files/1/0564/7381/3103/files/harfang-alpine-100349-recall-dtc-eng-2.pdf?v=1710495841');
   const d = meldung('DAV', 'Rückruf von Blue Ice Eisschrauben – Mängel bei Stahleisschraube Aero', '2025-01-16', 'blueice', 'https://www.alpenverein.de/artikel/rueckruf-von-blue-ice-eisschrauben_14fb5bb0-80a8-4aa1-b445-c3337441b962');
   assert.equal(karteVon([h, andere, d], d.title), h.id);
+});
+
+// --- Befunde der Abnahme vom 13.12.2026 (Codex, Code-Review) ---
+
+const MSA_M = 'https://assetlibrary.msasafety.com/m/1f8854e250d660f1/original';
+const msaZeile = (datei, text, dahinter = ' - Jan. 4, 2021') => `<li><a target="_blank" href="${MSA_M}/${datei}.pdf">${text}</a>${dahinter}</li>`;
+
+test('Jahr in der Zukunft bricht den Lauf nicht ab: ohne Datum auch kein nurJahr und nurMonat', () => {
+  const { records } = parseHub(hub('Pieps'), '<h2>2099</h2><a href="https://www.pieps.com/recall/">PIEPS PRO IPS – Freiwilliger Produktrückruf</a>');
+  const dav = { ...rec('DAV:ips'), source: 'DAV', brandKey: 'pieps', title: 'Rückruf: LVS-Gerät PIEPS PRO IPS', date: '2024-11-22', sourceUrl: 'https://www.alpenverein.de/artikel/pieps-pro-ips' };
+  const { records: r } = fuehreZusammen([...records, dav], [], iso(0));
+  const h = r.find((x) => x.source === 'Pieps');
+  assert.equal(h.date, null);
+  assert.equal('nurJahr' in h, false);
+  assert.doesNotThrow(() => ordneZu(r));
+  // Auch ein schon gespeicherter Datensatz in diesem Zustand darf nicht abbrechen.
+  assert.doesNotThrow(() => ordneZu([{ ...h, nurJahr: true }, dav]));
+});
+
+test('CAMP: jede Überschrift beendet den Beitrag davor, Anführungszeichen und Klammern im Titel stören nicht', () => {
+  const b = 'https://www.camp.it/d/ot/en/corporate/content';
+  const fremd = parseHub(hub('Camp'), `### [Company news](${b}/123)\nLatest news\n\n### [Recall](${b}/456?x=1)\nSafety notices\n\n21 Sep 2026\n`);
+  assert.deepEqual(fremd.records, []);
+  const titel = parseHub(hub('Camp'), `### [SAFETY NOTICE: "WIZARD"](${b}/1 "SAFETY NOTICE: "WIZARD"")\n\n21 Sep 2026\n\n### [RECALL \\[ref. 3500\\]](${b}/2 "x")\n\n14 May 2026\n`);
+  assert.deepEqual(titel.records.map((x) => [x.title, x.date]), [['SAFETY NOTICE: "WIZARD"', '2026-09-21'], ['RECALL [ref. 3500]', '2026-05-14']]);
+});
+
+test('Blue Ice: nie der Titel der Nachbarkarte', () => {
+  const cdn = 'https://cdn.shopify.com/s/files/1/0564/7381/3103/files';
+  const link = (d) => `<a href="${cdn}/${d}.pdf">Download</a>`;
+  const titel = (t) => `<p class="multicolumn-card__title h3">${t}</p>`;
+  const lies = (html) => parseHub(hub('BlueIce'), html).records.map((x) => x.title);
+  assert.deepEqual(lies(link('aero') + titel('<strong>AERO ice screws</strong>') + link('harfang') + titel('Harfang alpine crampons')), ['AERO ice screws', 'Harfang alpine crampons']);
+  // Titel vor dem Link
+  assert.deepEqual(lies(titel('AERO ice screws') + link('aero') + titel('Harfang alpine crampons') + link('harfang')), ['AERO ice screws', 'Harfang alpine crampons']);
+  // Karte ohne Titel: Dateiname statt Nachbar
+  const ohne = lies(link('aero-ice-screws-recall') + link('harfang') + titel('Harfang alpine crampons'));
+  assert.match(ohne[0], /aero/i);
+  assert.equal(ohne[1], 'Harfang alpine crampons');
+});
+
+test('MSA Safety: Umbau der Liste fällt auf, statt als gesund zu gelten', () => {
+  // Nur noch „Download“ als Linktext, auch derselbe Link mehrfach
+  assert.equal(parseHub(hub('MSA'), msaZeile('Harness', 'Download').repeat(54)).found, 0);
+  // Titel da, aber keiner mehr zur Absturzsicherung
+  const gas = Array.from({ length: 30 }, (_, i) => msaZeile(`Gas-${i}`, `Safety Notice - Gas Detector ${i}`)).join('');
+  assert.throws(() => parseHub(hub('MSA'), gas), /Absturzsicherung/);
+  // Datum nicht mehr lesbar: sonst verlöre der Bestand seine Daten
+  const ohneDatum = Array.from({ length: 10 }, (_, i) => msaZeile(`Harness-${i}`, `Safety Notice - Harness ${i}`, '')).join('');
+  assert.throws(() => parseHub(hub('MSA'), ohneDatum), /ohne Datum/);
+  // Datum in eigenem Tag oder mit geschütztem Leerzeichen bleibt lesbar
+  const r = parseHub(hub('MSA'), msaZeile('a-Harness', 'Safety Notice - Harness A', ' <span class="d">Oct. 28, 2015</span>') + msaZeile('b-Harness', 'Safety Notice - Harness B', ' - Jan.&nbsp;4, 2021'));
+  assert.deepEqual(r.records.map((x) => x.date), ['2015-10-28', '2021-01-04']);
+});
+
+test('MSA Safety: Themenfilter trifft Absturzsicherung, nicht Atemschutz; Kategorie immer PSAgA', () => {
+  const ja = ['Fall Protection Anchor Device', 'Stop Use - Fall Protection Energy Absorber', 'Personal Fall Limiter', 'Self-Retracting Device', 'PointGuard Carabiners', 'V-EDGE Carabiner', 'Rescuer Descender'];
+  const nein = ['User Inspection Advisory - UEBSS Fitting', 'User Safety Notice - M1 SCBA Hose Crimp'];
+  const r = parseHub(hub('MSA'), [...ja, ...nein].map((t, i) => msaZeile(`Datei-${i}`, t)).join(''));
+  assert.deepEqual(r.records.map((x) => x.title), ja);
+  assert.ok(r.records.every((x) => x.category === 'PSAgA'));
+  assert.equal(r.found, 9);
+});
+
+test('Nutzungsverbot im Dateinamen zählt auch mit kodierten Leerzeichen, kaputte Kodierung stört nicht', () => {
+  const r = parseHub(hub('MSA'), msaZeile('MSA%20Harness%20Stop%20Use', 'User Safety Notice - Gravity Harness') + msaZeile('Harness%E0%A4%A', 'User Safety Notice - Workman Harness'));
+  assert.deepEqual(r.records.map((x) => x.severity), ['high', 'info']);
+});
+
+test('Titel: benannte Zeichen wie &reg; und &trade; werden aufgelöst', () => {
+  const r = parseHub(hub('MSA'), msaZeile('Workman', 'User Safety Notice - Workman&reg; V-EDGE&trade; Lanyard'));
+  assert.equal(r.records[0].title, 'User Safety Notice - Workman® V-EDGE™ Lanyard');
+});
+
+test('PIEPS: nur Meldungen im Hauptteil, keine allgemeinen Links', () => {
+  const html = `<main><h2>2024</h2><a href="/2024-pieps-pro-ips-recall/">PIEPS PRO IPS – Freiwilliger Produktrückruf</a>
+<a href="/kontakt/">Mehr Informationen</a></main><footer><h2>2026</h2><a href="/privacy/">PIEPS Datenschutzerklärung</a></footer>`;
+  assert.deepEqual(parseHub(hub('Pieps'), html).records.map((x) => x.sourceUrl), ['https://www.pieps.com/2024-pieps-pro-ips-recall/']);
+  assert.equal(parseHub(hub('Pieps'), '<main><h2>2024</h2></main><footer><h2>2026</h2><a href="/privacy/">PIEPS Datenschutzerklärung</a></footer>').found, 0);
+});
+
+test('Ocún: Rückrufseite hinter einem Formular, deutsche Monatsnamen, Datum nur direkt unter der Überschrift', () => {
+  const pdf = '<a href="/data/files/one.pdf">Mehr Informationen</a>';
+  const lies = (html) => parseHub(hub('Ocun'), html).records.map((x) => [x.date, x.sourceUrl.replace('https://www.ocun.com', '')]);
+  assert.deepEqual(lies('<h2>Recall ABC</h2><a href="/data/files/one.pdf">Formular</a><a href="/sites/recall-abc">Detail</a>'), [[null, '/sites/recall-abc']]);
+  for (const [text, soll] of [['20. Mai 2026', '2026-05-20'], ['20. März 2026', '2026-03-20'], ['20. September 2026', '2026-09-20'], ['20. Januar 2026', '2026-01-20'], ['3. Dezember 2025', '2025-12-03']]) {
+    assert.deepEqual(lies(`<h2>Recall ABC</h2><p>${text}</p>${pdf}`), [[soll, '/data/files/one.pdf']], text);
+  }
+  assert.deepEqual(lies(`<h2>Recall ABC</h2><p>Bis 05.08.2026 produziert</p>${pdf}`), []);
+  // Zwei Einträge mit derselben Meldung: Das Formular des zweiten ist keine Meldung.
+  assert.deepEqual(lies(`<h2>Recall A</h2><p>1. 2. 2026</p>${pdf}<h2>Recall B</h2><p>1. 2. 2026</p>${pdf}<a href="/data/files/form.pdf">Reklamationsformular</a>`), [['2026-02-01', '/data/files/one.pdf']]);
+});
+
+test('Grivel: auch unlesbar lange Überschriften beenden den Abschnitt, übliche Datumsformen gelten', () => {
+  const n = (text, adresse = '/blogs/communication/rambo4') => `<a href="${adresse}">${text}</a>`;
+  const lies = (html) => parseHub(hub('Grivel'), html).records;
+  const zwei = (kopf) => lies(`<h2>Bar</h2>${n('29 September 2026, SAFETY NOTICE', '/blogs/communication/notice')}${kopf}${n('16 January 2026, CORRECTIVE ACTION')}`)[1].title;
+  assert.equal(zwei(`<h2 class="${'a'.repeat(310)}">Rambo4</h2>`), 'Rambo4: CORRECTIVE ACTION');
+  assert.equal(zwei(`<h2><span style="${'a'.repeat(700)}">Rambo4</span></h2>`), 'Rambo4: CORRECTIVE ACTION');
+  assert.equal(zwei(`<h2 class="${'a'.repeat(2500)}">Rambo4</h2>`), 'CORRECTIVE ACTION');
+  assert.equal(zwei(`<h2>${'<b></b>'.repeat(1000)}Rambo4</h2>`), 'CORRECTIVE ACTION');
+  for (const t of ['September 29, 2026, NOTICE', '29 Sept. 2026, NOTICE', '29 September 2026: NOTICE', '29 September 2026 – NOTICE']) {
+    assert.deepEqual(lies(n(t)).map((x) => [x.date, x.title]), [['2026-09-29', 'NOTICE']], t);
+  }
+  for (const a of ['https://www.grivel.com/blogs/communication/rambo4', 'https://grivel.com/en/blogs/communication/rambo4']) assert.equal(lies(n('29 September 2026, NOTICE', a)).length, 1, a);
+});
+
+test('Rollend: Kennzeichen bleibt beim Quittieren, alter Vermerk fällt weg', () => {
+  const [c] = quittiere([{ key: 'Camp', label: 'CAMP', ok: false, found: 2, nurMenge: true, rollend: true }], 'Camp', iso(0));
+  assert.equal(c.rollend, true);
+  const [r] = uebernehmeFehlende([], [rec('camp-alt', { source: 'Camp', brandKey: 'camp', fehltSeit: iso(0) })], iso(6), [c]);
+  assert.equal('fehltSeit' in r, false);
+});
+
+test('CAMP hat keine Rückrufliste: die App verlinkt die Startseite als Startseite', () => {
+  const camp = BRANDS.find((b) => b.key === 'camp');
+  assert.equal(camp.recall, camp.home);
+});
+
+// --- Befunde der Abnahme vom 13.12.2026 (Prüfung als Angreifer) ---
+
+test('Verworfene Einträge stehen im Ergebnis, damit der Lauf sie ins Log schreiben kann', () => {
+  const msa = parseHub(hub('MSA'), msaZeile('a', 'Safety Notice - Harness A') + msaZeile('b', 'Safety Notice - Gas Detector B'));
+  assert.deepEqual(msa.verworfen, ['Safety Notice - Gas Detector B']);
+  const ocun = parseHub(hub('Ocun'), '<h2>Recall ohne Datum</h2><p>Bald</p><a href="/data/files/one.pdf">Mehr</a>');
+  assert.deepEqual(ocun.verworfen, ['Recall ohne Datum']);
+  const grivel = parseHub(hub('Grivel'), '<a href="https://grivel.com/andere/seite">29 September 2026, NOTICE</a>');
+  assert.equal(grivel.verworfen.length, 1);
+  const camp = parseHub(hub('Camp'), '### [NEW HELMET](https://www.camp.it/d/ot/en/corporate/content/1 "x")\n\nLatest news\n');
+  assert.deepEqual(camp.verworfen, ['NEW HELMET']);
+});
+
+test('MSA Safety: derselbe Link zählt einmal', () => {
+  assert.equal(parseHub(hub('MSA'), msaZeile('a', 'Safety Notice - Harness A').repeat(5)).found, 1);
+});
+
+test('Lange Absatz-Auszeichnung und Überschrift-Varianten verlieren keine Meldung', () => {
+  const pdf = '<a href="/data/files/one.pdf">Mehr Informationen</a>';
+  assert.equal(parseHub(hub('Ocun'), `<h2>Recall ABC</h2><p style="${'a'.repeat(400)}">20. November 2026</p>${pdf}`).records[0].date, '2026-11-20');
+  assert.equal(parseHub(hub('Pieps'), '<main><h2>2026:</h2><a href="/recall/">PIEPS Rückruf Test</a></main>').records[0].date, '2026-01-01');
+  const g = parseHub(hub('Grivel'), '<h2>BI-FOLD BAR</h2><h3>RAMBO4</h3><a href="/blogs/communication/rambo4">May 1, 2026, RECALL</a>').records[0];
+  assert.deepEqual([g.title, g.date], ['RAMBO4: RECALL', '2026-05-01']);
+});
+
+test('Anker machen aus einer Seite keine zwei Rückrufe, </a > schließt einen Link', () => {
+  const r = parseHub(hub('Pieps'), '<main><h2>2026</h2><a href="/recall/">PIEPS Rückruf Test</a><a href="/recall/#n1">PIEPS Rückruf Test 1</a><a href="/recall/#n2">PIEPS Rückruf Test 2</a></main>');
+  assert.deepEqual(r.records.map((x) => x.sourceUrl), ['https://www.pieps.com/recall/']);
+  assert.deepEqual(extractLinks('<a href="/a">A</a ><a href="/b">B</a>').map((l) => l.text), ['A', 'B']);
+});
+
+test('Überschriften: Flut offener Tags hält den Lauf nicht auf', () => {
+  const t0 = Date.now();
+  for (const s of ['Grivel', 'Ocun', 'Pieps']) {
+    for (const x of ['<h2>', '<h2 ', '<h2></h2>', '<h2>2026</h2>', `<h2 ${'a'.repeat(2100)}`]) {
+      try { parseHub(hub(s), x.repeat(Math.floor(2e6 / x.length))); } catch { /* zu viele Einträge */ }
+    }
+  }
+  assert.ok(Date.now() - t0 < 5000, `${Date.now() - t0} ms`);
 });

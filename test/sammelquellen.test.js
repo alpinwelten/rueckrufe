@@ -305,6 +305,18 @@ test('Hersteller: nach Ablauf des Zeitbudgets wird nicht weiter abgerufen, der A
   assert.equal(n, 0);
   assert.equal(r.checks.length, HUBS.length);
   assert.ok(r.checks.every((c) => /Zeitbudget/.test(c.error)));
+  assert.equal(r.checks.find((c) => c.key === 'Camp').rollend, true);
+});
+
+test('Hersteller: direkte Seiten kommen vor dem Proxy dran, die Reihenfolge der Checks bleibt', async (t) => {
+  const urls = [];
+  mitNetz(t, async (url) => { urls.push(String(url)); return new Response('<html></html>'); });
+  process.env.RUECKRUFE_OHNE_PAUSE = '1';
+  const r = await fetchManufacturers();
+  const ersterProxy = urls.findIndex((u) => u.includes('r.jina.ai'));
+  const letzterDirekt = urls.findLastIndex((u) => !u.includes('r.jina.ai'));
+  assert.ok(ersterProxy > letzterDirekt, `${ersterProxy} > ${letzterDirekt}`);
+  assert.deepEqual(r.checks.map((c) => c.key), HUBS.map((h) => h.source));
 });
 
 test('Schweregrad: Lebensgefahr im Titel ist akut, Rückruf in der DAV-Adresse ist ein Rückruf', () => {
