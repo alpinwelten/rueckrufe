@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BESUCH_PAUSE_MS, adressHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, neuDatum, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurSuche, passtZurStufe, registerBuchstabe, schreibeBesuchFort, sortierDatum, zaehle, zaehleMarken } from '../karten.js';
+import { BESUCH_PAUSE_MS, adressHinweis, auchHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, neuDatum, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurSuche, passtZurStufe, registerBuchstabe, schreibeBesuchFort, sortierDatum, teileAuch, zaehle, zaehleMarken } from '../karten.js';
 
 const h = { id: 'h', source: 'Petzl', sourceLabel: 'Petzl', title: 'RECALL OF NEWTON HARNESSES', date: '2025-03-04', manufacturerName: 'Petzl', products: [] };
 const d = { id: 'd', zuId: 'h', source: 'DAV', sourceLabel: 'DAV', title: 'Gurte Fast und Easyfit', date: '2025-03-13', suchworte: 'rueckruf petzl gurtreihe', products: [] };
@@ -248,4 +248,25 @@ test('Adresszeile nur bei gekürztem Titel und nur, wenn sie etwas Neues sagt', 
   assert.equal(r('GRIVEL Steigeisen: Sicherheitswarnung zu EVO-Kipphebel und…', 'sicherheitswarnung grivel steigeisen'), '');
   assert.equal(r('Skitourenbindungen von Atomic – Rückruf', 'rueckruf atomic armada'), '');
   assert.equal(r('Update…'), '');
+});
+
+test('Weitere Meldungen des Herstellers stehen getrennt von denen anderer Quellen', () => {
+  const eigen = { ...h, id: 'h1', zuId: 'h', date: '2025-02-20' };
+  const karte = (...auch) => bildeKarten([h, ...auch])[0];
+  const t = teileAuch(karte(eigen, d));
+  assert.deepEqual([t.eigene.map((r) => r.id), t.andere.map((r) => r.id)], [['h1'], ['d']]);
+  assert.equal(auchHinweis(karte()), '');
+  assert.equal(auchHinweis(karte(d)), 'Auch bei einer weiteren Quelle gemeldet');
+  assert.equal(auchHinweis(karte(d, { ...d, id: 'd2' })), 'Auch bei 2 weiteren Quellen gemeldet');
+  assert.equal(auchHinweis(karte(eigen)), 'Eine weitere Meldung des Herstellers');
+  assert.equal(auchHinweis(karte(eigen, { ...eigen, id: 'h2' })), '2 weitere Meldungen des Herstellers');
+  assert.equal(auchHinweis(karte(eigen, d)), 'Eine weitere Meldung des Herstellers, auch bei einer weiteren Quelle gemeldet');
+});
+
+test('Neu: meldet der Hersteller selbst nach, gilt die Karte wieder als neu', () => {
+  const erste = { ...h, id: 'h1', zuId: 'h', date: '2026-09-29' };
+  const [k] = bildeKarten([{ ...h, date: '2026-10-06' }, erste, { ...d, date: '2026-09-30' }]);
+  assert.equal(neuDatum(k), '2026-10-06');
+  assert.ok(istNeu(k, '2026-10-02'));
+  assert.ok(!istNeu(k, '2026-10-07'));
 });

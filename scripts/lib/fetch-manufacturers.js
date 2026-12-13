@@ -347,7 +347,8 @@ function sammler(hub) {
   const seen = new Set();
   const gehoert = (url) => !!url && hostOk(hub, url) && hub.linkRe.test(url);
   const neu = (url) => !seen.has(kennung(url));
-  const nimm = (adresse, title, d) => {
+  // produkt: Überschrift des Produkts auf der Seite; ordneZu() macht aus ihren Meldungen eine Karte.
+  const nimm = (adresse, title, d, produkt) => {
     const url = adresse && adresse.split('#')[0]; // ein Anker ist keine eigene Meldung
     if (!gehoert(url) || !neu(url)) return;
     if (out.length >= MAX_JE_HUB) throw new Error(`zu viele Einträge (über ${MAX_JE_HUB}), Seite verworfen`);
@@ -357,6 +358,7 @@ function sammler(hub) {
     if (NUTZUNGSVERBOT.test(dateiWorte(url))) r.severity = 'high';
     if (d?.nurMonat) r.nurMonat = true;
     if (d?.nurJahr) r.nurJahr = true;
+    if (produkt) r.ueberschrift = produkt;
     out.push(r);
   };
   const verwirf = (text) => { if (verworfen.length < MAX_JE_HUB) verworfen.push(String(text).slice(0, 200)); };
@@ -406,7 +408,7 @@ function leseGrivel(hub, content) {
     if (!s.gehoert(url)) { s.verwirf(l.text); continue; }
     const art = m[2].replace(/\s*\(see official communication\)/i, '').trim();
     const produkt = kopfVor(l.von);
-    s.nimm(url, produkt ? `${produkt}: ${art}` : art, d);
+    s.nimm(url, produkt ? `${produkt}: ${art}` : art, d, produkt);
   }
   return { records: s.out, found: s.out.length, verworfen: s.verworfen };
 }

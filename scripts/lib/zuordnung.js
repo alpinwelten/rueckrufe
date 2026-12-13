@@ -1,6 +1,6 @@
-// zuordnung.js — hängt Meldungen der Sammelquellen an die Karte desselben Rückrufs.
-// Jede Meldung bleibt ein eigener Datensatz und bekommt nur einen Verweis (zuId). Die App zeigt
-// sie dann unter „Auch gemeldet bei“. Im Zweifel bleibt es bei zwei Karten.
+// zuordnung.js — hängt Meldungen zum selben Rückruf an eine Karte: die der Sammelquellen und mehrere
+// Meldungen eines Herstellers zum selben Produkt. Jede Meldung bleibt ein eigener Datensatz und bekommt
+// nur einen Verweis (zuId). Im Zweifel bleibt es bei zwei Karten.
 import { BRANDS, SAMMEL, normalizeBrandText } from './taxonomy.js';
 import { adressWorte } from './fetch-sammlungen.js';
 
@@ -64,10 +64,39 @@ function widerspruch(a, b) {
 const gleichesModell = (a, b) => !widerspruch(a, b) && a.some((x) => b.some((y) => teilmenge(x, y) || teilmenge(y, x)));
 
 const TAG = 864e5;
+const PAUSE = 365 * TAG; // schweigt der Hersteller länger zu einem Produkt, ist die nächste Meldung ein neuer Vorgang
+const STUFE = { high: 3, medium: 2, info: 1 };
+// Überschriften einer Seite, die kein Produkt nennen: Darunter können verschiedene Rückrufe stehen.
+const SEITENWORTE = new Set('alerts notices news archive communication communications official customer care service information latest all our products'.split(' '));
 const genau = (r) => !!r.date && !r.nurJahr; // ein Monat genügt, ein Jahr nicht
 const beginn = (r) => Date.parse(r.date);
 const ende = (r) => beginn(r) + (r.nurMonat ? 30 * TAG : 0);
 const abstand = (a, b) => Math.max(0, beginn(a) - ende(b), beginn(b) - ende(a));
+
+/**
+ * Mehrere Meldungen desselben Herstellers unter derselben Produktüberschrift (`ueberschrift`, bisher nur Grivel):
+ * Map von der id jeder älteren Meldung zur id der jüngsten, die die Karte führt (sie nennt den aktuellen Stand).
+ * Der Titel zählt nie: „Important Safety Notice“ steht bei DMM vor verschiedenen Rückrufen.
+ */
+function folgemeldungen(records) {
+  const gruppen = new Map();
+  for (const r of records) {
+    if (!r.ueberschrift || !genau(r) || ![...modell(r.ueberschrift, r.brandKey)].some((w) => !SEITENWORTE.has(w))) continue;
+    const k = `${r.source}|${falten(r.ueberschrift).replace(/[^a-z0-9]+/g, ' ').trim()}`;
+    if (!gruppen.has(k)) gruppen.set(k, []);
+    gruppen.get(k).push(r);
+  }
+  const fuehrt = new Map();
+  for (const g of gruppen.values()) {
+    g.sort((a, b) => beginn(b) - beginn(a) || (STUFE[b.severity] || 0) - (STUFE[a.severity] || 0) || (a.id < b.id ? -1 : 1));
+    let kopf = g[0];
+    for (let i = 1; i < g.length; i++) {
+      if (beginn(g[i - 1]) - beginn(g[i]) > PAUSE) kopf = g[i];
+      else fuehrt.set(g[i].id, kopf.id);
+    }
+  }
+  return fuehrt;
+}
 
 /**
  * Setzt zuId neu. Verglichen wird immer mit der Karte selbst, nie mit einer schon zugeordneten
@@ -78,6 +107,8 @@ const abstand = (a, b) => Math.max(0, beginn(a) - ende(b), beginn(b) - ende(a));
 export function ordneZu(records) {
   const alle = records.map(({ zuId, ...r }) => r);
   const rang = (r) => SAMMEL.indexOf(r.source);
+  const fuehrt = folgemeldungen(alle);
+  for (const r of alle) if (fuehrt.has(r.id)) r.zuId = fuehrt.get(r.id);
   const nachMarke = new Map(); // Marke -> [{ r, m }]
   for (const r of [...alle].sort((a, b) => rang(a) - rang(b))) {
     if (!r.brandKey) continue;
@@ -109,7 +140,8 @@ export function ordneZu(records) {
           .sort((a, b) => Math.abs(beginn(a.r) - beginn(e.r)) - Math.abs(beginn(b.r) - beginn(e.r)))[0];
         const bester = datiert || passend.find((k) => !genau(k.r) && rang(k.r) < 0
           && (!k.r.nurJahr || k.r.date?.slice(0, 4) === e.r.date.slice(0, 4)) && einVorgang(k));
-        if (bester) { e.r.zuId = bester.r.id; continue; }
+        // Passt sie zu einer älteren Meldung des Herstellers, gehört sie auf die Karte der jüngsten.
+        if (bester) { e.r.zuId = fuehrt.get(bester.r.id) || bester.r.id; continue; }
       }
       karten.push(e);
     }

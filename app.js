@@ -10,7 +10,7 @@
    http/https geprüft (sicherUrl).
    ============================================================ */
 
-import { adressHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, zaehle, zaehleMarken } from './karten.js';
+import { adressHinweis, auchHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, teileAuch, zaehle, zaehleMarken } from './karten.js';
 
 /* ---------- Konfiguration / Konstanten ---------- */
 
@@ -771,9 +771,8 @@ function renderZeile(r) {
   oben.append(erstelle('span', 'z-stufe', def.label), erstelle('span', 'z-hersteller', herstellerName(r)));
   if (neu) oben.append(erstelle('span', 'z-neu', 'Neu'));
   text.append(oben, erstelle('span', 'z-titel', r.title || 'Ohne Titel'));
-  if (r.auch.length) {
-    text.append(erstelle('span', 'z-auch-hinweis', r.auch.length === 1 ? 'Auch bei einer weiteren Quelle gemeldet' : `Auch bei ${r.auch.length} weiteren Quellen gemeldet`));
-  }
+  const weitere = auchHinweis(r);
+  if (weitere) text.append(erstelle('span', 'z-auch-hinweis', weitere));
   sum.append(text);
   det.append(sum);
 
@@ -853,15 +852,17 @@ function renderEinzelheiten(r) {
     box.append(reihe);
   }
 
-  if (r.auch.length) box.append(renderAuch(r.auch));
+  const { eigene, andere } = teileAuch(r);
+  if (eigene.length) box.append(renderAuch('Weitere Meldungen des Herstellers', eigene));
+  if (andere.length) box.append(renderAuch('Auch gemeldet bei', andere));
   box.append(renderAktionen(r));
   return box;
 }
 
-/** „Auch gemeldet bei“: weitere Meldungen zum selben Rückruf, älteste zuerst. */
-function renderAuch(meldungen) {
+/** Weitere Meldungen zum selben Rückruf unter einer Überschrift, älteste zuerst. */
+function renderAuch(titel, meldungen) {
   const box = erstelle('div', 'z-auch');
-  box.append(erstelle('h3', 'z-unter', 'Auch gemeldet bei'));
+  box.append(erstelle('h3', 'z-unter', titel));
   const liste = erstelle('ul');
   for (const m of [...meldungen].sort((a, b) => (a.date || '').localeCompare(b.date || ''))) {
     const li = erstelle('li');

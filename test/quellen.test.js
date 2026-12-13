@@ -11,6 +11,7 @@ import { normalizeCpsc, fetchCpsc } from '../scripts/lib/fetch-cpsc.js';
 import { fetchText } from '../scripts/lib/http.js';
 import { einzeilig } from '../scripts/lib/log.js';
 import { abdeckung } from '../scripts/lib/abdeckung.js';
+import { bildeKarten } from '../karten.js';
 
 const hub = (s) => HUBS.find((h) => h.source === s);
 const H = 3600e3;
@@ -716,4 +717,69 @@ test('Grivel: viele Überschriften mal viele Links bremsen den Lauf nicht', () =
   parseHub(hub('Grivel'), seite);
   const ms = Date.now() - start;
   assert.ok(ms < 2500, `${ms} ms`);
+});
+
+// --- Mehrere Meldungen des Herstellers zum selben Produkt: eine Karte (13.12.2026) ---
+
+const GRIVEL_CDN = 'https://cdn.shopify.com/s/files/1/0030/4044/4451/files';
+const grivelSeite = (...abschnitte) => parseHub(hub('Grivel'), abschnitte
+  .map(([kopf, ...links]) => `<h2>${kopf}</h2>${links.map(([datei, text]) => `<p><a href="${GRIVEL_CDN}/Meldung_${datei}.pdf"><strong>${text}</strong></a></p>`).join('')}`).join('')).records;
+const zielVon = (records) => Object.fromEntries(ordneZu(records).map((r) => [r.date, r.zuId && records.find((x) => x.id === r.zuId).date]));
+
+test('Grivel: Meldungen unter derselben Produktüberschrift werden eine Karte, die jüngste führt', () => {
+  const r = grivelSeite(
+    ['BI-FOLD BAR 16 / 19 / 22 crampon bar', ['Stop_Use_BiFold', '29 September 2026, PRELIMINARY SAFETY NOTICE'], ['R-05', '6 October 2026, CORRECTIVE ACTION NOTICE']],
+    ['RAMBO4 CRAMP-O-MATIC EVO&nbsp;', ['r1', '13 January 2026, PRELIMINARY SAFETY RECALL'], ['r2', '16 January 2026, CORRECTIVE ACTION NOTICE'], ['r3', '29 January 2026, CORRECTIVE ACTION INSTRUCTIONS']],
+  );
+  assert.deepEqual(zielVon(r), {
+    '2026-09-29': '2026-10-06', '2026-10-06': undefined,
+    '2026-01-13': '2026-01-29', '2026-01-16': '2026-01-29', '2026-01-29': undefined,
+  });
+  const karten = bildeKarten(ordneZu(r));
+  assert.equal(karten.length, 2);
+  assert.equal(karten.reduce((n, k) => n + 1 + k.auch.length, 0), 5); // keine Meldung verschwindet
+  assert.equal(karten.find((k) => k.date === '2026-10-06').severity, 'high'); // Nutzungsverbot der ersten Meldung bleibt
+});
+
+test('Doppelkarten: nur dieselbe Produktüberschrift zählt, nie der Titelanfang', () => {
+  // DMM: zwei verschiedene Rückrufe, beide Titel beginnen mit „Important Safety Notice“
+  const a = meldung('DMM', 'Important Safety Notice: Revolver', '2022-03-01', 'dmm', 'https://dmmwales.com/a');
+  const b = meldung('DMM', 'Important Safety Notice: Vault', '2022-03-20', 'dmm', 'https://dmmwales.com/b');
+  assert.deepEqual(bildeKarten(ordneZu([a, b])).length, 2);
+  const zwei = grivelSeite(['BI-FOLD BAR', ['a', '1 May 2026, NOTICE']], ['RAMBO4', ['b', '2 May 2026, NOTICE']]);
+  assert.equal(bildeKarten(ordneZu(zwei)).length, 2);
+});
+
+test('Doppelkarten: allgemeine Überschrift ohne Produktnamen fasst nichts zusammen', () => {
+  // Baut Grivel die Seite um, stünden sonst alle Rückrufe auf einer Karte
+  for (const kopf of ['Safety alerts', 'Safety Notices', 'Grivel recalls 2026', 'Customer care', 'Official communications', 'News', '']) {
+    const r = grivelSeite([kopf, ['a', '1 May 2026, RAMBO4 RECALL'], ['b', '20 May 2026, BI-FOLD RECALL']]);
+    assert.equal(r.length, 2, kopf);
+    assert.equal(bildeKarten(ordneZu(r)).length, 2, kopf);
+  }
+});
+
+test('Doppelkarten: nach über einem Jahr Pause ist es ein neuer Vorgang', () => {
+  const r = grivelSeite(['RAMBO4', ['a', '13 January 2024, RECALL'], ['b', '29 October 2024, INSTRUCTIONS'], ['c', '1 March 2026, RECALL']]);
+  assert.deepEqual(zielVon(r), { '2024-01-13': '2024-10-29', '2024-10-29': undefined, '2026-03-01': undefined });
+});
+
+test('Doppelkarten: gleicher Tag, die höhere Stufe führt, unabhängig von der Reihenfolge', () => {
+  const r = grivelSeite(['RAMBO4', ['a', '1 May 2026, NOTICE'], ['Stop_Use_b', '1 May 2026, NOTICE']]);
+  for (const liste of [r, [...r].reverse()]) assert.deepEqual(bildeKarten(ordneZu(liste)).map((k) => k.sourceUrl), [`${GRIVEL_CDN}/Meldung_Stop_Use_b.pdf`]);
+});
+
+test('Doppelkarten: eine Sammelmeldung zur ersten Meldung hängt an der führenden Karte, nicht in einer Kette', () => {
+  const r = grivelSeite(['RAMBO4 CRAMP-O-MATIC EVO', ['a', '13 January 2026, RECALL'], ['b', '29 June 2026, INSTRUCTIONS']]);
+  const dav = meldung('DAV', 'Rückruf: Grivel Rambo4', '2026-01-20', 'grivel', 'https://www.alpenverein.de/artikel/rueckruf-grivel-rambo4_1');
+  const karten = bildeKarten(ordneZu([dav, ...r]));
+  assert.deepEqual(karten.map((k) => k.date), ['2026-06-29']);
+  assert.deepEqual(karten[0].auch.map((x) => x.source).sort(), ['DAV', 'Grivel']);
+});
+
+test('Doppelkarten: aus dem letzten Stand übernommene Meldungen bleiben auf der Karte', () => {
+  const r = grivelSeite(['RAMBO4', ['a', '13 January 2026, RECALL'], ['b', '29 January 2026, INSTRUCTIONS']]);
+  const { records } = fuehreZusammen([r[1]], JSON.parse(JSON.stringify(r)), iso(0));
+  assert.equal(records.length, 2);
+  assert.equal(bildeKarten(ordneZu(records)).length, 1);
 });
