@@ -122,6 +122,8 @@ Schema eines Recall-Objekts:
 | `nurJahr`, `nurMonat` | boolean | `date` ist ein Platzhalter, die App zeigt nur Jahr bzw. Monat und Jahr |
 | `zuId` | string | `id` der Karte, zu der diese Meldung gehört |
 | `kurztitel` | string | geprüfter deutscher Titel „Produkt: Mangel“ aus `data/kurztitel.json`; die App zeigt ihn statt `title` |
+| `nutzungsstopp` | string | geprüfter Nutzungsstopp laut `data/gefahrenstufen.json`: `ja` oder `bis-pruefung` |
+| `stufeQuelle` | string | Stufe ohne die Liste, nur wenn sie angehoben wurde |
 | `ueberschrift` | string | Produktüberschrift der Herstellerseite, unter der die Meldung steht (nur Grivel); Maßstab für „eine Karte je Produkt“ |
 | `weitereMarken` | object[] | außer `brandKey` genannte Marken `{ key, name }` („Atomic, Salomon“), für Herstellerfilter und Abdeckung |
 | `suchworte` | string | nur DAV: Wörter der Adresse, für Suche und Zuordnung; die App zeigt sie bei gekürzten Titeln, wenn sie etwas Neues sagen |
@@ -152,6 +154,13 @@ Die gesamte Klassifikation lebt in `scripts/lib/taxonomy.js` und wird von allen 
 - **`high`** (rot) – akute Gefahr / sofort stoppen (`fatal`, `death`, `stop using`, „stop use“ als ganze Wörter, `lebensgefahr`, `tödlich`, `schwere verletzung` …),
 - **`medium`** (gelb) – regulärer Rückruf (Wort `recall`/`rückruf`/`zurückgerufen`); auch der Default,
 - **`info`** (grün/neutral) – Prüfung/Sicherheitshinweis (`safety check`, `inspection`, `sicherheitshinweis`, `warnhinweis` …).
+
+**Geprüfte Gefahrenstufen.** Bei Herstellern, DAV und produktwarnung.eu sieht `classifySeverity()` nur den Titel. `data/gefahrenstufen.json` hält je Meldung mit Zitat fest, ob der Text einen Nutzungsstopp verlangt und Lebensgefahr oder schwere Verletzung nennt; `setzeStufen()` (`scripts/lib/stufen.js`) wendet das bei jedem Lauf vor der Zuordnung an.
+
+- **Regel:** Stopp und Lebensgefahr zusammen ergeben `high`. Der bloße Stopp steht in fast jedem zweiten Rückruf, allein würde er Rot entwerten. Er erscheint deshalb als Satz in der aufgeklappten Zeile (`stoppHinweis()` in `karten.js`), auf der Karte auch dann, wenn er nur in einer zugeordneten Meldung steht.
+- **Nur anheben:** Die Liste senkt eine Stufe nie. CPSC-Meldungen bleiben außen vor: Ihr Text liegt dem Lauf vor, und die Aufforderung, das Produkt nicht mehr zu benutzen, steht dort in fast jeder Meldung.
+- **Im Zweifel warnen:** Ändert die Quelle Titel oder Datei, bleibt die Einstufung und das Log meldet „neu prüfen“. Ist die Liste fehlerhaft, gelten die Einstufungen des letzten Laufs weiter, der Lauf wird nach dem Speichern rot (`scripts/pruefe-stufen.js`).
+- **Grenze:** Eine neue Meldung zeigt bis zur Prüfung die Stufe laut Titel.
 
 ## Deduplizierung
 

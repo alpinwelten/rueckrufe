@@ -12,6 +12,7 @@ on:
     paths:
       - 'scripts/**' # bei Pipeline-Änderungen Daten neu erzeugen
       - 'data/kurztitel.json' # neue oder geänderte Kurztitel übernehmen
+      - 'data/gefahrenstufen.json' # ebenso geprüfte Gefahrenstufen
 
 permissions:
   contents: write
@@ -55,7 +56,7 @@ jobs:
           git commit -m "data: Rückrufe aktualisiert ($(date -u +'%Y-%m-%dT%H:%MZ'))"
           # Robuster Push: Wenn ein paralleler Lauf (Cron/Push) den Remote bewegt,
           # bleibt der gelesene Stand, sofern dort nur anderes geändert wurde. Sind die Daten
-          # selbst oder die Kurztitel geändert, wird auf dem neuen Stand neu gebaut. Die alte Datei darüberzukopieren würde dort
+          # selbst oder eine gepflegte Liste geändert, wird auf dem neuen Stand neu gebaut. Die alte Datei darüberzukopieren würde dort
           # ergänzte oder von Hand gelöschte Rückrufe überschreiben.
           for attempt in 1 2 3; do
             if git push; then
@@ -64,7 +65,7 @@ jobs:
             fi
             echo "Push abgelehnt – Remote hat sich bewegt, setze neu auf (Versuch $attempt)…"
             git fetch origin main
-            if git diff --quiet HEAD^ origin/main -- data/recalls.json data/kurztitel.json; then
+            if git diff --quiet HEAD^ origin/main -- data/recalls.json data/kurztitel.json data/gefahrenstufen.json; then
               git rebase origin/main
               continue
             fi
@@ -86,3 +87,7 @@ jobs:
       - name: Kurztitel prüfen (rot, wenn data/kurztitel.json fehlerhaft ist)
         if: ${{ !cancelled() }} # auch melden, wenn eine Quelle überfällig ist
         run: node scripts/pruefe-kurztitel.js
+
+      - name: Gefahrenstufen prüfen (rot, wenn data/gefahrenstufen.json fehlerhaft ist)
+        if: ${{ !cancelled() }}
+        run: node scripts/pruefe-stufen.js

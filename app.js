@@ -10,7 +10,7 @@
    http/https geprüft (sicherUrl).
    ============================================================ */
 
-import { adressHinweis, auchHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, kartenTitel, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, teileAuch, zaehle, zaehleMarken } from './karten.js';
+import { adressHinweis, auchHinweis, bildeKarten, formatDatum, gueltigerTag, istNeu, kartenTitel, passtZuMarken, passtZurKategorie, passtZurQuelle, passtZurStufe, passtZurSuche, registerBuchstabe, schreibeBesuchFort, sortierDatum, stoppHinweis, teileAuch, zaehle, zaehleMarken } from './karten.js';
 
 /* ---------- Konfiguration / Konstanten ---------- */
 
@@ -818,6 +818,13 @@ function renderEinzelheiten(r) {
   // Aus einem früheren Lauf übernommen: die Quelle führt die Meldung derzeit nicht
   if (typeof r.fehltSeit === 'string') {
     box.append(erstelle('p', 'z-vermerk', `Seit ${formatDatum({ date: r.fehltSeit.slice(0, 10) })} nicht mehr in der Übersicht der Quelle. Der Rückruf kann weiter gelten, bitte die Meldung prüfen.`));
+  }
+
+  const stopp = stoppHinweis(r);
+  if (stopp) {
+    const p = erstelle('p', 'z-gefahr');
+    p.append(erstelle('strong', null, 'Nutzungsstopp: '), document.createTextNode(stopp));
+    box.append(p);
   }
 
   if (typeof r.hazard === 'string' && r.hazard.trim()) {
