@@ -3,7 +3,7 @@
 
 // Cache-Name mit Version. Bei Änderungen der App-Shell die Versionsnummer hochzählen,
 // damit alte Caches im activate-Schritt entfernt werden.
-const CACHE = 'rueckrufe-v6';
+const CACHE = 'rueckrufe-v7';
 // Daran erkennt der Service Worker seine eigenen Caches (auch ältere Versionen).
 const VORSILBE = 'rueckrufe-';
 
