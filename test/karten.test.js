@@ -250,17 +250,19 @@ test('Adresszeile nur bei gekürztem Titel und nur, wenn sie etwas Neues sagt', 
   assert.equal(r('Update…'), '');
 });
 
-test('Weitere Meldungen des Herstellers stehen getrennt von denen anderer Quellen', () => {
+test('Frühere Meldungen des Herstellers stehen getrennt von denen anderer Quellen', () => {
   const eigen = { ...h, id: 'h1', zuId: 'h', date: '2025-02-20' };
   const karte = (...auch) => bildeKarten([h, ...auch])[0];
   const t = teileAuch(karte(eigen, d));
   assert.deepEqual([t.eigene.map((r) => r.id), t.andere.map((r) => r.id)], [['h1'], ['d']]);
   assert.equal(auchHinweis(karte()), '');
   assert.equal(auchHinweis(karte(d)), 'Auch bei einer weiteren Quelle gemeldet');
-  assert.equal(auchHinweis(karte(d, { ...d, id: 'd2' })), 'Auch bei 2 weiteren Quellen gemeldet');
-  assert.equal(auchHinweis(karte(eigen)), 'Eine weitere Meldung des Herstellers');
-  assert.equal(auchHinweis(karte(eigen, { ...eigen, id: 'h2' })), '2 weitere Meldungen des Herstellers');
-  assert.equal(auchHinweis(karte(eigen, d)), 'Eine weitere Meldung des Herstellers, auch bei einer weiteren Quelle gemeldet');
+  assert.equal(auchHinweis(karte(d, { ...d, id: 'd2', source: 'Produktwarnung' })), 'Auch bei 2 weiteren Quellen gemeldet');
+  // Zwei Meldungen derselben Stelle sind eine Quelle
+  assert.equal(auchHinweis(karte(d, { ...d, id: 'd2' })), 'Auch bei einer weiteren Quelle gemeldet');
+  assert.equal(auchHinweis(karte(eigen)), 'Eine frühere Meldung des Herstellers');
+  assert.equal(auchHinweis(karte(eigen, { ...eigen, id: 'h2' })), '2 frühere Meldungen des Herstellers');
+  assert.equal(auchHinweis(karte(eigen, d)), 'Eine frühere Meldung des Herstellers, auch bei einer weiteren Quelle gemeldet');
 });
 
 test('Neu: meldet der Hersteller selbst nach, gilt die Karte wieder als neu', () => {

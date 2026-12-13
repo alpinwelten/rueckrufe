@@ -21,7 +21,7 @@ export function bildeKarten(meldungen) {
 
 const STUFEN = { info: 1, medium: 2, high: 3 };
 
-/** Zugeordnete Meldungen getrennt: weitere des Herstellers selbst (gleiche Quelle wie die Karte) und die anderer Quellen. */
+/** Zugeordnete Meldungen getrennt: frühere des Herstellers selbst (gleiche Quelle wie die Karte) und die anderer Quellen. */
 export function teileAuch(karte) {
   return { eigene: karte.auch.filter((r) => r.source === karte.source), andere: karte.auch.filter((r) => r.source !== karte.source) };
 }
@@ -29,9 +29,10 @@ export function teileAuch(karte) {
 /** Hinweis in der zugeklappten Zeile; leer, wenn es nur eine Meldung gibt. */
 export function auchHinweis(karte) {
   const { eigene, andere } = teileAuch(karte);
-  const bei = andere.length === 1 ? 'bei einer weiteren Quelle gemeldet' : `bei ${andere.length} weiteren Quellen gemeldet`;
+  const quellen = new Set(andere.map((r) => r.source)).size; // zwei Meldungen des DAV sind eine Quelle
+  const bei = quellen === 1 ? 'bei einer weiteren Quelle gemeldet' : `bei ${quellen} weiteren Quellen gemeldet`;
   if (!eigene.length) return andere.length ? `Auch ${bei}` : '';
-  const selbst = eigene.length === 1 ? 'Eine weitere Meldung des Herstellers' : `${eigene.length} weitere Meldungen des Herstellers`;
+  const selbst = eigene.length === 1 ? 'Eine frühere Meldung des Herstellers' : `${eigene.length} frühere Meldungen des Herstellers`;
   return andere.length ? `${selbst}, auch ${bei}` : selbst;
 }
 

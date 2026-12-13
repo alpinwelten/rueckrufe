@@ -39,11 +39,15 @@ const falten = (s) => String(s || '').normalize('NFC').toLowerCase()
   .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
   .normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-/** Wörter, die das Modell bezeichnen, einschließlich Nummern. Leer, wenn kein Name dabei ist. */
-export function modell(text, brandKey) {
+function modellworte(text, brandKey) {
   const marke = new Set((BRANDS.find((b) => b.key === brandKey)?.aliases || []).flatMap((a) => falten(normalizeBrandText(a)).split(' ')));
   const ohneMeldetag = String(text || '').replace(/\(Meldung vom [\d.]+\)/, ' '); // Skylotec-Titel
-  const worte = (falten(ohneMeldetag).match(/[a-z0-9]+/g) || []).filter((w) => (w.length > 1 || /\d/.test(w)) && !ALLGEMEIN.has(w) && !marke.has(w) && !/^20\d\d$/.test(w));
+  return (falten(ohneMeldetag).match(/[a-z0-9]+/g) || []).filter((w) => (w.length > 1 || /\d/.test(w)) && !ALLGEMEIN.has(w) && !marke.has(w) && !/^20\d\d$/.test(w));
+}
+
+/** Wörter, die das Modell bezeichnen, einschließlich Nummern. Leer, wenn kein Name dabei ist. */
+export function modell(text, brandKey) {
+  const worte = modellworte(text, brandKey);
   return worte.some((w) => /[a-z]{2}/.test(w)) ? new Set(worte) : new Set();
 }
 
@@ -66,29 +70,43 @@ const gleichesModell = (a, b) => !widerspruch(a, b) && a.some((x) => b.some((y) 
 const TAG = 864e5;
 const PAUSE = 365 * TAG; // schweigt der Hersteller länger zu einem Produkt, ist die nächste Meldung ein neuer Vorgang
 const STUFE = { high: 3, medium: 2, info: 1 };
-// Überschriften einer Seite, die kein Produkt nennen: Darunter können verschiedene Rückrufe stehen.
-const SEITENWORTE = new Set('alerts notices news archive communication communications official customer care service information latest all our products'.split(' '));
+// Wörter allgemeiner Überschriften. Die eigentliche Sicherung ist nenntProdukt(); die Liste fängt nur ab, was auch in Dateinamen steht.
+const SEITENWORTE = new Set(`affected alerts all archive archived care communication communications current customer document documents
+  end info information latest more news notices official previous products read service technical updates users warnings`.trim().split(/\s+/));
+
 const genau = (r) => !!r.date && !r.nurJahr; // ein Monat genügt, ein Jahr nicht
 const beginn = (r) => Date.parse(r.date);
 const ende = (r) => beginn(r) + (r.nurMonat ? 30 * TAG : 0);
 const abstand = (a, b) => Math.max(0, beginn(a) - ende(b), beginn(b) - ende(a));
 
+// Steht das Produkt der Überschrift auch im Linktext oder im Dateinamen der Meldung? Nur dann ist belegt, dass die
+// Überschrift ein Produkt nennt und die Meldung dazu gehört. Es zählen Wörter ab vier Buchstaben und Kürzel mit Ziffer (G20).
+function nenntProdukt(r) {
+  const produkt = modellworte(r.ueberschrift, r.brandKey).filter((w) => !SEITENWORTE.has(w) && (/^[a-z]{4,}$/.test(w) || (/[a-z]/.test(w) && /\d/.test(w))));
+  const art = r.title.startsWith(`${r.ueberschrift}: `) ? r.title.slice(r.ueberschrift.length + 2) : '';
+  const datei = String(r.sourceUrl || '').split(/[?#]/)[0].split('/').pop();
+  const belege = [art, datei].map((t) => falten(t).replace(/[^a-z0-9]+/g, ''));
+  return produkt.some((w) => belege.some((b) => b.includes(w)));
+}
+
 /**
  * Mehrere Meldungen desselben Herstellers unter derselben Produktüberschrift (`ueberschrift`, bisher nur Grivel):
  * Map von der id jeder älteren Meldung zur id der jüngsten, die die Karte führt (sie nennt den aktuellen Stand).
- * Der Titel zählt nie: „Important Safety Notice“ steht bei DMM vor verschiedenen Rückrufen.
+ * Am selben Tag führt, was noch auf der Seite steht, dann die höhere Stufe.
+ * Der Titelanfang zählt nie: „Important Safety Notice“ steht bei DMM vor verschiedenen Rückrufen.
  */
 function folgemeldungen(records) {
   const gruppen = new Map();
   for (const r of records) {
-    if (!r.ueberschrift || !genau(r) || ![...modell(r.ueberschrift, r.brandKey)].some((w) => !SEITENWORTE.has(w))) continue;
-    const k = `${r.source}|${falten(r.ueberschrift).replace(/[^a-z0-9]+/g, ' ').trim()}`;
+    if (!r.ueberschrift || !genau(r) || !nenntProdukt(r)) continue;
+    const k = `${r.source}|${r.ueberschrift.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim()}`; // „RAMBO4“ ist nicht „RAMBO4+“
     if (!gruppen.has(k)) gruppen.set(k, []);
     gruppen.get(k).push(r);
   }
   const fuehrt = new Map();
   for (const g of gruppen.values()) {
-    g.sort((a, b) => beginn(b) - beginn(a) || (STUFE[b.severity] || 0) - (STUFE[a.severity] || 0) || (a.id < b.id ? -1 : 1));
+    g.sort((a, b) => beginn(b) - beginn(a) || !!a.fehltSeit - !!b.fehltSeit
+      || (STUFE[b.severity] || 0) - (STUFE[a.severity] || 0) || (a.id < b.id ? -1 : 1));
     let kopf = g[0];
     for (let i = 1; i < g.length; i++) {
       if (beginn(g[i - 1]) - beginn(g[i]) > PAUSE) kopf = g[i];

@@ -17,7 +17,7 @@ Die Daten stammen aus vier Quellengruppen:
 - **Sammelquellen** – Listen, die Rückrufe vieler Bergsportmarken führen: **DAV** (alpenverein.de, „Rückrufe & Warnhinweise“) und **produktwarnung.eu** (Rubrik Bergsport). Übernommen werden nur Titel, Datum und Link, keine Texte und keine Bilder.
 - **EU Safety Gate** (RAPEX) – best-effort über den `r.jina.ai`-Proxy (siehe Grenzen unten).
 
-Melden mehrere Quellen denselben Rückruf, zeigt die App **eine Zeile** und darin „Auch gemeldet bei“ mit Quelle, Datum und Link. Meldet ein Hersteller mehrmals zum selben Produkt (derzeit bei Grivel erkannt), führt seine jüngste Meldung die Zeile, die älteren stehen darin unter „Weitere Meldungen des Herstellers“. Suche und Filter treffen auch diese Meldungen, und die Zeile zeigt die höchste Stufe aller Meldungen.
+Melden mehrere Quellen denselben Rückruf, zeigt die App **eine Zeile** und darin „Auch gemeldet bei“ mit Quelle, Datum und Link. Meldet ein Hersteller mehrmals zum selben Produkt (derzeit bei Grivel erkannt), führt seine jüngste Meldung die Zeile, die älteren stehen darin unter „Frühere Meldungen des Herstellers“. Suche und Filter treffen auch diese Meldungen, und die Zeile zeigt die höchste Stufe aller Meldungen.
 
 Die Oberfläche in Kürze (Einzelheiten in `docs/spec.md`, Abschnitt Frontend):
 
@@ -131,7 +131,7 @@ Ein Recall-Objekt in `data/recalls.json`:
 | `sources` | object[] | Alle Quellen nach Dedup (`{ source, sourceLabel, url }`) |
 | `reference` | string | (nur Safety Gate) Meldungsreferenz |
 | `nurJahr` / `nurMonat` | boolean | Nur Jahr bzw. Monat bekannt, `date` ist dann ein Platzhalter (1. Januar / Monatserster) |
-| `zuId` | string | Gehört zum selben Rückruf wie die Meldung mit dieser `id`; die App zeigt sie dort unter „Auch gemeldet bei“ oder „Weitere Meldungen des Herstellers“ |
+| `zuId` | string | Gehört zum selben Rückruf wie die Meldung mit dieser `id`; die App zeigt sie dort unter „Auch gemeldet bei“ oder „Frühere Meldungen des Herstellers“ |
 | `weitereMarken` | object[] | Außer `brandKey` genannte Marken (`{ key, name }`), für Herstellerfilter und Abdeckung |
 | `suchworte` | string | (nur DAV) Wörter der Adresse, für Suche, Zuordnung und gekürzte Titel |
 | `fehltSeit` | string | Die Quelle führt die Meldung seit diesem Lauf nicht mehr (nur gesetzt, wenn die Quelle in dem Lauf in Ordnung war) |
