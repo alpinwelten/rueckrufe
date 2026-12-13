@@ -27,7 +27,7 @@ export const BRANDS = [
   { key: 'grivel', name: 'Grivel', home: 'https://www.grivel.com', recall: 'https://grivel.com/pages/safety-alerts', aliases: ['grivel'] },
   { key: 'kong', name: 'KONG', home: 'https://www.kong.it', recall: 'https://www.kong.it', aliases: ['kong'], denies: ['hong kong'], ambiguous: true },
   { key: 'salewa', name: 'Salewa', home: 'https://www.salewa.com', recall: 'https://www.salewa.com', aliases: ['salewa', 'oberalp'] },
-  { key: 'ocun', name: 'Ocún', home: 'https://www.ocun.com', recall: 'https://www.ocun.com/de/service/recalls', aliases: ['ocun', 'ocún'] },
+  { key: 'ocun', name: 'Ocún', home: 'https://www.ocun.com', recall: 'https://www.ocun.com/de/service/recalls', aliases: ['ocun', 'ocún', 'rp climbing'] },
   { key: 'wildcountry', name: 'Wild Country', home: 'https://www.wildcountry.com', recall: 'https://www.wildcountry.com', aliases: ['wild country', 'wildcountry'] },
   { key: 'sterling', name: 'Sterling Rope', home: 'https://sterlingrope.com', recall: 'https://sterlingrope.com/sterling-solid/all-articles/', aliases: ['sterling', 'sterling rope'], ambiguous: true },
   { key: 'tendon', name: 'Tendon', home: 'https://www.mytendon.com', recall: 'https://www.mytendon.com', aliases: ['tendon', 'lanex'], ambiguous: true },
@@ -201,15 +201,18 @@ export function classifyCategory(...texts) {
 // ---------------------------------------------------------------------------
 // Schweregrad: high (akute Gefahr / sofort stoppen) | medium (Rückruf) | info (Prüfung)
 // ---------------------------------------------------------------------------
-const SEV_HIGH = ['fatal', 'death', 'die ', 'serious risk', 'stop using', 'stop use', 'serious injury',
+const SEV_HIGH = ['fatal', 'death', 'die ', 'serious risk', 'stop using', 'serious injury',
   'lebensgefahr', 'tödlich', 'todesfolge', 'schwere verletzung', 'sofort', 'lebensgefährlich'];
 const SEV_INFO = ['safety check', 'call for inspection', 'user inspection', 'precautionary',
   'safety notice', 'sicherheitsüberprüfung', 'sicherheitshinweis', 'warnhinweis', 'überprüfung',
   'inspection', 'check your'];
 
+// „Stop Use“ als ganze Wörter: Als Teilwort träfe es auch „fail to stop users from sliding“.
+export const NUTZUNGSVERBOT = /\bstop[ -]use\b/i;
+
 export function classifySeverity(...texts) {
   const t = texts.join(' ').toLowerCase();
-  if (SEV_HIGH.some((k) => t.includes(k))) return 'high';
+  if (SEV_HIGH.some((k) => t.includes(k)) || NUTZUNGSVERBOT.test(t)) return 'high';
   if (/\brecall\b|\brückruf\b|\bzurückgerufen\b/.test(t)) return 'medium';
   if (SEV_INFO.some((k) => t.includes(k))) return 'info';
   return 'medium';

@@ -32,6 +32,7 @@ const ALLGEMEIN = new Set(`
   aufruf batteriekontakt entdeckt fehlfunktion firma herstellers im kletterausruester kletterer klettersportler montagefehler nicht
   verschluessen vom ruckruf zuruck gerat uberprufungsaufruf sicherheitsuberprufung freiweilliger beim
   equipment sport sports usa america group tool tools beacon beacons system systems systeme avalanche kletter elektronische
+  screw screws
 `.trim().split(/\s+/));
 
 const falten = (s) => String(s || '').normalize('NFC').toLowerCase()

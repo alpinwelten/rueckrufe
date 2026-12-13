@@ -6,7 +6,7 @@
 import { fetchText, fetchViaProxy, sleep } from './http.js';
 import { einzeilig } from './log.js';
 import { extractAllLinks, extractLinks, extractHeadings, stripTags, titleFromSlug, absUrl } from './html.js';
-import { classifyCategory, classifySeverity, attachKnownBrand, kennung } from './taxonomy.js';
+import { classifyCategory, classifySeverity, attachKnownBrand, kennung, NUTZUNGSVERBOT } from './taxonomy.js';
 
 // hostMust: jeder Hub akzeptiert nur Links seiner eigenen Domain. Das verhindert
 // Fehlzuordnung von Fremdmarken-Links, die manche Hub-Seiten mit aufführen
@@ -341,6 +341,8 @@ function sammler(hub) {
     if (out.length >= MAX_JE_HUB) throw new Error(`zu viele Einträge (über ${MAX_JE_HUB}), Seite verworfen`);
     seen.add(kennung(url));
     const r = recordFrom(hub, url, title, d?.date || null);
+    // Der Dateiname nennt die Art manchmal deutlicher als der Linktext (Grivel: „…Safety_Notice_Stop_Use…“).
+    if (NUTZUNGSVERBOT.test(new URL(url).pathname.split('/').pop().replace(/[_.-]+/g, ' '))) r.severity = 'high';
     if (d?.nurMonat) r.nurMonat = true;
     if (d?.nurJahr) r.nurJahr = true;
     out.push(r);
