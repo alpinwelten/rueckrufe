@@ -176,9 +176,9 @@ test('Proxy liefert die Seite zeitweise ohne Liste: neuer Versuch ohne Zwischens
 });
 
 test('Abdeckung: jede Marke steht in genau einer Gruppe', () => {
-  const a = abdeckung([{ brandKey: 'petzl' }, { brandKey: 'pieps' }]);
+  const a = abdeckung([{ brandKey: 'petzl' }, { brandKey: 'wildcountry' }]);
   assert.ok(a.direkt.includes('Petzl'));
-  assert.ok(a.sammel.includes('PIEPS'));
+  assert.ok(a.sammel.includes('Wild Country'));
   assert.ok(a.ohne.includes('Fritschi'));
   const alle = [...a.direkt, ...a.sammel, ...a.ohne];
   assert.equal(new Set(alle).size, alle.length);

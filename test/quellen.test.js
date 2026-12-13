@@ -9,6 +9,7 @@ import { extractLinks, stripTags, titleFromSlug } from '../scripts/lib/html.js';
 import { normalizeCpsc, fetchCpsc } from '../scripts/lib/fetch-cpsc.js';
 import { fetchText } from '../scripts/lib/http.js';
 import { einzeilig } from '../scripts/lib/log.js';
+import { abdeckung } from '../scripts/lib/abdeckung.js';
 
 const hub = (s) => HUBS.find((h) => h.source === s);
 const H = 3600e3;
@@ -351,4 +352,168 @@ test('Übernommene Rückrufe bekommen die aktuelle Herstelleradresse', () => {
   const [r] = uebernehmeFehlende([], [rec('a', { manufacturerUrl: 'https://www.petzl.com/alt-404' })], iso(0));
   assert.match(r.manufacturerUrl, /safety-alerts/);
   assert.equal(uebernehmeFehlende([], [rec('b', { brandKey: null })], iso(0)).length, 1);
+});
+
+// --- Hersteller direkt: CAMP, Grivel, Ocún, MSA Safety, Blue Ice, PIEPS (13.12.2026) ---
+
+test('CAMP: Sicherheitsmeldungen aus dem News-Streifen mit Datum, Firmennachrichten nicht', () => {
+  const b = 'https://www.camp.it/d/ot/en/corporate/content';
+  const md = `## News
+
+[](${b}/3168 "SAFETY NOTICE: REPLACEMENT OF SCREWS ON X-DREAM ICE AXES")
+
+### [SAFETY NOTICE: REPLACEMENT OF SCREWS ON X-DREAM ICE AXES](${b}/3168 "SAFETY NOTICE: REPLACEMENT OF SCREWS ON X-DREAM ICE AXES")
+
+Safety notices
+
+C.A.M.P. has received reports concerning the loosening of the screw, manufactured after October 2024.
+
+21 Sep 2026
+
+[VIEW](${b}/3168 "SAFETY NOTICE: REPLACEMENT OF SCREWS ON X-DREAM ICE AXES")
+
+### [PRODUCT RECALL - WIZARD PRO (ref. 3500) DESCENDERS](${b}/3098 "PRODUCT RECALL - WIZARD PRO (ref. 3500) DESCENDERS")
+
+Safety notices
+
+14 May 2026
+
+### [C.A.M.P. PUBLISHES ITS FIRST SUSTAINABILITY REPORT](${b}/3214 "C.A.M.P. PUBLISHES ITS FIRST SUSTAINABILITY REPORT")
+
+Latest news
+
+2 Dec 2026
+
+### [CORPORATE](https://www.camp.it/d/ot/en/corporate "corporate")`;
+  const r = parseHub(hub('Camp'), md);
+  assert.deepEqual(r.records.map((x) => [x.sourceUrl, x.date]), [[`${b}/3168`, '2026-09-21'], [`${b}/3098`, '2026-05-14']]);
+  assert.match(r.records[0].title, /^SAFETY NOTICE: REPLACEMENT OF SCREWS/);
+  assert.equal(r.records[0].brandKey, 'camp');
+  assert.equal(r.found, 3); // gezählt werden alle Beiträge des Streifens, auch die Firmennachricht
+  assert.equal(parseHub(hub('Camp'), 'Just a moment...').found, 0);
+  // Nur Firmennachrichten: gesund, aber kein Rückruf.
+  const ohne = parseHub(hub('Camp'), `### [NEW HELMET](${b}/3300 "NEW HELMET")\n\nLatest news\n\n1 Dec 2026`);
+  assert.equal(ohne.records.length, 0);
+  assert.equal(ohne.found, 1);
+});
+
+test('CAMP: Streifen zeigt nur die neuesten Beiträge, Herausgefallenes bekommt keinen Vermerk', () => {
+  assert.equal(hub('Camp').rollend, true);
+  const [c] = bewerteQuellen([{ key: 'Camp', label: 'CAMP', found: 3, rollend: true }], [], iso(0));
+  assert.equal(c.ok, true);
+  assert.equal(c.rollend, true);
+  const alt = rec('camp-alt', { source: 'Camp', brandKey: 'camp' });
+  const [r] = uebernehmeFehlende([], [alt], iso(6), [c]);
+  assert.equal(r.id, 'camp-alt');
+  assert.equal('fehltSeit' in r, false);
+  // Ohne das Kennzeichen bleibt es beim Vermerk.
+  const [p] = uebernehmeFehlende([], [rec('a')], iso(6), inOrdnung('Petzl'));
+  assert.equal(p.fehltSeit, iso(6));
+});
+
+test('Grivel: nur Links mit Datum im Text, Produkt aus der Überschrift, fremde Shop-Dateien nicht', () => {
+  const cdn = 'https://cdn.shopify.com/s/files/1/0030/4044/4451/files';
+  const html = `<h2>Customer care</h2><a href="https://grivel.com/pages/warranty">Warranty</a>
+<section><h2 class="x">BI-FOLD BAR 16 / 19 / 22 crampon bar</h2></section>
+<div class="rich-text"><p>Please find all official communications:&nbsp;</p>
+<p><a href="${cdn}/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838" target="_blank"><strong>29 September 2026, PRELIMINARY SAFETY NOTICE Bi-FOLD BARS (SEE OFFICIAL COMMUNICATION)</strong></a><br/>Initial notification.</p>
+<p><a href="${cdn}/Manual_BiFold.pdf?v=1">Instruction manual</a></p>
+<p><a href="https://cdn.shopify.com/s/files/1/9999/9999/9999/files/Fremd.pdf"><strong>30 September 2026, FREMDER SHOP</strong></a></p></div>
+<section><h2>RAMBO4 CRAMP-O-MATIC EVO&nbsp;</h2></section>
+<p><a href="https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo" target="_blank"><strong>16 January 2026, CORRECTIVE ACTION NOTICE (SEE OFFICIAL COMMUNICATION)</strong></a></p>`;
+  const r = parseHub(hub('Grivel'), html);
+  assert.deepEqual(r.records.map((x) => x.date), ['2026-09-29', '2026-01-16']);
+  assert.equal(r.records[0].title, 'BI-FOLD BAR 16 / 19 / 22 crampon bar: PRELIMINARY SAFETY NOTICE Bi-FOLD BARS');
+  assert.equal(r.records[1].title, 'RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION NOTICE');
+  assert.equal(r.records[1].sourceUrl, 'https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo');
+  assert.equal(r.found, 2);
+  assert.equal(parseHub(hub('Grivel'), '<h2>Safety alerts</h2><p>No alerts.</p>').found, 0);
+});
+
+test('Ocún: Titel aus der Überschrift, deutsches Datum darunter, erster Link des Eintrags', () => {
+  const html = `<h1 class="heading-1">Safety alerts</h1><article>
+<h2 class="MsoNormal text-primary">Recall Karabiner CONDOR HMS Triple art. 03550</h2> <p class="MsoNormal">20. 1. 2026</p>
+<p>Rückruf bestimmter Chargen, produziert bis 30. Mai 2025.</p>
+<p><a class="btn btn-primary" href="https://www.ocun.com/de/sites/recall-carabiner-condor-hms-triple"><u>Mehr Informationen</u></a></p> <hr />
+<h2 class="MsoNormal">Via ferrata set recall CAPTUR art. 04395</h2> <p>16.5.2022</p>
+<p><a href="/data/files/sites/4z7c9i6z.pdf">Mehr Informationen</a></p> <p><a href="/data/files/sites/g98v7jei.pdf">Reklamationsformular</a></p> <hr />
+</article><h2>Newsletter</h2><a href="https://www.ocun.com/de/newsletter">Anmelden</a>`;
+  const r = parseHub(hub('Ocun'), html);
+  assert.deepEqual(r.records.map((x) => [x.title, x.date, x.sourceUrl]), [
+    ['Recall Karabiner CONDOR HMS Triple art. 03550', '2026-01-20', 'https://www.ocun.com/de/sites/recall-carabiner-condor-hms-triple'],
+    ['Via ferrata set recall CAPTUR art. 04395', '2022-05-16', 'https://www.ocun.com/data/files/sites/4z7c9i6z.pdf'],
+  ]);
+  assert.equal(r.found, 2);
+});
+
+test('MSA Safety: nur Absturzsicherung wird übernommen, gezählt wird die ganze Liste', () => {
+  const a = 'https://assetlibrary.msasafety.com';
+  const html = `<h3>Product Safety Notices</h3><ul>
+<li><a target="_blank" href="${a}/asset/6aa1605d-f5c3-4b14-9cd5-8c36ec69a715/Inspection-Advisory-MSA-V-SHOCK.pdf">Inspection Advisory - MSA V-SHOCK&reg; and V-SHOCK&reg; EDGE Single and Twin Leg PFLs</a> - Nov., 2026</li>
+<li><a target="_blank" href="${a}/m/d9a6aa7eb7448071/original/Service-Advisory-MSA-motionSCOUT-PASS-Device-Feb-2026.pdf">Service Advisory - MSA motionSCOUT PASS Device</a> - Feb., 2026</li>
+<li><a target="_blank" href="${a}/m/2957f4ac222ddfce/original/User-Safety-Notice-Latchways-Standard-Self-Retracting-Lifeline-Jan-4-2021.pdf">User Safety Notice - Latchways Standard Self-Retracting Lifeline</a> - Jan. 4, 2021</li>
+<li><a target="_blank" href="${a}/m/377886c5366decc3/original/Recall-Notice-V-Gard-Arc-Flash-Visors-Sept-21-2015.pdf">Recall Notice - V-Gard&reg; Arc Flash Visors</a> - Sept. 21, 2015</li>
+<li><a target="_blank" href="${a}/m/1f8854e250d660f1/original/User-Safety-Notice-30-ft-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf">User Safety Notice - 30 ft. / 9 m. Workman&reg; Self-Retracting Lanyard</a> - Oct. 28, 2015</li>
+</ul><a href="https://de.msasafety.com/fall-protection/harnesses">Harnesses</a>`;
+  const r = parseHub(hub('MSA'), html);
+  assert.deepEqual(r.records.map((x) => [x.date, !!x.nurMonat]), [['2026-11-01', true], ['2021-01-04', false], ['2015-10-28', false]]);
+  assert.match(r.records[0].title, /^Inspection Advisory - MSA V-SHOCK/);
+  assert.equal(r.records[0].category, 'PSAgA');
+  assert.equal(r.records[0].brandKey, 'msa');
+  assert.equal(r.found, 5);
+});
+
+test('Blue Ice: ein Eintrag je PDF, Titel von der Karte, kein geratenes Datum', () => {
+  const cdn = 'https://cdn.shopify.com/s/files/1/0564/7381/3103/files';
+  const karte = (datei, titel, text) => `<div><img src="//www.blueice.com/cdn/shop/files/x.png?v=1736517509"></div><a href="${cdn}/${datei}" class="full-unstyled-link" >&nbsp;</a ></use-animate><div class="multicolumn-card__info"> <p class="multicolumn-card__title h3"> ${titel} </p> <div class="rte"><p>${text}</p></div><a class="button button--tertiary" href="${cdn}/${datei}">Download</a></div>`;
+  const html = karte('BLUE_ICE_AERO_Recall_CONSO_EN.pdf?v=1736506835', 'AERO ice screws', 'AERO ice screws, sold in Europe and purchased since 1 October 2024, are being recalled.')
+    + karte('harfang-alpine-100349-recall-dtc-eng-2.pdf?v=1710495841', 'Harfang alpine crampons', 'Pairs bought from December 2022.')
+    + '<a href="https://cdn.shopify.com/s/files/1/0000/0000/0000/files/fremd-recall.pdf">Fremder Shop</a>';
+  const r = parseHub(hub('BlueIce'), html);
+  assert.deepEqual(r.records.map((x) => [x.title, x.date, !!x.nurJahr]), [['AERO ice screws', null, false], ['Harfang alpine crampons', null, false]]);
+  assert.equal(r.records[0].sourceUrl, `${cdn}/BLUE_ICE_AERO_Recall_CONSO_EN.pdf?v=1736506835`);
+  assert.equal(r.found, 2);
+});
+
+test('PIEPS: Einträge unter den Jahresüberschriften, Menü und Fußzeile nicht', () => {
+  const html = `<header><a href="https://www.pieps.com/produkte/">Produkte</a></header><main><h1 class="">PRODUKTRÜCKRUFE</h1>
+<h2><img src="banner.png" /></h2> <h2>2024</h2> <p><a href="https://www.pieps.com/2024-pieps-pro-ips-recall/">PIEPS PRO IPS &#8211; Freiwilliger Produktrückruf</a></p>
+<h2>2022</h2> <p><a href="https://www.pieps.com/safety-check-mode-failure/?lang=de">PIEPS PRO BT | PIEPS POWDER BT | PIEPS MICRO &#8211; Aufruf zur Produktüberprüfung</a></p>
+<p>&nbsp;</p></div></main><footer><a href="https://www.pieps.com/impressum/">Impressum</a></footer>`;
+  const r = parseHub(hub('Pieps'), html);
+  assert.deepEqual(r.records.map((x) => [x.title, x.date, x.nurJahr]), [
+    ['PIEPS PRO IPS – Freiwilliger Produktrückruf', '2024-01-01', true],
+    ['PIEPS PRO BT | PIEPS POWDER BT | PIEPS MICRO – Aufruf zur Produktüberprüfung', '2022-01-01', true],
+  ]);
+  assert.equal(r.records[1].sourceUrl, 'https://www.pieps.com/safety-check-mode-failure/?lang=de');
+  assert.equal(r.found, 2);
+  assert.equal(parseHub(hub('Pieps'), '<main><h1>PRODUKTRÜCKRUFE</h1></main><footer><a href="https://www.pieps.com/impressum/">Impressum</a></footer>').found, 0);
+});
+
+test('Neue Hersteller: fremde Hosts, http und Flut werden verworfen', () => {
+  assert.equal(parseHub(hub('Pieps'), '<h2>2026</h2><p><a href="https://www.pieps.com.boese.example/recall/">PIEPS Rückruf</a></p>').records.length, 0);
+  assert.equal(parseHub(hub('Pieps'), '<h2>2026</h2><p><a href="http://www.pieps.com/recall/">PIEPS Rückruf</a></p>').records.length, 0);
+  assert.equal(parseHub(hub('MSA'), '<li><a href="https://assetlibrary.msasafety.com.boese.example/m/1/original/Harness.pdf">Harness Notice</a> - Jan. 4, 2021</li>').records.length, 0);
+  assert.equal(parseHub(hub('Ocun'), '<h2>Recall X</h2><p>1. 2. 2026</p><a href="https://boese.example/data/files/1/x.pdf">Mehr</a>').records.length, 0);
+  const flut = Array.from({ length: 250 }, (_, i) => `<li><a href="https://assetlibrary.msasafety.com/m/${i}/original/Harness-${i}.pdf">Harness Notice ${i}</a> - Jan. 4, 2021</li>`).join('');
+  assert.throws(() => parseHub(hub('MSA'), flut), /zu viele/);
+  const t0 = Date.now();
+  for (const s of ['Camp', 'Grivel', 'Ocun', 'MSA', 'BlueIce', 'Pieps']) {
+    parseHub(hub(s), '<h2>'.repeat(100000));
+    parseHub(hub(s), '### ['.repeat(100000));
+    parseHub(hub(s), '<a href="https://www.pieps.com/x">'.repeat(20000));
+  }
+  assert.ok(Date.now() - t0 < 3000, `${Date.now() - t0} ms`);
+});
+
+test('Neue Hersteller: jede Abrufstelle hat ihren eigenen Schlüssel, die Marke gilt als direkt abgerufen', () => {
+  const neu = ['Camp', 'Grivel', 'Ocun', 'MSA', 'BlueIce', 'Pieps'];
+  for (const s of neu) {
+    const { records } = parseHub(hub(s), '');
+    assert.deepEqual(records, []);
+    assert.equal(hub(s).via, s === 'Camp' ? 'proxy' : 'direct');
+  }
+  assert.equal(new Set(HUBS.map((h) => h.source)).size, HUBS.length);
+  const a = abdeckung([]);
+  for (const name of ['CAMP', 'Grivel', 'Ocún', 'MSA Safety', 'Blue Ice', 'PIEPS']) assert.ok(a.direkt.includes(name), name);
 });
