@@ -1,28 +1,27 @@
 {
   "meta": {
-    "generatedAt": "2026-12-13T12:54:23.060Z",
+    "generatedAt": "2026-12-13T13:42:46.806Z",
     "total": 242,
     "meldungen": 293,
-    "rawTotal": 275,
+    "rawTotal": 323,
     "scope": "eu-relevant",
-    "droppedUsOnly": 9,
-    "uebernommen": 27,
+    "droppedUsOnly": 31,
+    "uebernommen": 1,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
-        "ok": false,
-        "ms": 247753,
-        "error": "US CPSC",
-        "fetched": 44
+        "ok": true,
+        "ms": 234844,
+        "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 78,
         "ok": true,
-        "ms": 53672,
+        "ms": 16944,
         "fetched": 77
       },
       {
@@ -30,7 +29,7 @@
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 17016,
+        "ms": 9907,
         "fetched": 98
       },
       {
@@ -38,7 +37,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 8482,
+        "ms": 8291,
         "fetched": 56
       },
       {
@@ -46,7 +45,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 14760,
+        "ms": 785,
         "fetched": 0
       }
     ],
@@ -54,19 +53,17 @@
       {
         "key": "CPSC",
         "label": "US CPSC",
-        "ok": false,
-        "found": 44,
-        "error": "14 von 32 Abfragen fehlgeschlagen: Zeitbudget überschritten",
-        "lastOk": "2026-12-13T07:05:46.452Z",
-        "lastFound": 137,
-        "failSince": "2026-12-13T09:16:01.036Z"
+        "ok": true,
+        "found": 137,
+        "lastOk": "2026-12-13T13:42:46.806Z",
+        "lastFound": 137
       },
       {
         "key": "Edelrid",
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 16
       },
       {
@@ -74,7 +71,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 2
       },
       {
@@ -82,7 +79,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 9
       },
       {
@@ -90,7 +87,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 13
       },
       {
@@ -98,7 +95,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 8
       },
       {
@@ -106,7 +103,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 2
       },
       {
@@ -114,7 +111,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 7
       },
       {
@@ -122,7 +119,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 1
       },
       {
@@ -130,7 +127,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 2
       },
       {
@@ -138,7 +135,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -147,7 +144,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 5
       },
       {
@@ -155,7 +152,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 54,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 54
       },
       {
@@ -163,7 +160,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 2
       },
       {
@@ -171,7 +168,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 3
       },
       {
@@ -179,7 +176,7 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 98
       },
       {
@@ -187,7 +184,7 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 56,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 56
       },
       {
@@ -195,7 +192,7 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-13T12:54:23.060Z",
+        "lastOk": "2026-12-13T13:42:46.806Z",
         "lastFound": 9
       }
     ],
@@ -423,7 +420,8 @@
           "sourceLabel": "Grivel",
           "url": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778"
         }
-      ]
+      ],
+      "kurztitel": "Steigeisensteg BI-FOLD BAR 16/19/22, auch an GX LT: kann durch Ermüdung brechen, Steigeisen kann sich teilen"
     },
     {
       "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838",
@@ -611,41 +609,6 @@
       ]
     },
     {
-      "id": "CPSC:10775",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2026-05-14",
-      "manufacturer": "Petzl America",
-      "title": "Petzl America Recalls ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
-      "summary": "This recall involves Petzl harnesses. The recalled harnesses were intended to be used by operators and work-at-height professionals. Serial numbers are printed on a label inside the harnesses' waist belt. All harnesses are offered in black with a yellow accent, except C083BA03, C083BA04 and C083BA05, which are…",
-      "hazard": "The recalled harness' D-ring can release, allowing the attachment point to open, posing a risk of serious injury or death from a fall hazard.",
-      "severity": "high",
-      "category": "PSAgA",
-      "products": [
-        "Petzl ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE harnesses"
-      ],
-      "countries": [
-        "Romania",
-        "Malaysia"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Picture9_10.jpg"
-      ],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "sources": [
-        {
-          "id": "CPSC:10775",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
-        }
-      ]
-    },
-    {
       "id": "CPSC:10774",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -678,7 +641,44 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
         }
-      ]
+      ],
+      "kurztitel": "Gurte SIMBA und SWAN EASYFIT: Nieten fehlen, Schnallen können sich öffnen"
+    },
+    {
+      "id": "CPSC:10775",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2026-05-14",
+      "manufacturer": "Petzl America",
+      "title": "Petzl America Recalls ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
+      "summary": "This recall involves Petzl harnesses. The recalled harnesses were intended to be used by operators and work-at-height professionals. Serial numbers are printed on a label inside the harnesses' waist belt. All harnesses are offered in black with a yellow accent, except C083BA03, C083BA04 and C083BA05, which are…",
+      "hazard": "The recalled harness' D-ring can release, allowing the attachment point to open, posing a risk of serious injury or death from a fall hazard.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "Petzl ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE harnesses"
+      ],
+      "countries": [
+        "Romania",
+        "Malaysia"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Picture9_10.jpg"
+      ],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "CPSC:10775",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
+        }
+      ],
+      "kurztitel": "Gurte ASTRO BOD FAST, ASTRO SIT FAST und CANYON GUIDE: D-Ring kann sich lösen"
     },
     {
       "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
@@ -867,7 +867,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
         }
-      ]
+      ],
+      "kurztitel": "Karabiner Condor HMS Triple: Schnapper schließt eventuell nicht von selbst"
     },
     {
       "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
@@ -935,7 +936,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death"
         }
-      ]
+      ],
+      "kurztitel": "Eisgeräte Nomic und Ergonomic: Schaft kann am Griff brechen"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
@@ -1499,7 +1501,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/CAMP-Recalls-Nimbus-Lock-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall"
         }
-      ]
+      ],
+      "kurztitel": "Karabiner Nimbus Lock: Schließmechanik kann brechen, Schnapper bleibt dann offen"
     },
     {
       "id": "DAV:0933115a-d8b3-47ff-a0c5-33e066eaacf6",
@@ -1660,7 +1663,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Mammut-Sports-Group-Recalls-Skywalker-Pro-Via-Ferrata-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
         }
-      ]
+      ],
+      "kurztitel": "Klettersteigsets Skywalker Pro und Skywalker Pro Turn: Karabiner lässt sich ohne Entriegeln öffnen"
     },
     {
       "id": "DAV:68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
@@ -1818,7 +1822,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Vision-Climbing-Harnesses-Due-to-Fall-Hazard-Risk-of-Serious-Injury-and-Death"
         }
-      ]
+      ],
+      "kurztitel": "Klettergurt Vision: kann sich mit der Zeit abnutzen und den Kletterer nicht mehr halten"
     },
     {
       "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
@@ -1886,7 +1891,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Recon-LT-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications-Risk-of-Serious-Injury-or-Death"
         }
-      ]
+      ],
+      "kurztitel": "LVS-Gerät Recon LT: Schalterkontakt kann korrodieren, Gerät kann ausfallen"
     },
     {
       "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html",
@@ -2015,38 +2021,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard"
         }
-      ]
-    },
-    {
-      "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2025-02-27",
-      "manufacturer": "EDELRID",
-      "title": "Überprüfung: Klettersteigset von Edelrid – Technische Mängel",
-      "summary": "",
-      "hazard": null,
-      "severity": "info",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
       ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "suchworte": "edelrid aufruf zur ueberpruefung des klettersteigsets cable comfort tri",
-      "sources": [
-        {
-          "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871"
-        }
-      ]
+      "kurztitel": "Selbstsicherungsautomaten TRUBLUE iQ und iQ+: Einzug kann versagen"
     },
     {
       "id": "CPSC:10185",
@@ -2081,6 +2057,38 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death"
+        }
+      ],
+      "kurztitel": "LVS-Gerät NEO BT PRO: defekte Sicherung kann die Batterie entladen"
+    },
+    {
+      "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2025-02-27",
+      "manufacturer": "EDELRID",
+      "title": "Überprüfung: Klettersteigset von Edelrid – Technische Mängel",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "suchworte": "edelrid aufruf zur ueberpruefung des klettersteigsets cable comfort tri",
+      "sources": [
+        {
+          "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871"
         }
       ]
     },
@@ -2251,7 +2259,8 @@
           "key": "pieps",
           "name": "PIEPS"
         }
-      ]
+      ],
+      "kurztitel": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
     },
     {
       "id": "DAV:1b6695f3-c422-4c8f-b738-c53c078e6809",
@@ -2474,7 +2483,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2024/Petzl-America-Recalls-GYM-PANDION-and-PANJI-Climbing-Harnesses-Due-to-Fall-Hazard"
         }
-      ]
+      ],
+      "kurztitel": "Klettergurte GYM, PANDION und PANJI: falsch herum anlegbar, Einbinden an nicht tragendem Gummiband möglich"
     },
     {
       "id": "CPSC:10038",
@@ -2510,7 +2520,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2024/Head-Rush-Technologies-Recalls-TRUBLUE-Speed-Auto-Belay-Devices-Due-to-Fall-Hazard"
         }
-      ]
+      ],
+      "kurztitel": "Selbstsicherungsautomat TRUBLUE Speed: Reservebremse kann versagen"
     },
     {
       "id": "CPSC:9983",
@@ -2547,7 +2558,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2024/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-Auto-Belay-Devices-Due-to-Fall-Hazard"
         }
-      ]
+      ],
+      "kurztitel": "Selbstsicherungsautomaten TRUBLUE iQ und iQ+: Einzug kann versagen"
     },
     {
       "id": "CPSC:9969",
@@ -3210,7 +3222,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2023/Black-Diamond-Equipment-Recalls-Recon-LT-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communication"
         }
-      ]
+      ],
+      "kurztitel": "LVS-Gerät Recon LT: Störung durch andere LVS-Geräte kann ungewollt den Suchmodus einschalten"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2023/04/25/rueckruf-korrosion-moeglich-wild-country-ruft-bestimmte-superlight-rocks-nr-1-6-zurueck/28674",
@@ -3340,7 +3353,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2023/Mammut-Sports-Group-Recalls-Alugator-Ride-3-0-Hoe-and-Alugator-Ride-SE-Avalanche-Shovels-Due-to-Risk-of-Injury-or-Death"
         }
-      ]
+      ],
+      "kurztitel": "Lawinenschaufeln Alugator Ride 3.0 Hoe und Alugator Ride SE: Arretierung des Schafts kann versagen"
     },
     {
       "id": "DAV:882f323d-62b1-421d-b6ce-f89e1d660bc7",
@@ -3822,7 +3836,8 @@
           "key": "pieps",
           "name": "PIEPS"
         }
-      ]
+      ],
+      "kurztitel": "LVS-Geräte PIEPS und Black Diamond (mehrere Modelle): Umschalten von Senden auf Suchen kann versagen"
     },
     {
       "id": "DAV:83b71d8e-ff67-4941-b221-0362ca32b79e",
@@ -3887,7 +3902,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2022/Elevate-Outdoor-Collective-Recalls-Backcountry-Access-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Communications"
         }
-      ]
+      ],
+      "kurztitel": "LVS-Gerät Tracker4: Schalter kann sich lösen, Suchmodus dann nicht einschaltbar"
     },
     {
       "id": "DAV:4bb1701c-1f55-482c-9144-79e8a54d8426",
@@ -4049,7 +4065,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2022/Petzl-Recalls-Lanyards-with-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death"
         }
-      ]
+      ],
+      "kurztitel": "Klettersteigset Scorpio Eashook: Schließautomatik der Karabiner kann versagen"
     },
     {
       "id": "DAV:cadd3da7-a9f7-4b9e-a0ae-5ee2de42c34f",
@@ -4438,7 +4455,8 @@
           "key": "pieps",
           "name": "PIEPS"
         }
-      ]
+      ],
+      "kurztitel": "LVS-Geräte PIEPS DSP Pro, DSP Pro Ice und DSP Sport: ungewollter Moduswechsel kann das Senden stoppen"
     },
     {
       "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/07-april-2021-q-link-08",
@@ -4502,7 +4520,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2021/Birdie-Belay-Devices-Recalled-Due-to-Risk-of-Injury-Made-by-Beal-Sas"
         }
-      ]
+      ],
+      "kurztitel": "Sicherungsgerät Birdie: Kletterer lässt sich eventuell nicht ablassen"
     },
     {
       "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
@@ -4687,7 +4706,8 @@
           "sourceLabel": "Beal",
           "url": "https://www.beal-planet.com/cdn/shop/files/Inspection-BIRDIE-2021-FR-2_d46b3223-ff80-4084-babb-b67f1a35308f.pdf?v=163408369011342614"
         }
-      ]
+      ],
+      "kurztitel": "Sicherungsgerät Birdie (1. Generation): Achse des Griffs kann brechen, Gerät bleibt dann blockiert"
     },
     {
       "id": "MSA:https://assetlibrary.msasafety.com/m/34feab9088b9b456/original/Inspection-Notice-V-EDGE-Leading-Edge-Self-Retracting-Lifeline-Nov-30-2020.pdf",
@@ -5098,7 +5118,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2020/C3-Manufacturing-Recalls-Perfect-Descent-Climbing-Systems-Climbing-Belay-Devices-Due-to-Fall-Hazard"
         }
-      ]
+      ],
+      "kurztitel": "Selbstsicherungsautomaten Perfect Descent 220 (auch Speed Drive, Direct Drive): Schlappseil möglich"
     },
     {
       "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/15-gennaio-2020-orbiter-m",
@@ -5407,7 +5428,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2019/Decathlon-USA-Recalls-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death"
         }
-      ]
+      ],
+      "kurztitel": "Schraubkarabiner Rocky: Fehlmontage, Verschluss kann sich im Gebrauch entriegeln"
     },
     {
       "id": "CPSC:8632",
@@ -5442,7 +5464,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2019/Seattle-Manufacturing-Corporation-Recalls-Ice-Axes-Due-to-Serious-Injury-and-Fall-Hazards"
         }
-      ]
+      ],
+      "kurztitel": "Eispickel Kobah: Kopf oder Dorn kann sich vom Schaft lösen"
     },
     {
       "id": "DAV:d6ad336d-4f15-46a5-8b73-074593d446d8",
@@ -6492,7 +6515,8 @@
           "sourceLabel": "MSA Safety",
           "url": "https://assetlibrary.msasafety.com/m/48f5b11dac2edb45/original/Safety-Notice-Stop-Use-MSA-Gravity-Welder-Harness-Jan-29-2018.pdf"
         }
-      ]
+      ],
+      "kurztitel": "Auffanggurt Gravity Welder: Gurtteile passen nicht zusammen, Schultergurte können sich im Sturz verlängern"
     },
     {
       "id": "DAV:5ad72a39-1a55-4793-9bf9-2b922292aae2",
@@ -6621,7 +6645,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2018/Omega-Pacific-Recalls-Carabiners-Due-to-Risk-of-Injury-or-Death"
         }
-      ]
+      ],
+      "kurztitel": "Karabiner der Serie G-FIRST: kann im Gebrauch brechen"
     },
     {
       "id": "DAV:cb3dfead-dde1-46f3-8b8c-4f069bf0bc86",
@@ -7071,27 +7096,26 @@
       ]
     },
     {
-      "id": "CPSC:6739",
+      "id": "CPSC:6738",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
       "date": "2016-05-19",
       "manufacturer": "Black Diamond",
-      "title": "Black Diamond Recalls Via Ferrata Climbing Equipment Due to Fall Hazard",
-      "summary": "This recall involves Black Diamond Easy Rider and Iron Cruiser via ferrata climbing sets with manufacturing codes between 5293 and 5350. The manufacturing code is located on a sewn-in fabric label located inside the zippered cover. \"Easy Rider\" or \"Iron Cruiser\" and \"Black Diamond\" are printed on the black nylon cover.",
-      "hazard": "Climbing sets sold without the orange safety stitching on the lanyards can allow the ends to unexpectedly detach, posing a risk of injury or death to climbers from a fall.",
-      "severity": "high",
+      "title": "Black Diamond Recalls Camming Climbing Devices Due to Fall Hazard",
+      "summary": "This recall involves all sizes of Black Diamond Camalot and Camalot Ultralight camming devices. The climbing devices are used to secure ropes while rock climbing. The Camalots were sold in sizes 0.3 to 6 and have manufacturing codes from 5133 to 6067. The Camalot Ultralights were sold in sizes 0.4 to 4 and have…",
+      "hazard": "The camming devices can come apart during use and fail, posing a fall hazard to the consumer.",
+      "severity": "medium",
       "category": "PSAgA",
       "products": [
-        "Black Diamond via ferrata climbing sets"
+        "Black Diamond Camalot climbing devices"
       ],
       "countries": [
         "United States"
       ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment",
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Camming-Climbing-Devices",
       "images": [
-        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169a.jpg",
-        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169b.jpg",
-        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169c.jpg"
+        "https://www.cpsc.gov/s3fs-public/16168a.jpg",
+        "https://www.cpsc.gov/s3fs-public/16168b.jpg"
       ],
       "manufacturerName": "Black Diamond",
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
@@ -7099,10 +7123,10 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
-          "id": "CPSC:6739",
+          "id": "CPSC:6738",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment"
+          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Camming-Climbing-Devices"
         }
       ]
     },
@@ -7140,29 +7164,31 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Climbing-Ascenders"
         }
-      ]
+      ],
+      "kurztitel": "Steigklemme Index: Niet der Klemmnocke kann sich lösen"
     },
     {
-      "id": "CPSC:6738",
+      "id": "CPSC:6739",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
       "date": "2016-05-19",
       "manufacturer": "Black Diamond",
-      "title": "Black Diamond Recalls Camming Climbing Devices Due to Fall Hazard",
-      "summary": "This recall involves all sizes of Black Diamond Camalot and Camalot Ultralight camming devices. The climbing devices are used to secure ropes while rock climbing. The Camalots were sold in sizes 0.3 to 6 and have manufacturing codes from 5133 to 6067. The Camalot Ultralights were sold in sizes 0.4 to 4 and have…",
-      "hazard": "The camming devices can come apart during use and fail, posing a fall hazard to the consumer.",
-      "severity": "medium",
+      "title": "Black Diamond Recalls Via Ferrata Climbing Equipment Due to Fall Hazard",
+      "summary": "This recall involves Black Diamond Easy Rider and Iron Cruiser via ferrata climbing sets with manufacturing codes between 5293 and 5350. The manufacturing code is located on a sewn-in fabric label located inside the zippered cover. \"Easy Rider\" or \"Iron Cruiser\" and \"Black Diamond\" are printed on the black nylon cover.",
+      "hazard": "Climbing sets sold without the orange safety stitching on the lanyards can allow the ends to unexpectedly detach, posing a risk of injury or death to climbers from a fall.",
+      "severity": "high",
       "category": "PSAgA",
       "products": [
-        "Black Diamond Camalot climbing devices"
+        "Black Diamond via ferrata climbing sets"
       ],
       "countries": [
         "United States"
       ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Camming-Climbing-Devices",
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment",
       "images": [
-        "https://www.cpsc.gov/s3fs-public/16168a.jpg",
-        "https://www.cpsc.gov/s3fs-public/16168b.jpg"
+        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169a.jpg",
+        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169b.jpg",
+        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169c.jpg"
       ],
       "manufacturerName": "Black Diamond",
       "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
@@ -7170,12 +7196,13 @@
       "brandKey": "blackdiamond",
       "sources": [
         {
-          "id": "CPSC:6738",
+          "id": "CPSC:6739",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Camming-Climbing-Devices"
+          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment"
         }
-      ]
+      ],
+      "kurztitel": "Klettersteigsets Easy Rider und Iron Cruiser: fehlt die Sicherheitsnaht, können sich die Enden lösen"
     },
     {
       "id": "DAV:52d42462-c1da-43ac-9dd7-d61459f9f465",
@@ -7365,7 +7392,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-to-Inspect-Carabiners"
         }
-      ]
+      ],
+      "kurztitel": "Karabiner, 16 Modelle mit Herstellcode 4350 bis 6018: können sich unerwartet öffnen"
     },
     {
       "id": "CPSC:6689",
@@ -7402,7 +7430,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Nylon-Runners"
         }
-      ]
+      ],
+      "kurztitel": "Nylonschlingen 18 mm: mit Klebeband verbundene Schlingen versagen im Gebrauch"
     },
     {
       "id": "DAV:48d56258-1a9c-40ca-84eb-7c32f89b2945",
@@ -7942,7 +7971,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2015/JetForce-Avalanche-Airbag-Packs-Recalled-by-Black-Diamond"
         }
-      ]
+      ],
+      "kurztitel": "Lawinenairbags JetForce (1. Generation; Black Diamond, PIEPS, POC): Motorstörung kann Auslösen verhindern"
     },
     {
       "id": "CPSC:6409",
@@ -8079,7 +8109,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2014/Mammut-Recalls-Crevasse-Rescue-Devices"
         }
-      ]
+      ],
+      "kurztitel": "Spaltenrettungsgerät RescYou: Klemmnocke der Zugschnur kann versagen"
     },
     {
       "id": "CPSC:1624",
@@ -8182,7 +8213,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2014/Avalanche-Airbags-Recalled-by-Backcountry-Access"
         }
-      ]
+      ],
+      "kurztitel": "Lawinenairbags Float 18, 22, 30, 32, 36 und Throttle: Auslöser kann versagen"
     },
     {
       "id": "CPSC:1324",
@@ -8216,7 +8248,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2013/Liberty-Mountain-Recalls-Mountain-Climbing-Lanyards"
         }
-      ]
+      ],
+      "kurztitel": "Klettersteigset Easy Go XP Lock: elastisches Band kann altern und reißen"
     },
     {
       "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/august-2012-via-ferrata",
@@ -8724,7 +8757,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Ortovox-USA-Announce-Recall-of-Avalanche-Transceivers"
         }
-      ]
+      ],
+      "kurztitel": "LVS-Geräte M1 und M2: Batterien können sich bei einem harten Stoß lösen"
     },
     {
       "id": "CPSC:3104",
@@ -8793,7 +8827,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Climb-High-Inc-Announce-Recall-of-Avalanche-Transceivers-"
         }
-      ]
+      ],
+      "kurztitel": "LVS-Gerät Barryvox (Opto 3000): Gehäuse kann reißen, eindringendes Wasser stört die Funktion"
     },
     {
       "id": "CPSC:2818",
@@ -8867,7 +8902,8 @@
           "key": "wildcountry",
           "name": "Wild Country"
         }
-      ]
+      ],
+      "kurztitel": "Karabiner Wild Country Helium: Schnapper kann unter hoher Last aufgehen, Karabiner kann brechen"
     },
     {
       "id": "CPSC:2492",
