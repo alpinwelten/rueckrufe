@@ -66,7 +66,20 @@ Die Warnhinweis-/Safety-Alert-Übersichtsseiten der Hersteller (`scripts/lib/fet
 - **EDELRID** – `https://edelrid.com/de-de/service/warnhinweis` (nur DE-Hub; der EN-Hub spiegelt dieselben Rückrufe),
 - **Petzl** – `https://www.petzl.com/INT/en/Professional/safety-alerts` (Datum aus der URL, Muster `YYYY-M-D`).
 
-Aus den Hubs werden Detail-Links per Regex (`linkRe`) extrahiert und zu Einträgen normalisiert. Best-effort: bricht eine Seite ihren Aufbau, liefert der Scraper `[]` zurück, ohne den Build zu gefährden.
+Aus den Hubs werden Detail-Links per Regex (`linkRe`) extrahiert und zu Einträgen normalisiert. Best-effort: bricht eine Seite ihren Aufbau, liefert der Scraper `[]` zurück, ohne den Build zu gefährden. Ebenso gelesen werden Climbing Technology (direkt) sowie Mammut, SKYLOTEC, Black Diamond, Beal, DMM und Sterling Rope (Proxy); Adressen und Muster stehen in `HUBS`.
+
+Sechs Seiten (seit 13.12.2026) haben einen eigenen Leser (`lese`), weil Titel, Datum und Link dort nicht im Linktext beisammenstehen:
+
+| Hersteller | Adresse | Abruf | Titel | Datum | Filter |
+|---|---|---|---|---|---|
+| **CAMP** | `https://www.camp.it/d/ot/en/corporate` (News-Streifen der Startseite) | Proxy | Überschrift des Beitrags | Datumszeile des Beitrags („21 Sep 2026“) | nur Beiträge der Rubrik „Safety notices“ oder mit Titelwort (recall, safety notice, inspection, stop use, Rückruf); gezählt werden alle Beiträge des Streifens. `rollend`: Der Streifen zeigt nur die neuesten Beiträge |
+| **Grivel** | `https://grivel.com/pages/safety-alerts` | direkt | `<h2>` über dem Link (Produkt) plus Linktext (Art der Meldung) | Anfang des Linktexts („29 September 2026, …“) | nur Links, deren Text mit einem Datum beginnt; Ziele nur `grivel.com/blogs/communication/…` und PDF im Shopify-Speicher des Grivel-Shops (`cdn.shopify.com/s/files/1/0030/4044/4451/…`) |
+| **Ocún** | `https://www.ocun.com/de/service/recalls` | direkt | `<h2>` des Eintrags | Absatz direkt unter der Überschrift („20. 1. 2026“) | je Überschrift der erste Link auf `/sites/recall-…` oder ein PDF unter `/data/files/`; ohne Datum zählt nur eine Rückrufseite, kein bloßes PDF |
+| **MSA Safety** | `https://de.msasafety.com/product-safety?locale=en` | direkt | Linktext | Text hinter dem Link („Nov., 2026“ gibt `nurMonat`, „Jan. 4, 2021“ den Tag) | nur Absturzsicherung (Titelwörter wie PFL, SRL, lifeline, Latchways, V-EDGE, harness, lanyard); gezählt wird die ganze Liste (derzeit 54, übernommen 14). Kategorie PSAgA. Ziele nur PDF auf `assetlibrary.msasafety.com` |
+| **Blue Ice** | `https://www.blueice.com/pages/safety-alerts` | direkt | Kartentitel (`card__title`) hinter dem Link | keines (`date: null`): Die Seite nennt keinen Meldetag, die Hochladezeit des PDF springt beim Neuhochladen | nur PDF im Shopify-Speicher des Blue-Ice-Shops (`cdn.shopify.com/s/files/1/0564/7381/3103/…`) |
+| **PIEPS** | `https://www.pieps.com/produktrueckrufe/` | direkt | Linktext | Jahr der `<h2>`-Zwischenüberschrift (`nurJahr`) | nur Links unter einer Jahresüberschrift bis zum Ende des Hauptteils, Linktext über 10 Zeichen, Ziel auf `www.pieps.com` |
+
+Für diese Leser gilt gemeinsam (`sammler`): nur `https`, Host aus `hostMust`, Adresse muss `linkRe` ganz erfüllen (verankert), jede Adresse einmal, höchstens `MAX_JE_HUB` Einträge, sonst wird die Seite verworfen. Abgerufen wird nur die Übersichtsseite; die verlinkten PDF und Unterseiten lädt der Lauf nicht. `cdn.shopify.com` ist ein von allen Shopify-Shops geteilter Host, deshalb steht die Shop-Kennung im Adressmuster. Nennt der Dateiname der Meldung ein Nutzungsverbot („…Safety_Notice_Stop_Use…“ bei Grivel), gilt die Meldung als akut, auch wenn der Linktext es nicht sagt.
 
 ### Sammelquellen
 
@@ -109,7 +122,7 @@ Schema eines Recall-Objekts:
 | `zuId` | string | `id` der Karte, zu der diese Meldung gehört |
 | `weitereMarken` | object[] | außer `brandKey` genannte Marken `{ key, name }` („Atomic, Salomon“), für Herstellerfilter und Abdeckung |
 | `suchworte` | string | nur DAV: Wörter der Adresse, für Suche und Zuordnung; die App zeigt sie bei gekürzten Titeln, wenn sie etwas Neues sagen |
-| `fehltSeit` | string | aus einem früheren Lauf übernommen, die Quelle führt die Meldung nicht mehr. Gesetzt nur in einem Lauf, in dem die Abrufstelle der Meldung in Ordnung war (`meta.checks`, Schlüssel `source`); bei einem Ausfall bleibt die Meldung ohne Vermerk stehen |
+| `fehltSeit` | string | aus einem früheren Lauf übernommen, die Quelle führt die Meldung nicht mehr. Gesetzt nur in einem Lauf, in dem die Abrufstelle der Meldung in Ordnung war (`meta.checks`, Schlüssel `source`); bei einem Ausfall bleibt die Meldung ohne Vermerk stehen. Nie gesetzt bei einer Abrufstelle mit `rollend` (CAMP), die nur die neuesten Beiträge zeigt |
 
 Der `meta`-Block enthält `generatedAt`, `total` (Karten), `meldungen` (alle Datensätze), `rawTotal`, `sources`, `checks`, `abdeckung` (`direkt` / `sammel` / `ohne`, aus `abdeckung.js`), die Tallies `bySource` (Meldungen) und `byCategory` / `bySeverity` (Karten) sowie den `disclaimer`. `byCategory` zählt je Kategorie die Karten, die der Filter zeigt. Eine Karte mit Meldungen aus zwei Kategorien zählt in beiden, die Summe kann also über `total` liegen.
 
@@ -133,7 +146,7 @@ Die gesamte Klassifikation lebt in `scripts/lib/taxonomy.js` und wird von allen 
 
 **Schweregrad-Ampel.** `classifySeverity()`:
 
-- **`high`** (rot) – akute Gefahr / sofort stoppen (`fatal`, `death`, `stop using`, `lebensgefahr`, `tödlich`, `schwere verletzung` …),
+- **`high`** (rot) – akute Gefahr / sofort stoppen (`fatal`, `death`, `stop using`, „stop use“ als ganze Wörter, `lebensgefahr`, `tödlich`, `schwere verletzung` …),
 - **`medium`** (gelb) – regulärer Rückruf (Wort `recall`/`rückruf`/`zurückgerufen`); auch der Default,
 - **`info`** (grün/neutral) – Prüfung/Sicherheitshinweis (`safety check`, `inspection`, `sicherheitshinweis`, `warnhinweis` …).
 
@@ -203,7 +216,7 @@ Web-App-Manifest und Icons (`icons/`: 192/512, maskable, Apple-Touch, Favicon; e
 ## Erweiterbarkeit
 
 - **Neue Marke:** Eintrag in `BRANDS` (`taxonomy.js`); mehrdeutige Namen mit `ambiguous: true`, Fehltreffer per `denies`. Für CPSC ggf. `BRAND_QUERIES` (`fetch-cpsc.js`) ergänzen.
-- **Neue Hersteller-Rückrufseite:** Eintrag in `HUBS` (`fetch-manufacturers.js`) mit `url`, `linkRe`, optional `dateFromUrl`.
+- **Neue Hersteller-Rückrufseite:** Eintrag in `HUBS` (`fetch-manufacturers.js`) mit `url`, `hostMust`, `linkRe`, optional `dateFromUrl`; bei eigenem Seitenaufbau ein Leser `lese` (siehe Hersteller-Hubs), bei einer Seite, die nur die neuesten Beiträge zeigt, `rollend: true`.
 - **Neue Quelle:** neues `scripts/lib/fetch-*.js` (gibt normalisierte Recall-Objekte zurück) + Registrierung im `SOURCES`-Array (`scripts/build.js`).
 - **Neue Domänenbegriffe:** STRONG/WEAK-Listen in `taxonomy.js` pflegen.
 

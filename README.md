@@ -13,7 +13,7 @@ Rückruf-Radar bündelt Produktrückrufe und Sicherheitshinweise zu **PSAgA** (P
 Die Daten stammen aus vier Quellengruppen:
 
 - **US CPSC** – die REST-API der Consumer Product Safety Commission (`saferproducts.gov`), gefiltert nach Domänenbegriffen und bekannten Marken.
-- **Hersteller-Rückrufseiten** – die Warnhinweis-/Safety-Alert-Hubs der Hersteller: **EDELRID** und **Climbing Technology** direkt, **Petzl**, **Mammut**, **SKYLOTEC**, **Black Diamond**, **Beal**, **DMM** und **Sterling Rope** über den `r.jina.ai`-Proxy (JS-gerendert/bot-geschützt). Jeder Hub ist domain-gebunden (keine Fremdmarken-Fehlzuordnung; Skylotec/BD-Seiten verlinken auch Fremdmarken) und hängt seine Marke per Schlüssel an (`attachKnownBrand`), unabhängig von der `ambiguous`-Heuristik.
+- **Hersteller-Rückrufseiten** – die Warnhinweis-/Safety-Alert-Hubs von 15 Herstellern. Direkt: **EDELRID**, **Climbing Technology**, **Grivel**, **Ocún**, **MSA Safety** (nur Absturzsicherung), **Blue Ice** und **PIEPS**. Über den `r.jina.ai`-Proxy (JS-gerendert/bot-geschützt): **Petzl**, **Mammut**, **SKYLOTEC**, **Black Diamond**, **Beal**, **DMM**, **Sterling Rope** und **CAMP**. Was je Seite gelesen und gefiltert wird, steht in `docs/spec.md`, Abschnitt Hersteller-Hubs. Jeder Hub ist domain-gebunden (keine Fremdmarken-Fehlzuordnung; Skylotec/BD-Seiten verlinken auch Fremdmarken) und hängt seine Marke per Schlüssel an (`attachKnownBrand`), unabhängig von der `ambiguous`-Heuristik.
 - **Sammelquellen** – Listen, die Rückrufe vieler Bergsportmarken führen: **DAV** (alpenverein.de, „Rückrufe & Warnhinweise“) und **produktwarnung.eu** (Rubrik Bergsport). Übernommen werden nur Titel, Datum und Link, keine Texte und keine Bilder.
 - **EU Safety Gate** (RAPEX) – best-effort über den `r.jina.ai`-Proxy (siehe Grenzen unten).
 
@@ -39,10 +39,10 @@ Es gibt **kein** Live-Scraping im Browser. Ein **GitHub-Actions-Cron** (alle 6 h
                             │
                             ▼
    ┌──────────┐ ┌─────────────────────────┐ ┌───────────────────┐ ┌────────────────┐
-   │ US CPSC  │ │ Hersteller-Hubs (9)     │ │ Sammelquellen     │ │ EU Safety Gate │
-   │ REST-API │ │ EDELRID·Petzl·CT·Mammut·│ │ DAV (HTML)        │ │ via r.jina.ai  │
-   │          │ │ SKYLOTEC·Black Diamond· │ │ produktwarnung.eu │ │                │
-   │          │ │ Beal·DMM·Sterling       │ │ (RSS)             │ │                │
+   │ US CPSC  │ │ Hersteller-Hubs (15)    │ │ Sammelquellen     │ │ EU Safety Gate │
+   │ REST-API │ │ 7 direkt, 8 über Proxy  │ │ DAV (HTML)        │ │ via r.jina.ai  │
+   │          │ │ (Liste siehe oben)      │ │ produktwarnung.eu │ │                │
+   │          │ │                         │ │ (RSS)             │ │                │
    └────┬─────┘ └───────────┬─────────────┘ └─────────┬─────────┘ └───────┬────────┘
         └───────────────────┴──────┬──────────────────┴───────────────────┘
                            ▼
@@ -59,7 +59,7 @@ Es gibt **kein** Live-Scraping im Browser. Ein **GitHub-Actions-Cron** (alle 6 h
 
 Fällt eine Quelle aus, läuft der Build mit den übrigen weiter. Ausfälle bleiben nicht still:
 
-- **Bekannte Rückrufe bleiben stehen.** Liefert eine Quelle einen schon gezeigten Rückruf nicht mehr, wird er übernommen. Den Vermerk `fehltSeit` („nicht mehr in der Übersicht der Quelle“) bekommt er nur, wenn die Abrufstelle in diesem Lauf in Ordnung war, bei den Hersteller-Seiten zählt der einzelne Hersteller. Fällt die Quelle aus, bleibt der Rückruf ohne Vermerk stehen. Soll einer wirklich weg, muss man ihn von Hand aus `data/recalls.json` löschen.
+- **Bekannte Rückrufe bleiben stehen.** Liefert eine Quelle einen schon gezeigten Rückruf nicht mehr, wird er übernommen. Den Vermerk `fehltSeit` („nicht mehr in der Übersicht der Quelle“) bekommt er nur, wenn die Abrufstelle in diesem Lauf in Ordnung war, bei den Hersteller-Seiten zählt der einzelne Hersteller. Fällt die Quelle aus, bleibt der Rückruf ohne Vermerk stehen. Ausnahme CAMP: Gelesen wird dort ein News-Streifen, der nur die neuesten Beiträge zeigt (`rollend`). Was aus ihm herausfällt, bleibt stehen und bekommt nie einen Vermerk. Soll einer wirklich weg, muss man ihn von Hand aus `data/recalls.json` löschen.
 - **Jede Abrufstelle wird bewertet** (`meta.checks`): Ausfall heißt Abruffehler, 0 gelesene Einträge, ein deutlicher Einbruch gegenüber dem letzten guten Lauf oder eine Sammelquelle, bei der die meisten Meldungen kein lesbares Datum mehr haben. Das steht auch im Quellen-Status der App.
 - **Menge bestätigen.** Maßstab ist der höchste gute Wert. Führt eine Quelle gewollt weniger Einträge (Hersteller räumt auf), `node scripts/quittiere-quelle.js <Schlüssel>` ausführen und `data/recalls.json` committen.
 - **Roter Lauf nach 48 Stunden.** Fällt eine Stelle länger aus, endet der Lauf mit Fehler (`scripts/pruefe-quellen.js`), nachdem die Daten gespeichert sind. GitHub schickt dann eine Mail.
@@ -101,7 +101,7 @@ Ehrlich bleibt ehrlich:
 
 **Neue Marke:** im `BRANDS`-Array in `scripts/lib/taxonomy.js` ergänzen (mit `name`, `home`, ggf. `recall` und `aliases`). Mehrdeutige Namen (z. B. „Camp", „Kong") mit `ambiguous: true` markieren – sie greifen dann nur in Kombination mit einem eindeutigen Domänenbegriff. Bei CPSC bei Bedarf zusätzlich in `BRAND_QUERIES` in `scripts/lib/fetch-cpsc.js` aufnehmen.
 
-**Neue Hersteller-Rückrufseite:** Eintrag im `HUBS`-Array in `scripts/lib/fetch-manufacturers.js` (mit `url`, `linkRe` und optional `dateFromUrl`).
+**Neue Hersteller-Rückrufseite:** Eintrag im `HUBS`-Array in `scripts/lib/fetch-manufacturers.js` (mit `url`, `hostMust`, `linkRe` und optional `dateFromUrl`). Stehen Titel, Datum und Link nicht im Linktext beisammen, bekommt die Seite einen eigenen Leser (`lese`, Vorbilder `leseGrivel` und `leseOcun`): Er nimmt Einträge nur über `sammler(hub)` an (Host, Adressmuster, jede Adresse einmal, Obergrenze) und gibt `{ records, found }` zurück; `found` zählt alle gelesenen Einträge der Seite, auch die weggefilterten, damit eine Seite ohne passenden Rückruf kein Ausfall ist. Zeigt die Seite nur die neuesten Beiträge, `rollend: true` setzen. In `BRANDS` zeigt `recall` auf die gelesene Seite.
 
 **Komplett neue Quelle:** ein neues `scripts/lib/fetch-*.js` schreiben, das `{ records, checks }` zurückgibt (normalisierte Recall-Objekte und je Abrufstelle eine Bewertung, Vorbild `fetch-sammlungen.js`), und es im `SOURCES`-Array in `scripts/build.js` registrieren.
 
