@@ -6,7 +6,12 @@ name: Rückrufdaten aktualisieren
 on:
   schedule:
     - cron: '17 */6 * * *' # alle 6 Stunden (versetzt, um Runner-Spitzen zu meiden)
-  workflow_dispatch: {} # manuell auslösbar
+  workflow_dispatch: # manuell auslösbar
+    inputs:
+      probe:
+        description: 'Probe-Mitteilung schicken (Eintrag zum jüngsten bekannten Rückruf)'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -16,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # Mitteilung bei neuen Rückrufen
 
 concurrency:
   group: update-recalls
@@ -38,6 +44,9 @@ jobs:
 
       - name: Tests
         run: node --test
+
+      - name: Letzten Stand merken (Vergleich für die Mitteilung)
+        run: cp data/recalls.json "$RUNNER_TEMP/vorher.json"
 
       - name: Pipeline ausführen (Quellen abrufen → data/recalls.json)
         # Bricht bei 0 Rückrufen oder defekter Datei ab und lässt den alten Stand stehen.
@@ -81,7 +90,14 @@ jobs:
           echo "::error::Push nach 3 Versuchen fehlgeschlagen."
           exit 1
 
+      - name: Neue Rückrufe mitteilen (Eintrag auf GitHub, Mail an den Inhaber)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE: ${{ inputs.probe && '--probe' || '' }}
+        run: node scripts/melde-neue.js "$RUNNER_TEMP/vorher.json" $PROBE
+
       - name: Quellen prüfen (rot, wenn eine Quelle über 48 h ausfällt)
+        if: ${{ !cancelled() }} # auch wenn die Mitteilung scheitert
         run: node scripts/pruefe-quellen.js
 
       - name: Kurztitel prüfen (rot, wenn data/kurztitel.json fehlerhaft ist)

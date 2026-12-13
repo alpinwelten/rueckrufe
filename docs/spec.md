@@ -171,6 +171,13 @@ Quellenübergreifend über einen stabilen Schlüssel `dedupeKey()` = `brand | da
 - die **längere** `summary`, vorhandene `images`, fehlende Hersteller-Links,
 - die **höchste** `severity` (`high` > `medium` > `info`).
 
+## Mitteilung bei neuen Rückrufen
+
+`scripts/melde-neue.js` vergleicht nach dem Speichern den Stand vor dem Lauf mit dem neuen (`findeNeue()` in `scripts/lib/neue.js`, verglichen wird über `kennung()` und `sources`) und legt höchstens einen Eintrag (Issue) je Lauf an, akute Rückrufe zuerst, höchstens 20 im Text. Der Workflow hat dafür `issues: write`.
+
+- **Fremde Titel:** Sie stehen in einem öffentlichen Eintrag. `neue.js` entschärft Erwähnungen, Verweise, Links und Markdown; `gh` läuft ohne Shell, der Text geht über die Standardeingabe.
+- **Ausfall:** Scheitert die Mitteilung, wird der Lauf rot, die Daten sind schon gespeichert. Der nächste Lauf holt die Mitteilung nicht nach. Ohne früheren Stand kommt keine.
+
 ## Kurztitel
 
 `data/kurztitel.json` ist von Hand gepflegt: je Meldung `id`, `original` (Originaltitel zum Zeitpunkt der Prüfung) und `kurz` („Produkt: Mangel“). `setzeKurztitel()` (`scripts/lib/kurztitel.js`) überträgt sie bei jedem Lauf als `kurztitel` in die Rückrufdaten. Die App zeigt ihn als Titel, das Original steht aufgeklappt darunter; die Suche findet beide.

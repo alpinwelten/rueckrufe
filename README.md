@@ -107,6 +107,14 @@ Ehrlich bleibt ehrlich:
 
 **Komplett neue Quelle:** ein neues `scripts/lib/fetch-*.js` schreiben, das `{ records, checks }` zurückgibt (normalisierte Recall-Objekte und je Abrufstelle eine Bewertung, Vorbild `fetch-sammlungen.js`), und es im `SOURCES`-Array in `scripts/build.js` registrieren.
 
+## Mitteilung bei neuen Rückrufen
+
+Findet der Datenlauf neue Rückrufe, legt er nach dem Speichern **einen** Eintrag unter „Issues“ an und erwähnt den Inhaber. GitHub schickt ihm dann eine Mail an die Adresse seines GitHub-Kontos; im Repo steht keine Adresse. Der Eintrag ist öffentlich und enthält nur, was auch in der App steht.
+
+- **Neu** heißt: Keine Meldung der Karte war im letzten Stand. Meldet nur eine weitere Quelle einen bekannten Rückruf, kommt nichts; meldet sich derselbe Hersteller erneut, schon.
+- **Probe:** Unter „Actions“ den Lauf „Rückrufdaten aktualisieren“ von Hand starten und „Probe-Mitteilung“ ankreuzen. Lokal zeigt `node scripts/melde-neue.js <alter Stand.json> --trocken` den Text an.
+- **Abschalten:** den Schritt „Neue Rückrufe mitteilen“ im Workflow entfernen.
+
 ## Kurztitel pflegen
 
 Die Liste `data/kurztitel.json` wird von Hand gepflegt, der Datenlauf überschreibt sie nicht. Je Meldung ein Eintrag:
