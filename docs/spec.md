@@ -72,12 +72,12 @@ Aus den Hubs werden Detail-Links per Regex (`linkRe`) extrahiert und zu Einträg
 
 `scripts/lib/fetch-sammlungen.js` liest bei jedem Lauf beide Archive ganz (zusammen rund 14 Abrufe):
 
-- **DAV** – `https://www.alpenverein.de/thema/rueckrufe-warnhinweise?page=n` als HTML, bis zur ersten Seite ohne Meldungen. Als Archivende zählt sie nur, wenn sie die kanonische Adresse der Themenseite trägt. Nicht per RSS: Das liefert nur die neuesten 10 und das Datum in UTC, also einen Tag zu früh.
+- **DAV** – `https://www.alpenverein.de/thema/rueckrufe-warnhinweise?page=n` als HTML, bis zur ersten Seite ohne Meldungen. Als Archivende zählt sie nur, wenn sie die kanonische Adresse der Themenseite trägt. Das Datum steht in `<time datetime>` als `JJJJ.MM.TT`; gelesen wird auch `JJJJ-MM-TT`, mit oder ohne Uhrzeit. Nicht per RSS: Das liefert nur die neuesten 10 und das Datum in UTC, also einen Tag zu früh.
 - **produktwarnung.eu** – RSS der Rubrik Bergsport, `?paged=n`, bis zur 404 hinter der letzten Seite. Nur die 404 zählt als Archivende.
 
 Übernommen werden nur Titel (beim DAV mit Unterzeile), Datum und Link. Die Kennung einer DAV-Meldung ist die UUID am Ende der Adresse; sie bleibt gleich, wenn die Redaktion den lesbaren Teil berichtigt. Abgeschnittene Einträge werden übergangen.
 
-Jede andere Seite ohne Meldungen (Sperre, Wartung, Umbau) gilt als Ausfall, ebenso eine Seite, die nur schon gelesene Meldungen liefert. Grenzen je Sammelquelle: 3 Minuten, 40 Seiten, 400 Meldungen, 200 je Seite. Wird die Seiten- oder Mengengrenze überschritten, wird die Quelle für diesen Lauf ganz verworfen; nach Ablauf der Zeit bleibt das bis dahin Gelesene. Beide Archive wachsen nur, deshalb meldet schon ein Rückgang um 10 % einen Ausfall (`minAnteil: 0.9`).
+Jede andere Seite ohne Meldungen (Sperre, Wartung, Umbau) gilt als Ausfall, ebenso eine Seite, die nur schon gelesene Meldungen liefert. Grenzen je Sammelquelle: 3 Minuten, 40 Seiten, 400 Meldungen, 200 je Seite. Wird die Seiten- oder Mengengrenze überschritten oder hat mehr als die Hälfte der Meldungen kein lesbares Datum (neue Schreibweise), wird die Quelle für diesen Lauf ganz verworfen und als Ausfall gemeldet, die bekannten Meldungen bleiben mit Datum stehen; nach Ablauf der Zeit bleibt das bis dahin Gelesene. Beide Archive wachsen nur, deshalb meldet schon ein Rückgang um 10 % einen Ausfall (`minAnteil: 0.9`).
 
 ## Datenpipeline & -schema
 

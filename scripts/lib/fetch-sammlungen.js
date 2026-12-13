@@ -76,7 +76,8 @@ export function parseDav(html) {
     const titel = feld('title');
     if (!titel) continue;
     const unter = feld('subtitle');
-    const d = a.match(/<time datetime="(\d{4})\.(\d{2})\.(\d{2})"/);
+    // Heute „2026.11.17“; gelesen wird auch die übliche Schreibweise mit Bindestrich, mit oder ohne Uhrzeit.
+    const d = a.match(/<time\b[^>]{0,200}?\bdatetime="(\d{4})[.-](\d{2})[.-](\d{2})["T ]/);
     const iso = d && `${d[1]}-${d[2]}-${d[3]}`;
     const gueltig = iso && !Number.isNaN(Date.parse(iso)) && new Date(iso).toISOString().startsWith(iso);
     const voll = unter && !titel.toLowerCase().includes(unter.toLowerCase()) ? `${titel} – ${unter}` : titel;
@@ -130,6 +131,13 @@ async function blaettern({ key, adresse, parse, istEnde = () => false, ende404 =
     for (const r of neu) nach.set(r.id, r);
     if (nach.size > MAX_GESAMT) { error = `zu viele Meldungen (über ${MAX_GESAMT}), Quelle verworfen`; nach = new Map(); break; }
     await sleep(700);
+  }
+  // Liest der Abruf das Datum nicht mehr (neue Schreibweise), verlören alle Meldungen Datum und Zuordnung.
+  // Dann lieber ein gemeldeter Ausfall: Die bekannten Meldungen bleiben mit Datum stehen.
+  const ohneDatum = [...nach.values()].filter((r) => !r.date).length;
+  if (ohneDatum > nach.size / 2) {
+    error = [error, `${ohneDatum} von ${nach.size} Meldungen ohne Datum (Schreibweise geändert?), Quelle verworfen`].filter(Boolean).join('; ');
+    nach = new Map();
   }
   if (error) console.warn(`[sammlung] ${key}: ${einzeilig(error)}`);
   console.log(`[sammlung] ${key}: ${nach.size} Meldungen`);
