@@ -72,6 +72,8 @@ export function normalizeCpsc(raw) {
     sourceUrl: nurCpsc(raw.URL),
     images: images.slice(0, 4),
   };
+  // Fast jede CPSC-Meldung verlangt das; die Stufe hängt deshalb nicht daran (docs/spec.md, Geprüfte Gefahrenstufen).
+  if (pick(raw.Remedies, 'Name').some((t) => /\b(?:stop|cease|discontinue) (?:using|use|all use)\b/i.test(t))) rec.nutzungsstopp = 'ja';
   return attachManufacturer(rec);
 }
 

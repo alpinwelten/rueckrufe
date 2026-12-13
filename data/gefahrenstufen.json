@@ -1,0 +1,1892 @@
+[
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/asset/6aa1605d-f5c3-4b14-9cd5-8c36ec69a715/Inspection-Advisory-MSA-V-SHOCK-and-V-SHOCK-EDGE-Single-and-Twin-Leg-PFLs.pdf",
+    "original": "Inspection Advisory - MSA V-SHOCK® and V-SHOCK® EDGE Single and Twin Leg PFLs",
+    "stopp": "erst-pruefen",
+    "beleg": "MSA is advising all customers to inspect the swivel connection for the presence of the flare on the rivet prior to next use. If any PFL does not pass the inspection detailed in this Advisory, remove it from service and contact MSA.",
+    "lebensgefahr": false,
+    "belegGefahr": "An unflared rivet has the potential to dislodge from the PFL, and if the rivet is not in place, the unit would not arrest a fall."
+  },
+  {
+    "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/20/ee/6d/1770101580/Product_recall_BREASEY_20260130_DE_EN.pdf?ts=1770101580",
+    "original": "Produktrückruf BREASEY (Meldung vom 30.01.2026)",
+    "stopp": "ja",
+    "beleg": "Die Masken sollten ab sofort nicht mehr verwendet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": "Eine kürzliche Überprüfung hat ergeben, dass die Masken bei einer Durchlassprüfung mit Paraffinöl einen zu hohen Durchlass aufweisen."
+  },
+  {
+    "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/3b/b3/a5/1768490926/Product_recall_BREASEY_20260115_DE_EN.pdf?ts=1768490926",
+    "original": "Produktrückruf BREASEY (Meldung vom 15.01.2026)",
+    "stopp": "ja",
+    "beleg": "Die Masken sollten ab sofort nicht mehr verwendet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": "Eine kürzliche Überprüfung hat ergeben, dass die Masken bei einer Durchlassprüfung mit Paraffinöl einen zu hohen Durchlass aufweisen."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/68ee664348e22a2f/original/User-Inspection-Notice-MSA-V-EDGE-Web-PFLs-Aug-2025.pdf",
+    "original": "User Inspection Notice - MSA V-EDGE Web PFLs",
+    "stopp": "erst-pruefen",
+    "beleg": "Inspect all units per the instructions in this notice prior to your next use. If any PFL does not pass this inspection, remove it from service and contact MSA.",
+    "lebensgefahr": false,
+    "belegGefahr": "a bolt that connects the PFL ring to the Energy Absorber of the V-EDGE Web PFL separated from the unit, resulting in the unit being non-functional."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/48e405f935401ff5/original/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester-Feb-2024.pdf",
+    "original": "Inspection Notice - MSA Latchways Guided Type Fall Arrester",
+    "stopp": "erst-pruefen",
+    "beleg": "we are requesting that you perform the inspection outlined in this notice prior to next use.",
+    "lebensgefahr": false,
+    "belegGefahr": "Without this locking pin in place, there is potential for the connection to come loose during operation."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/8a549337127ceb2/original/Inspection-Notice-V-TEC-and-V-EDGE-Self-Retracting-Lifelines-July-2023.pdf",
+    "original": "Inspection Notice - V-TEC™ and V-EDGE™ Self-Retracting Lifelines",
+    "stopp": "erst-pruefen",
+    "beleg": "Inspect all units per the instructions in this notice. Remove from service any SRL that does not pass the inspection.",
+    "lebensgefahr": false,
+    "belegGefahr": "a V-TEC or V-EDGE SRL without a properly terminated lifeline may not arrest a fall."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/2957f4ac222ddfce/original/User-Safety-Notice-Latchways-Standard-Self-Retracting-Lifeline-Jan-4-2021.pdf",
+    "original": "User Safety Notice - Latchways Standard Self-Retracting Lifeline",
+    "stopp": "ja",
+    "beleg": "MSA is advising all customers remove from service and return to MSA for rework any Latchways Standard SRL with a part number shown in Table 1 AND a manufacturing date from 05/2020 to and including 12/2020.",
+    "lebensgefahr": false,
+    "belegGefahr": "this may be preceded by a window of time in which a fall may not be arrested."
+  },
+  {
+    "id": "Beal:https://www.beal-planet.com/cdn/shop/files/AFFICHETTE-RAPPEL-TRACT-UP-FR.pdf?v=1111414723612789296",
+    "original": "TRACT UP rappel du produit Juillet 2021 (PDF)",
+    "stopp": "ja",
+    "beleg": "NE PLUS UTILISER LE PRODUIT et à RAPPORTER LE PRODUIT AU POINT DE VENTE",
+    "lebensgefahr": false,
+    "belegGefahr": "nous avons identifié un risque potentiel de chute."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/34feab9088b9b456/original/Inspection-Notice-V-EDGE-Leading-Edge-Self-Retracting-Lifeline-Nov-30-2020.pdf",
+    "original": "Inspection Notice - V-EDGE™ Leading Edge Self-Retracting Lifeline",
+    "stopp": "erst-pruefen",
+    "beleg": "Inspect per the Instructions in this Notice. Remove from service any SRL that does not pass the inspection.",
+    "lebensgefahr": false,
+    "belegGefahr": "In extreme circumstances, there may be insufficient internal energy absorption to prevent the cable from being severed by a leading edge."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/238cc5b4cd5967ec/original/Safety-Notice-MSA-V-EDGE-Mini-PFL-User-Instructions-July-14-2020.pdf",
+    "original": "Safety Notice - MSA V-EDGE® Mini PFL User Instructions",
+    "stopp": "nein",
+    "beleg": "we are requesting that you dispose of User Instructions that contain the 2500mm fall clearance and replace them with updated User Instructions.",
+    "lebensgefahr": false,
+    "belegGefahr": "Inadequate fall clearance can result in the inability of the PFL to arrest a fall before the user makes contact with the ground."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/753055588d44f21d/original/Inspection-Notice-MSA-WORKMAN-MINI-PFL-MSA-V-EDGETM-WEB-8ft-2-4m-PFL-October-30-2019.pdf",
+    "original": "Inspection Notice - MSA WORKMAN® MINI PFL MSA V-EDGE™ WEB 8ft/2.4m PFL",
+    "stopp": "erst-pruefen",
+    "beleg": "MSA advises users to inspect MSA WORKMAN MINI and V-EDGE WEB 8ft/2.4m PFLs per the Instructions in this Inspection Notice. Remove from service, render unusable and dispose of any PFL that does not pass the inspection.",
+    "lebensgefahr": false,
+    "belegGefahr": "the fall clearance required for units exhibiting this condition may be greater than the fall clearance specified in MSA instruction manuals."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/440693a5d7936d1d/original/Inspection-Notice-MSA-PFL-SRL-Rivets-2-4m-and-2-7m-V-Edge-Cable-PFL-6m-V-Edge-Cable-SRL-June-4-2019.pdf",
+    "original": "Inspection Notice - MSA PFL / SRL Rivets 2.4m and 2.7m V-Edge™ Cable PFL, 6m V-Edge™ Cable SRL",
+    "stopp": "erst-pruefen",
+    "beleg": "Inspect per the Instructions in this Notice. Remove from service any PFL or SRL that does not pass the inspection.",
+    "lebensgefahr": false,
+    "belegGefahr": "If the rivet begins to dislodge from the PFL, the PFL may not arrest a fall."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/4687e9111c6258f1/original/Inspection-Notice-MSA-Latchways-Web-PFLs-April-29-2019.pdf",
+    "original": "Inspection Notice - MSA Latchways Web PFLs",
+    "stopp": "erst-pruefen",
+    "beleg": "Inspect per the Instructions in this Notice. Remove from service any web PFL that does not pass the inspection.",
+    "lebensgefahr": false,
+    "belegGefahr": "the web PFL will continue to pay out and retract during normal use, but will not arrest a fall."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/1f8854e250d660f1/original/User-Safety-Notice-30-ft-9-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf",
+    "original": "User Safety Notice - 30 ft. / 9 m. Workman® Self-Retracting Lanyard",
+    "stopp": "bis-pruefung",
+    "beleg": "It is important that you immediately mark all affected SRLs “UNUSABLE” and then discard or return them to MSA, unless they pass the special inspection.",
+    "lebensgefahr": false,
+    "belegGefahr": "SRLs with this condition may not arrest a user’s fall or may not arrest it within the specified maximum arrest distance."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/6d752a9ecb0fb4fb/original/User-Safety-Notice-50-ft-15-m-Workman-Self-Retracting-Lanyard-Oct-28-2015.pdf",
+    "original": "User Safety Notice - 50 ft. / 15 m. Workman® Self-Retracting Lanyard",
+    "stopp": "bis-pruefung",
+    "beleg": "It is important that you immediately mark all affected SRLs “UNUSABLE” and then discard or return them to MSA, unless they pass the special inspection.",
+    "lebensgefahr": false,
+    "belegGefahr": "SRLs with this condition may not arrest a user’s fall or may not arrest it within the specified maximum arrest distance."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/klettersteigsets-edelrid-2012",
+    "original": "Klettersteigsets Edelrid 2012",
+    "stopp": "ja",
+    "beleg": "Bitte stellen Sie den Gebrauch der vom Rückruf betroffenen Klettersteigsets sofort ein.",
+    "lebensgefahr": true,
+    "belegGefahr": "was im Falle eines Sturzes zu schweren Verletzungen bis zum Tod führen kann."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/allgemeiner-sicherheitshinweis-ohm-ohmega-fuse",
+    "original": "Allgemeiner Sicherheitshinweis Ohm Ohmega Fuse",
+    "stopp": "nein",
+    "beleg": "EDELRID weist hiermit die Nutzer der Produkte OHM II, OHMEGA und FUSE darauf hin, die Informationen zur korrekten Montage der Schraubverbindung in den Gebrauchsanleitungen zu beachten",
+    "lebensgefahr": false,
+    "belegGefahr": "wodurch die Schraube die Hülse nicht mehr gegen Herausfallen sichern kann."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-hms-bulletproof-triple-triple-fg",
+    "original": "Aufruf Sicherheitsueberpruefung Hms Bulletproof Triple Triple Fg",
+    "stopp": "erst-pruefen",
+    "beleg": "EDELRID ruft die Besitzer von HMS Bulletproof Triple und HMS Bulletproof Triple FG dazu auf, die Schnappernieten ihrer Karabiner zu überprüfen. … Ein betroffener Karabiner muss umgehend der Nutzung entzogen werden",
+    "lebensgefahr": false,
+    "belegGefahr": "Bei dem Defekt handelt es sich um einen Schnapperniet, der nicht vernietet wurde und in der Benutzung herausfallen könnte."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn",
+    "original": "Aufruf Sicherheitsueberpruefung Turn",
+    "stopp": "erst-pruefen",
+    "beleg": "Eine betroffene Rolle muss umgehend der Nutzung entzogen und zum kostenlosen Austausch an EDELRID zurückgeschickt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": "Eine Seitenplatte kann sich somit lösen und das Seil unbeabsichtigt freigeben."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-ueberpruefung-conecto",
+    "original": "Aufruf Ueberpruefung Conecto",
+    "stopp": "ja",
+    "beleg": "dazu auf, diese dem Gebrauch sofort zu entziehen. … dürfen die Produkte wieder eingesetzt werden.",
+    "lebensgefahr": true,
+    "belegGefahr": "Schwere Verletzungen oder Tod können die Folge sein."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zum-austausch-talon",
+    "original": "Aufruf Zum Austausch Talon",
+    "stopp": "erst-pruefen",
+    "beleg": "Wir bitten Sie, das TALON auf mögliche Beschädigungen vor dem Klettereinsatz zu überprüfen und im Falle einer Beschädigung von der Nutzung abzusehen.",
+    "lebensgefahr": false,
+    "belegGefahr": "Ein mangelhafter Klettverschluss bedeutet kein gravierendes Risiko für den Nutzer."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-baumpflegegurten",
+    "original": "Aufruf Zur Nachruestung Von Baumpflegegurten",
+    "stopp": "nein",
+    "beleg": "Die Nachrüstung ist einfach und kann von jedem Anwender selbst durchgeführt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": "Aufgrund der „Drei-Wege-Bedienung“ der Schnalle konnte ein Risiko in der Anwendung ausgeschlossen werden."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-screw-d-ring-schrauben",
+    "original": "Aufruf Zur Nachruestung Von Screw D Ring Schrauben",
+    "stopp": "ja",
+    "beleg": "Besitzer betroffener Produkte werden dazu aufgerufen, diese umgehend dem Einsatz zu entziehen.",
+    "lebensgefahr": false,
+    "belegGefahr": "dass es bei der Beschichtung der Schrauben zu Schwankungen gekommen ist, die in Einzelfällen zu einer Wasserstoffversprödung und zum Bruch der Schrauben führen kann."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-cable-comfort-tri",
+    "original": "Aufruf Zur Ueberpruefung Cable Comfort Tri",
+    "stopp": "bis-pruefung",
+    "beleg": "EDELRID ruft die Besitzer*innen eines Klettersteigsets CABLE COMFORT TRI dazu auf, die Verwendung des Produkts sofort einzustellen und es zur Überprüfung an EDELRID zurückzuschicken.",
+    "lebensgefahr": true,
+    "belegGefahr": "ACHTUNG: Die Benutzung eines Klettersteigsets mit einem defekten Drehwirbel kann zum Absturz mit Todesfolgen führen."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul",
+    "original": "Aufruf Zur Ueberpruefung Mega Jul",
+    "stopp": "erst-pruefen",
+    "beleg": "EDELRID ruft nun jede*n Besitzer*in eines MEGA JULs, unabhängig von der Charge, auf, das Gerät optisch auf Auffälligkeiten zu überprüfen. … Geräte, die vergleichbare Oberflächenveränderungen aufweisen, dürfen nicht verwendet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": "können aber auch eine Reduktion der Festigkeit zur Folge haben."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpr%C3%BCfung-von-steigeisen-mit-auto-bindung",
+    "original": "Aufruf Zur UeberprüFung Von Steigeisen Mit Auto Bindung",
+    "stopp": "erst-pruefen",
+    "beleg": "Steigeisen mit falschem Drahtbügel dürfen nicht verwendet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": "kann es beim Verlust des Steigeisens zu einem Absturz kommen. Aktuell ist kein Unfall bekannt."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/hinweis-aufruf-zur-sicherheitsueberpruefung-der-firma-peguet-maillon-rapide-sas",
+    "original": "Hinweis Aufruf Zur Sicherheitsueberpruefung Der Firma Peguet Maillon Rapide Sas",
+    "stopp": "erst-pruefen",
+    "beleg": "Ein Schraubglied mit einem Riss muss umgehend der Nutzung entzogen werden und an EDELRID oder Peguet gemeldet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": "Es wurde ein Schraubglied mit einem markanten oberflächlichen Riss gefunden."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
+    "original": "Stellungnahme Strangulation",
+    "stopp": "nein",
+    "beleg": "EDELRID empfiehlt dringend allen Kunden Ihr potentielles Strangulationsrisiko innerhalb der Anlage ausführlich und ganzheitlich zu bewerten.",
+    "lebensgefahr": true,
+    "belegGefahr": "GEFAHR bedeutet, dass der Tod des Teilnehmers durch Strangulation mittels Verbindungsmittel eintreten kann, wenn entsprechende Gegenmaßnahmen nicht getroffen werden."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahmen-triple-lock-schnalle",
+    "original": "Stellungnahmen Triple Lock Schnalle",
+    "stopp": "erst-pruefen",
+    "beleg": "bittet EDELRID die Anwender von Gurten mit TL-Schnallen diese Schnallen vor jeder Anwendung auf Unversehrtheit zu überprüfen",
+    "lebensgefahr": false,
+    "belegGefahr": "Nachdem ein Risiko für Anwender ausgeschlossen werden konnte, wurde der Fall als Produktionsunregelmäßigkeit bewertet"
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung",
+    "original": "Ueberpruefung Der Steigeisen Softbindung",
+    "stopp": "erst-pruefen",
+    "beleg": "Steigeisen mit falschen Bauteilkombinationen dürfen nicht verwendet werden.",
+    "lebensgefahr": true,
+    "belegGefahr": "kann es zu einem möglicherweise tödlichen Absturz kommen."
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
+    "original": "Vorsorglicher Rueckruf Von Edelrid Klettersteigsets Mit Seilbremse",
+    "stopp": "ja",
+    "beleg": "Bitte stellen Sie den Gebrauch der betroffenen Sets umgehend ein.",
+    "lebensgefahr": true,
+    "belegGefahr": "Schwere Verletzungen oder Tod können die Folge sein."
+  },
+  {
+    "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778",
+    "original": "BI-FOLD BAR 16 / 19 / 22 crampon bar: CORRECTIVE ACTION NOTICE",
+    "stopp": "ja",
+    "beleg": "IMPORTANT – STOP USING THE BI-FOLD BAR. Do not use the BI-FOLD BAR, whether purchased separately or supplied fitted to a crampon.",
+    "lebensgefahr": false,
+    "belegGefahr": "the bar can break due to fatigue loading. In the event of breakage, the front and rear sections of the crampon may separate, resulting in loss of the crampon and a risk of fall for the user."
+  },
+  {
+    "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3168",
+    "original": "SAFETY NOTICE: REPLACEMENT OF SCREWS AND NUTS ON X-DREAM, X-DREAM TOTAL DRY AND X-ALL MOUNTAIN ICE AXES",
+    "stopp": "ja",
+    "beleg": "We ask you to immediately stop using the affected ice axes and replace the screws and nuts using the replacement kits that we will provide or by returning the products to C.A.M.P. for servicing.",
+    "lebensgefahr": true,
+    "belegGefahr": "creating a risk of serious or fatal injury due to falling."
+  },
+  {
+    "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
+    "original": "PRODUCT RECALL - WIZARD PRO (ref. 3500) AND WIZARD PRO BLACK DESCENDERS (ref. 350003)",
+    "stopp": "ja",
+    "beleg": "Immediately stop using it and check if it belongs to the affected batches.",
+    "lebensgefahr": true,
+    "belegGefahr": "resulting in a potential uncontrolled descent and fatal consequences."
+  },
+  {
+    "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3091",
+    "original": "CALL FOR INSPECTION - AIR RESCUE EVO SIT HARNESS",
+    "stopp": "bis-pruefung",
+    "beleg": "we request that you immediately stop using all Air Rescue Evo Sit harnesses (art. 298201) from batch 03 24 and perform the inspection described in this document.",
+    "lebensgefahr": true,
+    "belegGefahr": "Missing safety stitching may lead to a fatal fall."
+  },
+  {
+    "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html",
+    "original": "ASTRO and CANYON GUIDE harness safety alert: Replacement of the ventral D-ring",
+    "stopp": "erst-pruefen",
+    "beleg": "Failing result: Immediately stop all use of the product. Quarantine it until the parts from the replacement kit are received, and installed on the attachment point.",
+    "lebensgefahr": true,
+    "belegGefahr": "the attachment point to open, which could lead to serious injury or death."
+  },
+  {
+    "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622",
+    "original": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION INSTRUCTIONS",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Grivel:https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
+    "original": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION NOTICE",
+    "stopp": "ja",
+    "beleg": "Do not use the crampons until the corrective action has been completed.",
+    "lebensgefahr": true,
+    "belegGefahr": "Da der Defekt gegebenenfalls zu schweren oder tödlichen Verletzungen führen kann, ruft GRIVEL zur Einstellung der Verwendung der betroffenen Modelle auf.",
+    "gefahrAus": "DAV:c29c557f-020f-4148-8614-37df6df1ceee"
+  },
+  {
+    "id": "Grivel:https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
+    "original": "RAMBO4 CRAMP-O-MATIC EVO: PRELIMINARY SAFETY RECALL",
+    "stopp": "ja",
+    "beleg": "Please STOP USING the Rambo 4 cramp-o-matic Evo and Rambo 4 cramp-o-matic Evo America immediately until further notice.",
+    "lebensgefahr": true,
+    "belegGefahr": "Da der Defekt gegebenenfalls zu schweren oder tödlichen Verletzungen führen kann, ruft GRIVEL zur Einstellung der Verwendung der betroffenen Modelle auf.",
+    "gefahrAus": "DAV:c29c557f-020f-4148-8614-37df6df1ceee"
+  },
+  {
+    "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html",
+    "original": "RECALL OF NEWTON, NEWTON FAST, AND NEWTON EASYFIT HARNESSES - EUROPEAN VERSIONS",
+    "stopp": "ja",
+    "beleg": "Cease all use of the affected harnesses.",
+    "lebensgefahr": true,
+    "belegGefahr": "due to a nonconforming batch of FAST LT buckles that could lead to a fatal fall."
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/recon-lt-recall-2025",
+    "original": "Recon LT Beacon Recall",
+    "stopp": "ja",
+    "beleg": "Consumers who own the Black Diamond Recon LT should immediately stop using it and follow the recall procedures.",
+    "lebensgefahr": true,
+    "belegGefahr": "potentially hindering avalanche rescue efforts and increasing the risk of serious injury or death."
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
+    "original": "PIEPS Pro IPS",
+    "stopp": "ja",
+    "beleg": "Consumers who own the PIEPS Pro IPS should immediately stop using it and follow the recall procedures.",
+    "lebensgefahr": true,
+    "belegGefahr": "potentially resulting in serious injury or death."
+  },
+  {
+    "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+    "original": "PIEPS PRO IPS – Freiwilliger Produktrückruf",
+    "stopp": "ja",
+    "beleg": "Besitzer von PIEPS PRO IPS LVS-Geräten sollten diese sofort außer Betrieb nehmen und die Rückrufaktion durchführen!",
+    "lebensgefahr": true,
+    "belegGefahr": "potentially resulting in serious injury or death.",
+    "gefahrAus": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall"
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/24-may-2023-gryphon",
+    "original": "24 May 2023 Gryphon",
+    "stopp": "erst-pruefen",
+    "beleg": "We ask you to carry out the inspection procedure indicated below. If the product in your possession is affected by this problem, please contact us to arrange shipment at our expense:",
+    "lebensgefahr": false,
+    "belegGefahr": "This error can lead to difficulties in the adjustment of the harness."
+  },
+  {
+    "id": "DMM:https://dmmwales.com/pages/important-safety-notice-product-recall-dmm-compact-swivel-units",
+    "original": "Important Safety Notice: Product Recall DMM Compact Swivel Units- 2/11/2022",
+    "stopp": "ja",
+    "beleg": "Stop using any of the above items immediately, remove from service and quarantine.",
+    "lebensgefahr": false,
+    "belegGefahr": "Our investigation has identified a product fault that, under certain circumstances, may allow the swivel assembly to unscrew and subsequently part."
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/04-august-2022-anchor-cam",
+    "original": "04 August 2022 Anchor Cam",
+    "stopp": "nein",
+    "beleg": "No action is required by the user.",
+    "lebensgefahr": false,
+    "belegGefahr": "The functionality and safety of the device are in no way compromised by mislabeling."
+  },
+  {
+    "id": "Pieps:https://www.pieps.com/safety-check-mode-failure/?lang=de",
+    "original": "PIEPS PRO BT | PIEPS POWDER BT | PIEPS MICRO – Aufruf zur Produktüberprüfung",
+    "stopp": "erst-pruefen",
+    "beleg": "Sollte sich herausstellen, dass ein Modus nicht ordnungsgemäß funktioniert, dürfen die betroffenen Geräte nicht weiter verwendet werden und müssen unverzüglich zum kostenlosen Service an PIEPS / BLACK DIAMOND geschickt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": "In diesem Fall schaltet das Gerät möglicherweise nicht vom Sendemodus in den Suchmodus um."
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/02-november-2021-rollnlock",
+    "original": "02 November 2021 Rollnlock",
+    "stopp": "erst-pruefen",
+    "beleg": "it can no longer be used under any circumstances and it must be returned to the company.",
+    "lebensgefahr": false,
+    "belegGefahr": "the lever may inadvertently engage the pin suddenly disabling the locking function and releasing the load or person.",
+    "notiz": "Das Verbot gilt für Geräte, die die Prüfung nicht bestehen."
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/04-may-2021-easy-speed",
+    "original": "04 May 2021 Easy Speed",
+    "stopp": "ja",
+    "beleg": "Anyone in possession of a device marked with one of these two batch numbers must immediately stop using the device and return the product in accordance with the provisions set out below.",
+    "lebensgefahr": false,
+    "belegGefahr": "could lead to a delay in the locking onto the rope in the event of a fall."
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/07-april-2021-q-link-08",
+    "original": "07 April 2021 Q Link 08",
+    "stopp": "erst-pruefen",
+    "beleg": "Visual inspection before use, in accordance with the User's Instructions point N.2 :",
+    "lebensgefahr": false,
+    "belegGefahr": "Crack on surface of the rod"
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
+    "original": "17 September 2020 Finch",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/15-gennaio-2020-orbiter-m",
+    "original": "15 Gennaio 2020 Orbiter M",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Pieps:https://www.pieps.com/dsp/",
+    "original": "PIEPS DSP SPORT – PIEPS DSP PRO – PIEPS DSP PRO ICE – Freiwilliger Produktrückruf Tragesystem",
+    "stopp": "ja",
+    "beleg": "Consumers should stop using the DSP transceivers immediately and contact PIEPS for the new hardcase carrying system.",
+    "lebensgefahr": true,
+    "belegGefahr": "The transceiver can switch modes unexpectedly when not locked or installed in the harness. When this occurs, it will prevent the transceiver from transmitting a signal and can make it difficult to locate a skier in an avalanche, which can result in severe bodily harm or death.",
+    "gefahrAus": "CPSC:9036"
+  },
+  {
+    "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+    "original": "Important Safety Notice: Nexus recall for inspection – 21/10/2019",
+    "stopp": "ja",
+    "beleg": "If any are located please remove the product from service and notify customer services for us to arrange return of the product and issue a free of charge replacement.",
+    "lebensgefahr": false,
+    "belegGefahr": "The error in assembly meant that the two sides of the swivel could be separated. This was discovered in a pre-use inspection, and no accidents or injuries have occurred."
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/12-september-2019-dual",
+    "original": "12 September 2019 Dual",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/09-september-2019-up-lock",
+    "original": "09 September 2019 Up Lock",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DMM:https://dmmwales.com/pages/dmm-product-recall",
+    "original": "Gate pusher user inspection and recall – 14/09/2015",
+    "stopp": "erst-pruefen",
+    "beleg": "risk of dysfunction - DO NOT USE",
+    "lebensgefahr": false,
+    "belegGefahr": "may cause the gate pusher to displace, potentially preventing the gate from closing or the mechanism from locking completely.",
+    "notiz": "„DO NOT USE“ gilt nur für Gate-Pusher ohne Formnaht, also nach der Prüfung durch den Besitzer."
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/february-2015-ice-crampons",
+    "original": "February 2015 Ice Crampons",
+    "stopp": "ja",
+    "beleg": "If you identify the BATCH N° 7/12 on your bindings, immediately stop using the crampons.",
+    "lebensgefahr": false,
+    "belegGefahr": "The evidence of an even slight risk of breakage of the bindings makes the device itself unsuitable for use."
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2014-whippet-recall",
+    "original": "Whippet Recall",
+    "stopp": "unklar",
+    "beleg": "should be returned",
+    "lebensgefahr": false,
+    "belegGefahr": "because of a possibility that the pick could break during normal use."
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/august-2012-via-ferrata",
+    "original": "August 2012 Via Ferrata",
+    "stopp": "ja",
+    "beleg": "Do not use the product.",
+    "lebensgefahr": false,
+    "belegGefahr": "",
+    "notiz": "„severe injury or even death“ steht auf der Seite nur zu Sets mit Seilbremse, nicht zu den zurückgerufenen Spring-Sets."
+  },
+  {
+    "id": "DMM:https://dmmwales.com/pages/important-safety-notice-dragon-size-4-and-5-recall-16-02-2011",
+    "original": "Update on Dragon 4 & 5 Recall - 11/03/2011",
+    "stopp": "ja",
+    "beleg": "please discontinue use immediately and follow the steps below:",
+    "lebensgefahr": false,
+    "belegGefahr": "They have found cracks on the aluminium axle boss on 2 of the Dragon Cam size 5s they have in stock."
+  },
+  {
+    "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-01-2011",
+    "original": "Dragon 6 recall update - 24/01/2011",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-09-2010",
+    "original": "Dragon 6 recall update – 24/09/2010",
+    "stopp": "ja",
+    "beleg": "please also discontinue use and return to us as per the instructions above.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DMM:https://dmmwales.com/pages/recall-on-the-dragon-camming-device-size-6-23-07-2010",
+    "original": "Recall on the Dragon Camming device size 6 – 23/07/2010",
+    "stopp": "ja",
+    "beleg": "If you own a Dragon Cam 6 with a serial number listed above then you should immediately discontinue all use of this product.",
+    "lebensgefahr": false,
+    "belegGefahr": "This could cause the units to fail below their rated strength."
+  },
+  {
+    "id": "BlueIce:https://cdn.shopify.com/s/files/1/0564/7381/3103/files/BLUE_ICE_AERO_Recall_CONSO_EN.pdf?v=1736506835",
+    "original": "AERO ice screws",
+    "stopp": "ja",
+    "beleg": "If you recently bought one or more AERO 10cm, 13cm, 16cm, 19cm ice screw, from October 1st, 2024, and is part of one of the batch numbers mentioned above, these may be affected by this issue. Stop using them immediately.",
+    "lebensgefahr": false,
+    "belegGefahr": "there is a risk of encountering significant resistance to screwing after a few uses."
+  },
+  {
+    "id": "Mammut:https://pr.mammut.com/aufruf-zur-selbstkontrolle-mammut-skywalker-pro-via-ferrata-set",
+    "original": "Aufruf zur Selbstkontrolle: Mammut Skywalker Pro Via Ferrata Set",
+    "stopp": "erst-pruefen",
+    "beleg": "Wenn dein Klettersteigset von den beschriebenen Defekten betroffen ist, stell die Verwendung des Produkts sofort ein und befolge das unten beschriebene Rückgabeverfahren.",
+    "lebensgefahr": false,
+    "belegGefahr": "Diese Probleme treten insbesondere bei kalten Temperaturen auf und können die Sicherheit des Produkts beeinträchtigen."
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/beacon-recall",
+    "original": "Beacon Recall",
+    "stopp": "bis-pruefung",
+    "beleg": "Consumers who own one of these avalanche transceivers should immediately stop using it and perform a safety check to verify if the device is affected.",
+    "lebensgefahr": true,
+    "belegGefahr": "which could result in a prolonged burial, and possible injury or death of the victim."
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/finch-instructions-for-use",
+    "original": "Finch Instructions For Use",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "BlueIce:https://cdn.shopify.com/s/files/1/0564/7381/3103/files/harfang-alpine-100349-recall-dtc-eng-2.pdf?v=1710495841",
+    "original": "Harfang alpine crampons",
+    "stopp": "ja",
+    "beleg": "If you recently (from December 2022 to beginning of January 2023) bought a pair of Harfang Alpine crampons (100349) these may be affected by this issue, stop using them immediately.",
+    "lebensgefahr": false,
+    "belegGefahr": "which results in a risk of progressive loosening and possible loss of the crampon during normal use."
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/jetforce-recall",
+    "original": "JetForce Recall",
+    "stopp": "ja",
+    "beleg": "All users and retailers of first generation Black Diamond, PIEPS and POC JetForce Avalanche Airbag packs should immediately stop using and return their pack(s) using the link below.",
+    "lebensgefahr": true,
+    "belegGefahr": "The motor can malfunction and prevent the airbag from deploying, increasing the risk of injury or death in the event of a snow avalanche.",
+    "gefahrAus": "CPSC:6439"
+  },
+  {
+    "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/mag-fluid-safety-recall",
+    "original": "Mag Fluid Safety Recall",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/neve-strap-recall",
+    "original": "Neve Strap Crampons",
+    "stopp": "ja",
+    "beleg": "Customers who own the green Neve Strap Crampons and/or the strap accessories sold between January and May 2024 should immediately stop using them and contact Black Diamond for a full refund.",
+    "lebensgefahr": false,
+    "belegGefahr": "which can loosen and allow the heel cup to detach from the crampon, posing a fall hazard."
+  },
+  {
+    "id": "Sterling:https://sterlingrope.com/sterling-solid/notice-to-inspect-6-8mm-accessory-cord-spools",
+    "original": "Notice To Inspect 6 8mm Accessory Cord Spools",
+    "stopp": "erst-pruefen",
+    "beleg": "the length of accessory cord with a splice should NEVER be used without removing the splice and separating the sections.",
+    "lebensgefahr": false,
+    "belegGefahr": "a splice is not intended to hold any load"
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/dsp-recall",
+    "original": "Pieps DSP Recall",
+    "stopp": "ja",
+    "beleg": "Consumers should immediately stop using the recalled avalanche transceivers",
+    "lebensgefahr": true,
+    "belegGefahr": "which can result in severe bodily harm or death."
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/vision-harness-recall",
+    "original": "Vision Harness Recall",
+    "stopp": "ja",
+    "beleg": "Consumers who own the Black Diamond Vision harness should immediately stop using it and follow the recall procedures.",
+    "lebensgefahr": true,
+    "belegGefahr": "This has the potential to create a risk of serious injury or death."
+  },
+  {
+    "id": "DAV:12d9d94b-351e-49fc-858c-cc1b754f5e65",
+    "original": "Softwareupdate für PIEPS Mini IPS – Analysemöglichkeit bei Hardwarefehler",
+    "stopp": "nein",
+    "beleg": "Wenn du das siehst, schick dein Gerät zur Prüfung ein.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:ecb7f53c-216b-4f3e-896b-6f6e56d8cf5a",
+    "original": "Sicherheitswarnung und Rückruf Namah Seile – Seile des Herstellers Namah",
+    "stopp": "ja",
+    "beleg": "If you have a NAMAH Lynx 8.4 mm or Genius 8.4 mm dynamic climbing rope, stop using it now.",
+    "lebensgefahr": true,
+    "belegGefahr": "A rope that breaks during a fall can cause serious injury or casualty.",
+    "notiz": "Zitate aus der Meldung der UIAA, der DAV verweist darauf."
+  },
+  {
+    "id": "DAV:175b8b83-e80b-405e-8e44-9188cbb5e470",
+    "original": "Sicherheitshinweis C.A.M.P. Eisgeräte – Sicherheitshinweis Schraubverbindungen",
+    "stopp": "ja",
+    "beleg": "C.A.M.P. ruft darum auf, die Verwendung der betroffenen Eisgeräte unverzüglich einzustellen und die Schrauben und Muttern mithilfe eines zur Verfügung gestellten Austauschsets zu ersetzen.",
+    "lebensgefahr": true,
+    "belegGefahr": "creating a risk of serious or fatal injury due to falling.",
+    "gefahrAus": "Camp:https://www.camp.it/d/ot/en/corporate/content/3168"
+  },
+  {
+    "id": "DAV:71663c03-fe16-4836-9247-3e8afc0b9c19",
+    "original": "SIMOND Express-Sets \"Alpinism\" und \"Vertika\" – Aufruf zu Überprüfung und Rückruf",
+    "stopp": "bis-pruefung",
+    "beleg": "Die Verwendung dieser Produkte ist sofort einzustellen und eine Überprüfung durchzuführen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2026/08/05/rueckruf-decathlon-ruft-simond-karabiner-express-sets-zurueck/38646",
+    "original": "Rückruf: Decathlon ruft SIMOND Karabiner Express-Set’s zurück",
+    "stopp": "bis-pruefung",
+    "beleg": "Das Unternehmen bittet betroffene Kund:innen darum, das Produkt nicht weiterzuverwenden.",
+    "lebensgefahr": false,
+    "belegGefahr": "",
+    "notiz": "Der Text verlangt zugleich eine Überprüfung vor der nächsten Nutzung; der DAV schreibt „sofort einzustellen“."
+  },
+  {
+    "id": "DAV:c29c557f-020f-4148-8614-37df6df1ceee",
+    "original": "GRIVEL Steigeisen: Sicherheitswarnung – Sicherheitswarnung zu EVO-Kipphebel und…",
+    "stopp": "ja",
+    "beleg": "ruft GRIVEL zur Einstellung der Verwendung der betroffenen Modelle auf. Erst nach Instandsetzung durch einen Ersatzverschluss von GRIVEL sind diese wieder zu verwenden.",
+    "lebensgefahr": true,
+    "belegGefahr": "Da der Defekt gegebenenfalls zu schweren oder tödlichen Verletzungen führen kann, ruft GRIVEL zur Einstellung der Verwendung der betroffenen Modelle auf."
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+    "original": "Dringende Sicherheitsinformation zu EDELRID OHM II, OHMEGA und FUSE Auffanggeräten",
+    "stopp": "erst-pruefen",
+    "beleg": "EDELRID weist hiermit die Nutzer der Produkte OHM II, OHMEGA und FUSE darauf hin, die Informationen zur korrekten Montage der Schraubverbindung in den Gebrauchsanleitungen zu beachten und sicherzustellen, dass Hülse und Schraube aus entgegengesetzten Richtungen montiert sind.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
+    "original": "Sicherheitshinweise zum Edelrid OHMEGA – Sicherheitshinweis zu Verschlüssen",
+    "stopp": "erst-pruefen",
+    "beleg": "Edelrid weist die Nutzer der Produkte OHM II, OHMEGA und FUSE darauf hin, die Informationen zur korrekten Montage der Schraubverbindung in den Gebrauchsanleitungen zu beachten und sicherzustellen, dass Hülse und Schraube aus entgegengesetzten Richtungen montiert sind.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:a4c9acec-bb22-4c3f-8a5a-709e83b76990",
+    "original": "Sicherheitshinweis Edelrid OHMEGA – Möglichkeit unbeabsichtigten Öffnens",
+    "stopp": "nein",
+    "beleg": "Bis zu einer entsprechenden Normanforderung an die neue Produktgruppe sind Bremsassistenten defensiv einzuordnen - niedrige Verschlusssicherheitsstufe.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
+    "original": "Risiko: Versagen von Bohrhaken – Klettern in maritimen Gebieten",
+    "stopp": "nein",
+    "beleg": "Bei Haken, an denen abgelassen oder abgeseilt wird, sowie bei Zwischensicherungen, deren Versagen besonders schwer wiegen würde, sollte jedoch ein kritischer Check erfolgen.",
+    "lebensgefahr": true,
+    "belegGefahr": "in dessen Folge ein Kletterer verstorben ist"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
+    "original": "Aufruf zur Überprüfung von Petzl SIMBA- und SWAN EASYFIT Klettergurten",
+    "stopp": "bis-pruefung",
+    "beleg": "Stellen Sie die Verwendung und/oder den Verkauf dieser Gurte umgehend ein und führen Sie die nachfolgende Sichtprüfung durch.",
+    "lebensgefahr": true,
+    "belegGefahr": "was schwere bis tödliche Verletzungen hervorrufen kann"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517",
+    "original": "Rückruf: Petzl ruft Klettergurt Canyon Guide zurück",
+    "stopp": "erst-pruefen",
+    "beleg": "",
+    "lebensgefahr": true,
+    "belegGefahr": "was zu schweren oder tödlichen Verletzungen führen kann",
+    "notiz": "Petzl erlaubt die Weiterbenutzung nach bestandenem Test; der Text von produktwarnung.eu („keinesfalls weiter“) ist strenger als das Original."
+  },
+  {
+    "id": "DAV:339636fc-46e4-4b3f-8571-7e8048dd34b5",
+    "original": "Defekte Verschlüsse an OCUN Karabinern – Rückruf",
+    "stopp": "ja",
+    "beleg": "Die Verwendung ist sofort einzustellen und das Produkt zu prüfen",
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner's gate can malfunction where the gate does not close automatically and has to be closed manually by hand, posing a risk of serious injury or death due to falling.",
+    "gefahrAus": "CPSC:10684"
+  },
+  {
+    "id": "DAV:f56edf3a-4907-460a-9ead-e14143fdf8fd",
+    "original": "Sicherheitswarnung PETZL SIMBA / SWAN",
+    "stopp": "bis-pruefung",
+    "beleg": "PETZL ruft präventiv zur Verwendungseinstellung und Sichtprüfung der Gurte SIMBA CLIMBING/SIMBA PARK und SWAN EASYFIT STEEL/SWAN EASYFIT STAINLESS auf",
+    "lebensgefahr": true,
+    "belegGefahr": "was schwere bis tödliche Verletzungen hervorrufen kann"
+  },
+  {
+    "id": "DAV:c3a41e88-d6f4-40ab-9733-15862d38c4ac",
+    "original": "Sicherheitswarnung Petzl Eisgeräte – Rückruf",
+    "stopp": "ja",
+    "beleg": "Daher sollte bei den von diesem Rückruf betroffenen Eisgeräten die Verwendung unverzüglich eingestellt werden.",
+    "lebensgefahr": true,
+    "belegGefahr": "wodurch es zu schweren oder tödlichen Verletzungen kommen kann"
+  },
+  {
+    "id": "DAV:44a518a5-e6e3-4952-8af1-30d33e7ac71b",
+    "original": "Sicherheitswarnung Petzl-Gurte",
+    "stopp": "erst-pruefen",
+    "beleg": "Failing result: Immediately stop all use of the product. Quarantine it until the parts from the replacement kit are received, and installed on the attachment point.",
+    "lebensgefahr": true,
+    "belegGefahr": "This wear can cause the ventral D-ring’s pin to release, and the attachment point to open, which could lead to serious injury or death."
+  },
+  {
+    "id": "DAV:0061dfad-5623-4f30-8080-4b8b23a079df",
+    "original": "Decathlon ruft Lawinensonde zurück – Sicherheitsmangel entdeckt",
+    "stopp": "ja",
+    "beleg": "Die Lawinensonde sollte nicht mehr verwendet und in einer Filiale von Decathlon zurückgegeben werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2026/01/30/rueckruf-decathlon-ruft-simond-lawinensonden-zurueck/36757",
+    "original": "Rückruf: Decathlon ruft SIMOND Lawinensonden zurück",
+    "stopp": "ja",
+    "beleg": "Das Unternehmen bittet betroffene Kund:innen darum, das Produkt nicht weiterzuverwenden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:25a4766d-cdd5-4f96-823c-45e1223927e5",
+    "original": "Überprüfen: Klettersteigset von Mammut – Mögliche Fehlfunktion",
+    "stopp": "erst-pruefen",
+    "beleg": "Wenn dein Klettersteigset von den beschriebenen Defekten betroffen ist, stelle die Verwendung des Produkts sofort ein und befolge das Rückgabeverfahren.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:3efc869b-81ed-46a3-ab12-42a466ca2cf7",
+    "original": "Sicherheitsmängel Kletterseil – Rückruf Beal Sunrise 9.2",
+    "stopp": "ja",
+    "beleg": "Nutzer*innen werden dringend aufgefordert, das Produkt ab sofort nicht mehr zu verwenden und sich für einen kostenlosen Austausch an den Hersteller zu wenden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:2a629bf7-343e-44b5-b026-4e1cc8b32238",
+    "original": "Brüche bei Ringen von Lappas – Sicherheitswarnung",
+    "stopp": "erst-pruefen",
+    "beleg": "Alle Ringe dieses Produktionszeitraums sofort visuell prüfen. Bei weißen oder nach Gebrauch rostigen Spuren im Schweißbereich → nicht weiterverwenden!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:0933115a-d8b3-47ff-a0c5-33e066eaacf6",
+    "original": "Petzl Longlife (erste Generation) – Sicherheitswarnung Bohrhaken",
+    "stopp": "ja",
+    "beleg": "If you are an individual user, in the case of a site equipped with LONGLIFE type 1 anchors, please stop your activity on this site and contact the organization in charge of carrying out replacement.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/07/27/rueckruf-c-a-m-p-startet-sicherheitsrueckruf-zu-bestimmten-nimbus-lock-karabinern/34871",
+    "original": "Rückruf: C.A.M.P. startet Sicherheitsrückruf zu bestimmten Nimbus Lock-Karabinern",
+    "stopp": "bis-pruefung",
+    "beleg": "Stellen Sie die Verwendung von Nimbus Lock-Karabinern sofort ein und überprüfen Sie sie auf die betroffenen Chargennummern .",
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner's automatic closing mechanism can break and prevent the gate from closing, posing a risk of serious injury or death due to falling.",
+    "gefahrAus": "CPSC:10389"
+  },
+  {
+    "id": "DAV:bdf27bc4-8f02-4efb-bf61-6de5df8ada33",
+    "original": "Deuter ruft Kinderschlafsack zurück – Achtung: Erstickungsgefahr",
+    "stopp": "ja",
+    "beleg": "Bitte den Schlafsack \"Micro Star\" nicht mehr verwenden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
+    "original": "Rückruf: Klettersteigset von Mammut – Sicherheitsmängel entdeckt",
+    "stopp": "ja",
+    "beleg": "bitten wir dich, die Klettersteigsets nicht mehr zu verwenden und sie gemäss dem Rückrufprozess zurückzusenden",
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner can be opened without engaging the safety latch, posing a risk of serious injury or death due to fall hazard.",
+    "gefahrAus": "CPSC:10308"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/28/rueckruf-mammut-ruft-klettersteigsets-skywalker-pro-via-ferrata-zurueck/33893",
+    "original": "Rückruf: Mammut ruft Klettersteigsets Skywalker Pro Via Ferrata zurück",
+    "stopp": "ja",
+    "beleg": "Kundinnen und Kunden werden gebeten, die betroffenen Produkte nicht weiter zu verwenden!",
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner can be opened without engaging the safety latch, posing a risk of serious injury or death due to fall hazard.",
+    "gefahrAus": "CPSC:10308"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/14/rueckruf-petzl-ruft-bestimmte-chargen-der-gurtreihe-swan-easyfit-zurueck/33804",
+    "original": "Rückruf: Petzl ruft bestimmte Chargen der Gurtreihe SWAN EASYFIT zurück",
+    "stopp": "ja",
+    "beleg": "Verwenden Sie die von diesem Rückruf betroffenen Gurte keinesfalls weiter.",
+    "lebensgefahr": true,
+    "belegGefahr": "besteht aufgrund der Nichtkonformität einer Charge der FAST LT-Schnallen die Gefahr dass es zu einem tödlichen Sturz kommen kann"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/14/rueckruf-petzl-ruft-bestimmte-chargen-der-gurtreihe-newton-zurueck/33795",
+    "original": "Rückruf: Petzl ruft bestimmte Chargen der Gurtreihe NEWTON zurück",
+    "stopp": "ja",
+    "beleg": "Verwenden Sie die von diesem Rückruf betroffenen Gurte keinesfalls weiter.",
+    "lebensgefahr": true,
+    "belegGefahr": "besteht aufgrund der Nichtkonformität einer Charge der FAST LT-Schnallen die Gefahr dass es zu einem tödlichen Sturz kommen kann"
+  },
+  {
+    "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
+    "original": "Petzl Gurte Newton, Fast und Easyfit – Rückruf",
+    "stopp": "ja",
+    "beleg": "Verwenden Sie die von diesem Rückruf betroffenen Gurte keinesfalls weiter.",
+    "lebensgefahr": true,
+    "belegGefahr": "aufgrund der Nichtkonformität einer Charge der FAST LT-Schnallen, die zu einem tödlichen Sturz führen kann, zurück"
+  },
+  {
+    "id": "DAV:328e8e71-a497-42bb-a9bf-3f94532fd3ef",
+    "original": "Black Diamond ruft Klettergurt zurück – Vorsicht: Verletzungsgefahr",
+    "stopp": "ja",
+    "beleg": "Verbraucher, die den Black Diamond Vision Klettergurt besitzen, sollten die Verwendung sofort einstellen und das Rückrufverfahren befolgen.",
+    "lebensgefahr": true,
+    "belegGefahr": "kann es zu vorzeitiger Abnutzung und zu schweren oder tödlichen Verletzungen kommen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/02/28/rueckruf-verletzungsgefahr-black-diamond-equipment-ruft-vision-klettergurte-zurueck/33672",
+    "original": "Rückruf: Verletzungsgefahr – Black Diamond Equipment ruft Vision Klettergurte zurück",
+    "stopp": "ja",
+    "beleg": "Verbraucher, die den Black Diamond Vision Klettergurt besitzen, sollten die Verwendung sofort einstellen und das Rückrufverfahren befolgen.",
+    "lebensgefahr": true,
+    "belegGefahr": "Dies kann zu schweren oder tödlichen Verletzungen führen."
+  },
+  {
+    "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+    "original": "Überprüfung: Klettersteigset von Edelrid – Technische Mängel",
+    "stopp": "bis-pruefung",
+    "beleg": "Edelrid ruft die Besitzer*innen eines Klettersteigsets CABLE COMFORT TRI dazu auf, die Verwendung des Produkts sofort einzustellen und es zur Überprüfung an Edelrid zurückzuschicken.",
+    "lebensgefahr": true,
+    "belegGefahr": "ACHTUNG: Die Benutzung eines Klettersteigsets mit einem defekten Drehwirbel kann zum Absturz mit Todesfolgen führen."
+  },
+  {
+    "id": "DAV:06558d0b-3974-44ac-adde-6ccfe63043e5",
+    "original": "Rückruf: LVS-Gerät von Black Diamond – Mögliche Fehlfunktion",
+    "stopp": "ja",
+    "beleg": "Verbraucher, die das Black Diamond Recon LT besitzen, sollten die Verwendung sofort einstellen und dem Produktsicherheitsrückruf folgen.",
+    "lebensgefahr": true,
+    "belegGefahr": "das Risiko schwerer oder tödlicher Verletzungen erhöhen kann"
+  },
+  {
+    "id": "DAV:ed7a952c-0631-438f-a51c-f27e9520ca8d",
+    "original": "ARVA ruft LVS-Gerät NEO BT PRO zurück – Freiwilliger Rückruf LVS-Gerät",
+    "stopp": "ja",
+    "beleg": "Wer im Besitz eines ARVA NEO BT PRO ist, bitte die Nutzung sofort einstellen und das Gerät einschicken.",
+    "lebensgefahr": true,
+    "belegGefahr": "A fuse within the avalanche transceiver can be defective and cause power to drain from the battery, posing a risk of loss of emergency communication which could result in serious injury or death.",
+    "gefahrAus": "CPSC:10185"
+  },
+  {
+    "id": "DAV:14fb5bb0-80a8-4aa1-b445-c3337441b962",
+    "original": "Rückruf von Blue Ice Eisschrauben – Mängel bei Stahleisschraube Aero",
+    "stopp": "ja",
+    "beleg": "Hören Sie bitte sofort auf, sie zu benutzen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:1b6695f3-c422-4c8f-b738-c53c078e6809",
+    "original": "Selbstsicherungsautomat TRUBLUE IQ/IQ+ – Warnhinweis Rückzugsfunktion",
+    "stopp": "ja",
+    "beleg": "Bitte nehmen Sie das/die betroffene(n) Gerät(e) sofort außer Betrieb",
+    "lebensgefahr": true,
+    "belegGefahr": "The recalled auto belay device can fail to retract, posing a fall hazard and risk of serious injury or death.",
+    "gefahrAus": "CPSC:10186"
+  },
+  {
+    "id": "DAV:082c840c-cb3f-4fa2-a343-20611b59749b",
+    "original": "Rückruf: LVS-Gerät PIEPS PRO IPS – Fehlerhafter Batteriekontakt möglich",
+    "stopp": "ja",
+    "beleg": "Besitzer von PIEPS PRO IPS LVS-Geräten sollten diese sofort außer Betrieb nehmen und die Rückrufaktion durchführen!",
+    "lebensgefahr": true,
+    "belegGefahr": "potentially resulting in serious injury or death.",
+    "gefahrAus": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/22/rueckruf-bestimmter-lawinenverschuettetensuchgeraete-pieps-pro-ips/32778",
+    "original": "Rückruf bestimmter Lawinenverschüttetensuchgeräte PIEPS PRO IPS",
+    "stopp": "ja",
+    "beleg": "Kunden, die das PIEPS PRO IPS besitzen, sollten dies mit sofortiger Wirkung nicht mehr verwenden und den Rückrufmaßnahmen Folge leisten.",
+    "lebensgefahr": true,
+    "belegGefahr": "potentially resulting in serious injury or death.",
+    "gefahrAus": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/14/rueckruf-edelrid-ruft-klettersteigsets-cable-comfort-tri-zurueck/32678",
+    "original": "Rückruf: EDELRID ruft Klettersteigsets CABLE COMFORT TRI zurück",
+    "stopp": "bis-pruefung",
+    "beleg": "EDELRID ruft die Besitzer*innen eines Klettersteigsets CABLE COMFORT TRI dazu auf, die Verwendung des Produkts sofort einzustellen und es zur Überprüfung an EDELRID zurückzuschicken.",
+    "lebensgefahr": true,
+    "belegGefahr": "ACHTUNG: Die Benutzung eines Klettersteigsets mit einem defekten Drehwirbel kann zum Absturz mit Todesfolgen führen.",
+    "notiz": "Zitate aus der Meldung von EDELRID zum selben Rückruf."
+  },
+  {
+    "id": "DAV:7598cc37-5307-4d83-a814-832979e09326",
+    "original": "Rückruf LVS Mammut Barryvox 2 / Barryvox S2 – Möglicher Montagefehler",
+    "stopp": "unklar",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/11/rueckruf-mammut-ruft-lawinenverschuettetensuchgeraete-barryvox-2-und-barryvox-s2-zurueck/32654",
+    "original": "Rückruf: Mammut ruft Lawinenverschüttetensuchgeräte Barryvox 2 und Barryvox S2 zurück",
+    "stopp": "unklar",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:b8c4b431-a2e9-4098-aeed-a614f6506110",
+    "original": "Steigeisen Neve Strap von Black Diamond – Rückruf",
+    "stopp": "ja",
+    "beleg": "sollten deren Verwendung sofort einstellen und sich an Black Diamond wenden",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2024/05/24/rueckruf-sturzgefahr-black-diamond-equipment-neve-strap-steigeisen-zurueck/31484",
+    "original": "Rückruf: Sturzgefahr – Black Diamond Equipment Neve Strap Steigeisen zurück",
+    "stopp": "ja",
+    "beleg": "sollten sie sofort nicht mehr benutzen und sich direkt an Black Diamond wenden, um eine volle Rückerstattung zu bekommen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
+    "original": "Jetforce BT (Pieps, Black Diamond) – Wichtiges Firmwareupdate",
+    "stopp": "nein",
+    "beleg": "Um das Firmware Update auszuführen, installiere bitte die neueste Version der Pieps App aus dem App Store bzw. Google Play Store auf deinem Smartphone.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/11/27/warnung-edelrid-ruft-zur-ueberpruefung-bestimmter-mega-jul-sicherungs-und-abseilgeraete-auf/30079",
+    "original": "Warnung: EDELRID ruft zur Überprüfung bestimmter MEGA JUL Sicherungs- und Abseilgeräte auf",
+    "stopp": "erst-pruefen",
+    "beleg": "Betroffene MEGA JUL Sicherungs- und Abseilgeräte sollen auf keinen Fall weiter verwendet werden!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/11/20/sicherheitsmangel-kletterausruester-petzl-warnt-vor-bestimmten-astro-und-canyon-guide-gurten/30044",
+    "original": "Sicherheitsmangel: Kletterausrüster Petzl warnt vor bestimmten ASTRO und CANYON GUIDE Gurten",
+    "stopp": "bis-pruefung",
+    "beleg": "bitten wir Sie, die weitere Verwendung dieser Gurte einzustellen und umgehend die folgende Überprüfung durchzuführen.",
+    "lebensgefahr": true,
+    "belegGefahr": "Dadurch besteht Lebensgefahr durch Strangulation oder Sturz aus großer Höhe."
+  },
+  {
+    "id": "DAV:54b16d70-0f45-4d54-bf57-9d64e34ec1a6",
+    "original": "EDELRID Mega Jul: Aufruf zur Überprüfung – Überprüfungsaufruf",
+    "stopp": "erst-pruefen",
+    "beleg": "Weist das MegaJul an einer anderen Stelle eine Oberflächenveränderung auf, darf das Gerät nicht weiter benutzt werden!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
+    "original": "Gurte Astro und Canyon Guide – Überprüfungsaufruf Petzl Gurtsysteme",
+    "stopp": "bis-pruefung",
+    "beleg": "we ask you to stop any use of these harnesses and to carry out immediately the following inspection",
+    "lebensgefahr": true,
+    "belegGefahr": "a risk of death due to strangulation or falling from a height",
+    "notiz": "Zitate aus der englischen Petzl-Meldung von 2023, die deutsche ist nicht mehr abrufbar."
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/10/17/rueckruf-vorzeitiger-verschleiss-decathlon-ruft-kletterseil-edge-zurueck/29867",
+    "original": "Rückruf: Vorzeitiger Verschleiß – Decathlon ruft Kletterseil Edge zurück",
+    "stopp": "ja",
+    "beleg": "Als Vorsichtsmaßnahme wird empfohlen, das Produkt nicht mehr zu benutzen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/10/12/rueckruf-korrekturmassnahme-fuer-bestimmte-rucksaecke-wedze-airbag-30-von-decathlon/29852",
+    "original": "Rückruf: Korrekturmaßnahme für bestimmte Rucksäcke WEDZE AIRBAG 30 von Decathlon",
+    "stopp": "ja",
+    "beleg": "Wir bitten dich, das Produkt vorerst nicht mehr zu benutzen",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/10/10/rueckruf-verletzungsgefahr-decathlon-ruft-bestimmte-simond-sicherungsgeraete-tubik-abs-zurueck/29829",
+    "original": "Rückruf: Verletzungsgefahr – Decathlon ruft bestimmte Simond Sicherungsgeräte TUBIK ABS zurück",
+    "stopp": "ja",
+    "beleg": "Es besteht Verletzungsgefahr, Kunden sollten betroffene Sicherungsgeräte auf keinen Fall weiter nutzen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:db273bbd-b692-4004-89aa-8db0dc224a1a",
+    "original": "Skitourenbindungen von Atomic, Salomon,… – Rückruf",
+    "stopp": "bis-pruefung",
+    "beleg": "Du solltest diese Skibindungen ab sofort nicht weiter benutzen und sie zu einem Atomic Händler zurückbringen. Der Händler prüft dann, ob die Bindung von diesem Rückruf betroffen ist.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/04/25/rueckruf-korrosion-moeglich-wild-country-ruft-bestimmte-superlight-rocks-nr-1-6-zurueck/28674",
+    "original": "Rückruf: Korrosion möglich – Wild Country ruft bestimmte „Superlight Rocks Nr. 1-6“ zurück",
+    "stopp": "ja",
+    "beleg": "Von der weiteren Verwendung betroffener Superlight Rocks wird daher dringend abgeraten!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/04/13/rueckruf-fuer-verschiedene-kletterseile-tendon-master-pro/28579",
+    "original": "Rückruf für verschiedene Kletterseile TENDON Master Pro",
+    "stopp": "ja",
+    "beleg": "Betroffene Kletterseile sollten vorsorglich nicht mehr genutzt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:253299ca-afed-42f9-9ed1-3f9fc34dde33",
+    "original": "Kletterseil Tendon Master Pro 9.2 – Rückruf",
+    "stopp": "unklar",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:882f323d-62b1-421d-b6ce-f89e1d660bc7",
+    "original": "Wild Country Klemmkeile Superlight Rocks… – Freiwilliger Rückruf",
+    "stopp": "ja",
+    "beleg": "Keile dieser Serie, welche vor Januar 2023 produziert wurden, sollen ab sofort nicht mehr verwendet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:7a4fad04-d5d4-4838-918c-715e49fff16e",
+    "original": "Black Diamond Recon LT – Freiwilliger Rückruf",
+    "stopp": "ja",
+    "beleg": "Personen, die das Recon LT LVS-Gerät von Black Diamond besitzen, sollten es sofort außer Betrieb nehmen und eine der folgenden Instruktionen befolgen:",
+    "lebensgefahr": true,
+    "belegGefahr": "The recalled transceivers can unexpectedly enter search mode due to interference from other beacons. If this occurs, the device could fail to transmit the position of survivors of an avalanche, resulting in delayed search and rescue operations, which could result in severe bodily harm or death if th",
+    "gefahrAus": "CPSC:9604"
+  },
+  {
+    "id": "DAV:c0248998-a992-480a-bce7-3aac985a3f7f",
+    "original": "Edelrid Steigeisen – Überprüfungsaufruf",
+    "stopp": "erst-pruefen",
+    "beleg": "Sollte der Drahtbügel keine Verpressung aufweisen, entferne das Bauteil von deinem Steigeisen und entziehe es jeglicher Benutzung.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:a0529ee4-19fe-48a6-bc34-d46d2ce24949",
+    "original": "Mammut Lawinenschaufel – Überprüfungsaufruf",
+    "stopp": "erst-pruefen",
+    "beleg": "Wenn die Schaufel aus einer der oben genannten Produktionsbatches stammt, führe eine Funktionskontrolle durch.",
+    "lebensgefahr": true,
+    "belegGefahr": "The spring locking mechanism on the recalled avalanche shovels can fail in an emergency excavation of a person buried by an avalanche, posing a risk of injury or death for the buried person.",
+    "gefahrAus": "CPSC:9586",
+    "notiz": "Der DAV verlangt nur eine Prüfung; den sofortigen Stopp nennt nur die US-Meldung CPSC:9586."
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/02/02/rueckruf-sturzrisiko-sidas-ruft-bestimmte-walk-traction-in-der-groesse-s-zurueck/28100",
+    "original": "Rückruf: Sturzrisiko – SIDAS ruft bestimmte „Walk Traction“ in der Größe S zurück",
+    "stopp": "ja",
+    "beleg": "Betroffene Artikel sollten nicht weiter verwendet werden!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/01/18/rueckruf-sicherheitsmangel-ortovox-ruft-elektronische-ortovox-avabag-litric-lawinenairbags-zurueck/27967",
+    "original": "Rückruf: Sicherheitsmangel – ORTOVOX ruft elektronische ORTOVOX AVABAG LiTRIC Lawinenairbags zurück",
+    "stopp": "ja",
+    "beleg": "Aus Sicherheitsgründen wird daher davor gewarnt, den AVABAG LITRIC NICHT WEITER IN LAWINENGEFÄHRDETEM GELÄNDE ZU BENUTZEN.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:52899254-d0c2-48b1-9d7a-460c71a8755d",
+    "original": "Gefälschte AustriAlpin Schnalle COBRA – Warnung",
+    "stopp": "nein",
+    "beleg": "Bitte stellen Sie sicher, dass Sie Ihre COBRA®-Schnallen von einer vertrauenswürdigen Quelle beziehen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:959c0e6a-c640-4939-99d9-b155be32745a",
+    "original": "LiTRIC Ortovox Airbag-Rucksäcke – Freiwilliger Rückruf",
+    "stopp": "ja",
+    "beleg": "AVABAG LITRIC nicht weiter in lawinengefährdetem Gelände benutzen und an Ortovox zurückschicken.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:8894309f-26ed-42bd-ad6d-6cf7fe7fa946",
+    "original": "Pieps Micro-Serie – Sicherheitshinweis",
+    "stopp": "erst-pruefen",
+    "beleg": "Sollte sich herausstellen, dass ein Modus nicht ordnungsgemäß funktioniert, dürfen die betroffenen Geräte nicht weiter verwendet werden und müssen unverzüglich zum kostenlosen Service an PIEPS / BLACK DIAMOND geschickt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2022/11/09/rueckruf-verletzungsrisiko-salewa-ruft-alp-trainer-2-mid-gtx-wanderstiefel-zurueck/27904",
+    "original": "Rückruf: Verletzungsrisiko – Salewa ruft „Alp Trainer 2 Mid GTX“ Wanderstiefel zurück",
+    "stopp": "ja",
+    "beleg": "Die zurückgerufenen AT2-Stiefel sollten nicht mehr getragen und zum Umtausch an SALEWA zurückgegeben werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:e4f052d2-bf74-42f6-9bd0-7d1a0b302365",
+    "original": "DMM Swivel-Units – Rückruf",
+    "stopp": "ja",
+    "beleg": "Betroffene Produkte nicht mehr nutzen und an DMM zurücksenden!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:62d4f0d7-81d1-44c2-9d3f-aa64d25512a4",
+    "original": "LVS-Geräte von Black Diamond und Pieps – Freiwilliger Rückruf in Nordamerika",
+    "stopp": "erst-pruefen",
+    "beleg": "Sollte sich herausstellen, dass ein Modus nicht ordnungsgemäß funktioniert, dürfen die betroffenen Geräte nicht weiter verwendet werden und müssen unverzüglich zum kostenlosen Service an PIEPS / BLACK DIAMOND geschickt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:83b71d8e-ff67-4941-b221-0362ca32b79e",
+    "original": "Klettersteigset Ocun Captur – Rückruf",
+    "stopp": "unklar",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:4bb1701c-1f55-482c-9144-79e8a54d8426",
+    "original": "LVS-Geräte Tracker4 von BCA – Freiwilliger Rückruf",
+    "stopp": "ja",
+    "beleg": "Verbraucher*innen sollten die Verwendung von Tracker4 LVS-Geräten, deren Seriennummern mit 21H05 (nicht in Europa) oder 21H06 beginnen, sofort einstellen.",
+    "lebensgefahr": true,
+    "belegGefahr": "The toggle switch can separate from the transceiver, and prevent the transceiver from switching to search mode, making it difficult to locate a skier in an avalanche, which can result in severe bodily harm or death if a skier is buried under snow.",
+    "gefahrAus": "CPSC:9317"
+  },
+  {
+    "id": "DAV:83492699-ec0c-47cc-9243-87e4a6abdba0",
+    "original": "Petzl Trac Club-Seilrollen – Rückruf",
+    "stopp": "ja",
+    "beleg": "Die von diesem Rückruf betroffenen Seilrollen dürfen keinesfalls weiter verwendet werden.",
+    "lebensgefahr": true,
+    "belegGefahr": "aufgrund eines Bruchrisikos, das zu einem tödlichen Sturz führen kann"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2022/04/01/rueckruf-bruchrisiko-petzl-ruft-trac-club-seilrollen-fuer-den-einsatz-im-hochseilgarten-zurueck/25812",
+    "original": "Rückruf: Bruchrisiko – Petzl ruft „TRAC CLUB-Seilrollen“ für den Einsatz im Hochseilgarten zurück",
+    "stopp": "ja",
+    "beleg": "Verwenden Sie die von diesem Rückruf betroffenen Seilrollen keinesfalls weiter.",
+    "lebensgefahr": true,
+    "belegGefahr": "wodurch es zu einem tödlichen Sturz kommen kann"
+  },
+  {
+    "id": "DAV:cadd3da7-a9f7-4b9e-a0ae-5ee2de42c34f",
+    "original": "Screw D Ring Schrauben von Edelrid – Aufruf zur Nachrüstung",
+    "stopp": "nein",
+    "beleg": "Von einer unmittelbaren Gefahr muss daher nicht ausgegangen werden, dennoch sollten alle potenziell betroffenen Schrauben zeitnah ersetzt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2022/01/27/rueckruf-petzl-ruft-bestimmte-pirana-abseilgeraete-zurueck/25328",
+    "original": "Rückruf: Petzl ruft bestimmte „PIRANA-Abseilgeräte“ zurück",
+    "stopp": "ja",
+    "beleg": "Verwenden Sie die von diesem Rückruf betroffenen Produkte keinesfalls weiter.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
+    "original": "Petzl PIRANA-Abseilgeräte – Rückruf",
+    "stopp": "ja",
+    "beleg": "Die von diesem Rückruf betroffenen Abseilgeräte dürfen keinesfalls weiter verwendet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2021/11/17/rueckruf-petzl-ruft-verbindungsmittel-fuer-klettersteige-scorpio-eashook-zurueck/24725",
+    "original": "Rückruf: Petzl ruft Verbindungsmittel für Klettersteige SCORPIO EASHOOK zurück",
+    "stopp": "ja",
+    "beleg": "Verwenden Sie die von diesem Rückruf betroffenen Produkte keinesfalls weiter.",
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner's gate automatic closing system can malfunction, posing a risk of serious injury or death to the user.",
+    "gefahrAus": "CPSC:9224"
+  },
+  {
+    "id": "DAV:5d6c0258-3bea-4865-b372-81bf19c00dfb",
+    "original": "Petzl Scorpio Eashook-Verbindungsmittel… – Rückruf",
+    "stopp": "ja",
+    "beleg": "Die von diesem Rückruf betroffenen Produkte dürfen keinesfalls weiter verwendet werden.",
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner's gate automatic closing system can malfunction, posing a risk of serious injury or death to the user.",
+    "gefahrAus": "CPSC:9224"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2021/09/02/sicherheitswarnung-zu-petzl-zigzag-zigzag-plus-und-zillon-zur-baumpflege/24098",
+    "original": "Sicherheitswarnung zu Petzl ZIGZAG / ZIGZAG PLUS und ZILLON zur Baumpflege",
+    "stopp": "erst-pruefen",
+    "beleg": "If the results of these tests are not satisfactory, immediately stop using your product and return your product by contacting your local after-sales service center on the contact form.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:825d8675-2b68-4f18-9b1e-b8f17e8ce357",
+    "original": "EASY SPEED von Climbing Technology – Vorsorglicher Rückruf",
+    "stopp": "bis-pruefung",
+    "beleg": "muss die Verwendung des Geräts sofort einstellen und den hier beschriebenen Test durchführen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:7180a7ce-fcdd-4397-81b2-bcc806aee528",
+    "original": "Schraubglieder der Marke Peguet / Edelrid – Sicherheitsüberprüfung",
+    "stopp": "erst-pruefen",
+    "beleg": "Ein mit Riss behaftetes Schraubglied muss umgehend der Nutzung entzogen werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
+    "original": "PIEPS DSP-Serie – Freiwilliger Austausch des Tragesystems",
+    "stopp": "ja",
+    "beleg": "Alle Kund*innen daher aufgerufen, Geräte der DSP-Serie ab sofort nicht mehr zu verwenden und PIEPS zu kontaktieren, um das neue Hardcase-Tragesystem zu erhalten.",
+    "lebensgefahr": true,
+    "belegGefahr": "The transceiver can switch modes unexpectedly when not locked or installed in the harness. When this occurs, it will prevent the transceiver from transmitting a signal and can make it difficult to locate a skier in an avalanche, which can result in severe bodily harm or death.",
+    "gefahrAus": "CPSC:9036"
+  },
+  {
+    "id": "DAV:8920f813-7228-4dc7-b9e1-906193c0f14e",
+    "original": "Salewa Ringhaken – Rückruf",
+    "stopp": "ja",
+    "beleg": "Bestimmte Ringhaken mit einem verschweißten Ring können zu geringe Bruchlasten aufweisen und dürfen nicht weiter verwendet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:90573745-cd4f-41d7-b0b3-fbe58e59506f",
+    "original": "Ortovox Avabag Kartusche Carbon – Sicherheitshinweis",
+    "stopp": "erst-pruefen",
+    "beleg": "Alle Avabag Kartuschen Carbon vor Benutzung wiegen!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:09ce68fa-16ff-4365-b05d-b30fdd51f587",
+    "original": "Airbag 3.0 von Mammut – Kontrollaufruf",
+    "stopp": "erst-pruefen",
+    "beleg": "Sollte die Kartusche, wie in der Anleitung beschrieben, nicht vollständig eingeschraubt werden können, darf das betroffene Airbag-System nicht mehr eingesetzt werden",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2020/11/04/rueckruf-unfallgefahr-decathlon-ruft-klettersteigsets-vitalink-der-marke-simond-zurueck/21289",
+    "original": "Rückruf: Unfallgefahr – Decathlon ruft Klettersteigsets Vitalink der Marke Simond zurück",
+    "stopp": "ja",
+    "beleg": "Von dem Rückruf betroffene Klettersteigsets sollten nicht mehr verwendet werden und können in jeder DECATHLON Filiale abgegeben werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:d4e4328a-ad38-424c-81a5-2ff86da952a1",
+    "original": "Klettersteigset Vitalink von Simond – Decathlon Rückruf",
+    "stopp": "ja",
+    "beleg": "Decathlon bittet darum, das Produkt nicht weiter zu verwenden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:8bcee458-91e2-4817-a6c1-ccbf789792db",
+    "original": "Skylotec Klettergurt SAM 2.0 – Vorsorglicher Überprüfungsaufruf",
+    "stopp": "erst-pruefen",
+    "beleg": "Endkund*innen, Händler, professionelle Anwender*innen und Verleihstationen sollen die wichtigsten strukturellen Nähte einer Sichtprüfung unterziehen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:c04a816c-81a8-4461-ac07-cf82c183c402",
+    "original": "Körbchen-Steigeisen in Kombination mit… – Anwendungshinweis",
+    "stopp": "nein",
+    "beleg": "Wenn Steigeisen mit den genannten Bindungstypen mit Tourenskischuhen kombiniert werden, sollte man sich dem Risiko bewusst sein und die Steigeisen besonders häufig auf Schäden kontrollieren !",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:927514e9-a839-423e-a966-9da31e61f02b",
+    "original": "Edelrid Steigeisen-Softbindung – Überprüfungsaufruf",
+    "stopp": "erst-pruefen",
+    "beleg": "Steigeisen mit falschen Bauteilkombinationen dürfen nicht verwendet werden.",
+    "lebensgefahr": true,
+    "belegGefahr": "kann es zu einem möglicherweise tödlichen Absturz kommen"
+  },
+  {
+    "id": "DAV:d542345d-1158-4abd-ba86-3987dc99062c",
+    "original": "Halbstatische Petzl-Seile – Überprüfungsaufruf",
+    "stopp": "erst-pruefen",
+    "beleg": "Wenn ihr eines der oben genannten Seile besitzt, bittet Petzl darum:",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:0a8e63dd-b2ac-4139-a9af-ce5374fa85e4",
+    "original": "UIAA warnt vor starkem Verschleiß bei… – Warnhinweis",
+    "stopp": "nein",
+    "beleg": "Sortiere deinen Gurt aus, wenn er Beschädigungen und/oder starke Abnutzungserscheinungen an Bandmaterial oder Metallteilen (Schnallen) zeigt.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:9839a545-4c53-49da-9583-4bf5c64c2ed8",
+    "original": "DMM \"Nexus\" – Rückruf",
+    "stopp": "ja",
+    "beleg": "DMM empfiehlt, ein betroffenes Modell umgehend einzuschicken und nicht mehr zu verwenden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:0262e33b-c8f3-4335-a331-9037bbe802e3",
+    "original": "Autobelay Produkte von Perfect Descent – Rückruf",
+    "stopp": "ja",
+    "beleg": "C3 Manufacturing requests that you immediately remove all affected auto belays from service and return them to your nearest service center for warranty upgrade of the retraction spring.",
+    "lebensgefahr": true,
+    "belegGefahr": "Climbing while tethered to a unit with a fractured retraction spring may result in serious injury or death."
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/10/16/rueckruf-teufelberger-ruft-verschiedene-kletter-und-sicherungsseile-zurueck/15981",
+    "original": "Rückruf: TEUFELBERGER ruft verschiedene Kletter- und Sicherungsseile zurück",
+    "stopp": "ja",
+    "beleg": "werden Kunden aufgefordert, den Gebrauch von Braided Safety Blue® mit slaice®, Arbor Elite mit slaice® pottsblitz mit slaice® und CEclimb 12 mit slaice® unverzüglich einzustellen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:d6ad336d-4f15-46a5-8b73-074593d446d8",
+    "original": "Decathlon Sicherungsgerät \"Toucan Light\"… – Rückruf",
+    "stopp": "unklar",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:5617698e-52fa-4ffb-b429-3226ff6ea1d0",
+    "original": "Decathlon Schraubkarabiner Rocky – Rückruf",
+    "stopp": "bis-pruefung",
+    "beleg": "Decathlon bittet darum, das Produkt nicht weiter zu verwenden. Vor der weiteren Verwendung muss es anhand der folgenden Anleitung überprüft werden:",
+    "lebensgefahr": true,
+    "belegGefahr": "Incorrect assembly can cause the carabiner to unlock while in use, posing a risk of serious injury or death to the user.",
+    "gefahrAus": "CPSC:8649"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638",
+    "original": "Rückruf: Decathlon ruft Sicherungsgerät Toucan Light von Simond zurück",
+    "stopp": "ja",
+    "beleg": "Von dem Rückruf betroffene Sicherungsgeräte sollten nicht mehr verwendet werden und können in jeder DECATHLON Filiale abgegeben werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/23/rueckruf-unfallgefahr-decathlon-ruft-schraubkarabiner-rocky-der-marke-simond-zurueck/14575",
+    "original": "Rückruf: Unfallgefahr – Decathlon ruft Schraubkarabiner Rocky der Marke Simond zurück",
+    "stopp": "ja",
+    "beleg": "Es besteht erhebliche Verletzungsgefahr , Kunden sollten betroffene Schraubkarabiner auf keinen Fall weiter nutzen.",
+    "lebensgefahr": true,
+    "belegGefahr": "Incorrect assembly can cause the carabiner to unlock while in use, posing a risk of serious injury or death to the user.",
+    "gefahrAus": "CPSC:8649"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/19/rueckruf-chrom-vi-globetrotter-ruft-scarpa-kletterschuh-feroce-zurueck/14538",
+    "original": "Rückruf: Chrom VI – Globetrotter ruft Scarpa Kletterschuh Feroce zurück",
+    "stopp": "unklar",
+    "beleg": "Betroffene Kunden werden gebeten, den genannten Scarpa Schuh an Globetrotter zurückzusenden bzw. diese in einer Globetrotter Filiale zurückzugeben.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/19/rapex-meldung-chrom-vi-in-kletterhandschuhen-von-singing-rock/14517",
+    "original": "Rapex-Meldung: Chrom VI in Kletterhandschuhen von Singing Rock",
+    "stopp": "ja",
+    "beleg": "Wir empfehlen die betroffenen Kletterhandschuhe nicht mehr zu nutzen und in den jeweiligen Verkaufsstellen zu reklamieren.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:a180b794-2fbb-4508-9d62-6673e9497d16",
+    "original": "Edelrid Topper – Überprüfungsaufruf",
+    "stopp": "nein",
+    "beleg": "Eine Topper Station mit einem vollständig durchtrennten Flansch weist eine Festigkeit von 16kN (Neuzustand 20kN) auf, daher besteht kein Risiko.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:0de44e26-8cc3-4312-bd03-9f449376ca0f",
+    "original": "Airbag 3.0 von Mammut – Kontrollaufruf",
+    "stopp": "erst-pruefen",
+    "beleg": "Wenn der in der Anleitung beschriebene Montagefehler der Fixierung festgestellt wird, darf das betroffene Airbag System nicht mehr eingesetzt werden und muss umgehend zum Austausch an den Mammut Kundenservice retourniert werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/03/27/achtung-bergsteiger-edelrid-veroeffentlicht-sicherheitshinweis-zu-umlenkrolle-turn/13213",
+    "original": "Achtung Klettersportler: EDELRID veröffentlicht Sicherheitshinweis zu Umlenkrolle „Turn“",
+    "stopp": "erst-pruefen",
+    "beleg": "Die Besitzer von Rollen mit der Bezeichnung „Turn“ der entsprechenden Charge XXXX 18-150 werden aufgerufen, zu überprüfen, ob der Nietkopf an der Seitenplatte den Mindestdurchmesser von 8,7 mm besitzt.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:48e12e90-6231-4f3a-a2be-d683723b33cc",
+    "original": "Seilrolle \"Turn\" von Edelrid – Aufruf zur Sicherheitsüberprüfung",
+    "stopp": "erst-pruefen",
+    "beleg": "Eine betroffene Rolle muss umgehend der Nutzung entzogen und zum kostenlosen Austausch an Edelrid zurückgeschickt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/03/13/rueckruf-rp-climbing-ruft-ocun-via-ferrata-torq-2-klettersteig-set-zurueck/13101",
+    "original": "Rückruf: RP Climbing ruft Ocun VIA FERRATA TORQ 2 Klettersteig-Set zurück",
+    "stopp": "nein",
+    "beleg": "Das Ergebnis dieser Analyse ist, dass das Produkt kein potenzielles Risiko für die Benutzer darstellt.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:4285e099-8063-4b5e-afad-12daa1f5e7d4",
+    "original": "Klettersteigset Torq 2 von Ocun – Rückruf",
+    "stopp": "nein",
+    "beleg": "Das Ergebnis dieser Herstelleranalyse ist, dass das Produkt kein potenzielles Risiko darstellt.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/01/31/rapex-meldung-warnung-vor-kletterhelmen/12527",
+    "original": "Rapex-Meldung: Warnung vor Kletterhelmen",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": true,
+    "belegGefahr": "Aufprallende Steine könnten den Helm durchschlagen und zu schweren Kopfverletzungen führen."
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/01/23/rapex-meldung-warnung-vor-kletterhelmen-von-xinda/12449",
+    "original": "Rapex-Meldung: Warnung vor Kletterhelmen von Xinda",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": true,
+    "belegGefahr": "Aufprallende Steine könnten den Helm durchschlagen und zu schweren Kopfverletzungen führen."
+  },
+  {
+    "id": "DAV:0f46ac43-f676-44dc-850e-ef7e0a0dd037",
+    "original": "Nicht-normkonforme Kletterausrüstung im… – Warnung",
+    "stopp": "nein",
+    "beleg": "",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/01/11/rapex-meldung-warnung-vor-verschiedener-kletterausruestung/12246",
+    "original": "Rapex-Meldung: Warnung vor verschiedener Kletterausrüstung",
+    "stopp": "ja",
+    "beleg": "Vorhandene Produkte sollten keinesfalls verwendet werden, es besteht unter Umständen erhebliche Verletzungsgefahr !",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/01/11/rueckruf-rock-empire-ruft-klettersteig-set-dynamax-zurueck/12241",
+    "original": "Rückruf: Rock Empire ruft Klettersteig-Set „Dynamax“ zurück",
+    "stopp": "ja",
+    "beleg": "Wer ein betroffenes Klettersteig-Set besitzt, sollte dieses nicht mehr verwenden und zum jeweiligen Händler Kontakt aufnehmen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:da2e1461-8c80-43ba-8c6c-296367e6012c",
+    "original": "Omega Pacific Expressschlinge Dura Draw – Rückruf",
+    "stopp": "unklar",
+    "beleg": "Falls du in Besitz einer betroffenen Dura Draw Schlinge bist, schicke diese direkt an den Hersteller.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:394622c9-7059-4b4d-81b8-ae22bca3b13a",
+    "original": "Klettersteigset Dynamax von Rock Empire – Rückruf",
+    "stopp": "unklar",
+    "beleg": "Falls dein Set von diesem Rückruf betroffen ist, wende dich bitte an den Händler, bei dem du es erworben hast.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:17ea7ce2-0dd6-46d3-af95-5871c5a73ead",
+    "original": "Update: Sicherheitsproblem bei… – Neue Informationen vom Hersteller",
+    "stopp": "nein",
+    "beleg": "Behelfsmäßig können betroffene Ketten vorübergehend mit einer Expressschlinge, die - parallel zu einem Kettenstrang - im Bohrhaken und im Ring eingehängt ist, hintersichert werden",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:1879913f-8c7b-48cc-9a20-9c758d67f129",
+    "original": "Sicherheitsproblem: Umlenkketten von Fixe – DAV Sicherheitsforschung empfiehlt Austausch",
+    "stopp": "nein",
+    "beleg": "Behelfsmäßig können betroffene Ketten vorübergehend mit einer Expressschlinge, die - parallel zu einem Kettenstrang - im Bohrhaken und im Ring eingehängt ist, hintersichert werden",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:1eb91000-e139-4195-b238-28672316dc5f",
+    "original": "Marker Skibindung – Freiwilliger Sicherheitsrückruf",
+    "stopp": "ja",
+    "beleg": "Falls du betroffen bist, benutze die Bindungen bitte nicht mehr und lass bei einem autorisierten Marker-Händler überprüfen, ob die Vorderbacken betroffen sind.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2018/09/21/rapex-meldung-mangelhafter-schutz-bei-mercury-kid-kinder-kletterhelm-von-beal/10852",
+    "original": "Rapex-Meldung: Mangelhafter Schutz bei „Mercury Kid“ Kinder-Kletterhelm von Beal",
+    "stopp": "ja",
+    "beleg": "Betroffene Helme sollten nicht mehr genutzt werden!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:186137b4-3db7-43ab-a8d8-6ebf12e952da",
+    "original": "Edelrid Karabiner – Aufruf zur Sicherheitsüberprüfung",
+    "stopp": "erst-pruefen",
+    "beleg": "Ein betroffener Karabiner muss umgehend der Nutzung entzogen werden und zum kostenlosen Austausch an Edelrid zurückgeschickt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2018/07/17/sicherheitsueberpruefung-fuer-edelrid-hms-bulletproof-triple-triple-fg-karabiner/9977",
+    "original": "Sicherheitsüberprüfung für EDELRID HMS Bulletproof Triple / Triple FG Karabiner",
+    "stopp": "erst-pruefen",
+    "beleg": "Betroffene Karabiner dürfen NICHT mehr genutzt werden und können zum kostenlosen Austausch an EDELRID zurückgeschickt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2018/05/29/skylotec-startet-vorsorglichen-ueberpruefungsaufruf-fuer-klettersteigsets/9411",
+    "original": "SKYLOTEC startet vorsorglichen Überprüfungsaufruf für Klettersteigsets",
+    "stopp": "unklar",
+    "beleg": "Alle Endkunden bitten wir ebenfalls, ihre Klettersteigsets an uns einzusenden, damit wir die Karabiner überprüfen und sofern nötig austauschen können.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:444d0f0a-ff9d-485f-939f-f09c379d0415",
+    "original": "Skylotec Klettersteigsets – Vorsorglicher Überprüfungsaufruf",
+    "stopp": "unklar",
+    "beleg": "Endkund*innen, Händler, professionelle Anwender*innen und Verleihstationen werden daher gebeten, ihre Klettersteigsets an Skylotec zur Überprüfung und eventuell nötigen Austausch einzusenden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2018/05/15/rueckruf-ortovox-ruft-lvs-geraete-lawinenverschuettetensuchgeraet-zurueck/9305",
+    "original": "Rückruf: ORTOVOX ruft LVS Geräte (Lawinenverschüttetensuchgerät) zurück",
+    "stopp": "ja",
+    "beleg": "Die vom Rückruf betroffenen Geräte dürfen ohne das erforderliche Software-Update 2.2 nicht mehr eingesetzt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:93d82dc2-5632-4c75-819c-3fc3b2650131",
+    "original": "LVS-Gerät Ortovox 3+ – Rückruf",
+    "stopp": "ja",
+    "beleg": "Die vom Rückruf betroffenen Geräte dürfen ohne das erforderliche Software-Update 2.2 nicht mehr eingesetzt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:53b23674-559a-4a96-b2b4-8e7e2afb198c",
+    "original": "Pieps Jetforce Lawinenairbag – Achtung bei Update älterer Modelle!",
+    "stopp": "nein",
+    "beleg": "ACHTUNG! Ein System mit alter Batterie kann ausschließlich mittels Anschluss ans Stromnetz aus dem Lagerungsmodus geweckt werden!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:5ad72a39-1a55-4793-9bf9-2b922292aae2",
+    "original": "LVS-Test: Angaben bei Barryvox und… – LVS-Geräte-Test 2017/18",
+    "stopp": "nein",
+    "beleg": "Die Angaben sind mittlerweile korrigiert.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:13ad1a6d-7769-45bc-b99b-27e55b1ce568",
+    "original": "Arc'teryx Skitouren-Boot – Rückruf",
+    "stopp": "erst-pruefen",
+    "beleg": "Falls dort kein farbiger Punkt sichtbar ist, sollte er nicht mehr benutzt und zur Reparatur an die Firma gesendet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:4be268b5-1735-4d65-96de-b5e83263115b",
+    "original": "Omega Pacific Karabiner – Rückruf",
+    "stopp": "ja",
+    "beleg": "Kund*innen sollten den Gebrauch sofort einstellen, da der Karabiner eventuell brechen kann.",
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner can break while in use, posing a risk of injury or death to the user.",
+    "gefahrAus": "CPSC:8187"
+  },
+  {
+    "id": "DAV:cb3dfead-dde1-46f3-8b8c-4f069bf0bc86",
+    "original": "Bohrhakenlaschen von Fixe – Rückruf",
+    "stopp": "unklar",
+    "beleg": "Produkte aus diesen Chargen sollen zum Hersteller zurückgeschickt werden und werden ersetzt.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:ccce8c08-8f67-4ea3-96e4-b1f0c8ff8200",
+    "original": "Trango Sicherungsgerät Vergo – Rückruf",
+    "stopp": "unklar",
+    "beleg": "Vom Rückruf betroffene Geräte können zurückgeschickt werden und werden von Trango ersetzt.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:4dc3ccfd-5f3d-4c07-bd2b-7090f4ab2743",
+    "original": "DAV-Ringe der zweiten Generation – Sicherheitsproblem",
+    "stopp": "nein",
+    "beleg": "Sie sollten in der Praxis wie Normalhaken bewertet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:ed34ef71-51c5-4dd7-b072-f3828c0a9884",
+    "original": "Lupine Ladegerät Wiesel V4 – Rückruf",
+    "stopp": "ja",
+    "beleg": "Zum Schutz unserer Kunden bitten wir Sie diese Geräte nicht zu benutzen und so bald wie möglich an Lupine zurückzusenden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/07/19/sicherheitswarnung-zu-petzl-verbindungselementen-mgo-open/3315",
+    "original": "Sicherheitswarnung zu Petzl Verbindungselementen MGO OPEN",
+    "stopp": "nein",
+    "beleg": "Es besteht kein unmittelbares Risiko.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:1698f1c7-6ad0-4467-95a0-be6452cd9d90",
+    "original": "DMM Klettergurte – Überprüfungsaufruf",
+    "stopp": "erst-pruefen",
+    "beleg": "ruft die Firma ihre Kund*innen auf, alle Gurte - egal welchen Alters und Modells - zu überprüfen.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/07/13/rueckruf-achtung-kletterer-dmm-international-ruft-klettergurte-zurueck/3242",
+    "original": "Achtung Kletterer – DMM gibt Sicherheitswarnung zu Klettergurten heraus",
+    "stopp": "erst-pruefen",
+    "beleg": "Klettergurte an denen die abgebildete Naht fehlt, dürfen auf keinen Fall eingesetzt werden!",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:a7483b74-41ba-4c0c-83b5-dac441c26817",
+    "original": "Pickel \"Tour Lite Telescope\" von Stubai – Rückrufaktion",
+    "stopp": "erst-pruefen",
+    "beleg": "Fehlt die Niete, dann verwende den Pickel bitte nicht mehr, sondern schicke das Produkt umgehend an:",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/06/22/rueckruf-bergsportausruester-stubai-ruft-tour-lite-telescope-pickel-zurueck/3007",
+    "original": "Rückruf: Bergsportausrüster STUBAI ruft „Tour Lite Telescope“ Pickel zurück",
+    "stopp": "erst-pruefen",
+    "beleg": "Wenn die Niete nicht vorhanden ist Pickel NICHT VERWENDEN und an STUBAI zurückschicken",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/06/21/rueckruf-wild-country-ruft-2016er-syncro-klettergurte-zurueck/3001",
+    "original": "Rückruf: Wild Country ruft 2016er „Syncro“ Klettergurte zurück",
+    "stopp": "ja",
+    "beleg": "Betroffene Gurte sollten nicht weiter verwendet werden und im Fachhandel abgegeben bzw. direkt an die Oberalp Deutschland GmbH (Wild Country Niederlassung Deutschland) zur Überprüfung eingesendet werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:f86e4782-5615-4c6e-aafc-fe04e2a42cdc",
+    "original": "Wild Country Syncro 2016 – Rückruf",
+    "stopp": "unklar",
+    "beleg": "Alle Syncro Klettergurte müssen daher zu uns eingeschickt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:55dcbdd9-dcc8-420a-83d7-2207f21cc0f0",
+    "original": "Schraubglieder als Gefahrenquelle – Test der DAV-Sicherheitsforschung",
+    "stopp": "nein",
+    "beleg": "Schraubglieder auf Risse in der Hülse zu überprüfen und umgehend auszusortieren, falls ein Riss sichtbar ist.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:52d42462-c1da-43ac-9dd7-d61459f9f465",
+    "original": "Kindertrage von Osprey – Überprüfungsaufruf",
+    "stopp": "bis-pruefung",
+    "beleg": "Wenn du ein Poco AG Produkt besitzt, stoppe die Nutzung sofort und überprüfe es gemäß unserer Anweisungen",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
+    "original": "Black Diamond Klettersteigsets, CAMs &… – Vorsorglicher Rückruf",
+    "stopp": "bis-pruefung",
+    "beleg": "möchte Black Diamond Sie dazu auffordern, deren VERWENDUNG UMGEHEND EINZUSTELLEN und sie anhand des nachfolgenden Prüfverfahrens zu überprüfen.",
+    "lebensgefahr": true,
+    "belegGefahr": "was schwere oder tödliche Verletzungen zufolge haben kann",
+    "notiz": "Zitate aus den auf der DAV-Seite verlinkten PDF von Black Diamond."
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-black-diamond-ruft-camalots-wegen-moeglichem-herstellungsfehler-zurueck/2449",
+    "original": "Rückruf: Black Diamond ruft Camalots™ wegen möglichem Herstellungsfehler zurück",
+    "stopp": "bis-pruefung",
+    "beleg": "möchte Black Diamond Sie dazu auffordern, deren VERWENDUNG UMGEHEND EINZUSTELLEN und sie anhand des nachfolgenden Prüfverfahrens zu überprüfen.",
+    "lebensgefahr": true,
+    "belegGefahr": "aufgrund der Möglichkeit, dass manche Geräte Herstellungsfehler aufweisen und bei der Verwendung versagen könnten, was schwere oder tödliche Verletzungen zufolge haben kann"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-sicherheitsueberpruefung-fuer-index-steigklemmen-aufgrund-moeglicher-herstellungsfehler/2444",
+    "original": "Rückruf: Sicherheitsüberprüfung für Black Diamond Index Steigklemmen aufgrund möglicher Herstellungsfehler",
+    "stopp": "bis-pruefung",
+    "beleg": "möchte Black Diamond Sie dazu auffordern, deren VERWENDUNG UMGEHEND EINZUSTELLEN und sie anhand des nachfolgenden Prüfverfahrens zu überprüfen.",
+    "lebensgefahr": true,
+    "belegGefahr": "aufgrund der Möglichkeit, dass manche Geräte Herstellungsfehler aufweisen und bei der Verwendung versagen könnten, was schwere oder tödliche Verletzungen zufolge haben kann"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-black-diamond-ruft-easy-rider-und-iron-cruiser-klettersteigsets-zurueck/2439",
+    "original": "Rückruf: Black Diamond ruft Easy Rider und Iron Cruiser Klettersteigsets zurück",
+    "stopp": "bis-pruefung",
+    "beleg": "möchte Black Diamond Sie dazu auffordern, deren VERWENDUNG UMGEHEND EINZUSTELLEN und sie anhand des nachfolgenden Prüfverfahrens zu überprüfen.",
+    "lebensgefahr": true,
+    "belegGefahr": "was schwere oder tödliche Verletzungen zufolge haben kann"
+  },
+  {
+    "id": "DAV:48d56258-1a9c-40ca-84eb-7c32f89b2945",
+    "original": "AustriAlpin und Skylotec Cobra-Schnallen – Aufruf zu Sichtprüfung",
+    "stopp": "erst-pruefen",
+    "beleg": "Wenn Sie bemerken, dass eine Schnalle NICHT genietet ist, oder wenn Sie irgendwelche Bedenken haben, STOPPEN Sie die NUTZUNG des Produkts umgehend",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005",
+    "original": "AustriAlpin informiert – Sicherheitshinweis zu COBRA®-Schnallen",
+    "stopp": "erst-pruefen",
+    "beleg": "Wenn Sie bemerken, dass eine Schnalle NICHT genietet ist, oder wenn Sie irgendwelche Bedenken haben, STOPPEN Sie die NUTZUNG des Produkts umgehend",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:32b3a13b-95e6-4600-ac1e-465f0c4b5772",
+    "original": "Black Diamond Karabiner und Bandschlingen – Freiwilliger Rückruf",
+    "stopp": "erst-pruefen",
+    "beleg": "If you own carabiners/quickdraws that fall within the scope of this recall, Black Diamond is requesting that you inspect them following the procedures below. If they fail inspection, contact Black Diamond and we will replace your carabiners/quickdraws free of charge.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/02/05/rueckruf-black-diamond-equipment-startet-sicherheitsu%cc%88berpru%cc%88fung-von-karabinern-und-express-sets/1731",
+    "original": "Rückruf: Black Diamond Equipment startet Sicherheitsüberprüfung von Karabinern und Express-Sets",
+    "stopp": "bis-pruefung",
+    "beleg": "Sollte einer ihrer Karabiner möglicherweise betroffen sein, darf dieser ab sofort nicht mehr verwendet werden!",
+    "lebensgefahr": true,
+    "belegGefahr": "The carabiner can unexpectedly open and allow the rope to become detached, posing a risk of injury or death to climbers from a fall.",
+    "gefahrAus": "CPSC:6687"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/02/05/rueckruf-black-diamond-equipment-startet-sicherheitsu%cc%88berpru%cc%88fung-fuer-nylon-schlingen/1722",
+    "original": "Rückruf: Black Diamond Equipment startet Sicherheitsüberprüfung für Nylon Schlingen",
+    "stopp": "erst-pruefen",
+    "beleg": "Sollte sich eine Klebestelle – wie auf der obigen Abbildung zu sehen – finden, dürfen sie die Nylon Schlingen ab sofort nicht mehr verwenden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:ecb4c041-4322-4062-a4b4-6f44b477ee82",
+    "original": "Gurt Austin II: Nähte überprüfen – Überprüfungsaufruf der Firma Edelrid",
+    "stopp": "erst-pruefen",
+    "beleg": "fordern wir nun auch alle privaten Nutzer eines „Austin II“ auf, die Sichtbarkeit der Beinschlaufennähte, wie nachfolgende Abbildung zeigt, zu kontrollieren.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:3f53578e-ee0d-47ef-9159-316b862d27ba",
+    "original": "Zerbrechen von Haken – UIAA informiert zu Spannungsrisskorrosion",
+    "stopp": "nein",
+    "beleg": "Alle vor Ort installierten Haken müssen als potenziell betroffen angesehen werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:673c6757-946a-4614-8cc4-01302a8fa004",
+    "original": "Umlenkketten von Fixe – Sicherheitsproblem",
+    "stopp": "erst-pruefen",
+    "beleg": "Die korrodierten Umlenkeinrichtungen aus Edelstahl müssen umgehend ausgetauscht werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2015/11/25/rueckruf-decathlon-ruft-quechua-wanderschuhe-forclaz-500-high-zurueck/1073",
+    "original": "Rückruf: Decathlon ruft QUECHUA Wanderschuhe Forclaz 500 High zurück",
+    "stopp": "erst-pruefen",
+    "beleg": "Sollten Sie einen solchen Wanderschuh gekauft haben, sollte überprüft werden, ob die Öse (siehe Abbildung) vernäht ist.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "DAV:7d15ee73-2d25-42c5-a2fe-4fae420ff4be",
+    "original": "LVS-Gerät Ortovox S1+ – Vorsorglicher Rückruf",
+    "stopp": "ja",
+    "beleg": "Die Verwendung des S1+ LVS-Gerätes muss auf jeden Fall sofort eingestellt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2015/09/15/rueckruf-kletterausruester-dmm-wales-ruft-karabiner-zurueck/516",
+    "original": "Rückruf: Kletterausrüster DMM Wales ruft Karabiner zurück",
+    "stopp": "ja",
+    "beleg": "Betroffene Karabiner sollten nicht mehr eingesetzt werden.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/m/48f5b11dac2edb45/original/Safety-Notice-Stop-Use-MSA-Gravity-Welder-Harness-Jan-29-2018.pdf",
+    "original": "Safety Notice – Stop Use - MSA Gravity® Welder Harness",
+    "stopp": "ja",
+    "beleg": "MSA is advising all MSA Gravity Welder Harness customers to immediately stop use of affected MSA Gravity Welder Harnesses produced from July 2015 through and including January 2018.",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838",
+    "original": "BI-FOLD BAR 16 / 19 / 22 crampon bar: PRELIMINARY SAFETY NOTICE Bi-FOLD BARS",
+    "stopp": "ja",
+    "beleg": "STOP USING THE BI-FOLD BAR IMMEDIATELY, whether bought separately or fitted to your crampon",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  },
+  {
+    "id": "Beal:https://www.beal-planet.com/cdn/shop/files/Inspection-BIRDIE-2021-FR-2_d46b3223-ff80-4084-babb-b67f1a35308f.pdf?v=163408369011342614",
+    "original": "BIRDIE appel à vérification Février 2021 (PDF)",
+    "stopp": "erst-pruefen",
+    "beleg": "APPEL à vérification BIRDIE (1ère génération)",
+    "lebensgefahr": false,
+    "belegGefahr": ""
+  }
+]

@@ -649,6 +649,8 @@ a:hover { text-decoration-thickness: 2px; }
   border-left: 3px solid var(--stufe-3);
   font-size: 0.9375rem;
 }
+/* Rot bleibt der Stufe „Akute Gefahr“ vorbehalten */
+.zeile:not(.stufe-3) .z-gefahr { background: var(--firn); border-left-color: var(--schiefer); }
 
 .z-zusammenfassung { margin: 0 0 12px; font-size: 0.9375rem; line-height: 1.55; }
 

@@ -15,11 +15,23 @@ export function bildeKarten(meldungen) {
   // Nennt eine Quelle den Rückruf nur „Überprüfung“, gilt die höhere Stufe der anderen.
   for (const k of karten) {
     for (const r of k.auch) if ((STUFEN[r.severity] || 0) > (STUFEN[k.severity] || 0)) k.severity = r.severity;
+    // Ebenso der Nutzungsstopp: Er kann in einer früheren Meldung stehen, etwa wenn die jüngste nur eine Montageanleitung ist.
+    const stopp = [k, ...k.auch].map((r) => r.nutzungsstopp);
+    if (stopp.includes('ja')) k.nutzungsstopp = 'ja';
+    else if (stopp.includes('bis-pruefung')) k.nutzungsstopp = 'bis-pruefung';
   }
   return karten;
 }
 
 const STUFEN = { info: 1, medium: 2, high: 3 };
+
+/** Satz zum geprüften Nutzungsstopp; leer, wenn keiner verlangt ist. Betroffen sind oft nur einzelne Chargen. */
+export function stoppHinweis(karte) {
+  const wo = `Welche das sind, steht in ${karte.auch?.length ? 'den Meldungen' : 'der Meldung'}.`;
+  if (karte.nutzungsstopp === 'ja') return `Betroffene Produkte sofort nicht mehr benutzen. ${wo}`;
+  if (karte.nutzungsstopp === 'bis-pruefung') return `Betroffene Produkte sofort nicht mehr benutzen, erst nach bestandener Prüfung wieder. ${wo}`;
+  return '';
+}
 
 /** Zugeordnete Meldungen getrennt: frühere des Herstellers selbst (gleiche Quelle wie die Karte) und die anderer Quellen. */
 export function teileAuch(karte) {

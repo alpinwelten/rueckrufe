@@ -120,6 +120,19 @@ Die Liste `data/kurztitel.json` wird von Hand gepflegt, der Datenlauf überschre
 3. **Eintragen:** höchstens 110 Zeichen, genau ein Doppelpunkt, je Meldung ein Eintrag. Vor dem Push `node scripts/pruefe-kurztitel.js` ausführen. Fehlerhafte Einträge lässt der Datenlauf aus und wird am Ende rot, die Rückrufe aktualisiert er trotzdem.
 4. **Pushen:** Ein Push auf `main`, der die Liste ändert, startet den Datenlauf. Danach stehen die Kurztitel in der App.
 
+## Gefahrenstufen pflegen
+
+Hersteller, DAV und produktwarnung.eu liefern dem Datenlauf nur den Titel. Verlangt der Text einen Nutzungsstopp, steht das in `data/gefahrenstufen.json`, von Hand gepflegt und mit Zitat belegt:
+
+```json
+{ "id": "…", "original": "Originaltitel wie in data/recalls.json", "stopp": "ja", "beleg": "wörtliches Zitat", "lebensgefahr": true, "belegGefahr": "wörtliches Zitat" }
+```
+
+- **Regel:** Rot („Akute Gefahr“) wird eine Meldung bei sofortigem Nutzungsstopp (`ja` oder `bis-pruefung`) **und** genannter Lebensgefahr oder schwerer Verletzung. Ein Stopp ohne genannte Lebensgefahr ändert die Stufe nicht, aufgeklappt steht dann der Satz „Nutzungsstopp“.
+- **`stopp`:** `ja` (sofort nicht mehr benutzen), `bis-pruefung` (sofort nicht mehr, bis eine Prüfung bestanden ist), `erst-pruefen` (vor der nächsten Benutzung prüfen), `nein`, `unklar`.
+- **Zwei Quellen, ein Rückruf:** Nennt nur eine die Lebensgefahr, gilt sie auch für die andere; `gefahrAus` nennt die Meldung. Widersprechen sich die Quellen beim Stopp, gilt der europäische Text des Herstellers vor Sammelquellen und CPSC (`notiz`).
+- **Neue Meldungen** stehen im Log des Datenlaufs unter „Gefahrenstufe nur aus dem Titel“, geänderte unter „Gefahrenstufe neu prüfen“. Vor dem Push `node scripts/pruefe-stufen.js` ausführen.
+
 ## Datenschema
 
 Ein Recall-Objekt in `data/recalls.json`:
@@ -132,6 +145,8 @@ Ein Recall-Objekt in `data/recalls.json`:
 | `manufacturer` | string | Rohname aus der Quelle |
 | `title` | string | Titel des Rückrufs |
 | `kurztitel` | string | Geprüfter deutscher Titel „Produkt: Mangel“ aus `data/kurztitel.json`, fehlt sonst; die App zeigt ihn statt `title` |
+| `nutzungsstopp` | string | `ja` oder `bis-pruefung` laut `data/gefahrenstufen.json`, bei CPSC aus der Meldung; fehlt sonst |
+| `stufeQuelle` | string | Stufe laut Titel, wenn die Liste sie auf `high` angehoben hat, fehlt sonst |
 | `summary` | string | Gekürzte Beschreibung |
 | `hazard` | string\|null | Art der Gefahr |
 | `severity` | string | `high` · `medium` · `info` (Ampel) |
