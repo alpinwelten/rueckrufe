@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { HUBS, parseHub } from '../scripts/lib/fetch-manufacturers.js';
 import { parseSafetyGate, fetchSafetyGate } from '../scripts/lib/fetch-safetygate.js';
 import { uebernehmeFehlende, bewerteQuellen, ueberfaellige, fuehreZusammen, gueltigesDatum, quittiere } from '../scripts/lib/gesundheit.js';
-import { dedupe, kennung } from '../scripts/lib/taxonomy.js';
+import { dedupe, kennung, classifySeverity } from '../scripts/lib/taxonomy.js';
+import { ordneZu } from '../scripts/lib/zuordnung.js';
 import { extractLinks, stripTags, titleFromSlug } from '../scripts/lib/html.js';
 import { normalizeCpsc, fetchCpsc } from '../scripts/lib/fetch-cpsc.js';
 import { fetchText } from '../scripts/lib/http.js';
@@ -516,4 +517,38 @@ test('Neue Hersteller: jede Abrufstelle hat ihren eigenen Schlüssel, die Marke 
   assert.equal(new Set(HUBS.map((h) => h.source)).size, HUBS.length);
   const a = abdeckung([]);
   for (const name of ['CAMP', 'Grivel', 'Ocún', 'MSA Safety', 'Blue Ice', 'PIEPS']) assert.ok(a.direkt.includes(name), name);
+});
+
+// --- Befunde aus dem Probelauf vom 13.12.2026 ---
+
+test('Schweregrad: „stop use“ nur als ganze Wörter, „stop users“ ist kein Nutzungsverbot', () => {
+  assert.equal(classifySeverity('Safety Notice – Stop Use - MSA Gravity Welder Harness'), 'high');
+  assert.equal(classifySeverity('STOP-USE NOTICE'), 'high');
+  assert.equal(classifySeverity('Black Diamond Recalls Whippet Ski Poles', 'The pick can break and fail to slow or stop users from sliding downhill.'), 'medium');
+});
+
+test('Grivel: Nutzungsverbot steht nur im Dateinamen der Meldung und gilt trotzdem als akut', () => {
+  const cdn = 'https://cdn.shopify.com/s/files/1/0030/4044/4451/files';
+  const html = `<h2>BI-FOLD BAR 16 / 19 / 22 crampon bar</h2>
+<p><a href="${cdn}/20260929_R-01-Safety_Notice_Stop_Use_BiFoldBar_EN.pdf?v=1790769838"><strong>29 September 2026, PRELIMINARY SAFETY NOTICE Bi-FOLD BARS (SEE OFFICIAL COMMUNICATION)</strong></a></p>
+<p><a href="${cdn}/R-05-Recall_CorrectiveAction_BiFoldBar_End_Users_EN.pdf?v=1791362778"><strong>6 October 2026, CORRECTIVE ACTION NOTICE (SEE OFFICIAL COMMUNICATION)</strong></a></p>`;
+  assert.deepEqual(parseHub(hub('Grivel'), html).records.map((x) => x.severity), ['high', 'medium']);
+});
+
+const meldung = (source, title, date, brandKey, sourceUrl) => ({ id: `${source}:${title}`, source, sourceLabel: source, title, date, brandKey, products: [], sourceUrl });
+const karteVon = (records, titel) => ordneZu(records).find((r) => r.title === titel).zuId;
+
+test('Zuordnung Ocún Torq 2: DAV und produktwarnung.eu stehen beide auf der Karte des Herstellers', () => {
+  const h = meldung('Ocun', 'VF Torq 2 BATCH NR. 800940', '2019-03-28', 'ocun', 'https://www.ocun.com/data/files/1/16xf2jxo.pdf');
+  const d = meldung('DAV', 'Klettersteigset Torq 2 von Ocun – Rückruf', '2019-03-12', 'ocun', 'https://www.alpenverein.de/artikel/rueckruf-klettersteigset-torq-2-von-ocun_4285e099-8063-4b5e-afad-12daa1f5e7d4');
+  const p = meldung('Produktwarnung', 'Rückruf: RP Climbing ruft Ocun VIA FERRATA TORQ 2 Klettersteig-Set zurück', '2019-03-13', 'ocun', 'https://www.produktwarnung.eu/2019/03/13/rueckruf-rp-climbing-ruft-ocun-via-ferrata-torq-2-klettersteig-set-zurueck/13101');
+  assert.equal(karteVon([h, d, p], d.title), h.id);
+  assert.equal(karteVon([h, d, p], p.title), h.id);
+});
+
+test('Zuordnung Blue Ice Aero: die DAV-Meldung steht auf der Herstellerkarte ohne Datum', () => {
+  const h = meldung('BlueIce', 'AERO ice screws', null, 'blueice', 'https://cdn.shopify.com/s/files/1/0564/7381/3103/files/BLUE_ICE_AERO_Recall_CONSO_EN.pdf?v=1736506835');
+  const andere = meldung('BlueIce', 'Harfang alpine crampons', null, 'blueice', 'https://cdn.shopify.com/s/files/1/0564/7381/3103/files/harfang-alpine-100349-recall-dtc-eng-2.pdf?v=1710495841');
+  const d = meldung('DAV', 'Rückruf von Blue Ice Eisschrauben – Mängel bei Stahleisschraube Aero', '2025-01-16', 'blueice', 'https://www.alpenverein.de/artikel/rueckruf-von-blue-ice-eisschrauben_14fb5bb0-80a8-4aa1-b445-c3337441b962');
+  assert.equal(karteVon([h, andere, d], d.title), h.id);
 });
