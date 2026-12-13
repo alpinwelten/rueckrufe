@@ -1,28 +1,28 @@
 {
   "meta": {
-    "generatedAt": "2026-12-13T10:20:31.931Z",
+    "generatedAt": "2026-12-13T10:41:17.997Z",
     "total": 245,
     "meldungen": 293,
-    "rawTotal": 245,
+    "rawTotal": 293,
     "scope": "eu-relevant",
-    "droppedUsOnly": 29,
-    "uebernommen": 77,
+    "droppedUsOnly": 27,
+    "uebernommen": 27,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": false,
-        "ms": 253669,
+        "ms": 249137,
         "error": "US CPSC",
-        "fetched": 70
+        "fetched": 62
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 78,
         "ok": true,
-        "ms": 55356,
+        "ms": 17594,
         "fetched": 77
       },
       {
@@ -30,25 +30,23 @@
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 16448,
+        "ms": 7190,
         "fetched": 98
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
         "count": 56,
-        "ok": false,
-        "ms": 21784,
-        "error": "produktwarnung.eu",
-        "fetched": 0
+        "ok": true,
+        "ms": 8340,
+        "fetched": 56
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
         "count": 0,
-        "ok": false,
-        "ms": 9550,
-        "error": "EU Safety Gate",
+        "ok": true,
+        "ms": 934,
         "fetched": 0
       }
     ],
@@ -57,8 +55,8 @@
         "key": "CPSC",
         "label": "US CPSC",
         "ok": false,
-        "found": 70,
-        "error": "17 von 32 Abfragen fehlgeschlagen: Zeitbudget überschritten",
+        "found": 62,
+        "error": "15 von 32 Abfragen fehlgeschlagen: Zeitbudget überschritten",
         "lastOk": "2026-12-13T07:05:46.452Z",
         "lastFound": 137,
         "failSince": "2026-12-13T09:16:01.036Z"
@@ -68,7 +66,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 16
       },
       {
@@ -76,7 +74,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 2
       },
       {
@@ -84,7 +82,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 9
       },
       {
@@ -92,7 +90,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 13
       },
       {
@@ -100,7 +98,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 8
       },
       {
@@ -108,7 +106,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 2
       },
       {
@@ -116,7 +114,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 7
       },
       {
@@ -124,7 +122,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 1
       },
       {
@@ -132,7 +130,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 2
       },
       {
@@ -140,7 +138,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -149,7 +147,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 5
       },
       {
@@ -157,7 +155,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 54,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 54
       },
       {
@@ -165,7 +163,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 2
       },
       {
@@ -173,7 +171,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 3
       },
       {
@@ -181,28 +179,24 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-13T10:20:31.931Z",
+        "lastOk": "2026-12-13T10:41:17.997Z",
         "lastFound": 98
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
-        "ok": false,
-        "found": 0,
-        "error": "Seite 1: fetch failed",
-        "lastOk": "2026-12-13T09:16:01.036Z",
-        "lastFound": 56,
-        "failSince": "2026-12-13T10:20:31.931Z"
+        "ok": true,
+        "found": 56,
+        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastFound": 56
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
-        "ok": false,
+        "ok": true,
         "found": 9,
-        "error": "keine Meldungen auf Seite 1",
-        "lastOk": "2026-12-13T09:16:01.036Z",
-        "lastFound": 9,
-        "failSince": "2026-12-13T10:20:31.931Z"
+        "lastOk": "2026-12-13T10:41:17.997Z",
+        "lastFound": 9
       }
     ],
     "bySource": {
@@ -293,6 +287,7 @@
         "Fritschi",
         "G3 Genuine Guide Gear",
         "Honeywell",
+        "HONOR AdventureTech",
         "La Sportiva",
         "LACD",
         "Mad Rock",
@@ -648,6 +643,41 @@
       ]
     },
     {
+      "id": "CPSC:10775",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2026-05-14",
+      "manufacturer": "Petzl America",
+      "title": "Petzl America Recalls ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
+      "summary": "This recall involves Petzl harnesses. The recalled harnesses were intended to be used by operators and work-at-height professionals. Serial numbers are printed on a label inside the harnesses' waist belt. All harnesses are offered in black with a yellow accent, except C083BA03, C083BA04 and C083BA05, which are…",
+      "hazard": "The recalled harness' D-ring can release, allowing the attachment point to open, posing a risk of serious injury or death from a fall hazard.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "Petzl ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE harnesses"
+      ],
+      "countries": [
+        "Romania",
+        "Malaysia"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Picture9_10.jpg"
+      ],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "CPSC:10775",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
+        }
+      ]
+    },
+    {
       "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
       "source": "Camp",
       "sourceLabel": "CAMP",
@@ -704,41 +734,6 @@
           "source": "Produktwarnung",
           "sourceLabel": "produktwarnung.eu",
           "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
-        }
-      ]
-    },
-    {
-      "id": "CPSC:10775",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2026-05-14",
-      "manufacturer": "Petzl America",
-      "title": "Petzl America Recalls ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
-      "summary": "This recall involves Petzl harnesses. The recalled harnesses were intended to be used by operators and work-at-height professionals. Serial numbers are printed on a label inside the harnesses' waist belt. All harnesses are offered in black with a yellow accent, except C083BA03, C083BA04 and C083BA05, which are…",
-      "hazard": "The recalled harness' D-ring can release, allowing the attachment point to open, posing a risk of serious injury or death from a fall hazard.",
-      "severity": "high",
-      "category": "PSAgA",
-      "products": [
-        "Petzl ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE harnesses"
-      ],
-      "countries": [
-        "Romania",
-        "Malaysia"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Picture9_10.jpg"
-      ],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "sources": [
-        {
-          "id": "CPSC:10775",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
         }
       ]
     },
@@ -1978,38 +1973,39 @@
       "zuId": "CPSC:10200"
     },
     {
-      "id": "CPSC:10185",
+      "id": "CPSC:10186",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
       "date": "2025-02-27",
-      "manufacturer": "ARVA",
-      "title": "ARVA Recalls NEO BT PRO Avalanche Transceivers Due to Risk of Loss of Emergency Transmission; Risk of Serious Injury or Death",
-      "summary": "This recall involves ARVA Neo BT Pro Avalanche Transceivers. The transceivers are black plastic with an LCD screen below a red mark button. NEO BT PRO is written on the left side of the device. The affected beacons have serial numbers NBP00052-1027 to NBP00287-1127 and NB00300-1127 to NB11675-0329. The serial number…",
-      "hazard": "A fuse within the avalanche transceiver can be defective and cause power to drain from the battery, posing a risk of loss of emergency communication which could result in serious injury or death.",
+      "manufacturer": "Head Rush Technologies, of Louisville, Colorado",
+      "title": "Head Rush Technologies Recalls TRUBLUE iQ and TRUBLUE iQ+ Auto Belays Due to Fall Hazard",
+      "summary": "This recall involves TRUBLUE iQ Auto Belay Devices, which enable climbers to safely descend while climbing. The TRUBLUE iQ is gray with blue handles and a gray sash on the front cover. The TRUBLUE iQ+ has an added catch-and-hold brake on the front. The LT versions of the iQ and iQ+ have blue tags above the blue…",
+      "hazard": "The recalled auto belay device can fail to retract, posing a fall hazard and risk of serious injury or death.",
       "severity": "high",
-      "category": "Bergsport",
+      "category": "PSAgA",
       "products": [
-        "ARVA Neo BT Pro Avalanche Transceivers"
+        "TRUBLUE iQ and TRUBLUE iQ+ Auto Belays"
       ],
       "countries": [
-        "France"
+        "United States"
       ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death",
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard",
       "images": [
-        "https://www.cpsc.gov/s3fs-public/arva-1.png",
-        "https://www.cpsc.gov/s3fs-public/arva-2.png",
-        "https://www.cpsc.gov/s3fs-public/arva-3.png"
+        "https://www.cpsc.gov/s3fs-public/trublu-1.jpg",
+        "https://www.cpsc.gov/s3fs-public/trublu-2.jpg",
+        "https://www.cpsc.gov/s3fs-public/trublu-3.jpg",
+        "https://www.cpsc.gov/s3fs-public/trublu-4.jpg"
       ],
-      "manufacturerName": "Arva",
-      "manufacturerUrl": "https://www.arva-equipment.com",
-      "manufacturerHome": "https://www.arva-equipment.com",
-      "brandKey": "arva",
+      "manufacturerName": "TRUBLUE",
+      "manufacturerUrl": "https://www.headrushtech.com",
+      "manufacturerHome": "https://www.headrushtech.com",
+      "brandKey": "trublue",
       "sources": [
         {
-          "id": "CPSC:10185",
+          "id": "CPSC:10186",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death"
+          "url": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard"
         }
       ]
     },
@@ -2045,39 +2041,38 @@
       ]
     },
     {
-      "id": "CPSC:10186",
+      "id": "CPSC:10185",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
       "date": "2025-02-27",
-      "manufacturer": "Head Rush Technologies, of Louisville, Colorado",
-      "title": "Head Rush Technologies Recalls TRUBLUE iQ and TRUBLUE iQ+ Auto Belays Due to Fall Hazard",
-      "summary": "This recall involves TRUBLUE iQ Auto Belay Devices, which enable climbers to safely descend while climbing. The TRUBLUE iQ is gray with blue handles and a gray sash on the front cover. The TRUBLUE iQ+ has an added catch-and-hold brake on the front. The LT versions of the iQ and iQ+ have blue tags above the blue…",
-      "hazard": "The recalled auto belay device can fail to retract, posing a fall hazard and risk of serious injury or death.",
+      "manufacturer": "ARVA",
+      "title": "ARVA Recalls NEO BT PRO Avalanche Transceivers Due to Risk of Loss of Emergency Transmission; Risk of Serious Injury or Death",
+      "summary": "This recall involves ARVA Neo BT Pro Avalanche Transceivers. The transceivers are black plastic with an LCD screen below a red mark button. NEO BT PRO is written on the left side of the device. The affected beacons have serial numbers NBP00052-1027 to NBP00287-1127 and NB00300-1127 to NB11675-0329. The serial number…",
+      "hazard": "A fuse within the avalanche transceiver can be defective and cause power to drain from the battery, posing a risk of loss of emergency communication which could result in serious injury or death.",
       "severity": "high",
-      "category": "PSAgA",
+      "category": "Bergsport",
       "products": [
-        "TRUBLUE iQ and TRUBLUE iQ+ Auto Belays"
+        "ARVA Neo BT Pro Avalanche Transceivers"
       ],
       "countries": [
-        "United States"
+        "France"
       ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard",
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death",
       "images": [
-        "https://www.cpsc.gov/s3fs-public/trublu-1.jpg",
-        "https://www.cpsc.gov/s3fs-public/trublu-2.jpg",
-        "https://www.cpsc.gov/s3fs-public/trublu-3.jpg",
-        "https://www.cpsc.gov/s3fs-public/trublu-4.jpg"
+        "https://www.cpsc.gov/s3fs-public/arva-1.png",
+        "https://www.cpsc.gov/s3fs-public/arva-2.png",
+        "https://www.cpsc.gov/s3fs-public/arva-3.png"
       ],
-      "manufacturerName": "TRUBLUE",
-      "manufacturerUrl": "https://www.headrushtech.com",
-      "manufacturerHome": "https://www.headrushtech.com",
-      "brandKey": "trublue",
+      "manufacturerName": "Arva",
+      "manufacturerUrl": "https://www.arva-equipment.com",
+      "manufacturerHome": "https://www.arva-equipment.com",
+      "brandKey": "arva",
       "sources": [
         {
-          "id": "CPSC:10186",
+          "id": "CPSC:10185",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard"
+          "url": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death"
         }
       ]
     },
@@ -4468,37 +4463,6 @@
       ]
     },
     {
-      "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2021-03-24",
-      "manufacturer": "PIEPS",
-      "title": "PIEPS DSP-Serie – Freiwilliger Austausch des Tragesystems",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198",
-      "images": [],
-      "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
-      "manufacturerHome": "https://www.pieps.com",
-      "brandKey": "pieps",
-      "suchworte": "pieps dsp serie freiwilliger austausch des tragesystems",
-      "sources": [
-        {
-          "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198"
-        }
-      ]
-    },
-    {
       "id": "CPSC:9024",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -4529,6 +4493,37 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2021/Birdie-Belay-Devices-Recalled-Due-to-Risk-of-Injury-Made-by-Beal-Sas"
+        }
+      ]
+    },
+    {
+      "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2021-03-24",
+      "manufacturer": "PIEPS",
+      "title": "PIEPS DSP-Serie – Freiwilliger Austausch des Tragesystems",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198",
+      "images": [],
+      "manufacturerName": "PIEPS",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
+      "manufacturerHome": "https://www.pieps.com",
+      "brandKey": "pieps",
+      "suchworte": "pieps dsp serie freiwilliger austausch des tragesystems",
+      "sources": [
+        {
+          "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198"
         }
       ]
     },
