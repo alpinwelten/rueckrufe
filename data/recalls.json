@@ -1,29 +1,28 @@
 {
   "meta": {
-    "generatedAt": "2026-12-13T09:16:01.036Z",
+    "generatedAt": "2026-12-13T10:20:31.931Z",
     "total": 245,
     "meldungen": 293,
-    "rawTotal": 231,
+    "rawTotal": 245,
     "scope": "eu-relevant",
-    "droppedUsOnly": 0,
-    "uebernommen": 62,
+    "droppedUsOnly": 29,
+    "uebernommen": 77,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": false,
-        "ms": 245126,
+        "ms": 253669,
         "error": "US CPSC",
-        "fetched": 0
+        "fetched": 70
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 78,
-        "ok": false,
-        "ms": 64802,
-        "error": "Ocún",
+        "ok": true,
+        "ms": 55356,
         "fetched": 77
       },
       {
@@ -31,23 +30,25 @@
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 27004,
+        "ms": 16448,
         "fetched": 98
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
         "count": 56,
-        "ok": true,
-        "ms": 8678,
-        "fetched": 56
+        "ok": false,
+        "ms": 21784,
+        "error": "produktwarnung.eu",
+        "fetched": 0
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
         "count": 0,
-        "ok": true,
-        "ms": 12795,
+        "ok": false,
+        "ms": 9550,
+        "error": "EU Safety Gate",
         "fetched": 0
       }
     ],
@@ -56,8 +57,8 @@
         "key": "CPSC",
         "label": "US CPSC",
         "ok": false,
-        "found": 0,
-        "error": "30 von 32 Abfragen fehlgeschlagen: Zeitlimit 30000 ms für https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=lanyard",
+        "found": 70,
+        "error": "17 von 32 Abfragen fehlgeschlagen: Zeitbudget überschritten",
         "lastOk": "2026-12-13T07:05:46.452Z",
         "lastFound": 137,
         "failSince": "2026-12-13T09:16:01.036Z"
@@ -67,7 +68,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 16
       },
       {
@@ -75,7 +76,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 2
       },
       {
@@ -83,7 +84,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 9
       },
       {
@@ -91,7 +92,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 13
       },
       {
@@ -99,7 +100,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 8
       },
       {
@@ -107,7 +108,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 2
       },
       {
@@ -115,7 +116,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 7
       },
       {
@@ -123,7 +124,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 1
       },
       {
@@ -131,7 +132,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 2
       },
       {
@@ -139,7 +140,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -148,25 +149,15 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 5
-      },
-      {
-        "key": "Ocun",
-        "label": "Ocún",
-        "ok": false,
-        "found": 0,
-        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
-        "lastOk": null,
-        "lastFound": null,
-        "failSince": "2026-12-13T09:16:01.036Z"
       },
       {
         "key": "MSA",
         "label": "MSA Safety",
         "ok": true,
         "found": 54,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 54
       },
       {
@@ -174,7 +165,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 2
       },
       {
@@ -182,7 +173,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 3
       },
       {
@@ -190,24 +181,28 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-13T09:16:01.036Z",
+        "lastOk": "2026-12-13T10:20:31.931Z",
         "lastFound": 98
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
-        "ok": true,
-        "found": 56,
+        "ok": false,
+        "found": 0,
+        "error": "Seite 1: fetch failed",
         "lastOk": "2026-12-13T09:16:01.036Z",
-        "lastFound": 56
+        "lastFound": 56,
+        "failSince": "2026-12-13T10:20:31.931Z"
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
-        "ok": true,
+        "ok": false,
         "found": 9,
+        "error": "keine Meldungen auf Seite 1",
         "lastOk": "2026-12-13T09:16:01.036Z",
-        "lastFound": 9
+        "lastFound": 9,
+        "failSince": "2026-12-13T10:20:31.931Z"
       }
     ],
     "bySource": {
@@ -252,7 +247,6 @@
         "Grivel",
         "Mammut",
         "MSA Safety",
-        "Ocún",
         "Petzl",
         "PIEPS",
         "SKYLOTEC",
@@ -271,6 +265,7 @@
         "Lupine",
         "Marker",
         "Namah",
+        "Ocún",
         "Omega Pacific",
         "ORTOVOX",
         "Osprey",
@@ -618,6 +613,41 @@
       ]
     },
     {
+      "id": "CPSC:10774",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2026-05-14",
+      "manufacturer": "Petzl America",
+      "title": "Petzl America Recalls SIMBA and SWAN EASYFIT Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
+      "summary": "This recall involves Petzl harnesses sold individually and in packs of five. Serial numbers are printed on plastic cards on the interior of the harnesses. All harnesses are offered in gray/orange color combinations. Harnesses included in the recall include: Recalled Harness Name Harness Serial Number/Size SIMBA…",
+      "hazard": "The recalled harnesses are missing rivets in the FAST LT PIN-LOCK buckles, causing the buckles to open, posing a risk of serious injury or death from a fall hazard.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "Petzl SIMBA CLIMBING and SIMBA PARK Children's Harnesses, SWAN EASYFIT STEEL and SWAN EASYFIT STAINLESS Harnesses"
+      ],
+      "countries": [
+        "Romania"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Picture1_166.png",
+        "https://www.cpsc.gov/s3fs-public/Picture2_132.png"
+      ],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "CPSC:10774",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
+        }
+      ]
+    },
+    {
       "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
       "source": "Camp",
       "sourceLabel": "CAMP",
@@ -674,41 +704,6 @@
           "source": "Produktwarnung",
           "sourceLabel": "produktwarnung.eu",
           "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
-        }
-      ]
-    },
-    {
-      "id": "CPSC:10774",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2026-05-14",
-      "manufacturer": "Petzl America",
-      "title": "Petzl America Recalls SIMBA and SWAN EASYFIT Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
-      "summary": "This recall involves Petzl harnesses sold individually and in packs of five. Serial numbers are printed on plastic cards on the interior of the harnesses. All harnesses are offered in gray/orange color combinations. Harnesses included in the recall include: Recalled Harness Name Harness Serial Number/Size SIMBA…",
-      "hazard": "The recalled harnesses are missing rivets in the FAST LT PIN-LOCK buckles, causing the buckles to open, posing a risk of serious injury or death from a fall hazard.",
-      "severity": "high",
-      "category": "PSAgA",
-      "products": [
-        "Petzl SIMBA CLIMBING and SIMBA PARK Children's Harnesses, SWAN EASYFIT STEEL and SWAN EASYFIT STAINLESS Harnesses"
-      ],
-      "countries": [
-        "Romania"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Picture1_166.png",
-        "https://www.cpsc.gov/s3fs-public/Picture2_132.png"
-      ],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "sources": [
-        {
-          "id": "CPSC:10774",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-SIMBA-and-SWAN-EASYFIT-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
         }
       ]
     },
@@ -841,37 +836,6 @@
       ]
     },
     {
-      "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2026-04-02",
-      "manufacturer": "Verschiedene Hersteller",
-      "title": "Risiko: Versagen von Bohrhaken – Klettern in maritimen Gebieten",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317",
-      "images": [],
-      "manufacturerName": "Verschiedene Hersteller",
-      "manufacturerUrl": null,
-      "manufacturerHome": null,
-      "brandKey": null,
-      "suchworte": "risiko versagen von bohrhaken in maritimen klettergebieten",
-      "sources": [
-        {
-          "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317"
-        }
-      ]
-    },
-    {
       "id": "CPSC:10684",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -904,6 +868,74 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2026/OCUN-NA-Recalls-Condor-HMS-Triple-Carabiners-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
+        }
+      ]
+    },
+    {
+      "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2026-04-02",
+      "manufacturer": "Verschiedene Hersteller",
+      "title": "Risiko: Versagen von Bohrhaken – Klettern in maritimen Gebieten",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317",
+      "images": [],
+      "manufacturerName": "Verschiedene Hersteller",
+      "manufacturerUrl": null,
+      "manufacturerHome": null,
+      "brandKey": null,
+      "suchworte": "risiko versagen von bohrhaken in maritimen klettergebieten",
+      "sources": [
+        {
+          "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317"
+        }
+      ]
+    },
+    {
+      "id": "CPSC:10677",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2026-03-26",
+      "manufacturer": "Petzl America",
+      "title": "Petzl America Recalls Nomic and Ergonomic Ice Climbing Axes Due to Fall Hazard; Risk of Serious Injury or Death",
+      "summary": "This recall involves the Petzl Nomic ice climbing axes (model U021AA00, serial numbers 17L 0000000 000 to 20F 9999999 999) and Ergonomic ice climbing axes (model U022AA00, serial numbers 18F 0000000 000 to 21L 9999999 999). The axes are made from an aluminum shaft, steel pick and reinforced plastic grip. Nomic axes…",
+      "hazard": "The ice axe shaft can break at the handle during use, posing a fall hazard, which can result in serious injury or death.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "Nomic and Ergonomic Ice Climbing Axes"
+      ],
+      "countries": [
+        "France"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Updated_U021AA00-NOMIC_HighRes.jpg",
+        "https://www.cpsc.gov/s3fs-public/Updated_U022AA00-ERGONOMIC_HighRes.jpg",
+        "https://www.cpsc.gov/s3fs-public/nomic-3.gif",
+        "https://www.cpsc.gov/s3fs-public/nomic-4.gif"
+      ],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "CPSC:10677",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death"
         }
       ]
     },
@@ -968,43 +1000,6 @@
         }
       ],
       "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
-    },
-    {
-      "id": "CPSC:10677",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2026-03-26",
-      "manufacturer": "Petzl America",
-      "title": "Petzl America Recalls Nomic and Ergonomic Ice Climbing Axes Due to Fall Hazard; Risk of Serious Injury or Death",
-      "summary": "This recall involves the Petzl Nomic ice climbing axes (model U021AA00, serial numbers 17L 0000000 000 to 20F 9999999 999) and Ergonomic ice climbing axes (model U022AA00, serial numbers 18F 0000000 000 to 21L 9999999 999). The axes are made from an aluminum shaft, steel pick and reinforced plastic grip. Nomic axes…",
-      "hazard": "The ice axe shaft can break at the handle during use, posing a fall hazard, which can result in serious injury or death.",
-      "severity": "high",
-      "category": "PSAgA",
-      "products": [
-        "Nomic and Ergonomic Ice Climbing Axes"
-      ],
-      "countries": [
-        "France"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Updated_U021AA00-NOMIC_HighRes.jpg",
-        "https://www.cpsc.gov/s3fs-public/Updated_U022AA00-ERGONOMIC_HighRes.jpg",
-        "https://www.cpsc.gov/s3fs-public/nomic-3.gif",
-        "https://www.cpsc.gov/s3fs-public/nomic-4.gif"
-      ],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "sources": [
-        {
-          "id": "CPSC:10677",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death"
-        }
-      ]
     },
     {
       "id": "DAV:339636fc-46e4-4b3f-8571-7e8048dd34b5",
@@ -1788,38 +1783,6 @@
       "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
     },
     {
-      "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2025-03-13",
-      "manufacturer": "Petzl",
-      "title": "Petzl Gurte Newton, Fast und Easyfit – Rückruf",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071",
-      "images": [],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "suchworte": "rueckruf der petzl gurtreihe newton",
-      "sources": [
-        {
-          "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071"
-        }
-      ],
-      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
-    },
-    {
       "id": "CPSC:10200",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -1853,6 +1816,38 @@
           "url": "https://www.cpsc.gov/Recalls/2025/Black-Diamond-Equipment-Recalls-BD-Vision-Climbing-Harnesses-Due-to-Fall-Hazard-Risk-of-Serious-Injury-and-Death"
         }
       ]
+    },
+    {
+      "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2025-03-13",
+      "manufacturer": "Petzl",
+      "title": "Petzl Gurte Newton, Fast und Easyfit – Rückruf",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071",
+      "images": [],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "suchworte": "rueckruf der petzl gurtreihe newton",
+      "sources": [
+        {
+          "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071"
+        }
+      ],
+      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
     },
     {
       "id": "CPSC:10189",
@@ -1983,6 +1978,42 @@
       "zuId": "CPSC:10200"
     },
     {
+      "id": "CPSC:10185",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2025-02-27",
+      "manufacturer": "ARVA",
+      "title": "ARVA Recalls NEO BT PRO Avalanche Transceivers Due to Risk of Loss of Emergency Transmission; Risk of Serious Injury or Death",
+      "summary": "This recall involves ARVA Neo BT Pro Avalanche Transceivers. The transceivers are black plastic with an LCD screen below a red mark button. NEO BT PRO is written on the left side of the device. The affected beacons have serial numbers NBP00052-1027 to NBP00287-1127 and NB00300-1127 to NB11675-0329. The serial number…",
+      "hazard": "A fuse within the avalanche transceiver can be defective and cause power to drain from the battery, posing a risk of loss of emergency communication which could result in serious injury or death.",
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [
+        "ARVA Neo BT Pro Avalanche Transceivers"
+      ],
+      "countries": [
+        "France"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/arva-1.png",
+        "https://www.cpsc.gov/s3fs-public/arva-2.png",
+        "https://www.cpsc.gov/s3fs-public/arva-3.png"
+      ],
+      "manufacturerName": "Arva",
+      "manufacturerUrl": "https://www.arva-equipment.com",
+      "manufacturerHome": "https://www.arva-equipment.com",
+      "brandKey": "arva",
+      "sources": [
+        {
+          "id": "CPSC:10185",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death"
+        }
+      ]
+    },
+    {
       "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -2047,42 +2078,6 @@
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard"
-        }
-      ]
-    },
-    {
-      "id": "CPSC:10185",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2025-02-27",
-      "manufacturer": "ARVA",
-      "title": "ARVA Recalls NEO BT PRO Avalanche Transceivers Due to Risk of Loss of Emergency Transmission; Risk of Serious Injury or Death",
-      "summary": "This recall involves ARVA Neo BT Pro Avalanche Transceivers. The transceivers are black plastic with an LCD screen below a red mark button. NEO BT PRO is written on the left side of the device. The affected beacons have serial numbers NBP00052-1027 to NBP00287-1127 and NB00300-1127 to NB11675-0329. The serial number…",
-      "hazard": "A fuse within the avalanche transceiver can be defective and cause power to drain from the battery, posing a risk of loss of emergency communication which could result in serious injury or death.",
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [
-        "ARVA Neo BT Pro Avalanche Transceivers"
-      ],
-      "countries": [
-        "France"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/arva-1.png",
-        "https://www.cpsc.gov/s3fs-public/arva-2.png",
-        "https://www.cpsc.gov/s3fs-public/arva-3.png"
-      ],
-      "manufacturerName": "Arva",
-      "manufacturerUrl": "https://www.arva-equipment.com",
-      "manufacturerHome": "https://www.arva-equipment.com",
-      "brandKey": "arva",
-      "sources": [
-        {
-          "id": "CPSC:10185",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2025/ARVA-Recalls-NEO-BT-PRO-Avalanche-Transceivers-Due-to-Risk-of-Loss-of-Emergency-Transmission-Risk-of-Serious-Injury-or-Death"
         }
       ]
     },
