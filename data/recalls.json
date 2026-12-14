@@ -1,36 +1,35 @@
 {
   "meta": {
-    "generatedAt": "2026-12-13T21:51:30.917Z",
+    "generatedAt": "2026-12-14T14:23:22.495Z",
     "total": 242,
     "meldungen": 293,
-    "rawTotal": 298,
+    "rawTotal": 323,
     "scope": "eu-relevant",
     "droppedUsOnly": 31,
-    "uebernommen": 26,
+    "uebernommen": 1,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 18035,
+        "ms": 18087,
         "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 78,
-        "ok": false,
-        "ms": 24367,
-        "error": "Petzl, Mammut, Black Diamond, Beal, DMM, Sterling Rope, SKYLOTEC, CAMP",
-        "fetched": 52
+        "ok": true,
+        "ms": 51594,
+        "fetched": 77
       },
       {
         "key": "DAV",
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 14414,
+        "ms": 20131,
         "fetched": 98
       },
       {
@@ -38,16 +37,15 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 8453,
+        "ms": 8766,
         "fetched": 56
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
         "count": 0,
-        "ok": false,
-        "ms": 2073,
-        "error": "EU Safety Gate",
+        "ok": true,
+        "ms": 13766,
         "fetched": 0
       }
     ],
@@ -57,7 +55,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-13T21:51:30.917Z",
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 137
       },
       {
@@ -65,104 +63,88 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-13T21:51:30.917Z",
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 16
       },
       {
         "key": "Petzl",
         "label": "Petzl",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://www.petzl.com/INT/en/Professional/safety-alerts",
-        "lastOk": "2026-12-13T16:03:48.504Z",
-        "lastFound": 2,
-        "failSince": "2026-12-13T21:51:30.917Z"
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastFound": 2
       },
       {
         "key": "Mammut",
         "label": "Mammut",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://pr.mammut.com/",
-        "lastOk": "2026-12-13T16:03:48.504Z",
-        "lastFound": 9,
-        "failSince": "2026-12-13T21:51:30.917Z"
+        "ok": true,
+        "found": 9,
+        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastFound": 9
       },
       {
         "key": "ClimbingTechnology",
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-13T21:51:30.917Z",
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 13
       },
       {
         "key": "BlackDiamond",
         "label": "Black Diamond",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://www.blackdiamondequipment.com/pages/product-recalls",
-        "lastOk": "2026-12-13T16:03:48.504Z",
-        "lastFound": 8,
-        "failSince": "2026-12-13T21:51:30.917Z"
+        "ok": true,
+        "found": 8,
+        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastFound": 8
       },
       {
         "key": "Beal",
         "label": "Beal",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://www.beal-planet.com/en/pages/rappel-produits",
-        "lastOk": "2026-12-13T16:03:48.504Z",
-        "lastFound": 2,
-        "failSince": "2026-12-13T21:51:30.917Z"
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastFound": 2
       },
       {
         "key": "DMM",
         "label": "DMM",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://dmmwales.com/pages/recall-info",
-        "lastOk": "2026-12-13T16:03:48.504Z",
-        "lastFound": 7,
-        "failSince": "2026-12-13T21:51:30.917Z"
+        "ok": true,
+        "found": 7,
+        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastFound": 7
       },
       {
         "key": "Sterling",
         "label": "Sterling Rope",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://sterlingrope.com/sterling-solid/",
-        "lastOk": "2026-12-13T16:03:48.504Z",
-        "lastFound": 1,
-        "failSince": "2026-12-13T21:51:30.917Z"
+        "ok": true,
+        "found": 1,
+        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastFound": 1
       },
       {
         "key": "Skylotec",
         "label": "SKYLOTEC",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://www.skylotec.com/int_de/Retouren-und-Rueckrufe/",
-        "lastOk": "2026-12-13T16:03:48.504Z",
-        "lastFound": 2,
-        "failSince": "2026-12-13T21:51:30.917Z"
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastFound": 2
       },
       {
-        "rollend": true,
         "key": "Camp",
         "label": "CAMP",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://www.camp.it/d/ot/en/corporate",
-        "lastOk": "2026-12-13T16:03:48.504Z",
+        "ok": true,
+        "found": 3,
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 3,
-        "failSince": "2026-12-13T21:51:30.917Z"
+        "rollend": true
       },
       {
         "key": "Grivel",
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-13T21:51:30.917Z",
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 5
       },
       {
@@ -170,7 +152,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 54,
-        "lastOk": "2026-12-13T21:51:30.917Z",
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 54
       },
       {
@@ -178,7 +160,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-13T21:51:30.917Z",
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 2
       },
       {
@@ -186,7 +168,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-13T21:51:30.917Z",
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 3
       },
       {
@@ -194,7 +176,7 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-13T21:51:30.917Z",
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 98
       },
       {
@@ -202,18 +184,16 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 56,
-        "lastOk": "2026-12-13T21:51:30.917Z",
+        "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 56
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://ec.europa.eu/safety-gate-alerts/screen/search?sortType=PUBLICATION_DATE_DESC&page=0",
-        "lastOk": "2026-12-13T16:03:48.504Z",
-        "lastFound": 9,
-        "failSince": "2026-12-13T21:51:30.917Z"
+        "ok": true,
+        "found": 9,
+        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastFound": 9
       }
     ],
     "bySource": {
@@ -717,36 +697,6 @@
       "kurztitel": "Gurte ASTRO BOD FAST, ASTRO SIT FAST und CANYON GUIDE: D-Ring kann sich lösen"
     },
     {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2026-05-14",
-      "manufacturer": "EDELRID",
-      "title": "Dringende Sicherheitsinformation zu EDELRID OHM II, OHMEGA und FUSE Auffanggeräten",
-      "summary": "",
-      "hazard": null,
-      "severity": "info",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "sources": [
-        {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
-        }
-      ]
-    },
-    {
       "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
       "source": "Camp",
       "sourceLabel": "CAMP",
@@ -778,6 +728,36 @@
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
       "kurztitel": "Abseilgeräte WIZARD PRO und WIZARD PRO BLACK: Nocken kann offen klemmen, unkontrolliertes Abseilen möglich"
+    },
+    {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2026-05-14",
+      "manufacturer": "EDELRID",
+      "title": "Dringende Sicherheitsinformation zu EDELRID OHM II, OHMEGA und FUSE Auffanggeräten",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
+        }
+      ]
     },
     {
       "id": "DAV:8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
@@ -1243,37 +1223,6 @@
       "nutzungsstopp": "ja"
     },
     {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/01/30/rueckruf-decathlon-ruft-simond-lawinensonden-zurueck/36757",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2026-01-30",
-      "manufacturer": "Simond / Decathlon",
-      "title": "Rückruf: Decathlon ruft SIMOND Lawinensonden zurück",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.produktwarnung.eu/2026/01/30/rueckruf-decathlon-ruft-simond-lawinensonden-zurueck/36757",
-      "images": [],
-      "manufacturerName": "Simond / Decathlon",
-      "manufacturerUrl": null,
-      "manufacturerHome": null,
-      "brandKey": "simond",
-      "sources": [
-        {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/01/30/rueckruf-decathlon-ruft-simond-lawinensonden-zurueck/36757",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2026/01/30/rueckruf-decathlon-ruft-simond-lawinensonden-zurueck/36757"
-        }
-      ],
-      "nutzungsstopp": "ja"
-    },
-    {
       "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/20/ee/6d/1770101580/Product_recall_BREASEY_20260130_DE_EN.pdf?ts=1770101580",
       "source": "Skylotec",
       "sourceLabel": "SKYLOTEC",
@@ -1300,6 +1249,37 @@
           "source": "Skylotec",
           "sourceLabel": "SKYLOTEC",
           "url": "https://cdn-dotcom-prod.skylotec.com/media/20/ee/6d/1770101580/Product_recall_BREASEY_20260130_DE_EN.pdf?ts=1770101580"
+        }
+      ],
+      "nutzungsstopp": "ja"
+    },
+    {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/01/30/rueckruf-decathlon-ruft-simond-lawinensonden-zurueck/36757",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2026-01-30",
+      "manufacturer": "Simond / Decathlon",
+      "title": "Rückruf: Decathlon ruft SIMOND Lawinensonden zurück",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2026/01/30/rueckruf-decathlon-ruft-simond-lawinensonden-zurueck/36757",
+      "images": [],
+      "manufacturerName": "Simond / Decathlon",
+      "manufacturerUrl": null,
+      "manufacturerHome": null,
+      "brandKey": "simond",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/01/30/rueckruf-decathlon-ruft-simond-lawinensonden-zurueck/36757",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2026/01/30/rueckruf-decathlon-ruft-simond-lawinensonden-zurueck/36757"
         }
       ],
       "nutzungsstopp": "ja"
@@ -2846,6 +2826,45 @@
       ]
     },
     {
+      "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
+      "source": "BlackDiamond",
+      "sourceLabel": "Black Diamond",
+      "date": "2024-01-01",
+      "manufacturer": "Black Diamond",
+      "title": "PIEPS Pro IPS",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
+      "images": [],
+      "manufacturerName": "Black Diamond",
+      "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
+      "manufacturerHome": "https://www.blackdiamondequipment.com",
+      "brandKey": "blackdiamond",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
+          "source": "BlackDiamond",
+          "sourceLabel": "Black Diamond",
+          "url": "https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall"
+        }
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "weitereMarken": [
+        {
+          "key": "pieps",
+          "name": "PIEPS"
+        }
+      ]
+    },
+    {
       "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
       "source": "Pieps",
       "sourceLabel": "PIEPS",
@@ -2914,45 +2933,6 @@
           "name": "Black Diamond"
         }
       ]
-    },
-    {
-      "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
-      "source": "BlackDiamond",
-      "sourceLabel": "Black Diamond",
-      "date": "2024-01-01",
-      "manufacturer": "Black Diamond",
-      "title": "PIEPS Pro IPS",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
-      "images": [],
-      "manufacturerName": "Black Diamond",
-      "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
-      "manufacturerHome": "https://www.blackdiamondequipment.com",
-      "brandKey": "blackdiamond",
-      "nurJahr": true,
-      "sources": [
-        {
-          "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
-          "source": "BlackDiamond",
-          "sourceLabel": "Black Diamond",
-          "url": "https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall"
-        }
-      ],
-      "weitereMarken": [
-        {
-          "key": "pieps",
-          "name": "PIEPS"
-        }
-      ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2023/11/27/warnung-edelrid-ruft-zur-ueberpruefung-bestimmter-mega-jul-sicherungs-und-abseilgeraete-auf/30079",
@@ -5417,6 +5397,37 @@
       ]
     },
     {
+      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+      "source": "DMM",
+      "sourceLabel": "DMM",
+      "date": "2019-10-21",
+      "manufacturer": "DMM",
+      "title": "Important Safety Notice: Nexus recall for inspection – 21/10/2019",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+          "source": "DMM",
+          "sourceLabel": "DMM",
+          "url": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
+        }
+      ],
+      "nutzungsstopp": "ja"
+    },
+    {
       "id": "DAV:0262e33b-c8f3-4335-a331-9037bbe802e3",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -5448,37 +5459,6 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium"
-    },
-    {
-      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-      "source": "DMM",
-      "sourceLabel": "DMM",
-      "date": "2019-10-21",
-      "manufacturer": "DMM",
-      "title": "Important Safety Notice: Nexus recall for inspection – 21/10/2019",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-      "images": [],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
-      "sources": [
-        {
-          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-          "source": "DMM",
-          "sourceLabel": "DMM",
-          "url": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
-        }
-      ],
-      "nutzungsstopp": "ja"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/10/16/rueckruf-teufelberger-ruft-verschiedene-kletter-und-sicherungsseile-zurueck/15981",
@@ -9833,14 +9813,14 @@
           "url": "https://black-diamond-na.myshopify.com/pages/dsp-recall"
         }
       ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
       "weitereMarken": [
         {
           "key": "pieps",
           "name": "PIEPS"
         }
-      ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      ]
     },
     {
       "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
