@@ -1,27 +1,28 @@
 {
   "meta": {
-    "generatedAt": "2026-12-14T14:23:22.495Z",
+    "generatedAt": "2026-12-15T14:03:57.966Z",
     "total": 242,
-    "meldungen": 293,
+    "meldungen": 295,
     "rawTotal": 323,
     "scope": "eu-relevant",
     "droppedUsOnly": 31,
-    "uebernommen": 1,
+    "uebernommen": 3,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 18087,
+        "ms": 14091,
         "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
-        "count": 78,
-        "ok": true,
-        "ms": 51594,
+        "count": 80,
+        "ok": false,
+        "ms": 100527,
+        "error": "Mammut",
         "fetched": 77
       },
       {
@@ -29,7 +30,7 @@
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 20131,
+        "ms": 20952,
         "fetched": 98
       },
       {
@@ -37,7 +38,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 8766,
+        "ms": 7577,
         "fetched": 56
       },
       {
@@ -45,7 +46,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": true,
-        "ms": 13766,
+        "ms": 13266,
         "fetched": 0
       }
     ],
@@ -55,7 +56,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 137
       },
       {
@@ -63,7 +64,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 16
       },
       {
@@ -71,23 +72,25 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 2
       },
       {
         "key": "Mammut",
         "label": "Mammut",
-        "ok": true,
-        "found": 9,
+        "ok": false,
+        "found": 0,
+        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
         "lastOk": "2026-12-14T14:23:22.495Z",
-        "lastFound": 9
+        "lastFound": 9,
+        "failSince": "2026-12-15T14:03:57.966Z"
       },
       {
         "key": "ClimbingTechnology",
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 13
       },
       {
@@ -95,7 +98,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 8
       },
       {
@@ -103,7 +106,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 2
       },
       {
@@ -111,7 +114,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 7
       },
       {
@@ -119,7 +122,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 1
       },
       {
@@ -127,7 +130,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 2
       },
       {
@@ -135,7 +138,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -144,7 +147,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 5
       },
       {
@@ -152,7 +155,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 54,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 54
       },
       {
@@ -160,7 +163,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 2
       },
       {
@@ -168,7 +171,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 3
       },
       {
@@ -176,7 +179,7 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 98
       },
       {
@@ -184,7 +187,7 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 56,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 56
       },
       {
@@ -192,14 +195,14 @@
         "label": "EU Safety Gate",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-14T14:23:22.495Z",
+        "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 9
       }
     ],
     "bySource": {
       "DAV": 98,
       "MSA": 13,
-      "Grivel": 5,
+      "Grivel": 7,
       "Camp": 3,
       "Produktwarnung": 56,
       "CPSC": 61,
@@ -1317,6 +1320,38 @@
       "kurztitel": "Steigeisen RAMBO 4 CRAMP-O-MATIC EVO: hinterer Bügel kann sich zu leicht lösen"
     },
     {
+      "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/Phase_2_Corrective_Action_Notice_EN_Rambo4.pdf?v=1768561326",
+      "source": "Grivel",
+      "sourceLabel": "Grivel",
+      "date": "2026-01-16",
+      "manufacturer": "Grivel",
+      "title": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION NOTICE",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/Phase_2_Corrective_Action_Notice_EN_Rambo4.pdf?v=1768561326",
+      "images": [],
+      "manufacturerName": "Grivel",
+      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
+      "manufacturerHome": "https://www.grivel.com",
+      "brandKey": "grivel",
+      "ueberschrift": "RAMBO4 CRAMP-O-MATIC EVO",
+      "sources": [
+        {
+          "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/Phase_2_Corrective_Action_Notice_EN_Rambo4.pdf?v=1768561326",
+          "source": "Grivel",
+          "sourceLabel": "Grivel",
+          "url": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/Phase_2_Corrective_Action_Notice_EN_Rambo4.pdf?v=1768561326"
+        }
+      ],
+      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
+    },
+    {
       "id": "Grivel:https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
       "source": "Grivel",
       "sourceLabel": "Grivel",
@@ -1346,6 +1381,7 @@
           "url": "https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo"
         }
       ],
+      "fehltSeit": "2026-12-15T14:03:57.966Z",
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
       "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
@@ -1382,6 +1418,38 @@
       "nutzungsstopp": "ja"
     },
     {
+      "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/G-01_ENG_Preliminary_Customer_Recall_Notice_with_Identification_Rambo4Evo.pdf?v=1768376898",
+      "source": "Grivel",
+      "sourceLabel": "Grivel",
+      "date": "2026-01-13",
+      "manufacturer": "Grivel",
+      "title": "RAMBO4 CRAMP-O-MATIC EVO: PRELIMINARY SAFETY RECALL",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/G-01_ENG_Preliminary_Customer_Recall_Notice_with_Identification_Rambo4Evo.pdf?v=1768376898",
+      "images": [],
+      "manufacturerName": "Grivel",
+      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
+      "manufacturerHome": "https://www.grivel.com",
+      "brandKey": "grivel",
+      "ueberschrift": "RAMBO4 CRAMP-O-MATIC EVO",
+      "sources": [
+        {
+          "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/G-01_ENG_Preliminary_Customer_Recall_Notice_with_Identification_Rambo4Evo.pdf?v=1768376898",
+          "source": "Grivel",
+          "sourceLabel": "Grivel",
+          "url": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/G-01_ENG_Preliminary_Customer_Recall_Notice_with_Identification_Rambo4Evo.pdf?v=1768376898"
+        }
+      ],
+      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
+    },
+    {
       "id": "Grivel:https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
       "source": "Grivel",
       "sourceLabel": "Grivel",
@@ -1411,6 +1479,7 @@
           "url": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
         }
       ],
+      "fehltSeit": "2026-12-15T14:03:57.966Z",
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
       "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
