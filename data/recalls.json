@@ -1,52 +1,54 @@
 {
   "meta": {
-    "generatedAt": "2026-12-15T14:03:57.966Z",
-    "total": 242,
-    "meldungen": 295,
-    "rawTotal": 323,
+    "generatedAt": "2026-12-16T08:40:02.985Z",
+    "total": 243,
+    "meldungen": 296,
+    "rawTotal": 236,
     "scope": "eu-relevant",
     "droppedUsOnly": 31,
-    "uebernommen": 3,
+    "uebernommen": 91,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 14091,
+        "ms": 14709,
         "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
-        "count": 80,
+        "count": 81,
         "ok": false,
-        "ms": 100527,
-        "error": "Mammut",
-        "fetched": 77
+        "ms": 48785,
+        "error": "Petzl, Mammut, Climbing Technology, Beal, DMM, SKYLOTEC, CAMP, PIEPS",
+        "fetched": 46
       },
       {
         "key": "DAV",
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 20952,
+        "ms": 37530,
         "fetched": 98
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
         "count": 56,
-        "ok": true,
-        "ms": 7577,
-        "fetched": 56
+        "ok": false,
+        "ms": 21781,
+        "error": "produktwarnung.eu",
+        "fetched": 0
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
         "count": 0,
-        "ok": true,
-        "ms": 13266,
+        "ok": false,
+        "ms": 2036,
+        "error": "EU Safety Gate",
         "fetched": 0
       }
     ],
@@ -56,7 +58,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-15T14:03:57.966Z",
+        "lastOk": "2026-12-16T08:40:02.985Z",
         "lastFound": 137
       },
       {
@@ -64,23 +66,25 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-15T14:03:57.966Z",
+        "lastOk": "2026-12-16T08:40:02.985Z",
         "lastFound": 16
       },
       {
         "key": "Petzl",
         "label": "Petzl",
-        "ok": true,
-        "found": 2,
+        "ok": false,
+        "found": 0,
+        "error": "HTTP 429 for https://r.jina.ai/https://www.petzl.com/INT/en/Professional/safety-alerts",
         "lastOk": "2026-12-15T14:03:57.966Z",
-        "lastFound": 2
+        "lastFound": 2,
+        "failSince": "2026-12-16T08:40:02.985Z"
       },
       {
         "key": "Mammut",
         "label": "Mammut",
         "ok": false,
         "found": 0,
-        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
+        "error": "HTTP 429 for https://r.jina.ai/https://pr.mammut.com/",
         "lastOk": "2026-12-14T14:23:22.495Z",
         "lastFound": 9,
         "failSince": "2026-12-15T14:03:57.966Z"
@@ -88,120 +92,136 @@
       {
         "key": "ClimbingTechnology",
         "label": "Climbing Technology",
-        "ok": true,
-        "found": 13,
+        "ok": false,
+        "found": 0,
+        "error": "fetch failed",
         "lastOk": "2026-12-15T14:03:57.966Z",
-        "lastFound": 13
+        "lastFound": 13,
+        "failSince": "2026-12-16T08:40:02.985Z"
       },
       {
         "key": "BlackDiamond",
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-15T14:03:57.966Z",
+        "lastOk": "2026-12-16T08:40:02.985Z",
         "lastFound": 8
       },
       {
         "key": "Beal",
         "label": "Beal",
-        "ok": true,
-        "found": 2,
+        "ok": false,
+        "found": 0,
+        "error": "HTTP 429 for https://r.jina.ai/https://www.beal-planet.com/en/pages/rappel-produits",
         "lastOk": "2026-12-15T14:03:57.966Z",
-        "lastFound": 2
+        "lastFound": 2,
+        "failSince": "2026-12-16T08:40:02.985Z"
       },
       {
         "key": "DMM",
         "label": "DMM",
-        "ok": true,
-        "found": 7,
+        "ok": false,
+        "found": 0,
+        "error": "HTTP 429 for https://r.jina.ai/https://dmmwales.com/pages/recall-info",
         "lastOk": "2026-12-15T14:03:57.966Z",
-        "lastFound": 7
+        "lastFound": 7,
+        "failSince": "2026-12-16T08:40:02.985Z"
       },
       {
         "key": "Sterling",
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-15T14:03:57.966Z",
+        "lastOk": "2026-12-16T08:40:02.985Z",
         "lastFound": 1
       },
       {
         "key": "Skylotec",
         "label": "SKYLOTEC",
-        "ok": true,
-        "found": 2,
+        "ok": false,
+        "found": 0,
+        "error": "HTTP 429 for https://r.jina.ai/https://www.skylotec.com/int_de/Retouren-und-Rueckrufe/",
         "lastOk": "2026-12-15T14:03:57.966Z",
-        "lastFound": 2
+        "lastFound": 2,
+        "failSince": "2026-12-16T08:40:02.985Z"
       },
       {
+        "rollend": true,
         "key": "Camp",
         "label": "CAMP",
-        "ok": true,
-        "found": 3,
+        "ok": false,
+        "found": 0,
+        "error": "HTTP 429 for https://r.jina.ai/https://www.camp.it/d/ot/en/corporate",
         "lastOk": "2026-12-15T14:03:57.966Z",
         "lastFound": 3,
-        "rollend": true
+        "failSince": "2026-12-16T08:40:02.985Z"
       },
       {
         "key": "Grivel",
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-15T14:03:57.966Z",
+        "lastOk": "2026-12-16T08:40:02.985Z",
         "lastFound": 5
       },
       {
         "key": "MSA",
         "label": "MSA Safety",
         "ok": true,
-        "found": 54,
-        "lastOk": "2026-12-15T14:03:57.966Z",
-        "lastFound": 54
+        "found": 55,
+        "lastOk": "2026-12-16T08:40:02.985Z",
+        "lastFound": 55
       },
       {
         "key": "BlueIce",
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-15T14:03:57.966Z",
+        "lastOk": "2026-12-16T08:40:02.985Z",
         "lastFound": 2
       },
       {
         "key": "Pieps",
         "label": "PIEPS",
-        "ok": true,
-        "found": 3,
+        "ok": false,
+        "found": 0,
+        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
         "lastOk": "2026-12-15T14:03:57.966Z",
-        "lastFound": 3
+        "lastFound": 3,
+        "failSince": "2026-12-16T08:40:02.985Z"
       },
       {
         "key": "DAV",
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-15T14:03:57.966Z",
+        "lastOk": "2026-12-16T08:40:02.985Z",
         "lastFound": 98
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
-        "ok": true,
-        "found": 56,
+        "ok": false,
+        "found": 0,
+        "error": "Seite 1: fetch failed",
         "lastOk": "2026-12-15T14:03:57.966Z",
-        "lastFound": 56
+        "lastFound": 56,
+        "failSince": "2026-12-16T08:40:02.985Z"
       },
       {
         "key": "SafetyGate",
         "label": "EU Safety Gate",
-        "ok": true,
-        "found": 9,
+        "ok": false,
+        "found": 0,
+        "error": "HTTP 429 for https://r.jina.ai/https://ec.europa.eu/safety-gate-alerts/screen/search?sortType=PUBLICATION_DATE_DESC&page=0",
         "lastOk": "2026-12-15T14:03:57.966Z",
-        "lastFound": 9
+        "lastFound": 9,
+        "failSince": "2026-12-16T08:40:02.985Z"
       }
     ],
     "bySource": {
+      "MSA": 14,
       "DAV": 98,
-      "MSA": 13,
       "Grivel": 7,
       "Camp": 3,
       "Produktwarnung": 56,
@@ -219,13 +239,13 @@
       "Sterling": 1
     },
     "byCategory": {
+      "PSAgA": 55,
       "Bergsport": 191,
-      "PSAgA": 54,
       "Arbeitssicherheit": 2,
       "Sonstiges": 4
     },
     "bySeverity": {
-      "info": 39,
+      "info": 40,
       "high": 76,
       "medium": 127
     },
@@ -301,6 +321,37 @@
     "disclaimer": "Auswahl für Europa: Rückrufe von Marken, die in Europa verkauft werden, aus den Rückrufseiten der Hersteller, den Sammlungen von DAV und produktwarnung.eu, dem EU Safety Gate und den Meldungen der US-Behörde CPSC zu diesen Marken. Zusammenstellung öffentlicher Quellen, keine Gewähr für Vollständigkeit oder Aktualität. Im Zweifel gilt die Meldung des Herstellers oder der Behörde."
   },
   "recalls": [
+    {
+      "id": "MSA:https://assetlibrary.msasafety.com/asset/f54e8ad1-bcef-4f84-a56a-094f720c2833/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester.pdf",
+      "source": "MSA",
+      "sourceLabel": "MSA Safety",
+      "date": "2026-12-01",
+      "manufacturer": "MSA Safety",
+      "title": "Inspection Notice - MSA Latchways Guided Type Fall Arrester",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "PSAgA",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://assetlibrary.msasafety.com/asset/f54e8ad1-bcef-4f84-a56a-094f720c2833/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester.pdf",
+      "images": [],
+      "manufacturerName": "MSA Safety",
+      "manufacturerUrl": "https://de.msasafety.com/product-safety?locale=en",
+      "manufacturerHome": "https://www.msasafety.com",
+      "brandKey": "msa",
+      "nurMonat": true,
+      "sources": [
+        {
+          "id": "MSA:https://assetlibrary.msasafety.com/asset/f54e8ad1-bcef-4f84-a56a-094f720c2833/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester.pdf",
+          "source": "MSA",
+          "sourceLabel": "MSA Safety",
+          "url": "https://assetlibrary.msasafety.com/asset/f54e8ad1-bcef-4f84-a56a-094f720c2833/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester.pdf"
+        }
+      ]
+    },
     {
       "id": "DAV:12d9d94b-351e-49fc-858c-cc1b754f5e65",
       "source": "DAV",
@@ -2934,39 +2985,6 @@
       ]
     },
     {
-      "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
-      "source": "Pieps",
-      "sourceLabel": "PIEPS",
-      "date": "2024-01-01",
-      "manufacturer": "PIEPS",
-      "title": "PIEPS PRO IPS – Freiwilliger Produktrückruf",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.pieps.com/2024-pieps-pro-ips-recall/",
-      "images": [],
-      "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
-      "manufacturerHome": "https://www.pieps.com",
-      "brandKey": "pieps",
-      "nurJahr": true,
-      "sources": [
-        {
-          "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
-          "source": "Pieps",
-          "sourceLabel": "PIEPS",
-          "url": "https://www.pieps.com/2024-pieps-pro-ips-recall/"
-        }
-      ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
-    },
-    {
       "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -3002,6 +3020,39 @@
           "name": "Black Diamond"
         }
       ]
+    },
+    {
+      "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+      "source": "Pieps",
+      "sourceLabel": "PIEPS",
+      "date": "2024-01-01",
+      "manufacturer": "PIEPS",
+      "title": "PIEPS PRO IPS – Freiwilliger Produktrückruf",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.pieps.com/2024-pieps-pro-ips-recall/",
+      "images": [],
+      "manufacturerName": "PIEPS",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
+      "manufacturerHome": "https://www.pieps.com",
+      "brandKey": "pieps",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+          "source": "Pieps",
+          "sourceLabel": "PIEPS",
+          "url": "https://www.pieps.com/2024-pieps-pro-ips-recall/"
+        }
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2023/11/27/warnung-edelrid-ruft-zur-ueberpruefung-bestimmter-mega-jul-sicherungs-und-abseilgeraete-auf/30079",
@@ -5118,36 +5169,6 @@
       ]
     },
     {
-      "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
-      "source": "ClimbingTechnology",
-      "sourceLabel": "Climbing Technology",
-      "date": "2020-09-17",
-      "manufacturer": "Climbing Technology",
-      "title": "17 September 2020 Finch",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
-      "images": [],
-      "manufacturerName": "Climbing Technology",
-      "manufacturerUrl": "https://www.climbingtechnology.com/en/alerts",
-      "manufacturerHome": "https://www.climbingtechnology.com",
-      "brandKey": "climbingtechnology",
-      "sources": [
-        {
-          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
-          "source": "ClimbingTechnology",
-          "sourceLabel": "Climbing Technology",
-          "url": "https://www.climbingtechnology.com/en/alerts/17-september-2020-finch"
-        }
-      ]
-    },
-    {
       "id": "DAV:c04a816c-81a8-4461-ac07-cf82c183c402",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -5175,6 +5196,36 @@
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/vorsicht-bei-verwendung-von-koerbchen-steigeisen-mit-skischuhen_c04a816c-81a8-4461-ac07-cf82c183c402"
+        }
+      ]
+    },
+    {
+      "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
+      "source": "ClimbingTechnology",
+      "sourceLabel": "Climbing Technology",
+      "date": "2020-09-17",
+      "manufacturer": "Climbing Technology",
+      "title": "17 September 2020 Finch",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
+      "images": [],
+      "manufacturerName": "Climbing Technology",
+      "manufacturerUrl": "https://www.climbingtechnology.com/en/alerts",
+      "manufacturerHome": "https://www.climbingtechnology.com",
+      "brandKey": "climbingtechnology",
+      "sources": [
+        {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
+          "source": "ClimbingTechnology",
+          "sourceLabel": "Climbing Technology",
+          "url": "https://www.climbingtechnology.com/en/alerts/17-september-2020-finch"
         }
       ]
     },
@@ -5466,37 +5517,6 @@
       ]
     },
     {
-      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-      "source": "DMM",
-      "sourceLabel": "DMM",
-      "date": "2019-10-21",
-      "manufacturer": "DMM",
-      "title": "Important Safety Notice: Nexus recall for inspection – 21/10/2019",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-      "images": [],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
-      "sources": [
-        {
-          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-          "source": "DMM",
-          "sourceLabel": "DMM",
-          "url": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
-        }
-      ],
-      "nutzungsstopp": "ja"
-    },
-    {
       "id": "DAV:0262e33b-c8f3-4335-a331-9037bbe802e3",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -5528,6 +5548,37 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium"
+    },
+    {
+      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+      "source": "DMM",
+      "sourceLabel": "DMM",
+      "date": "2019-10-21",
+      "manufacturer": "DMM",
+      "title": "Important Safety Notice: Nexus recall for inspection – 21/10/2019",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+          "source": "DMM",
+          "sourceLabel": "DMM",
+          "url": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
+        }
+      ],
+      "nutzungsstopp": "ja"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/10/16/rueckruf-teufelberger-ruft-verschiedene-kletter-und-sicherungsseile-zurueck/15981",
