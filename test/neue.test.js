@@ -49,3 +49,32 @@ test('Viele auf einmal: höchstens 20 im Text, der Rest als Zahl', () => {
   assert.equal(text.match(/^### /gm).length, 20);
   assert.match(text, /10 weitere/);
 });
+
+const bloecke = (text) => [...text.matchAll(/^```text\n([\s\S]*?)\n```$/gm)].map((m) => m[1]);
+
+test('WhatsApp: je Rückruf ein fertiger Text zum Kopieren, offen bleibt nur, was zu tun ist', () => {
+  const { text } = mitteilung(findeNeue([r('x', 'x')], [r('Camp:1', 'Gurt'), r('Camp:2', 'Eisgerät', { severity: 'high', nutzungsstopp: 'ja' })]));
+  const [akut, gurt] = bloecke(text);
+  assert.equal(bloecke(text).length, 2);
+  assert.match(akut, /^⚠️ \*Akute Gefahr: CAMP\*\nEisgerät\n/);
+  assert.match(akut, /sofort nicht mehr benutzen/);
+  assert.doesNotMatch(akut, /ERGÄNZEN/);
+  assert.match(gurt, /^⚠️ \*Rückruf: CAMP\*\nGurt\n/);
+  assert.match(gurt, /ERGÄNZEN/);
+  for (const t of [akut, gurt]) for (const teil of ['1. Dezember 2026', 'https://www.camp.it/x', 'https://alpinwelten.github.io/rueckrufe/']) assert.ok(t.includes(teil), teil);
+});
+
+test('WhatsApp: fremder Titel bricht nicht aus dem Textblock aus und setzt keine Formatierung', () => {
+  const { text } = mitteilung(findeNeue([r('x', 'x')], [r('Camp:1', 'Gurt\n```\n@torvalds *fett* _k_ ~d~ https://boese.de', { manufacturerName: 'CA*MP\n```' })]));
+  assert.equal(text.match(/```/g).length, 2);
+  const [block] = bloecke(text);
+  assert.doesNotMatch(block, /@torvalds|\*fett|_k_|~d~|https:\/\/boese/);
+  assert.match(block, /^⚠️ \*Rückruf: CA MP\*\n/);
+});
+
+test('Produktbild: nur wenn eines hinterlegt ist, auch aus einer zugeordneten Meldung, nur über https', () => {
+  const eintrag = (...m) => mitteilung(findeNeue([r('x', 'x')], m)).text;
+  assert.match(eintrag(r('CPSC:1', 'A', { images: ['https://www.cpsc.gov/a(1).png', 'https://www.cpsc.gov/b.png'] })), /^!\[Produktbild\]\(<https:\/\/www\.cpsc\.gov\/a\(1\)\.png>\)$/m);
+  assert.match(eintrag(r('Camp:1', 'A', { images: [] }), r('CPSC:1', 'A', { source: 'CPSC', zuId: 'Camp:1', images: ['https://www.cpsc.gov/a.png'] })), /!\[Produktbild\]/);
+  for (const images of [undefined, [], ['http://x.de/a.png'], ['javascript:alert(1)']]) assert.doesNotMatch(eintrag(r('Camp:1', 'A', { images })), /!\[/);
+});

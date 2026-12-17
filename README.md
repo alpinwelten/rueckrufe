@@ -112,6 +112,7 @@ Ehrlich bleibt ehrlich:
 Findet der Datenlauf neue Rückrufe, legt er nach dem Speichern **einen** Eintrag unter „Issues“ an und erwähnt den Inhaber. GitHub schickt ihm dann eine Mail an die Adresse seines GitHub-Kontos; im Repo steht keine Adresse. Der Eintrag ist öffentlich und enthält nur, was auch in der App steht.
 
 - **Neu** heißt: Keine Meldung der Karte war im letzten Stand. Meldet nur eine weitere Quelle einen bekannten Rückruf, kommt nichts; meldet sich derselbe Hersteller erneut, schon.
+- **WhatsApp:** Zu jedem Rückruf steht ein Text zum Kopieren dabei. Ohne geprüften Nutzungsstopp enthält er „[ERGÄNZEN: …]“: vor dem Posten die Meldung lesen und Modelle und Maßnahme eintragen. Ein Produktbild erscheint nur, wenn die Quelle eines liefert, bisher nur die CPSC.
 - **Probe:** Unter „Actions“ den Lauf „Rückrufdaten aktualisieren“ von Hand starten und „Probe-Mitteilung“ ankreuzen. Lokal zeigt `node scripts/melde-neue.js <alter Stand.json> --trocken` den Text an.
 - **Abschalten:** den Schritt „Neue Rückrufe mitteilen“ im Workflow entfernen.
 

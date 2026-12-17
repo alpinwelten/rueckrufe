@@ -42,6 +42,27 @@ function adresse(url) {
 
 const hersteller = (k) => k.manufacturerName || k.manufacturer || k.sourceLabel || k.source;
 
+// Erstes hinterlegtes Bild der Karte. Bisher liefert nur die CPSC Bilder.
+const produktbild = (k) => [k, ...(k.auch || [])].flatMap((r) => r.images || []).map(adresse).find(Boolean) || '';
+
+// Text für den WhatsApp-Kanal. Zeichen, mit denen WhatsApp formatiert oder die den Textblock beenden könnten, fallen weg.
+const fuerWhatsapp = (s) => schlicht(String(s ?? '').replace(/[\\`*_~[\]<>|]/g, ' '));
+function whatsapp(k) {
+  const url = adresse(k.sourceUrl);
+  return [
+    '```text',
+    `⚠️ *${STUFE[k.severity] || 'Sicherheitsmeldung'}: ${fuerWhatsapp(hersteller(k))}*`,
+    fuerWhatsapp(kartenTitel(k).titel),
+    '',
+    stoppHinweis(k) || '[ERGÄNZEN: Welche Modelle, was ist zu tun?]',
+    '',
+    `Datum: ${formatDatum(k)}`,
+    ...(url ? [`Meldung: ${url}`] : []),
+    `Alle Rückrufe: ${APP}`,
+    '```',
+  ].join('\n');
+}
+
 /** Titel und Text des Eintrags. */
 export function mitteilung(karten, { probe = false } = {}) {
   const liste = [...karten].sort((a, b) => (RANG[a.severity] ?? 3) - (RANG[b.severity] ?? 3));
@@ -52,7 +73,8 @@ export function mitteilung(karten, { probe = false } = {}) {
   const teile = liste.slice(0, HOECHSTENS).map((k) => {
     const url = adresse(k.sourceUrl);
     const stopp = stoppHinweis(k);
-    return [
+    const bild = produktbild(k);
+    const angaben = [
       `### ${imText(hersteller(k))}: ${imText(kartenTitel(k).titel)}`,
       `- Stufe: **${STUFE[k.severity] || 'unbekannt'}**${k.source === 'CPSC' || k.nutzungsstopp || probe ? '' : ' (Stufe laut Titel, Text der Meldung noch nicht geprüft)'}`,
       stopp && `- Nutzungsstopp: ${stopp}`,
@@ -60,6 +82,7 @@ export function mitteilung(karten, { probe = false } = {}) {
       `- Datum: ${formatDatum(k)}, Quelle: ${imText(k.sourceLabel || k.source)}`,
       url && `- Meldung: <${url}>`,
     ].filter(Boolean).join('\n');
+    return [angaben, bild && `![Produktbild](<${bild}>)`, 'Text für WhatsApp:', whatsapp(k)].filter(Boolean).join('\n\n');
   });
   if (liste.length > HOECHSTENS) teile.push(`… und ${liste.length - HOECHSTENS} weitere in der App.`);
   const einleitung = probe ? ['**Probe:** Dieser Rückruf ist nicht neu. Der Eintrag zeigt nur, ob die Mitteilung ankommt.'] : [];
