@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-17T22:12:06.701Z",
+    "generatedAt": "2026-12-18T05:32:13.112Z",
     "total": 243,
     "meldungen": 296,
     "rawTotal": 323,
@@ -13,7 +13,7 @@
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 16067,
+        "ms": 19625,
         "fetched": 92
       },
       {
@@ -21,7 +21,7 @@
         "label": "Hersteller-Seiten",
         "count": 81,
         "ok": true,
-        "ms": 82261,
+        "ms": 45328,
         "fetched": 78
       },
       {
@@ -29,7 +29,7 @@
         "label": "DAV (alpenverein.de)",
         "count": 98,
         "ok": true,
-        "ms": 34078,
+        "ms": 26427,
         "fetched": 98
       },
       {
@@ -37,7 +37,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 7142,
+        "ms": 8094,
         "fetched": 55
       },
       {
@@ -45,7 +45,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": false,
-        "ms": 10125,
+        "ms": 9927,
         "error": "EU Safety Gate",
         "fetched": 0
       }
@@ -56,7 +56,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 137
       },
       {
@@ -64,7 +64,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 16
       },
       {
@@ -72,7 +72,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 2
       },
       {
@@ -80,7 +80,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 9
       },
       {
@@ -88,7 +88,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 13
       },
       {
@@ -96,7 +96,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 8
       },
       {
@@ -104,7 +104,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 2
       },
       {
@@ -112,7 +112,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 7
       },
       {
@@ -120,7 +120,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 1
       },
       {
@@ -128,7 +128,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 2
       },
       {
@@ -136,7 +136,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -145,7 +145,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 5
       },
       {
@@ -153,7 +153,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 55
       },
       {
@@ -161,7 +161,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 2
       },
       {
@@ -169,7 +169,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 3
       },
       {
@@ -177,7 +177,7 @@
         "label": "DAV",
         "ok": true,
         "found": 98,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 98
       },
       {
@@ -185,7 +185,7 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-17T22:12:06.701Z",
+        "lastOk": "2026-12-18T05:32:13.112Z",
         "lastFound": 56
       },
       {
@@ -193,7 +193,7 @@
         "label": "EU Safety Gate",
         "ok": false,
         "found": 9,
-        "error": "keine Meldungen auf Seite 0",
+        "error": "keine Meldungen auf Seite 1",
         "lastOk": "2026-12-17T13:20:53.158Z",
         "lastFound": 9,
         "failSince": "2026-12-17T22:12:06.701Z"
