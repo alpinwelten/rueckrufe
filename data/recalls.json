@@ -1,44 +1,44 @@
 {
   "meta": {
-    "generatedAt": "2026-12-18T22:07:25.242Z",
+    "generatedAt": "2026-12-19T05:23:47.208Z",
     "total": 244,
     "meldungen": 297,
-    "rawTotal": 285,
+    "rawTotal": 322,
     "scope": "eu-relevant",
     "droppedUsOnly": 31,
-    "uebernommen": 43,
+    "uebernommen": 6,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 120539,
+        "ms": 17157,
         "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 81,
-        "ok": true,
-        "ms": 62733,
-        "fetched": 78
+        "ok": false,
+        "ms": 88065,
+        "error": "Petzl",
+        "fetched": 76
       },
       {
         "key": "DAV",
         "label": "DAV (alpenverein.de)",
         "count": 99,
-        "ok": false,
-        "ms": 79408,
-        "error": "DAV",
-        "fetched": 60
+        "ok": true,
+        "ms": 47204,
+        "fetched": 99
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": false,
-        "ms": 7344,
+        "ms": 7845,
         "error": "produktwarnung.eu",
         "fetched": 55
       },
@@ -47,7 +47,7 @@
         "label": "EU Safety Gate",
         "count": 0,
         "ok": false,
-        "ms": 8988,
+        "ms": 10040,
         "error": "EU Safety Gate",
         "fetched": 0
       }
@@ -58,7 +58,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 137
       },
       {
@@ -66,23 +66,25 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 16
       },
       {
         "key": "Petzl",
         "label": "Petzl",
-        "ok": true,
-        "found": 2,
+        "ok": false,
+        "found": 0,
+        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
         "lastOk": "2026-12-18T22:07:25.242Z",
-        "lastFound": 2
+        "lastFound": 2,
+        "failSince": "2026-12-19T05:23:47.208Z"
       },
       {
         "key": "Mammut",
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 9
       },
       {
@@ -90,7 +92,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 13
       },
       {
@@ -98,7 +100,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 8
       },
       {
@@ -106,7 +108,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 2
       },
       {
@@ -114,7 +116,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 7
       },
       {
@@ -122,7 +124,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 1
       },
       {
@@ -130,7 +132,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 2
       },
       {
@@ -138,7 +140,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -147,7 +149,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 5
       },
       {
@@ -155,7 +157,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 55
       },
       {
@@ -163,7 +165,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 2
       },
       {
@@ -171,18 +173,16 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-18T22:07:25.242Z",
+        "lastOk": "2026-12-19T05:23:47.208Z",
         "lastFound": 3
       },
       {
         "key": "DAV",
         "label": "DAV",
-        "ok": false,
-        "found": 60,
-        "error": "Seite 5: Zeitlimit 30000 ms für https://www.alpenverein.de/thema/rueckrufe-warnhinweise?page=5",
-        "lastOk": "2026-12-18T12:56:27.595Z",
-        "lastFound": 98,
-        "failSince": "2026-12-18T22:07:25.242Z"
+        "ok": true,
+        "found": 99,
+        "lastOk": "2026-12-19T05:23:47.208Z",
+        "lastFound": 99
       },
       {
         "key": "Produktwarnung",
@@ -198,8 +198,8 @@
         "key": "SafetyGate",
         "label": "EU Safety Gate",
         "ok": false,
-        "found": 9,
-        "error": "keine Meldungen auf Seite 1",
+        "found": 0,
+        "error": "keine Meldungen auf Seite 0",
         "lastOk": "2026-12-18T12:56:27.595Z",
         "lastFound": 9,
         "failSince": "2026-12-18T22:07:25.242Z"
@@ -5794,38 +5794,6 @@
       ]
     },
     {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2019-07-26",
-      "manufacturer": "Simond / Decathlon",
-      "title": "Rückruf: Decathlon ruft Sicherungsgerät Toucan Light von Simond zurück",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638",
-      "images": [],
-      "manufacturerName": "Simond / Decathlon",
-      "manufacturerUrl": null,
-      "manufacturerHome": null,
-      "brandKey": "simond",
-      "sources": [
-        {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638"
-        }
-      ],
-      "nutzungsstopp": "ja",
-      "zuId": "DAV:d6ad336d-4f15-46a5-8b73-074593d446d8"
-    },
-    {
       "id": "DAV:5617698e-52fa-4ffb-b429-3226ff6ea1d0",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -5858,6 +5826,38 @@
       "nutzungsstopp": "bis-pruefung",
       "stufeQuelle": "medium",
       "zuId": "CPSC:8649"
+    },
+    {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2019-07-26",
+      "manufacturer": "Simond / Decathlon",
+      "title": "Rückruf: Decathlon ruft Sicherungsgerät Toucan Light von Simond zurück",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638",
+      "images": [],
+      "manufacturerName": "Simond / Decathlon",
+      "manufacturerUrl": null,
+      "manufacturerHome": null,
+      "brandKey": "simond",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638"
+        }
+      ],
+      "nutzungsstopp": "ja",
+      "zuId": "DAV:d6ad336d-4f15-46a5-8b73-074593d446d8"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/23/rueckruf-unfallgefahr-decathlon-ruft-schraubkarabiner-rocky-der-marke-simond-zurueck/14575",
@@ -7195,36 +7195,6 @@
       ]
     },
     {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2016/07/13/rueckruf-achtung-kletterer-dmm-international-ruft-klettergurte-zurueck/3242",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2016-07-13",
-      "manufacturer": "DMM",
-      "title": "Achtung Kletterer – DMM gibt Sicherheitswarnung zu Klettergurten heraus",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.produktwarnung.eu/2016/07/13/rueckruf-achtung-kletterer-dmm-international-ruft-klettergurte-zurueck/3242",
-      "images": [],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
-      "sources": [
-        {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2016/07/13/rueckruf-achtung-kletterer-dmm-international-ruft-klettergurte-zurueck/3242",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2016/07/13/rueckruf-achtung-kletterer-dmm-international-ruft-klettergurte-zurueck/3242"
-        }
-      ]
-    },
-    {
       "id": "DAV:1698f1c7-6ad0-4467-95a0-be6452cd9d90",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -7252,6 +7222,36 @@
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/dmm-ueberpruefungsaufruf-klettergurte_1698f1c7-6ad0-4467-95a0-be6452cd9d90"
+        }
+      ]
+    },
+    {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2016/07/13/rueckruf-achtung-kletterer-dmm-international-ruft-klettergurte-zurueck/3242",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2016-07-13",
+      "manufacturer": "DMM",
+      "title": "Achtung Kletterer – DMM gibt Sicherheitswarnung zu Klettergurten heraus",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2016/07/13/rueckruf-achtung-kletterer-dmm-international-ruft-klettergurte-zurueck/3242",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2016/07/13/rueckruf-achtung-kletterer-dmm-international-ruft-klettergurte-zurueck/3242",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2016/07/13/rueckruf-achtung-kletterer-dmm-international-ruft-klettergurte-zurueck/3242"
         }
       ]
     },
@@ -7557,6 +7557,39 @@
       "nutzungsstopp": "bis-pruefung"
     },
     {
+      "id": "DAV:d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2016-04-14",
+      "manufacturer": "Black Diamond",
+      "title": "Black Diamond Klettersteigsets, CAMs &… – Vorsorglicher Rückruf",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/ueberpruefungsaufruf-bei-black-diamond_d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
+      "images": [],
+      "manufacturerName": "Black Diamond",
+      "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
+      "manufacturerHome": "https://www.blackdiamondequipment.com",
+      "brandKey": "blackdiamond",
+      "suchworte": "ueberpruefungsaufruf bei black diamond",
+      "sources": [
+        {
+          "id": "DAV:d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/ueberpruefungsaufruf-bei-black-diamond_d8fcc31d-9982-4f9e-a6f3-fe34c05ac699"
+        }
+      ],
+      "nutzungsstopp": "bis-pruefung",
+      "stufeQuelle": "medium"
+    },
+    {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-black-diamond-ruft-camalots-wegen-moeglichem-herstellungsfehler-zurueck/2449",
       "source": "Produktwarnung",
       "sourceLabel": "produktwarnung.eu",
@@ -7654,39 +7687,6 @@
       "stufeQuelle": "medium"
     },
     {
-      "id": "DAV:d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2016-04-14",
-      "manufacturer": "Black Diamond",
-      "title": "Black Diamond Klettersteigsets, CAMs &… – Vorsorglicher Rückruf",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/ueberpruefungsaufruf-bei-black-diamond_d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
-      "images": [],
-      "manufacturerName": "Black Diamond",
-      "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
-      "manufacturerHome": "https://www.blackdiamondequipment.com",
-      "brandKey": "blackdiamond",
-      "suchworte": "ueberpruefungsaufruf bei black diamond",
-      "sources": [
-        {
-          "id": "DAV:d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/ueberpruefungsaufruf-bei-black-diamond_d8fcc31d-9982-4f9e-a6f3-fe34c05ac699"
-        }
-      ],
-      "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "medium"
-    },
-    {
       "id": "CPSC:6687",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -7765,37 +7765,6 @@
       "kurztitel": "Nylonschlingen 18 mm: mit Klebeband verbundene Schlingen versagen im Gebrauch"
     },
     {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2016-02-26",
-      "manufacturer": "AustriAlpin",
-      "title": "AustriAlpin informiert – Sicherheitshinweis zu COBRA®-Schnallen",
-      "summary": "",
-      "hazard": null,
-      "severity": "info",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005",
-      "images": [],
-      "manufacturerName": "AustriAlpin",
-      "manufacturerUrl": "https://www.austrialpin.at",
-      "manufacturerHome": "https://www.austrialpin.at",
-      "brandKey": "austrialpin",
-      "sources": [
-        {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005"
-        }
-      ],
-      "zuId": "DAV:48d56258-1a9c-40ca-84eb-7c32f89b2945"
-    },
-    {
       "id": "DAV:48d56258-1a9c-40ca-84eb-7c32f89b2945",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -7831,6 +7800,37 @@
           "name": "SKYLOTEC"
         }
       ]
+    },
+    {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2016-02-26",
+      "manufacturer": "AustriAlpin",
+      "title": "AustriAlpin informiert – Sicherheitshinweis zu COBRA®-Schnallen",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005",
+      "images": [],
+      "manufacturerName": "AustriAlpin",
+      "manufacturerUrl": "https://www.austrialpin.at",
+      "manufacturerHome": "https://www.austrialpin.at",
+      "brandKey": "austrialpin",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2016/02/26/austrialpin-informiert-sicherheitshinweis-zu-cobra-schnallen/2005"
+        }
+      ],
+      "zuId": "DAV:48d56258-1a9c-40ca-84eb-7c32f89b2945"
     },
     {
       "id": "DAV:32b3a13b-95e6-4600-ac1e-465f0c4b5772",
