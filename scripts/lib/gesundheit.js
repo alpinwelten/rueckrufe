@@ -6,7 +6,7 @@ import { dedupe, kennung, attachKnownBrand } from './taxonomy.js';
 // nächsten Lauf. Alarm gibt es erst, wenn eine Quelle länger als 48 h ausfällt.
 export const ALARM_NACH_H = 48;
 
-// EU-Relevanz: alle Hersteller- und Safety-Gate-Einträge, CPSC nur mit bekannter,
+// EU-Relevanz: alle Hersteller- und Sammlungs-Einträge, CPSC nur mit bekannter,
 // in Europa verkaufter Marke (verwirft US-Baumsitz-Gurte, No-Name-Ware usw.).
 const isEuRelevant = (r) => r.source !== 'CPSC' || !!r.brandKey;
 

@@ -1,7 +1,7 @@
 {
   "name": "Rückruf-Radar: Bergsport und Absturzschutz",
   "short_name": "Rückruf-Radar",
-  "description": "Produktrückrufe und Sicherheitswarnungen für Bergsport-Ausrüstung und Absturzschutz. Quellen: Rückrufseiten der Hersteller, DAV, produktwarnung.eu, US CPSC und EU Safety Gate.",
+  "description": "Produktrückrufe und Sicherheitswarnungen für Bergsport-Ausrüstung und Absturzschutz. Quellen: Rückrufseiten der Hersteller, DAV, produktwarnung.eu, und US CPSC.",
   "lang": "de",
   "dir": "ltr",
   "start_url": "./",

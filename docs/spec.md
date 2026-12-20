@@ -36,7 +36,7 @@ Zwei klar getrennte Hälften: eine serverseitige Datenpipeline und ein rein stat
   └────────────────────────────┘
 ```
 
-**Warum kein Live-Scrape im Browser?** Die Quellen (CPSC, Safety Gate, Hersteller-Hubs) setzen **keine CORS-Header** für Cross-Origin-Fetches; ein Browser dürfte ihre Antworten gar nicht lesen. Außerdem wäre Scraping pro Seitenaufruf langsam, fragil und würde die Quellen unnötig belasten. Deshalb läuft das Holen serverseitig im Cron, das Ergebnis wird als statische JSON committet, und das Frontend lädt nur diese eine Datei – schnell, cachebar, offlinefähig.
+**Warum kein Live-Scrape im Browser?** Die Quellen (CPSC, Hersteller-Hubs, Sammlungen) setzen **keine CORS-Header** für Cross-Origin-Fetches; ein Browser dürfte ihre Antworten gar nicht lesen. Außerdem wäre Scraping pro Seitenaufruf langsam, fragil und würde die Quellen unnötig belasten. Deshalb läuft das Holen serverseitig im Cron, das Ergebnis wird als statische JSON committet, und das Frontend lädt nur diese eine Datei – schnell, cachebar, offlinefähig.
 
 ## Datenquellen
 
@@ -49,15 +49,9 @@ Zwei klar getrennte Hälften: eine serverseitige Datenpipeline und ein rein stat
 
 Treffer werden über `RecallID` dedupliziert; `helmet`/`pulley` sind bewusst **keine** Einzelabfragen (würden von Fahrradhelmen u. Ä. dominiert). Die zuverlässigste Quelle.
 
-### EU Safety Gate – POST/WAF → Proxy, best-effort
+### EU Safety Gate – entfernt (20.12.2026)
 
-Die aktuelle Safety-Gate-API (RAPEX) ist **POST-only hinter einer WAF**, die CI-Clients blockt. Workaround (`scripts/lib/fetch-safetygate.js`): die gerenderten Such-Screens
-
-```
-https://ec.europa.eu/safety-gate-alerts/screen/search?sortType=PUBLICATION_DATE_DESC&page=0|1
-```
-
-werden über den **`r.jina.ai`-Proxy** als Markdown abgerufen (der Proxy rendert die Angular-SPA wie ein echter Browser). Aus dem Markdown werden Links extrahiert und **strikt** auf bekannte Marken bzw. relevante Kategorien gefiltert. Ein Datum lässt sich aus dem gerenderten Text nicht zuverlässig ziehen (`date: null`). Ausdrücklich best-effort und lückenhaft: Beide Seiten liefern derzeit (Stand 12.12.2026) dieselben 9 neuesten Meldungen; gezählt werden nur verschiedene.
+Safety Gate war bis zum 20.12.2026 eine Quelle. Die EU sperrt automatische Abrufe (WAF); erreichbar war die Liste nur über den `r.jina.ai`-Proxy, also an der Sperre vorbei. Treffer für Bergsport oder PSAgA gab es in dieser Zeit keine (je Lauf 9 Meldungen, meist Spielzeug und Kosmetik). Rapex-Meldungen zu Bergsportartikeln kommen weiterhin über produktwarnung.eu an. Wieder aufnehmen nur mit offiziellem Zugang (Datenexport oder Freigabe der EU).
 
 ### Hersteller-Hubs
 
@@ -107,7 +101,7 @@ Schema eines Recall-Objekts:
 
 | Feld | Typ | Bedeutung |
 |------|-----|-----------|
-| `id` | string | z. B. `CPSC:10774`, `Petzl:<url>`, `SafetyGate:<ref|url>` |
+| `id` | string | z. B. `CPSC:10774`, `Petzl:<url>` |
 | `source` / `sourceLabel` | string | Quell-Key bzw. Anzeigename |
 | `date` | string\|null | `YYYY-MM-DD` |
 | `manufacturer` | string | Rohname aus der Quelle |
@@ -118,7 +112,6 @@ Schema eines Recall-Objekts:
 | `sourceUrl` | string\|null | Originalmeldung |
 | `manufacturerName`, `manufacturerUrl`, `manufacturerHome`, `brandKey` | string\|null | erkannte Marke + Links (Fallback: Hersteller-Startseite) |
 | `sources` | object[] | nach Dedup gesammelte Quellen `{ source, sourceLabel, url }` |
-| `reference` | string | nur Safety Gate: Meldungsreferenz (z. B. `A12/0318/13`) |
 | `nurJahr`, `nurMonat` | boolean | `date` ist ein Platzhalter, die App zeigt nur Jahr bzw. Monat und Jahr |
 | `zuId` | string | `id` der Karte, zu der diese Meldung gehört |
 | `kurztitel` | string | geprüfter deutscher Titel „Produkt: Mangel“ aus `data/kurztitel.json`; die App zeigt ihn statt `title` |
@@ -240,7 +233,6 @@ Web-App-Manifest und Icons (`icons/`: 192/512, maskable, Apple-Touch, Favicon; e
 
 - **„Echtzeit" = Cron-Intervall** (6 h), nicht der Moment der Veröffentlichung.
 - **CPSC** stabil; **Hersteller-Scraper** können bei Seitenumbau brechen (dann leeres Ergebnis, kein Build-Abbruch).
-- **Safety Gate** nur über Proxy erreichbar → best-effort, teils ohne Datum, teils lückenhaft.
 - **Zeitgrenzen:** Sammelquellen je 3 Minuten, Hersteller-Hubs zusammen 7 Minuten (direkte Seiten zuerst, dann der Proxy; nach der Hälfte keine Wiederholungen mehr), CPSC 4 Minuten. Was nicht mehr drankommt, gilt als Ausfall, die bekannten Rückrufe bleiben stehen.
 - Robustheitsmaßnahmen: pro Quelle isoliertes `try/catch`, Timeouts + Retry + Browser-UA in `http.js`, höfliche Pausen (`sleep`) zwischen Requests, strikte Relevanz-/Marken-Filter gegen Rauschen.
 - **Keine Gewähr** für Vollständigkeit/Aktualität – im Zweifel die Originalmeldung prüfen.

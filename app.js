@@ -370,7 +370,7 @@ function renderQuellenStatus() {
 
   // Treffer je Herstellerseite (aus bySource, ohne die Sammelquellen)
   const by = m.bySource || {};
-  const brandKeys = Object.keys(by).filter((k) => !['CPSC', 'SafetyGate', 'DAV', 'Produktwarnung'].includes(k));
+  const brandKeys = Object.keys(by).filter((k) => !['CPSC', 'DAV', 'Produktwarnung'].includes(k));
   if (brandKeys.length) {
     const teile = brandKeys.sort((a, b) => (by[b] - by[a])).map((k) => `${labelMap[k] || k} ${by[k]}`);
     el.sourceHealthBody.append(erstelle('p', 'aufklapper-absatz', `Treffer je Herstellerseite: ${teile.join(', ')}.`));

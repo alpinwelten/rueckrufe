@@ -222,7 +222,6 @@ export function classifySeverity(...texts) {
 
 export const SOURCE_LABELS = {
   CPSC: 'US CPSC',
-  SafetyGate: 'EU Safety Gate',
   Edelrid: 'EDELRID',
   Petzl: 'Petzl',
   DAV: 'DAV',

@@ -8,14 +8,13 @@ Ein Radar für Produktrückrufe rund um PSAgA, Bergsport und Arbeitssicherheit �
 
 Rückruf-Radar bündelt Produktrückrufe und Sicherheitshinweise zu **PSAgA** (PSA gegen Absturz), **Bergsport** und **Arbeitssicherheit** an einem Ort.
 
-**EU-relevante Auswahl:** Es werden Rückrufe von in Europa verkauften Marken angezeigt – die Treffer der Hersteller-Rückrufseiten ohne weiteren Filter, aus dem EU Safety Gate nur passende unter den neuesten Meldungen (siehe Grenzen unten), US-CPSC-Meldungen nur, sofern sie eine bekannte EU-/Weltmarke betreffen (gleiches Produkt gilt in der EU). Rein US-/markenlose Produkte (z. B. Jagd-Baumsitz-Gurte, No-Name-Ware) werden verworfen (`scope: eu-relevant` in `data/recalls.json`).
+**EU-relevante Auswahl:** Es werden Rückrufe von in Europa verkauften Marken angezeigt – die Treffer der Hersteller-Rückrufseiten ohne weiteren Filter, US-CPSC-Meldungen nur, sofern sie eine bekannte EU-/Weltmarke betreffen (gleiches Produkt gilt in der EU). Rein US-/markenlose Produkte (z. B. Jagd-Baumsitz-Gurte, No-Name-Ware) werden verworfen (`scope: eu-relevant` in `data/recalls.json`).
 
 Die Daten stammen aus vier Quellengruppen:
 
 - **US CPSC** – die REST-API der Consumer Product Safety Commission (`saferproducts.gov`), gefiltert nach Domänenbegriffen und bekannten Marken.
 - **Hersteller-Rückrufseiten** – die Warnhinweis-/Safety-Alert-Hubs von 14 Herstellern. Direkt: **EDELRID**, **Climbing Technology**, **Grivel**, **MSA Safety** (nur Absturzsicherung), **Blue Ice** und **PIEPS**. Über den `r.jina.ai`-Proxy (JS-gerendert/bot-geschützt): **Petzl**, **Mammut**, **SKYLOTEC**, **Black Diamond**, **Beal**, **DMM**, **Sterling Rope** und **CAMP**. Was je Seite gelesen und gefiltert wird, steht in `docs/spec.md`, Abschnitt Hersteller-Hubs. Jeder Hub ist domain-gebunden (keine Fremdmarken-Fehlzuordnung; Skylotec/BD-Seiten verlinken auch Fremdmarken) und hängt seine Marke per Schlüssel an (`attachKnownBrand`), unabhängig von der `ambiguous`-Heuristik.
 - **Sammelquellen** – Listen, die Rückrufe vieler Bergsportmarken führen: **DAV** (alpenverein.de, „Rückrufe & Warnhinweise“) und **produktwarnung.eu** (Rubrik Bergsport). Übernommen werden nur Titel, Datum und Link, keine Texte und keine Bilder.
-- **EU Safety Gate** (RAPEX) – best-effort über den `r.jina.ai`-Proxy (siehe Grenzen unten).
 
 Melden mehrere Quellen denselben Rückruf, zeigt die App **eine Zeile** und darin „Auch gemeldet bei“ mit Quelle, Datum und Link. Meldet ein Hersteller mehrmals zum selben Produkt (derzeit bei Grivel erkannt), führt seine jüngste Meldung die Zeile, die älteren stehen darin unter „Frühere Meldungen des Herstellers“. Suche und Filter treffen auch diese Meldungen, und die Zeile zeigt die höchste Stufe aller Meldungen.
 
@@ -40,13 +39,13 @@ Es gibt **kein** Live-Scraping im Browser. Ein **GitHub-Actions-Cron** (alle 6 h
                  GitHub Actions (Cron, alle 6 h)
                             │
                             ▼
-   ┌──────────┐ ┌─────────────────────────┐ ┌───────────────────┐ ┌────────────────┐
-   │ US CPSC  │ │ Hersteller-Hubs (14)    │ │ Sammelquellen     │ │ EU Safety Gate │
-   │ REST-API │ │ 6 direkt, 8 über Proxy  │ │ DAV (HTML)        │ │ via r.jina.ai  │
-   │          │ │ (Liste siehe oben)      │ │ produktwarnung.eu │ │                │
-   │          │ │                         │ │ (RSS)             │ │                │
-   └────┬─────┘ └───────────┬─────────────┘ └─────────┬─────────┘ └───────┬────────┘
-        └───────────────────┴──────┬──────────────────┴───────────────────┘
+   ┌──────────┐ ┌─────────────────────────┐ ┌───────────────────┐
+   │ US CPSC  │ │ Hersteller-Hubs (14)    │ │ Sammelquellen     │
+   │ REST-API │ │ 6 direkt, 8 über Proxy  │ │ DAV (HTML)        │
+   │          │ │ (Liste siehe oben)      │ │ produktwarnung.eu │
+   │          │ │                         │ │ (RSS)             │
+   └────┬─────┘ └───────────┬─────────────┘ └─────────┬─────────┘
+        └───────────────────┴──────┬──────────────────┘
                            ▼
                  scripts/build.js
         (normalisieren · klassifizieren · dedupe · zuordnen · sortieren)
@@ -85,7 +84,7 @@ open http://localhost:8099
 
 Für die Markierung „neu“ beim Ansehen `?seit=JJJJ-MM-TT` an die Adresse hängen (speichert nichts; ein Tag, den es nicht gibt, etwa der 31. Februar, wird übergangen). Der Service Worker ist an: Nach Änderungen an statischen Dateien die Cache-Version in `sw.js` hochzählen und lokal mit frischem Browserprofil prüfen. Icons neu erzeugen: `python3 scripts/make-icons.py` (braucht Pillow).
 
-Der Build ist isoliert pro Quelle: schlägt z. B. der Hersteller-Scraper fehl, entstehen trotzdem Daten aus CPSC und Safety Gate.
+Der Build ist isoliert pro Quelle: schlägt z. B. der Hersteller-Scraper fehl, entstehen trotzdem Daten aus CPSC, DAV und produktwarnung.eu.
 
 ## Datenquellen & Grenzen
 
@@ -96,7 +95,6 @@ Ehrlich bleibt ehrlich:
 - **Hersteller-Scraper sind best-effort.** Sie extrahieren Detail-Links aus den Rückruf-Hubs und **können bei einem Seitenumbau brechen**. Tun sie das, meldet der Lauf einen Ausfall; die bekannten Rückrufe bleiben stehen.
 - **Sammelquellen hängen hinterher.** DAV und produktwarnung.eu berichten oft erst Tage bis Wochen nach dem Hersteller, und ihre Titel nennen nicht immer das Modell. Beim DAV hilft die Adresse, sie fließt in die Suche ein und steht bei gekürzten Titeln auf der Karte. Steht das Modell nur im Artikeltext, findet die Suche es nicht.
 - **Die Zuordnung ist vorsichtig.** Im Zweifel stehen lieber zwei Karten zum selben Rückruf in der Liste als eine zu wenig. Verglichen wird nur direkt mit der Karte, nie über eine dritte Meldung.
-- **EU Safety Gate ist ein Workaround.** Die aktuelle Safety-Gate-API ist **POST-only hinter einer WAF**, die CI-Clients blockt. Wir lesen daher den gerenderten Such-Screen über den `r.jina.ai`-Proxy und filtern strikt auf unsere Marken/Kategorien – ausdrücklich best-effort und lückenhaft: Der Proxy liefert derzeit (Stand 12.12.2026) für jede Seitennummer dieselben 9 neuesten Meldungen. Was zwischen zwei Läufen aus dieser Liste rutscht, sieht der Radar nicht.
 - **Keine Gewähr für Vollständigkeit oder Aktualität.** Im Zweifel immer die offizielle Hersteller- bzw. Behördenmeldung prüfen.
 
 ## Neue Marke / Quelle hinzufügen
@@ -169,7 +167,6 @@ Ein Recall-Objekt in `data/recalls.json`:
 | `brandKey` | string\|null | interner Marken-Key |
 | `images` | string[] | Bild-URLs |
 | `sources` | object[] | Alle Quellen nach Dedup (`{ source, sourceLabel, url }`) |
-| `reference` | string | (nur Safety Gate) Meldungsreferenz |
 | `nurJahr` / `nurMonat` | boolean | Nur Jahr bzw. Monat bekannt, `date` ist dann ein Platzhalter (1. Januar / Monatserster) |
 | `zuId` | string | Gehört zum selben Rückruf wie die Meldung mit dieser `id`; die App zeigt sie dort unter „Auch gemeldet bei“ oder „Frühere Meldungen des Herstellers“ |
 | `weitereMarken` | object[] | Außer `brandKey` genannte Marken (`{ key, name }`), für Herstellerfilter und Abdeckung |
@@ -184,4 +181,4 @@ Push auf `main` → GitHub Pages veröffentlicht die statischen Dateien. Der Cro
 
 ## Disclaimer
 
-Rückruf-Radar ist eine **Zusammenstellung öffentlicher Quellen** (US CPSC, Hersteller-Rückrufseiten, DAV, produktwarnung.eu, EU Safety Gate). Es besteht **keine Gewähr für Vollständigkeit, Richtigkeit oder Aktualität**. Die Anzeige ersetzt keine offizielle Rückrufmeldung. Maßgeblich ist immer die Original-Meldung des jeweiligen Herstellers bzw. der zuständigen Behörde – im Zweifel dort prüfen.
+Rückruf-Radar ist eine **Zusammenstellung öffentlicher Quellen** (US CPSC, Hersteller-Rückrufseiten, DAV, produktwarnung.eu). Es besteht **keine Gewähr für Vollständigkeit, Richtigkeit oder Aktualität**. Die Anzeige ersetzt keine offizielle Rückrufmeldung. Maßgeblich ist immer die Original-Meldung des jeweiligen Herstellers bzw. der zuständigen Behörde – im Zweifel dort prüfen.

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Rückruf-Radar – PSAgA · Bergsport · Arbeitssicherheit. Aggregiert Produktrückrufe (US CPSC, Hersteller, EU Safety Gate).",
+  "description": "Rückruf-Radar – PSAgA · Bergsport · Arbeitssicherheit. Aggregiert Produktrückrufe (Hersteller, DAV, produktwarnung.eu, US CPSC).",
   "scripts": {
     "build": "node scripts/build.js",
     "test": "node --test",

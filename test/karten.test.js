@@ -67,7 +67,7 @@ test('Der Service Worker hält alle Skripte und Schriften der App vor', () => {
 
 test('Manifest: nennt alle Quellen, kein Türkis mehr', () => {
   const m = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
-  for (const q of ['DAV', 'produktwarnung.eu', 'CPSC', 'Safety Gate']) assert.ok(m.description.includes(q), q);
+  for (const q of ['DAV', 'produktwarnung.eu', 'CPSC']) assert.ok(m.description.includes(q), q);
   assert.notEqual(m.theme_color.toLowerCase(), '#006064');
   assert.notEqual(m.background_color.toLowerCase(), '#f0fafa');
 });

@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { fetchCpsc } from './lib/fetch-cpsc.js';
 import { fetchManufacturers } from './lib/fetch-manufacturers.js';
-import { fetchSafetyGate } from './lib/fetch-safetygate.js';
 import { fetchDav, fetchProduktwarnung } from './lib/fetch-sammlungen.js';
 import { ordneZu } from './lib/zuordnung.js';
 import { abdeckung } from './lib/abdeckung.js';
@@ -28,7 +27,6 @@ const SOURCES = [
   { key: 'Hersteller', label: 'Hersteller-Seiten', fn: fetchManufacturers },
   { key: 'DAV', label: 'DAV (alpenverein.de)', fn: fetchDav },
   { key: 'Produktwarnung', label: 'produktwarnung.eu', fn: fetchProduktwarnung },
-  { key: 'SafetyGate', label: 'EU Safety Gate', fn: fetchSafetyGate },
 ];
 
 function tally(arr, key) {
@@ -140,7 +138,7 @@ async function main() {
       abdeckung: abdeckung(records),
       disclaimer:
         'Auswahl für Europa: Rückrufe von Marken, die in Europa verkauft werden, aus den ' +
-        'Rückrufseiten der Hersteller, den Sammlungen von DAV und produktwarnung.eu, dem EU Safety Gate ' +
+        'Rückrufseiten der Hersteller, den Sammlungen von DAV und produktwarnung.eu ' +
         'und den Meldungen der US-Behörde CPSC zu diesen Marken. ' +
         'Zusammenstellung öffentlicher Quellen, keine Gewähr für Vollständigkeit oder Aktualität. ' +
         'Im Zweifel gilt die Meldung des Herstellers oder der Behörde.',

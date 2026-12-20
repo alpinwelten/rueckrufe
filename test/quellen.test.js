@@ -2,7 +2,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { HUBS, parseHub } from '../scripts/lib/fetch-manufacturers.js';
-import { parseSafetyGate, fetchSafetyGate } from '../scripts/lib/fetch-safetygate.js';
 import { uebernehmeFehlende, bewerteQuellen, ueberfaellige, fuehreZusammen, gueltigesDatum, quittiere } from '../scripts/lib/gesundheit.js';
 import { BRANDS, dedupe, kennung, classifySeverity } from '../scripts/lib/taxonomy.js';
 import { ordneZu } from '../scripts/lib/zuordnung.js';
@@ -51,13 +50,6 @@ test('Mammut: Pressebereich ohne Rückruf ist gesund, leere Seite nicht', () => 
   assert.equal(parseHub(hub('Mammut'), 'Just a moment...').found, 0);
   // Nur Menü und Fußzeile: die Meldungsliste fehlt, das ist ein Ausfall.
   assert.equal(parseHub(hub('Mammut'), '[Datenschutz](https://pr.mammut.com/datenschutz) [Impressum](https://pr.mammut.com/impressum-kontakt)').found, 0);
-});
-
-test('Safety Gate: gelesene Meldungen zählen, auch wenn keine passt', () => {
-  const r = parseSafetyGate('| 12/06/2026\nAlert number SR/03719/26 Product Fitness kit Brand X');
-  assert.equal(r.records.length, 0);
-  assert.equal(r.found, 1);
-  assert.equal(parseSafetyGate('Access denied').found, 0);
 });
 
 // Bewertete Prüfungen eines Laufs (wie aus bewerteQuellen): in Ordnung oder ausgefallen
@@ -279,7 +271,6 @@ test('Präparierte Seiten: kein Absturz, keine lange Laufzeit', () => {
   extractLinks('<a href="x" '.repeat(20000));
   extractLinks('<a href="x">'.repeat(20000));
   stripTags('<'.repeat(200000));
-  parseSafetyGate('Alert number A/11/11 Product' + ' '.repeat(200000));
   assert.ok(Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
   assert.deepEqual(extractLinks('<a class="b" href="/x">Te<b>xt</b></a>'), [{ href: '/x', text: 'Te xt' }]);
 });
@@ -307,7 +298,7 @@ test('Kennung: nur Zeitstempel fallen weg, unterscheidende Parameter bleiben', (
 });
 
 test('Meldungen verschiedener Quellen: anderes Datum, fehlendes Datum oder anderer Name bleibt getrennt', () => {
-  const paar = (a, b) => dedupe([rec('CPSC:1', { source: 'CPSC', title: 'Petzl Harness', ...a }), rec('SafetyGate:1', { source: 'SafetyGate', title: 'Petzl Harness', ...b })]).length;
+  const paar = (a, b) => dedupe([rec('CPSC:1', { source: 'CPSC', title: 'Petzl Harness', ...a }), rec('Petzl:1', { source: 'Petzl', title: 'Petzl Harness', ...b })]).length;
   assert.equal(paar({}, {}), 1);
   assert.equal(paar({ date: '2026-02-01' }, { date: '2026-12-10' }), 2);
   assert.equal(paar({ date: null }, { date: null }), 2);
@@ -331,11 +322,6 @@ test('CPSC: nach Ablauf des Zeitbudgets wird nicht weiter abgefragt', async (t) 
   const { checks } = await fetchCpsc({ budget: 50 });
   assert.ok(n < 5, `${n} Abfragen`);
   assert.match(checks[0].error, /Zeitbudget/);
-});
-
-test('Safety Gate: dieselbe Seite zweimal zählt nur einmal', async (t) => {
-  cpscMock(t, async () => new Response('| 12/06/2026 Alert number SR/01000/26 Product Toy Risks x Alert number SR/01001/26 Product Doll Risks x'));
-  assert.equal((await fetchSafetyGate()).checks[0].found, 2);
 });
 
 test('Viele Links ohne href blockieren den Lauf nicht', () => {
