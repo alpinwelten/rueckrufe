@@ -9,7 +9,7 @@ import { decodeEntities, stripTags } from './html.js';
 import { SOURCE_LABELS, attachKnownBrand, classifyCategory, ersteMarke } from './taxonomy.js';
 
 const DAV = 'https://www.alpenverein.de/thema/rueckrufe-warnhinweise';
-const PW = 'https://www.produktwarnung.eu/rubrik/produktrueckrufe-und-verbraucherwarnungen/sport-freizeit/bergsport/feed';
+const PW = 'https://www.produktwarnung.eu/rueckrufe/bergsport/feed';
 const MAX_SEITEN = 40; // Stand 12/2026: 7 und 6
 const MAX_JE_SEITE = 200;
 const MAX_GESAMT = 400; // Stand 12/2026: 98 und 56
