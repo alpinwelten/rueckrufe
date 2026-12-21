@@ -1,37 +1,35 @@
 {
   "meta": {
-    "generatedAt": "2026-12-21T05:50:22.253Z",
+    "generatedAt": "2026-12-21T15:40:32.512Z",
     "total": 245,
     "meldungen": 298,
-    "rawTotal": 269,
+    "rawTotal": 325,
     "scope": "eu-relevant",
-    "droppedUsOnly": 12,
-    "uebernommen": 41,
+    "droppedUsOnly": 31,
+    "uebernommen": 4,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
-        "ok": false,
-        "ms": 240883,
-        "error": "US CPSC",
-        "fetched": 52
+        "ok": true,
+        "ms": 152160,
+        "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 81,
-        "ok": false,
-        "ms": 92981,
-        "error": "Petzl, MSA Safety",
-        "fetched": 62
+        "ok": true,
+        "ms": 90360,
+        "fetched": 78
       },
       {
         "key": "DAV",
         "label": "DAV (alpenverein.de)",
         "count": 100,
         "ok": true,
-        "ms": 18771,
+        "ms": 47424,
         "fetched": 100
       },
       {
@@ -39,7 +37,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 8012,
+        "ms": 8017,
         "fetched": 55
       }
     ],
@@ -47,37 +45,33 @@
       {
         "key": "CPSC",
         "label": "US CPSC",
-        "ok": false,
-        "found": 52,
-        "error": "17 von 32 Abfragen fehlgeschlagen: Zeitbudget überschritten",
-        "lastOk": "2026-12-20T21:50:19.898Z",
-        "lastFound": 137,
-        "failSince": "2026-12-21T05:50:22.253Z"
+        "ok": true,
+        "found": 137,
+        "lastOk": "2026-12-21T15:40:32.512Z",
+        "lastFound": 137
       },
       {
         "key": "Edelrid",
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 16
       },
       {
         "key": "Petzl",
         "label": "Petzl",
-        "ok": false,
-        "found": 0,
-        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
-        "lastOk": "2026-12-20T21:50:19.898Z",
-        "lastFound": 2,
-        "failSince": "2026-12-21T05:50:22.253Z"
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-21T15:40:32.512Z",
+        "lastFound": 2
       },
       {
         "key": "Mammut",
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 9
       },
       {
@@ -85,7 +79,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 13
       },
       {
@@ -93,7 +87,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 8
       },
       {
@@ -101,7 +95,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 2
       },
       {
@@ -109,7 +103,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 7
       },
       {
@@ -117,7 +111,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 1
       },
       {
@@ -125,7 +119,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 2
       },
       {
@@ -133,7 +127,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -142,25 +136,23 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 5
       },
       {
         "key": "MSA",
         "label": "MSA Safety",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 403 for https://de.msasafety.com/product-safety?locale=en",
-        "lastOk": "2026-12-20T21:50:19.898Z",
-        "lastFound": 55,
-        "failSince": "2026-12-21T05:50:22.253Z"
+        "ok": true,
+        "found": 55,
+        "lastOk": "2026-12-21T15:40:32.512Z",
+        "lastFound": 55
       },
       {
         "key": "BlueIce",
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 2
       },
       {
@@ -168,7 +160,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 3
       },
       {
@@ -176,7 +168,7 @@
         "label": "DAV",
         "ok": true,
         "found": 100,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 100
       },
       {
@@ -184,7 +176,7 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-21T05:50:22.253Z",
+        "lastOk": "2026-12-21T15:40:32.512Z",
         "lastFound": 56
       }
     ],
@@ -296,7 +288,7 @@
       "sourceLabel": "DAV",
       "date": "2026-12-19",
       "manufacturer": "Arc'teryx",
-      "title": "Rückruf von Lawinenairbag-Rucksäcken mit…",
+      "title": "Arctery-Rückruf: Lawinenairbag-Rucksäcken… – Sicherheitswarnung",
       "summary": "",
       "hazard": null,
       "severity": "medium",
@@ -327,7 +319,7 @@
       "sourceLabel": "DAV",
       "date": "2026-12-18",
       "manufacturer": "ORTOVOX",
-      "title": "Rückruf von Lawinenairbag-Rucksäcken mit…",
+      "title": "Rückruf: Ortovox-Lawinenairbags mit… – Sicherheitswarnung",
       "summary": "",
       "hazard": null,
       "severity": "medium",
@@ -708,69 +700,6 @@
       "stufeQuelle": "medium"
     },
     {
-      "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
-      "source": "Camp",
-      "sourceLabel": "CAMP",
-      "date": "2026-05-14",
-      "manufacturer": "CAMP",
-      "title": "PRODUCT RECALL - WIZARD PRO (ref. 3500) AND WIZARD PRO BLACK DESCENDERS (ref. 350003)",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.camp.it/d/ot/en/corporate/content/3098",
-      "images": [],
-      "manufacturerName": "CAMP",
-      "manufacturerUrl": "https://www.camp.it",
-      "manufacturerHome": "https://www.camp.it",
-      "brandKey": "camp",
-      "sources": [
-        {
-          "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
-          "source": "Camp",
-          "sourceLabel": "CAMP",
-          "url": "https://www.camp.it/d/ot/en/corporate/content/3098"
-        }
-      ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium",
-      "kurztitel": "Abseilgeräte WIZARD PRO und WIZARD PRO BLACK: Nocken kann offen klemmen, unkontrolliertes Abseilen möglich"
-    },
-    {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2026-05-14",
-      "manufacturer": "EDELRID",
-      "title": "Dringende Sicherheitsinformation zu EDELRID OHM II, OHMEGA und FUSE Auffanggeräten",
-      "summary": "",
-      "hazard": null,
-      "severity": "info",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "sources": [
-        {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
-        }
-      ]
-    },
-    {
       "id": "CPSC:10774",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -843,6 +772,69 @@
         }
       ],
       "kurztitel": "Gurte ASTRO BOD FAST, ASTRO SIT FAST und CANYON GUIDE: D-Ring kann sich lösen"
+    },
+    {
+      "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
+      "source": "Camp",
+      "sourceLabel": "CAMP",
+      "date": "2026-05-14",
+      "manufacturer": "CAMP",
+      "title": "PRODUCT RECALL - WIZARD PRO (ref. 3500) AND WIZARD PRO BLACK DESCENDERS (ref. 350003)",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.camp.it/d/ot/en/corporate/content/3098",
+      "images": [],
+      "manufacturerName": "CAMP",
+      "manufacturerUrl": "https://www.camp.it",
+      "manufacturerHome": "https://www.camp.it",
+      "brandKey": "camp",
+      "sources": [
+        {
+          "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
+          "source": "Camp",
+          "sourceLabel": "CAMP",
+          "url": "https://www.camp.it/d/ot/en/corporate/content/3098"
+        }
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "kurztitel": "Abseilgeräte WIZARD PRO und WIZARD PRO BLACK: Nocken kann offen klemmen, unkontrolliertes Abseilen möglich"
+    },
+    {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2026-05-14",
+      "manufacturer": "EDELRID",
+      "title": "Dringende Sicherheitsinformation zu EDELRID OHM II, OHMEGA und FUSE Auffanggeräten",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
+        }
+      ]
     },
     {
       "id": "DAV:8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
@@ -1010,6 +1002,45 @@
       ]
     },
     {
+      "id": "CPSC:10677",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2026-03-26",
+      "manufacturer": "Petzl America",
+      "title": "Petzl America Recalls Nomic and Ergonomic Ice Climbing Axes Due to Fall Hazard; Risk of Serious Injury or Death",
+      "summary": "This recall involves the Petzl Nomic ice climbing axes (model U021AA00, serial numbers 17L 0000000 000 to 20F 9999999 999) and Ergonomic ice climbing axes (model U022AA00, serial numbers 18F 0000000 000 to 21L 9999999 999). The axes are made from an aluminum shaft, steel pick and reinforced plastic grip. Nomic axes…",
+      "hazard": "The ice axe shaft can break at the handle during use, posing a fall hazard, which can result in serious injury or death.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "Nomic and Ergonomic Ice Climbing Axes"
+      ],
+      "countries": [
+        "France"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Updated_U021AA00-NOMIC_HighRes.jpg",
+        "https://www.cpsc.gov/s3fs-public/Updated_U022AA00-ERGONOMIC_HighRes.jpg",
+        "https://www.cpsc.gov/s3fs-public/nomic-3.gif",
+        "https://www.cpsc.gov/s3fs-public/nomic-4.gif"
+      ],
+      "nutzungsstopp": "ja",
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "CPSC:10677",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death"
+        }
+      ],
+      "kurztitel": "Eisgeräte Nomic und Ergonomic: Schaft kann am Griff brechen"
+    },
+    {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
       "source": "Produktwarnung",
       "sourceLabel": "produktwarnung.eu",
@@ -1072,45 +1103,6 @@
         }
       ],
       "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
-    },
-    {
-      "id": "CPSC:10677",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2026-03-26",
-      "manufacturer": "Petzl America",
-      "title": "Petzl America Recalls Nomic and Ergonomic Ice Climbing Axes Due to Fall Hazard; Risk of Serious Injury or Death",
-      "summary": "This recall involves the Petzl Nomic ice climbing axes (model U021AA00, serial numbers 17L 0000000 000 to 20F 9999999 999) and Ergonomic ice climbing axes (model U022AA00, serial numbers 18F 0000000 000 to 21L 9999999 999). The axes are made from an aluminum shaft, steel pick and reinforced plastic grip. Nomic axes…",
-      "hazard": "The ice axe shaft can break at the handle during use, posing a fall hazard, which can result in serious injury or death.",
-      "severity": "high",
-      "category": "PSAgA",
-      "products": [
-        "Nomic and Ergonomic Ice Climbing Axes"
-      ],
-      "countries": [
-        "France"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Updated_U021AA00-NOMIC_HighRes.jpg",
-        "https://www.cpsc.gov/s3fs-public/Updated_U022AA00-ERGONOMIC_HighRes.jpg",
-        "https://www.cpsc.gov/s3fs-public/nomic-3.gif",
-        "https://www.cpsc.gov/s3fs-public/nomic-4.gif"
-      ],
-      "nutzungsstopp": "ja",
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "sources": [
-        {
-          "id": "CPSC:10677",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-Nomic-and-Ergonomic-Ice-Climbing-Axes-Due-to-Fall-Hazard-Risk-of-Serious-Injury-or-Death"
-        }
-      ],
-      "kurztitel": "Eisgeräte Nomic und Ergonomic: Schaft kann am Griff brechen"
     },
     {
       "id": "DAV:339636fc-46e4-4b3f-8571-7e8048dd34b5",
@@ -4880,37 +4872,6 @@
       "nutzungsstopp": "ja"
     },
     {
-      "id": "DAV:90573745-cd4f-41d7-b0b3-fbe58e59506f",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2021-01-04",
-      "manufacturer": "ORTOVOX",
-      "title": "Ortovox Avabag Kartusche Carbon – Sicherheitshinweis",
-      "summary": "",
-      "hazard": null,
-      "severity": "info",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/ortovox-sicherheitshinweis-avabag-kartusche-carbon_90573745-cd4f-41d7-b0b3-fbe58e59506f",
-      "images": [],
-      "manufacturerName": "ORTOVOX",
-      "manufacturerUrl": "https://www.ortovox.com",
-      "manufacturerHome": "https://www.ortovox.com",
-      "brandKey": "ortovox",
-      "suchworte": "ortovox sicherheitshinweis avabag kartusche carbon",
-      "sources": [
-        {
-          "id": "DAV:90573745-cd4f-41d7-b0b3-fbe58e59506f",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/ortovox-sicherheitshinweis-avabag-kartusche-carbon_90573745-cd4f-41d7-b0b3-fbe58e59506f"
-        }
-      ]
-    },
-    {
       "id": "MSA:https://assetlibrary.msasafety.com/m/2957f4ac222ddfce/original/User-Safety-Notice-Latchways-Standard-Self-Retracting-Lifeline-Jan-4-2021.pdf",
       "source": "MSA",
       "sourceLabel": "MSA Safety",
@@ -4940,6 +4901,37 @@
         }
       ],
       "nutzungsstopp": "ja"
+    },
+    {
+      "id": "DAV:90573745-cd4f-41d7-b0b3-fbe58e59506f",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2021-01-04",
+      "manufacturer": "ORTOVOX",
+      "title": "Ortovox Avabag Kartusche Carbon – Sicherheitshinweis",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/ortovox-sicherheitshinweis-avabag-kartusche-carbon_90573745-cd4f-41d7-b0b3-fbe58e59506f",
+      "images": [],
+      "manufacturerName": "ORTOVOX",
+      "manufacturerUrl": "https://www.ortovox.com",
+      "manufacturerHome": "https://www.ortovox.com",
+      "brandKey": "ortovox",
+      "suchworte": "ortovox sicherheitshinweis avabag kartusche carbon",
+      "sources": [
+        {
+          "id": "DAV:90573745-cd4f-41d7-b0b3-fbe58e59506f",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/ortovox-sicherheitshinweis-avabag-kartusche-carbon_90573745-cd4f-41d7-b0b3-fbe58e59506f"
+        }
+      ]
     },
     {
       "id": "Beal:https://www.beal-planet.com/cdn/shop/files/AFFICHETTE-RAPPEL-TRACT-UP-FR.pdf?v=1111414723612789296",
@@ -7427,44 +7419,6 @@
       ]
     },
     {
-      "id": "CPSC:6739",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2016-05-19",
-      "manufacturer": "Black Diamond",
-      "title": "Black Diamond Recalls Via Ferrata Climbing Equipment Due to Fall Hazard",
-      "summary": "This recall involves Black Diamond Easy Rider and Iron Cruiser via ferrata climbing sets with manufacturing codes between 5293 and 5350. The manufacturing code is located on a sewn-in fabric label located inside the zippered cover. \"Easy Rider\" or \"Iron Cruiser\" and \"Black Diamond\" are printed on the black nylon cover.",
-      "hazard": "Climbing sets sold without the orange safety stitching on the lanyards can allow the ends to unexpectedly detach, posing a risk of injury or death to climbers from a fall.",
-      "severity": "high",
-      "category": "PSAgA",
-      "products": [
-        "Black Diamond via ferrata climbing sets"
-      ],
-      "countries": [
-        "United States"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169a.jpg",
-        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169b.jpg",
-        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169c.jpg"
-      ],
-      "nutzungsstopp": "ja",
-      "manufacturerName": "Black Diamond",
-      "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
-      "manufacturerHome": "https://www.blackdiamondequipment.com",
-      "brandKey": "blackdiamond",
-      "sources": [
-        {
-          "id": "CPSC:6739",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment"
-        }
-      ],
-      "kurztitel": "Klettersteigsets Easy Rider und Iron Cruiser: fehlt die Sicherheitsnaht, können sich die Enden lösen"
-    },
-    {
       "id": "CPSC:6738",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -7537,6 +7491,44 @@
         }
       ],
       "kurztitel": "Steigklemme Index: Niet der Klemmnocke kann sich lösen"
+    },
+    {
+      "id": "CPSC:6739",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2016-05-19",
+      "manufacturer": "Black Diamond",
+      "title": "Black Diamond Recalls Via Ferrata Climbing Equipment Due to Fall Hazard",
+      "summary": "This recall involves Black Diamond Easy Rider and Iron Cruiser via ferrata climbing sets with manufacturing codes between 5293 and 5350. The manufacturing code is located on a sewn-in fabric label located inside the zippered cover. \"Easy Rider\" or \"Iron Cruiser\" and \"Black Diamond\" are printed on the black nylon cover.",
+      "hazard": "Climbing sets sold without the orange safety stitching on the lanyards can allow the ends to unexpectedly detach, posing a risk of injury or death to climbers from a fall.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "Black Diamond via ferrata climbing sets"
+      ],
+      "countries": [
+        "United States"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169a.jpg",
+        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169b.jpg",
+        "https://www.cpsc.gov/s3fs-public/Recall.2016.16169.16169c.jpg"
+      ],
+      "nutzungsstopp": "ja",
+      "manufacturerName": "Black Diamond",
+      "manufacturerUrl": "https://www.blackdiamondequipment.com/pages/product-recalls",
+      "manufacturerHome": "https://www.blackdiamondequipment.com",
+      "brandKey": "blackdiamond",
+      "sources": [
+        {
+          "id": "CPSC:6739",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2016/Black-Diamond-Recalls-Via-Ferrata-Climbing-Equipment"
+        }
+      ],
+      "kurztitel": "Klettersteigsets Easy Rider und Iron Cruiser: fehlt die Sicherheitsnaht, können sich die Enden lösen"
     },
     {
       "id": "DAV:52d42462-c1da-43ac-9dd7-d61459f9f465",
