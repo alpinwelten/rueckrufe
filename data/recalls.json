@@ -1,19 +1,19 @@
 {
   "meta": {
-    "generatedAt": "2026-12-23T13:58:25.097Z",
+    "generatedAt": "2026-12-23T23:10:17.526Z",
     "total": 245,
     "meldungen": 298,
-    "rawTotal": 265,
+    "rawTotal": 252,
     "scope": "eu-relevant",
     "droppedUsOnly": 31,
-    "uebernommen": 64,
+    "uebernommen": 77,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 21289,
+        "ms": 15228,
         "fetched": 92
       },
       {
@@ -21,16 +21,16 @@
         "label": "Hersteller-Seiten",
         "count": 81,
         "ok": false,
-        "ms": 96949,
-        "error": "Petzl, PIEPS",
-        "fetched": 73
+        "ms": 120158,
+        "error": "Petzl, Climbing Technology, PIEPS",
+        "fetched": 60
       },
       {
         "key": "DAV",
         "label": "DAV (alpenverein.de)",
         "count": 100,
         "ok": true,
-        "ms": 41371,
+        "ms": 65392,
         "fetched": 100
       },
       {
@@ -49,7 +49,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 137
       },
       {
@@ -57,7 +57,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 16
       },
       {
@@ -75,23 +75,25 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 9
       },
       {
         "key": "ClimbingTechnology",
         "label": "Climbing Technology",
-        "ok": true,
-        "found": 13,
+        "ok": false,
+        "found": 0,
+        "error": "fetch failed",
         "lastOk": "2026-12-23T13:58:25.097Z",
-        "lastFound": 13
+        "lastFound": 13,
+        "failSince": "2026-12-23T23:10:17.526Z"
       },
       {
         "key": "BlackDiamond",
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 8
       },
       {
@@ -99,7 +101,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 2
       },
       {
@@ -107,7 +109,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 7
       },
       {
@@ -115,7 +117,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 1
       },
       {
@@ -123,7 +125,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 2
       },
       {
@@ -131,7 +133,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -140,7 +142,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 5
       },
       {
@@ -148,7 +150,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 55
       },
       {
@@ -156,7 +158,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 2
       },
       {
@@ -174,7 +176,7 @@
         "label": "DAV",
         "ok": true,
         "found": 100,
-        "lastOk": "2026-12-23T13:58:25.097Z",
+        "lastOk": "2026-12-23T23:10:17.526Z",
         "lastFound": 100
       },
       {
@@ -5200,36 +5202,6 @@
       ]
     },
     {
-      "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
-      "source": "ClimbingTechnology",
-      "sourceLabel": "Climbing Technology",
-      "date": "2020-09-17",
-      "manufacturer": "Climbing Technology",
-      "title": "17 September 2020 Finch",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
-      "images": [],
-      "manufacturerName": "Climbing Technology",
-      "manufacturerUrl": "https://www.climbingtechnology.com/en/alerts",
-      "manufacturerHome": "https://www.climbingtechnology.com",
-      "brandKey": "climbingtechnology",
-      "sources": [
-        {
-          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
-          "source": "ClimbingTechnology",
-          "sourceLabel": "Climbing Technology",
-          "url": "https://www.climbingtechnology.com/en/alerts/17-september-2020-finch"
-        }
-      ]
-    },
-    {
       "id": "DAV:c04a816c-81a8-4461-ac07-cf82c183c402",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -5257,6 +5229,36 @@
           "source": "DAV",
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/vorsicht-bei-verwendung-von-koerbchen-steigeisen-mit-skischuhen_c04a816c-81a8-4461-ac07-cf82c183c402"
+        }
+      ]
+    },
+    {
+      "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
+      "source": "ClimbingTechnology",
+      "sourceLabel": "Climbing Technology",
+      "date": "2020-09-17",
+      "manufacturer": "Climbing Technology",
+      "title": "17 September 2020 Finch",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
+      "images": [],
+      "manufacturerName": "Climbing Technology",
+      "manufacturerUrl": "https://www.climbingtechnology.com/en/alerts",
+      "manufacturerHome": "https://www.climbingtechnology.com",
+      "brandKey": "climbingtechnology",
+      "sources": [
+        {
+          "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/17-september-2020-finch",
+          "source": "ClimbingTechnology",
+          "sourceLabel": "Climbing Technology",
+          "url": "https://www.climbingtechnology.com/en/alerts/17-september-2020-finch"
         }
       ]
     },
