@@ -1,19 +1,19 @@
 {
   "meta": {
-    "generatedAt": "2026-12-23T06:10:57.066Z",
+    "generatedAt": "2026-12-23T13:58:25.097Z",
     "total": 245,
     "meldungen": 298,
-    "rawTotal": 323,
+    "rawTotal": 265,
     "scope": "eu-relevant",
     "droppedUsOnly": 31,
-    "uebernommen": 6,
+    "uebernommen": 64,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 15802,
+        "ms": 21289,
         "fetched": 92
       },
       {
@@ -21,25 +21,26 @@
         "label": "Hersteller-Seiten",
         "count": 81,
         "ok": false,
-        "ms": 95776,
-        "error": "Petzl",
-        "fetched": 76
+        "ms": 96949,
+        "error": "Petzl, PIEPS",
+        "fetched": 73
       },
       {
         "key": "DAV",
         "label": "DAV (alpenverein.de)",
         "count": 100,
         "ok": true,
-        "ms": 125649,
+        "ms": 41371,
         "fetched": 100
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
         "count": 56,
-        "ok": true,
-        "ms": 7646,
-        "fetched": 55
+        "ok": false,
+        "ms": 21786,
+        "error": "produktwarnung.eu",
+        "fetched": 0
       }
     ],
     "checks": [
@@ -48,7 +49,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 137
       },
       {
@@ -56,7 +57,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 16
       },
       {
@@ -74,7 +75,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 9
       },
       {
@@ -82,7 +83,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 13
       },
       {
@@ -90,7 +91,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 8
       },
       {
@@ -98,7 +99,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 2
       },
       {
@@ -106,7 +107,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 7
       },
       {
@@ -114,7 +115,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 1
       },
       {
@@ -122,7 +123,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 2
       },
       {
@@ -130,7 +131,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -139,7 +140,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 5
       },
       {
@@ -147,7 +148,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 55
       },
       {
@@ -155,32 +156,36 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 2
       },
       {
         "key": "Pieps",
         "label": "PIEPS",
-        "ok": true,
-        "found": 3,
+        "ok": false,
+        "found": 0,
+        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
         "lastOk": "2026-12-23T06:10:57.066Z",
-        "lastFound": 3
+        "lastFound": 3,
+        "failSince": "2026-12-23T13:58:25.097Z"
       },
       {
         "key": "DAV",
         "label": "DAV",
         "ok": true,
         "found": 100,
-        "lastOk": "2026-12-23T06:10:57.066Z",
+        "lastOk": "2026-12-23T13:58:25.097Z",
         "lastFound": 100
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
-        "ok": true,
-        "found": 55,
+        "ok": false,
+        "found": 0,
+        "error": "Seite 1: fetch failed",
         "lastOk": "2026-12-23T06:10:57.066Z",
-        "lastFound": 56
+        "lastFound": 56,
+        "failSince": "2026-12-23T13:58:25.097Z"
       }
     ],
     "bySource": {
@@ -3011,39 +3016,6 @@
       ]
     },
     {
-      "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
-      "source": "Pieps",
-      "sourceLabel": "PIEPS",
-      "date": "2024-01-01",
-      "manufacturer": "PIEPS",
-      "title": "PIEPS PRO IPS – Freiwilliger Produktrückruf",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.pieps.com/2024-pieps-pro-ips-recall/",
-      "images": [],
-      "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
-      "manufacturerHome": "https://www.pieps.com",
-      "brandKey": "pieps",
-      "nurJahr": true,
-      "sources": [
-        {
-          "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
-          "source": "Pieps",
-          "sourceLabel": "PIEPS",
-          "url": "https://www.pieps.com/2024-pieps-pro-ips-recall/"
-        }
-      ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
-    },
-    {
       "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -3079,6 +3051,39 @@
           "name": "Black Diamond"
         }
       ]
+    },
+    {
+      "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+      "source": "Pieps",
+      "sourceLabel": "PIEPS",
+      "date": "2024-01-01",
+      "manufacturer": "PIEPS",
+      "title": "PIEPS PRO IPS – Freiwilliger Produktrückruf",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.pieps.com/2024-pieps-pro-ips-recall/",
+      "images": [],
+      "manufacturerName": "PIEPS",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
+      "manufacturerHome": "https://www.pieps.com",
+      "brandKey": "pieps",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+          "source": "Pieps",
+          "sourceLabel": "PIEPS",
+          "url": "https://www.pieps.com/2024-pieps-pro-ips-recall/"
+        }
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2023/11/27/warnung-edelrid-ruft-zur-ueberpruefung-bestimmter-mega-jul-sicherungs-und-abseilgeraete-auf/30079",
