@@ -166,8 +166,8 @@ test('Skylotec BREASEY: Atemschutzmaske, die zwei Meldungen sind unterscheidbar'
 });
 
 test('Proxy liefert die Seite zeitweise ohne Liste: neuer Versuch ohne Zwischenspeicher', async (t) => {
-  const hub = HUBS.find((h) => h.source === 'Petzl');
-  const voll = '### [RECALL OF NEWTON](https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton/2025-NEWTON.html)\n\nMarch 4, 2025';
+  const hub = HUBS.find((h) => h.source === 'DMM');
+  const voll = '[Dragon Cam recall - 24/01/2011](https://dmmwales.com/pages/dragon-cam-recall)';
   const kopf = [];
   mitNetz(t, async (_, o) => { kopf.push(o.headers['X-No-Cache']); return new Response(kopf.length < 3 ? '2 results' : voll); });
   const r = await fetchHub(hub);

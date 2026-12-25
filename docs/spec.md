@@ -58,7 +58,7 @@ Safety Gate war bis zum 20.12.2026 eine Quelle. Die EU sperrt automatische Abruf
 Die Warnhinweis-/Safety-Alert-Übersichtsseiten der Hersteller (`scripts/lib/fetch-manufacturers.js`), aktuell:
 
 - **EDELRID** – `https://edelrid.com/de-de/service/warnhinweis` (nur DE-Hub; der EN-Hub spiegelt dieselben Rückrufe),
-- **Petzl** – `https://www.petzl.com/INT/en/Professional/safety-alerts` (Datum aus der URL, Muster `YYYY-M-D`).
+- **Petzl** – `https://www.petzl.com/INT/en/Professional/safety-alerts` (direkt; Datum als Textzeile unter dem Link, früher in der URL). Bis zum 25.12.2026 über den Proxy, der die Seite ab dem 22.12. ohne die Meldungsliste lieferte.
 
 Aus den Hubs werden Detail-Links per Regex (`linkRe`) extrahiert und zu Einträgen normalisiert. Best-effort: bricht eine Seite ihren Aufbau, liefert der Scraper `[]` zurück, ohne den Build zu gefährden. Ebenso gelesen werden Climbing Technology (direkt) sowie Mammut, SKYLOTEC, Black Diamond, Beal, DMM und Sterling Rope (Proxy); Adressen und Muster stehen in `HUBS`.
 

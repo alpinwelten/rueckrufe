@@ -33,6 +33,30 @@ March 4, 2025
   assert.deepEqual(r.records.map((x) => x.date), ['2025-03-04', '2026-01-01']); // ohne Datumszeile: nur Jahr
 });
 
+test('Petzl: direkt abgerufene Seite liefert Titel und Datum aus der Kachel', () => {
+  // Aufbau vom 25.12.2026: Bildlink ohne Text, dann zweimal der Titel, darunter das Datum
+  const kachel = (pfad, titel, datum) => `<div class="safety-tile">
+    <a href="${pfad}" role="presentation" tabindex="-1" aria-hidden="true" ><img alt="${titel}" /></a>
+    <h3 class="pdp-link "><a class="link" href="${pfad}" >
+        ${titel}
+    </a></h3>
+    <p class="pdp-link "><a class="link" href="${pfad}">
+        ${titel}
+    </a></p>
+    ${datum && `<p class="text-body2-font gray33 mb-0">${datum}</p>`}
+  </div>`;
+  const b = '/int/en/professional/safety-alerts';
+  const html = kachel(`${b}/astro-alert/2026-ASTRO_PRO_a7CbK0000000cy9UAA.html`, 'ASTRO harness safety alert', '')
+    + kachel(`${b}/recall-of-newton/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html`, 'RECALL OF NEWTON HARNESSES', 'March 4, 2025');
+  assert.equal(hub('Petzl').via, 'direct');
+  const { records, found } = parseHub(hub('Petzl'), html);
+  assert.equal(found, 2);
+  assert.deepEqual(records.map((x) => x.title), ['ASTRO harness safety alert', 'RECALL OF NEWTON HARNESSES']);
+  // Ohne Datumszeile nur das Jahr, nie das Datum der nächsten Kachel
+  assert.deepEqual(records.map((x) => [x.date, !!x.nurJahr]), [['2026-01-01', true], ['2025-03-04', false]]);
+  assert.equal(records[1].id, `Petzl:https://www.petzl.com${b}/recall-of-newton/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html`);
+});
+
 test('Petzl: frühere Adressform mit Datum bleibt lesbar', () => {
   const r = parseHub(hub('Petzl'), '[Some harness alert](https://www.petzl.com/INT/en/Professional/safety-alerts/2026-2-23/ASTRO-and-CANYON)');
   assert.equal(r.records[0].date, '2026-02-23');

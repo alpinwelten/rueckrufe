@@ -1,7 +1,7 @@
 // fetch-manufacturers.js — Hersteller-Rückrufseiten.
 // Best-Effort: extrahiert Detail-Links aus den Rückruf-Hubs. Direkte Hubs
-// (Edelrid) werden per curl gelesen; JS-gerenderte / bot-geschützte Hubs
-// (Petzl, Mammut, Skylotec) über den r.jina.ai-Proxy als Markdown. Bricht bei
+// (Edelrid, Petzl) werden per curl gelesen; JS-gerenderte / bot-geschützte Hubs
+// (Mammut, Skylotec) über den r.jina.ai-Proxy als Markdown. Bricht bei
 // Seitenumbau sauber ab (leeres Ergebnis), ohne den Gesamt-Build zu gefährden.
 import { fetchText, fetchViaProxy, sleep } from './http.js';
 import { einzeilig } from './log.js';
@@ -19,12 +19,13 @@ export const HUBS = [
     linkRe: /\/de-de\/service\/warnhinweis\/[a-z0-9-]{6,}/i,
   },
   {
-    // Proxy – Liste ist JS-gerendert. Seit Juli 2026 steht das Datum als Textzeile unter
-    // dem Link (/safety-alerts/<slug>/<id>.html), vorher im Pfad (/safety-alerts/JJJJ-MM-TT/…).
-    source: 'Petzl', sourceLabel: 'Petzl', brandKey: 'petzl', via: 'proxy', base: 'https://www.petzl.com',
+    // Direkt (seit 25.12.2026) – die Seite enthält die Liste, der Proxy ließ sie tagelang weg.
+    // Seit Juli 2026 steht das Datum als Textzeile unter dem Link (/safety-alerts/<slug>/<id>.html),
+    // vorher im Pfad (/safety-alerts/JJJJ-MM-TT/…). Der erste Link je Meldung ist nur das Bild.
+    source: 'Petzl', sourceLabel: 'Petzl', brandKey: 'petzl', via: 'direct', base: 'https://www.petzl.com',
     url: 'https://www.petzl.com/INT/en/Professional/safety-alerts', hostMust: 'petzl.com',
     linkRe: /\/safety-alerts\/(?:\d{4}-\d{1,2}-\d{1,2}\/[a-z0-9-]{4,}|[^/?#]+\/[^/?#]+\.html)/i,
-    dateFromUrl: /\/(\d{4})-(\d{1,2})-(\d{1,2})\//, dateAfterLink: true,
+    dateFromUrl: /\/(\d{4})-(\d{1,2})-(\d{1,2})\//, dateAfterLink: true, bildlinkZuerst: true,
   },
   {
     // Proxy – Newsroom mischt Marketing & Rückrufe; Slug muss Rückruf-Begriff enthalten.
@@ -154,10 +155,15 @@ function dateFromSlug(url) {
 }
 
 // Datum als Textzeile kurz hinter dem Link: "March 4, 2025".
+// Im Markdown folgt es auf „)“, im HTML (dort steht nur der Pfad) auf das Ende des Links.
 function dateAfterLink(content, url) {
-  const i = content.lastIndexOf(url);
-  if (i < 0) return null;
-  const m = content.slice(i + url.length, i + url.length + 80).match(/^\)\s+([A-Z][a-z]+) (\d{1,2}), (20\d\d)\b/);
+  const DATUM = /^\s*([A-Z][a-z]+) (\d{1,2}), (20\d\d)\b/;
+  const hinter = (s, n) => {
+    const i = content.lastIndexOf(s);
+    return i < 0 ? '' : content.slice(i + s.length, i + s.length + n);
+  };
+  const html = hinter(`href="${new URL(url).pathname}"`, 1000).match(/^[^<>]*>[^<>]*<\/a>([\s\S]*)/);
+  const m = html ? stripTags(html[1]).match(DATUM) : hinter(`${url})`, 80).match(DATUM);
   const name = m && m[1].toLowerCase();
   const month = name && Object.hasOwn(MONTHS, name) && MONTHS[name];
   return month ? `${m[3]}-${pad(month)}-${pad(m[2])}` : null;
@@ -237,7 +243,8 @@ function scrapeLinks(hub, content) {
   const candidates = new Map(); // url -> Linktext
   for (const link of extractAllLinks(content)) {
     const url = absUrl(link.href, hub.base);
-    if (url && !candidates.has(url)) candidates.set(url, link.text || '');
+    if (!url) continue;
+    if (!candidates.has(url) || (hub.bildlinkZuerst && !candidates.get(url))) candidates.set(url, link.text || '');
   }
   if (hub.rawScan) {
     const rawRe = new RegExp(hub.linkRe.source, 'gi');
@@ -480,8 +487,8 @@ export function parseHub(hub, content) {
   return { records, found };
 }
 
-// Manche Seiten liefert der Proxy zeitweise ohne die Meldungsliste (Petzl: „2 results“ ohne
-// Einträge, gemessen 12.12.2026). Nach einer Pause kommt sie meist vollständig.
+// Manche Seiten liefert der Proxy zeitweise ohne die Meldungsliste (so Petzl am 12.12.2026,
+// deshalb seit dem 25.12. direkt gelesen). Nach einer Pause kommt sie meist vollständig.
 const PROXY_VERSUCHE = 4;
 // Gesund dauern alle Hubs zusammen rund 40 s. Hängt der Proxy, müssen die übrigen Quellen
 // trotzdem drankommen: erst fallen die Wiederholungen weg, dann die restlichen Hubs.

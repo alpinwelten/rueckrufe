@@ -13,7 +13,7 @@ Rückruf-Radar bündelt Produktrückrufe und Sicherheitshinweise zu **PSAgA** (P
 Die Daten stammen aus vier Quellengruppen:
 
 - **US CPSC** – die REST-API der Consumer Product Safety Commission (`saferproducts.gov`), gefiltert nach Domänenbegriffen und bekannten Marken.
-- **Hersteller-Rückrufseiten** – die Warnhinweis-/Safety-Alert-Hubs von 14 Herstellern. Direkt: **EDELRID**, **Climbing Technology**, **Grivel**, **MSA Safety** (nur Absturzsicherung), **Blue Ice** und **PIEPS**. Über den `r.jina.ai`-Proxy (JS-gerendert/bot-geschützt): **Petzl**, **Mammut**, **SKYLOTEC**, **Black Diamond**, **Beal**, **DMM**, **Sterling Rope** und **CAMP**. Was je Seite gelesen und gefiltert wird, steht in `docs/spec.md`, Abschnitt Hersteller-Hubs. Jeder Hub ist domain-gebunden (keine Fremdmarken-Fehlzuordnung; Skylotec/BD-Seiten verlinken auch Fremdmarken) und hängt seine Marke per Schlüssel an (`attachKnownBrand`), unabhängig von der `ambiguous`-Heuristik.
+- **Hersteller-Rückrufseiten** – die Warnhinweis-/Safety-Alert-Hubs von 14 Herstellern. Direkt: **EDELRID**, **Petzl**, **Climbing Technology**, **Grivel**, **MSA Safety** (nur Absturzsicherung), **Blue Ice** und **PIEPS**. Über den `r.jina.ai`-Proxy (JS-gerendert/bot-geschützt): **Mammut**, **SKYLOTEC**, **Black Diamond**, **Beal**, **DMM**, **Sterling Rope** und **CAMP**. Was je Seite gelesen und gefiltert wird, steht in `docs/spec.md`, Abschnitt Hersteller-Hubs. Jeder Hub ist domain-gebunden (keine Fremdmarken-Fehlzuordnung; Skylotec/BD-Seiten verlinken auch Fremdmarken) und hängt seine Marke per Schlüssel an (`attachKnownBrand`), unabhängig von der `ambiguous`-Heuristik.
 - **Sammelquellen** – Listen, die Rückrufe vieler Bergsportmarken führen: **DAV** (alpenverein.de, „Rückrufe & Warnhinweise“) und **produktwarnung.eu** (Rubrik Bergsport). Übernommen werden nur Titel, Datum und Link, keine Texte und keine Bilder.
 
 Melden mehrere Quellen denselben Rückruf, zeigt die App **eine Zeile** und darin „Auch gemeldet bei“ mit Quelle, Datum und Link. Meldet ein Hersteller mehrmals zum selben Produkt (derzeit bei Grivel erkannt), führt seine jüngste Meldung die Zeile, die älteren stehen darin unter „Frühere Meldungen des Herstellers“. Suche und Filter treffen auch diese Meldungen, und die Zeile zeigt die höchste Stufe aller Meldungen.
@@ -41,7 +41,7 @@ Es gibt **kein** Live-Scraping im Browser. Ein **GitHub-Actions-Cron** (alle 6 h
                             ▼
    ┌──────────┐ ┌─────────────────────────┐ ┌───────────────────┐
    │ US CPSC  │ │ Hersteller-Hubs (14)    │ │ Sammelquellen     │
-   │ REST-API │ │ 6 direkt, 8 über Proxy  │ │ DAV (HTML)        │
+   │ REST-API │ │ 7 direkt, 7 über Proxy  │ │ DAV (HTML)        │
    │          │ │ (Liste siehe oben)      │ │ produktwarnung.eu │
    │          │ │                         │ │ (RSS)             │
    └────┬─────┘ └───────────┬─────────────┘ └─────────┬─────────┘
