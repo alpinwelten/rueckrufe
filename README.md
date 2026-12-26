@@ -82,7 +82,7 @@ python3 -m http.server 8099
 open http://localhost:8099
 ```
 
-Für die Markierung „neu“ beim Ansehen `?seit=JJJJ-MM-TT` an die Adresse hängen (speichert nichts; ein Tag, den es nicht gibt, etwa der 31. Februar, wird übergangen). Der Service Worker ist an: Nach Änderungen an statischen Dateien die Cache-Version in `sw.js` hochzählen und lokal mit frischem Browserprofil prüfen. Icons neu erzeugen: `python3 scripts/make-icons.py` (braucht Pillow).
+Für die Markierung „neu“ beim Ansehen `?seit=JJJJ-MM-TT` an die Adresse hängen (speichert nichts; ein Tag, den es nicht gibt, etwa der 31. Februar, wird übergangen). Der Service Worker ist an: Nach Änderungen an statischen Dateien die Cache-Version in `sw.js` hochzählen und lokal mit frischem Browserprofil prüfen. Icons neu erzeugen: `npm run icons` (aus `icons/icon.svg`, braucht Google Chrome).
 
 Der Build ist isoliert pro Quelle: schlägt z. B. der Hersteller-Scraper fehl, entstehen trotzdem Daten aus CPSC, DAV und produktwarnung.eu.
 
