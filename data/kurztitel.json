@@ -243,5 +243,355 @@
     "id": "MSA:https://assetlibrary.msasafety.com/asset/f54e8ad1-bcef-4f84-a56a-094f720c2833/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester.pdf",
     "original": "Inspection Notice - MSA Latchways Guided Type Fall Arrester",
     "kurz": "Mitlaufende Auffanggeräte Latchways: Sicherungsstift am Wirbel kann fehlen, Verbindung kann sich lösen"
+  },
+  {
+    "id": "DAV:ecb7f53c-216b-4f3e-896b-6f6e56d8cf5a",
+    "original": "Sicherheitswarnung und Rückruf Namah Seile – Seile des Herstellers Namah",
+    "kurz": "Kletterseile Lynx 8,4 mm und Genius 8,4 mm: können schon nach wenigen Stürzen versagen"
+  },
+  {
+    "id": "DAV:175b8b83-e80b-405e-8e44-9188cbb5e470",
+    "original": "Sicherheitshinweis C.A.M.P. Eisgeräte – Sicherheitshinweis Schraubverbindungen",
+    "kurz": "Eisgeräte X-DREAM, X-DREAM TOTAL DRY, X-ALL MOUNTAIN, Schraubenset X-BOLT: Griff oder Haue kann sich lösen"
+  },
+  {
+    "id": "DAV:c29c557f-020f-4148-8614-37df6df1ceee",
+    "original": "GRIVEL Steigeisen: Sicherheitswarnung – Sicherheitswarnung zu EVO-Kipphebel und…",
+    "kurz": "Steigeisen RAMBO 4 CRAMP-O-MATIC EVO: hinterer Bügel kann sich zu leicht lösen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
+    "original": "Aufruf zur Überprüfung von Petzl SIMBA- und SWAN EASYFIT Klettergurten",
+    "kurz": "Gurte SIMBA und SWAN EASYFIT: Niete an der Schnalle kann fehlen, Schnalle kann sich öffnen"
+  },
+  {
+    "id": "DAV:339636fc-46e4-4b3f-8571-7e8048dd34b5",
+    "original": "Defekte Verschlüsse an OCUN Karabinern – Rückruf",
+    "kurz": "Karabiner Condor HMS Triple (bestimmte Chargen): Fehler am Karabinerverschluss"
+  },
+  {
+    "id": "DAV:f56edf3a-4907-460a-9ead-e14143fdf8fd",
+    "original": "Sicherheitswarnung PETZL SIMBA / SWAN",
+    "kurz": "Gurte SIMBA und SWAN EASYFIT: Niete an der Schnalle kann fehlen, Schnalle kann sich öffnen"
+  },
+  {
+    "id": "DAV:c3a41e88-d6f4-40ab-9733-15862d38c4ac",
+    "original": "Sicherheitswarnung Petzl Eisgeräte – Rückruf",
+    "kurz": "Eisgeräte NOMIC und ERGONOMIC: Schaft kann brechen"
+  },
+  {
+    "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/Phase_2_Corrective_Action_Notice_EN_Rambo4.pdf?v=1768561326",
+    "original": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION NOTICE",
+    "kurz": "Steigeisen RAMBO 4 CRAMP-O-MATIC EVO: hinterer Bügel kann sich zu leicht lösen"
+  },
+  {
+    "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/G-01_ENG_Preliminary_Customer_Recall_Notice_with_Identification_Rambo4Evo.pdf?v=1768376898",
+    "original": "RAMBO4 CRAMP-O-MATIC EVO: PRELIMINARY SAFETY RECALL",
+    "kurz": "Steigeisen RAMBO 4 CRAMP-O-MATIC EVO: hinterer Bügel kann sich zu leicht lösen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/07/27/rueckruf-c-a-m-p-startet-sicherheitsrueckruf-zu-bestimmten-nimbus-lock-karabinern/34871",
+    "original": "Rückruf: C.A.M.P. startet Sicherheitsrückruf zu bestimmten Nimbus Lock-Karabinern",
+    "kurz": "Karabiner Nimbus Lock: Schließmechanik kann brechen, Schnapper bleibt dann offen"
+  },
+  {
+    "id": "DAV:bdf27bc4-8f02-4efb-bf61-6de5df8ada33",
+    "original": "Deuter ruft Kinderschlafsack zurück – Achtung: Erstickungsgefahr",
+    "kurz": "Kinderschlafsack Micro Star: Kinder können durch die Halsöffnung hineinrutschen, Erstickungsgefahr"
+  },
+  {
+    "id": "DAV:68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
+    "original": "Rückruf: Klettersteigset von Mammut – Sicherheitsmängel entdeckt",
+    "kurz": "Klettersteigsets Skywalker Pro und Skywalker Pro Turn: Karabiner lässt sich ohne Entriegeln öffnen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/28/rueckruf-mammut-ruft-klettersteigsets-skywalker-pro-via-ferrata-zurueck/33893",
+    "original": "Rückruf: Mammut ruft Klettersteigsets Skywalker Pro Via Ferrata zurück",
+    "kurz": "Klettersteigsets Skywalker Pro und Skywalker Pro Turn: mögliches Problem am Karabinerverschluss"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/14/rueckruf-petzl-ruft-bestimmte-chargen-der-gurtreihe-swan-easyfit-zurueck/33804",
+    "original": "Rückruf: Petzl ruft bestimmte Chargen der Gurtreihe SWAN EASYFIT zurück",
+    "kurz": "Klettergurt SWAN EASYFIT (Baujahr 2022): FAST-LT-Schnalle teils fehlerhaft, Sturzgefahr"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/14/rueckruf-petzl-ruft-bestimmte-chargen-der-gurtreihe-newton-zurueck/33795",
+    "original": "Rückruf: Petzl ruft bestimmte Chargen der Gurtreihe NEWTON zurück",
+    "kurz": "Gurte NEWTON, NEWTON FAST und NEWTON EASYFIT (2022): FAST-LT-Schnalle teils fehlerhaft, Sturzgefahr"
+  },
+  {
+    "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
+    "original": "Petzl Gurte Newton, Fast und Easyfit – Rückruf",
+    "kurz": "Gurte NEWTON, NEWTON FAST und NEWTON EASYFIT (2022): FAST-LT-Schnalle teils fehlerhaft, Sturzgefahr"
+  },
+  {
+    "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html",
+    "original": "RECALL OF NEWTON, NEWTON FAST, AND NEWTON EASYFIT HARNESSES - EUROPEAN VERSIONS",
+    "kurz": "Gurte NEWTON, NEWTON FAST und NEWTON EASYFIT (2022): FAST-LT-Schnalle teils fehlerhaft, Sturzgefahr"
+  },
+  {
+    "id": "DAV:328e8e71-a497-42bb-a9bf-3f94532fd3ef",
+    "original": "Black Diamond ruft Klettergurt zurück – Vorsicht: Verletzungsgefahr",
+    "kurz": "Klettergurt Vision: Material und Konstruktion können vorzeitig verschleißen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2025/02/28/rueckruf-verletzungsgefahr-black-diamond-equipment-ruft-vision-klettergurte-zurueck/33672",
+    "original": "Rückruf: Verletzungsgefahr – Black Diamond Equipment ruft Vision Klettergurte zurück",
+    "kurz": "Klettergurt Vision: Material und Konstruktion können vorzeitig verschleißen"
+  },
+  {
+    "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+    "original": "Überprüfung: Klettersteigset von Edelrid – Technische Mängel",
+    "kurz": "Klettersteigset CABLE COMFORT TRI: Festigkeitsschwankungen am Dreifachwirbel möglich"
+  },
+  {
+    "id": "DAV:06558d0b-3974-44ac-adde-6ccfe63043e5",
+    "original": "Rückruf: LVS-Gerät von Black Diamond – Mögliche Fehlfunktion",
+    "kurz": "LVS-Gerät Recon LT: Schalterkontakt kann korrodieren, Gerät kann ausfallen"
+  },
+  {
+    "id": "DAV:ed7a952c-0631-438f-a51c-f27e9520ca8d",
+    "original": "ARVA ruft LVS-Gerät NEO BT PRO zurück – Freiwilliger Rückruf LVS-Gerät",
+    "kurz": "LVS-Gerät NEO BT PRO: defektes Bauteil kann Batterie entladen, Senden und Suchen fallen dann aus"
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/recon-lt-recall-2025",
+    "original": "Recon LT Beacon Recall",
+    "kurz": "LVS-Gerät Recon LT: Schalterkontakt kann korrodieren, Gerät kann ausfallen"
+  },
+  {
+    "id": "DAV:1b6695f3-c422-4c8f-b738-c53c078e6809",
+    "original": "Selbstsicherungsautomat TRUBLUE IQ/IQ+ – Warnhinweis Rückzugsfunktion",
+    "kurz": "Selbstsicherungsautomaten TRUBLUE iQ und iQ+: Einzug kann versagen"
+  },
+  {
+    "id": "DAV:082c840c-cb3f-4fa2-a343-20611b59749b",
+    "original": "Rückruf: LVS-Gerät PIEPS PRO IPS – Fehlerhafter Batteriekontakt möglich",
+    "kurz": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/22/rueckruf-bestimmter-lawinenverschuettetensuchgeraete-pieps-pro-ips/32778",
+    "original": "Rückruf bestimmter Lawinenverschüttetensuchgeräte PIEPS PRO IPS",
+    "kurz": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/14/rueckruf-edelrid-ruft-klettersteigsets-cable-comfort-tri-zurueck/32678",
+    "original": "Rückruf: EDELRID ruft Klettersteigsets CABLE COMFORT TRI zurück",
+    "kurz": "Klettersteigset CABLE COMFORT TRI: Festigkeitsschwankungen am Dreifachwirbel möglich"
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
+    "original": "PIEPS Pro IPS",
+    "kurz": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
+  },
+  {
+    "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+    "original": "PIEPS PRO IPS – Freiwilliger Produktrückruf",
+    "kurz": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2023/11/20/sicherheitsmangel-kletterausruester-petzl-warnt-vor-bestimmten-astro-und-canyon-guide-gurten/30044",
+    "original": "Sicherheitsmangel: Kletterausrüster Petzl warnt vor bestimmten ASTRO und CANYON GUIDE Gurten",
+    "kurz": "Gurte ASTRO und CANYON GUIDE: ventrale Befestigungsöse kann sich unbeabsichtigt öffnen"
+  },
+  {
+    "id": "DAV:e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
+    "original": "Gurte Astro und Canyon Guide – Überprüfungsaufruf Petzl Gurtsysteme",
+    "kurz": "Gurte ASTRO BOD FAST, ASTRO SIT FAST und CANYON GUIDE: D-Ring kann sich lösen"
+  },
+  {
+    "id": "DAV:db273bbd-b692-4004-89aa-8db0dc224a1a",
+    "original": "Skitourenbindungen von Atomic, Salomon,… – Rückruf",
+    "kurz": "Skitourenbindungen Backland, MTN und Tracer: Achse am Vorderbacken kann brechen, Schuh kann sich lösen"
+  },
+  {
+    "id": "DAV:882f323d-62b1-421d-b6ce-f89e1d660bc7",
+    "original": "Wild Country Klemmkeile Superlight Rocks… – Freiwilliger Rückruf",
+    "kurz": "Klemmkeile Superlight Rocks Größe 1–6: Korrosion in der Klemmhülse, Keil kann beim Sturz versagen"
+  },
+  {
+    "id": "DAV:7a4fad04-d5d4-4838-918c-715e49fff16e",
+    "original": "Black Diamond Recon LT – Freiwilliger Rückruf",
+    "kurz": "LVS-Gerät Recon LT: kann ungewollt in den Suchmodus wechseln"
+  },
+  {
+    "id": "DAV:4bb1701c-1f55-482c-9144-79e8a54d8426",
+    "original": "LVS-Geräte Tracker4 von BCA – Freiwilliger Rückruf",
+    "kurz": "LVS-Gerät Tracker4: Schalter kann sich lösen, Gerät dann nicht mehr ein- oder ausschaltbar"
+  },
+  {
+    "id": "DAV:83492699-ec0c-47cc-9243-87e4a6abdba0",
+    "original": "Petzl Trac Club-Seilrollen – Rückruf",
+    "kurz": "Seilrolle TRAC CLUB: kann an der hinteren Auflage brechen, Absturzgefahr"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2022/04/01/rueckruf-bruchrisiko-petzl-ruft-trac-club-seilrollen-fuer-den-einsatz-im-hochseilgarten-zurueck/25812",
+    "original": "Rückruf: Bruchrisiko – Petzl ruft „TRAC CLUB-Seilrollen“ für den Einsatz im Hochseilgarten zurück",
+    "kurz": "Seilrolle TRAC CLUB: kann an der hinteren Auflage brechen, Absturzgefahr"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2022/01/27/rueckruf-petzl-ruft-bestimmte-pirana-abseilgeraete-zurueck/25328",
+    "original": "Rückruf: Petzl ruft bestimmte „PIRANA-Abseilgeräte“ zurück",
+    "kurz": "Abseilgerät PIRANA: Seil kann in der Blockierrille klemmen, unter Wasserfällen droht Ertrinken"
+  },
+  {
+    "id": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
+    "original": "Petzl PIRANA-Abseilgeräte – Rückruf",
+    "kurz": "Abseilgerät PIRANA: Seil kann in der Blockierrille klemmen, unter Wasserfällen droht Ertrinken"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2021/11/17/rueckruf-petzl-ruft-verbindungsmittel-fuer-klettersteige-scorpio-eashook-zurueck/24725",
+    "original": "Rückruf: Petzl ruft Verbindungsmittel für Klettersteige SCORPIO EASHOOK zurück",
+    "kurz": "Klettersteigset Scorpio Eashook: Schließautomatik der Karabiner kann versagen"
+  },
+  {
+    "id": "DAV:5d6c0258-3bea-4865-b372-81bf19c00dfb",
+    "original": "Petzl Scorpio Eashook-Verbindungsmittel… – Rückruf",
+    "kurz": "Klettersteigset Scorpio Eashook: Schließautomatik der Karabiner kann versagen"
+  },
+  {
+    "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
+    "original": "PIEPS DSP-Serie – Freiwilliger Austausch des Tragesystems",
+    "kurz": "LVS-Geräte PIEPS DSP Pro, DSP Pro Ice, DSP Sport: neues Tragesystem soll den Sendemodus sicher verriegeln"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2020/11/04/rueckruf-unfallgefahr-decathlon-ruft-klettersteigsets-vitalink-der-marke-simond-zurueck/21289",
+    "original": "Rückruf: Unfallgefahr – Decathlon ruft Klettersteigsets Vitalink der Marke Simond zurück",
+    "kurz": "Klettersteigset Vitalink: Schnapper am Karabiner kann offen bleiben"
+  },
+  {
+    "id": "DAV:d4e4328a-ad38-424c-81a5-2ff86da952a1",
+    "original": "Klettersteigset Vitalink von Simond – Decathlon Rückruf",
+    "kurz": "Klettersteigset Vitalink: Schnapper am Karabiner kann offen bleiben"
+  },
+  {
+    "id": "DAV:c04a816c-81a8-4461-ac07-cf82c183c402",
+    "original": "Körbchen-Steigeisen in Kombination mit… – Anwendungshinweis",
+    "kurz": "Steigeisen mit genietetem Korbbügel: Skischuh-Inserts verschleißen die Nieten, Halt kann verloren gehen"
+  },
+  {
+    "id": "DAV:0a8e63dd-b2ac-4139-a9af-ce5374fa85e4",
+    "original": "UIAA warnt vor starkem Verschleiß bei… – Warnhinweis",
+    "kurz": "Canyoninggurte: aggressive Umgebung kann früh zu starkem Verschleiß und Festigkeitsverlust führen"
+  },
+  {
+    "id": "Pieps:https://www.pieps.com/dsp/",
+    "original": "PIEPS DSP SPORT – PIEPS DSP PRO – PIEPS DSP PRO ICE – Freiwilliger Produktrückruf Tragesystem",
+    "kurz": "LVS-Geräte PIEPS DSP Pro, DSP Pro Ice, DSP Sport: neues Tragesystem soll den Sendemodus sicher verriegeln"
+  },
+  {
+    "id": "DAV:0262e33b-c8f3-4335-a331-9037bbe802e3",
+    "original": "Autobelay Produkte von Perfect Descent – Rückruf",
+    "kurz": "Selbstsicherungsautomaten Perfect Descent 220 (auch Speed Drive, Direct Drive): Einziehfeder kann brechen"
+  },
+  {
+    "id": "DAV:d6ad336d-4f15-46a5-8b73-074593d446d8",
+    "original": "Decathlon Sicherungsgerät \"Toucan Light\"… – Rückruf",
+    "kurz": "Sicherungsgerät Toucan Light: belastet ein Nachsteiger das Seil, wird beim Sichern zweier der andere blockiert"
+  },
+  {
+    "id": "DAV:5617698e-52fa-4ffb-b429-3226ff6ea1d0",
+    "original": "Decathlon Schraubkarabiner Rocky – Rückruf",
+    "kurz": "Schraubkarabiner Rocky: Fehlmontage, Verschluss kann sich im Gebrauch entriegeln"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/23/rueckruf-unfallgefahr-decathlon-ruft-schraubkarabiner-rocky-der-marke-simond-zurueck/14575",
+    "original": "Rückruf: Unfallgefahr – Decathlon ruft Schraubkarabiner Rocky der Marke Simond zurück",
+    "kurz": "Schraubkarabiner Rocky: Fehlmontage, Verschluss kann sich im Gebrauch entriegeln"
+  },
+  {
+    "id": "DAV:0f46ac43-f676-44dc-850e-ef7e0a0dd037",
+    "original": "Nicht-normkonforme Kletterausrüstung im… – Warnung",
+    "kurz": "Bergsportprodukte aus dem Online-Handel: gefälschte CE-Kennzeichnung"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2019/01/11/rapex-meldung-warnung-vor-verschiedener-kletterausruestung/12246",
+    "original": "Rapex-Meldung: Warnung vor verschiedener Kletterausrüstung",
+    "kurz": "Klettergurte von NTR / Ropes & Belts und GHB, Kletterseil von AL-NASR: nicht normgerecht"
+  },
+  {
+    "id": "DAV:17ea7ce2-0dd6-46d3-af95-5871c5a73ead",
+    "original": "Update: Sicherheitsproblem bei… – Neue Informationen vom Hersteller",
+    "kurz": "Umlenkketten von Fixe mit Markierung INOX: Kettenglieder können reißen"
+  },
+  {
+    "id": "DAV:4be268b5-1735-4d65-96de-b5e83263115b",
+    "original": "Omega Pacific Karabiner – Rückruf",
+    "kurz": "Karabiner der Serie G-First von Omega Pacific: Karabiner kann eventuell brechen"
+  },
+  {
+    "id": "DAV:d8fcc31d-9982-4f9e-a6f3-fe34c05ac699",
+    "original": "Black Diamond Klettersteigsets, CAMs &… – Vorsorglicher Rückruf",
+    "kurz": "Black Diamond Easy Rider, Iron Cruiser, Index und Camalot: Herstellungsfehler möglich"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-black-diamond-ruft-camalots-wegen-moeglichem-herstellungsfehler-zurueck/2449",
+    "original": "Rückruf: Black Diamond ruft Camalots™ wegen möglichem Herstellungsfehler zurück",
+    "kurz": "Klemmgeräte Camalot und Camalot Ultralight: Achsen eventuell nicht richtig vernietet, Gerät kann versagen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-sicherheitsueberpruefung-fuer-index-steigklemmen-aufgrund-moeglicher-herstellungsfehler/2444",
+    "original": "Rückruf: Sicherheitsüberprüfung für Black Diamond Index Steigklemmen aufgrund möglicher Herstellungsfehler",
+    "kurz": "Steigklemme Index: Niete eventuell falsch eingesetzt, Klemme kann sich vom Seil lösen"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-black-diamond-ruft-easy-rider-und-iron-cruiser-klettersteigsets-zurueck/2439",
+    "original": "Rückruf: Black Diamond ruft Easy Rider und Iron Cruiser Klettersteigsets zurück",
+    "kurz": "Klettersteigsets Easy Rider und Iron Cruiser: Sicherheitsnaht kann fehlen, Verbindungsmittel versagen dann"
+  },
+  {
+    "id": "Produktwarnung:https://www.produktwarnung.eu/2016/02/05/rueckruf-black-diamond-equipment-startet-sicherheitsu%cc%88berpru%cc%88fung-von-karabinern-und-express-sets/1731",
+    "original": "Rückruf: Black Diamond Equipment startet Sicherheitsüberprüfung von Karabinern und Express-Sets",
+    "kurz": "Karabiner und Express-Sets von Black Diamond: Schnapper oder Verschlusshülse eventuell defekt"
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/klettersteigsets-edelrid-2012",
+    "original": "Klettersteigsets EDELRID 2012",
+    "kurz": "Klettersteigsets Cable und Brenta Comfort (2010–2012): Bänder der Karabineräste können zu schwach werden"
+  },
+  {
+    "id": "CPSC:549",
+    "original": "Avalung Backpacks Recalled by Black Diamond Equipment Due to Suffocation Hazard",
+    "kurz": "Lawinenrucksäcke Avalung (Modelljahr 2010): Ansaugschlauch kann bei Kälte reißen, Erstickungsgefahr"
+  },
+  {
+    "id": "CPSC:3104",
+    "original": "CPSC, MSA Announce Recall of Climbing Wall Descenders",
+    "kurz": "Selbstsicherungsautomaten Redpoint und Auto-Belay (MSA): fehlerhaftes Lager, Bremse kann versagen"
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-ueberpruefung-conecto",
+    "original": "Aufruf Überprüfung CONECTO",
+    "kurz": "Conecto, Conecto Small und Conecto Swivel: Schrauben teils beschädigt oder zu schwach, Versagen möglich"
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-cable-comfort-tri",
+    "original": "Aufruf zur Überprüfung des EDELRID CABLE COMFORT TRI",
+    "kurz": "Klettersteigset CABLE COMFORT TRI: Festigkeitsschwankungen am Dreifachwirbel möglich"
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/beacon-recall",
+    "original": "Beacon Recall",
+    "kurz": "LVS-Geräte PIEPS und Black Diamond (mehrere Modelle): Umschalten von Senden auf Suchen kann versagen"
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/jetforce-recall",
+    "original": "JetForce Recall",
+    "kurz": "Lawinenairbags JetForce (1. Generation; Black Diamond, PIEPS, POC): Motorstörung kann Auslösen verhindern"
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/dsp-recall",
+    "original": "Pieps DSP Recall",
+    "kurz": "LVS-Geräte PIEPS DSP Pro, DSP Pro Ice und DSP Sport: ungewollter Moduswechsel kann das Senden stoppen"
+  },
+  {
+    "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/vision-harness-recall",
+    "original": "Vision Harness Recall",
+    "kurz": "Klettergurt Vision: Material und Konstruktion können vorzeitig verschleißen"
+  },
+  {
+    "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
+    "original": "2013 - Vorsorglicher Rückruf von EDELRID Klettersteigsets mit Seilbremse",
+    "kurz": "Klettersteigsets mit Seilbremse: gebrauchte Sets können beim Sturz versagen"
   }
 ]

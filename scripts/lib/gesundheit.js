@@ -18,9 +18,18 @@ export function gueltigesDatum(d, jetzt) {
   return t <= Date.parse(jetzt) + 24 * 3600e3 ? d : null;
 }
 
+// Dieselbe Meldung steht heute unter einer anderen Adresse: alt -> neu (beide von Hand verglichen).
+const UMGEZOGEN = new Map([
+  ['Grivel:https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo',
+    'Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/Phase_2_Corrective_Action_Notice_EN_Rambo4.pdf?v=1768561326'],
+  ['Grivel:https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo',
+    'Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/G-01_ENG_Preliminary_Customer_Recall_Notice_with_Identification_Rambo4Evo.pdf?v=1768376898'],
+].map(([alt, neu]) => [kennung(alt), kennung(neu)]));
+
 /**
  * Rückrufe aus dem letzten Stand, die der aktuelle Abruf nicht mehr enthält.
- * Sie bleiben in der Liste; ein Rückruf wird nie still entfernt.
+ * Sie bleiben in der Liste; ein Rückruf wird nie still entfernt. Nur eine umgezogene Meldung (UMGEZOGEN)
+ * weicht ihrer neuen Adresse, sobald diese im Abruf steht.
  * Verglichen wird nur die Kennung, nie der Titel: ähnliche Namen sind oft verschiedene Rückrufe.
  *
  * fehltSeit („nicht mehr in der Übersicht der Quelle“) gibt es nur, wenn die Abrufstelle der Meldung
@@ -35,7 +44,7 @@ export function uebernehmeFehlende(aktuell, vorher, jetzt, checks = []) {
   const da = new Set(aktuell.flatMap((r) => [r.id, ...(r.sources || []).map((s) => s.id)]).filter(Boolean).map(kennung));
   const stand = new Map(checks.map((c) => [c.key, c]));
   return vorher
-    .filter((r) => !da.has(kennung(r.id)))
+    .filter((r) => !da.has(kennung(r.id)) && !da.has(UMGEZOGEN.get(kennung(r.id))))
     .map((r) => {
       const c = stand.get(r.source);
       const n = { ...r };
