@@ -1,28 +1,27 @@
 {
   "meta": {
-    "generatedAt": "2026-12-27T05:56:11.641Z",
+    "generatedAt": "2026-12-27T13:29:58.416Z",
     "total": 245,
     "meldungen": 298,
-    "rawTotal": 302,
+    "rawTotal": 325,
     "scope": "eu-relevant",
-    "droppedUsOnly": 29,
-    "uebernommen": 25,
+    "droppedUsOnly": 33,
+    "uebernommen": 6,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
-        "ok": false,
-        "ms": 240862,
-        "error": "US CPSC",
-        "fetched": 69
+        "ok": true,
+        "ms": 11102,
+        "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 81,
         "ok": true,
-        "ms": 44419,
+        "ms": 34714,
         "fetched": 78
       },
       {
@@ -30,7 +29,7 @@
         "label": "DAV (alpenverein.de)",
         "count": 100,
         "ok": true,
-        "ms": 47074,
+        "ms": 40041,
         "fetched": 100
       },
       {
@@ -38,7 +37,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 7366,
+        "ms": 7164,
         "fetched": 55
       }
     ],
@@ -46,19 +45,17 @@
       {
         "key": "CPSC",
         "label": "US CPSC",
-        "ok": false,
-        "found": 69,
-        "error": "17 von 32 Abfragen fehlgeschlagen: Zeitbudget überschritten",
-        "lastOk": "2026-12-26T21:58:42.753Z",
-        "lastFound": 137,
-        "failSince": "2026-12-27T05:56:11.641Z"
+        "ok": true,
+        "found": 137,
+        "lastOk": "2026-12-27T13:29:58.416Z",
+        "lastFound": 137
       },
       {
         "key": "Edelrid",
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 16
       },
       {
@@ -66,7 +63,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 2
       },
       {
@@ -74,7 +71,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 9
       },
       {
@@ -82,7 +79,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 13
       },
       {
@@ -90,7 +87,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 8
       },
       {
@@ -98,7 +95,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 2
       },
       {
@@ -106,7 +103,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 7
       },
       {
@@ -114,7 +111,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 1
       },
       {
@@ -122,7 +119,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 2
       },
       {
@@ -130,7 +127,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -139,7 +136,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 5
       },
       {
@@ -147,7 +144,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 55
       },
       {
@@ -155,7 +152,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 2
       },
       {
@@ -163,7 +160,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 3
       },
       {
@@ -171,7 +168,7 @@
         "label": "DAV",
         "ok": true,
         "found": 100,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 100
       },
       {
@@ -179,7 +176,7 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-27T05:56:11.641Z",
+        "lastOk": "2026-12-27T13:29:58.416Z",
         "lastFound": 56
       }
     ],
@@ -209,9 +206,9 @@
       "Sonstiges": 4
     },
     "bySeverity": {
-      "medium": 129,
+      "high": 81,
       "info": 40,
-      "high": 76
+      "medium": 124
     },
     "abdeckung": {
       "direkt": [
@@ -294,7 +291,7 @@
       "title": "Arctery-Rückruf: Lawinenairbag-Rucksäcken… – Sicherheitswarnung",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -314,7 +311,10 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-arcteryx-lawinenairbag-rucksack-litric-1_9dc512dd-2582-4ef9-b542-1c187e1bf082"
         }
-      ]
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "kurztitel": "Lawinenairbag-Rucksäcke Micon LiTRIC (Baujahr 2026): Airbag löst im Ernstfall eventuell nicht aus"
     },
     {
       "id": "DAV:af4225cd-0cf0-4aca-b63f-200dbf6dc38b",
@@ -325,7 +325,7 @@
       "title": "Ortovox-Lawinenairbags mit LiTRIC-System – Rückruf",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -345,7 +345,10 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/rueckruf-ortovox-lawinenairbag-rucksack-litric_af4225cd-0cf0-4aca-b63f-200dbf6dc38b"
         }
-      ]
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "kurztitel": "Lawinenairbag-Rucksäcke AVABAG LiTRIC (Kauf ab 1.8.2026): Airbag löst im Ernstfall eventuell nicht aus"
     },
     {
       "id": "MSA:https://assetlibrary.msasafety.com/asset/f54e8ad1-bcef-4f84-a56a-094f720c2833/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester.pdf",
@@ -376,7 +379,8 @@
           "sourceLabel": "MSA Safety",
           "url": "https://assetlibrary.msasafety.com/asset/f54e8ad1-bcef-4f84-a56a-094f720c2833/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester.pdf"
         }
-      ]
+      ],
+      "kurztitel": "Mitlaufende Auffanggeräte Latchways: Sicherungsstift am Wirbel kann fehlen, Verbindung kann sich lösen"
     },
     {
       "id": "DAV:12d9d94b-351e-49fc-858c-cc1b754f5e65",
@@ -740,6 +744,43 @@
       "kurztitel": "Gurte SIMBA und SWAN EASYFIT: Nieten fehlen, Schnallen können sich öffnen"
     },
     {
+      "id": "CPSC:10775",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2026-05-14",
+      "manufacturer": "Petzl America",
+      "title": "Petzl America Recalls ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
+      "summary": "This recall involves Petzl harnesses. The recalled harnesses were intended to be used by operators and work-at-height professionals. Serial numbers are printed on a label inside the harnesses' waist belt. All harnesses are offered in black with a yellow accent, except C083BA03, C083BA04 and C083BA05, which are…",
+      "hazard": "The recalled harness' D-ring can release, allowing the attachment point to open, posing a risk of serious injury or death from a fall hazard.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "Petzl ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE harnesses"
+      ],
+      "countries": [
+        "Romania",
+        "Malaysia"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Picture9_10.jpg"
+      ],
+      "nutzungsstopp": "ja",
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "CPSC:10775",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
+        }
+      ],
+      "kurztitel": "Gurte ASTRO BOD FAST, ASTRO SIT FAST und CANYON GUIDE: D-Ring kann sich lösen"
+    },
+    {
       "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
       "source": "Camp",
       "sourceLabel": "CAMP",
@@ -801,43 +842,6 @@
           "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
         }
       ]
-    },
-    {
-      "id": "CPSC:10775",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2026-05-14",
-      "manufacturer": "Petzl America",
-      "title": "Petzl America Recalls ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE Harnesses Due to Risk of Serious Injury or Death from Fall Hazard",
-      "summary": "This recall involves Petzl harnesses. The recalled harnesses were intended to be used by operators and work-at-height professionals. Serial numbers are printed on a label inside the harnesses' waist belt. All harnesses are offered in black with a yellow accent, except C083BA03, C083BA04 and C083BA05, which are…",
-      "hazard": "The recalled harness' D-ring can release, allowing the attachment point to open, posing a risk of serious injury or death from a fall hazard.",
-      "severity": "high",
-      "category": "PSAgA",
-      "products": [
-        "Petzl ASTRO BOD FAST, ASTRO SIT FAST and CANYON GUIDE harnesses"
-      ],
-      "countries": [
-        "Romania",
-        "Malaysia"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Picture9_10.jpg"
-      ],
-      "nutzungsstopp": "ja",
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "sources": [
-        {
-          "id": "CPSC:10775",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2026/Petzl-America-Recalls-ASTRO-BOD-FAST-ASTRO-SIT-FAST-and-CANYON-GUIDE-Harnesses-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
-        }
-      ],
-      "kurztitel": "Gurte ASTRO BOD FAST, ASTRO SIT FAST und CANYON GUIDE: D-Ring kann sich lösen"
     },
     {
       "id": "DAV:8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
@@ -1405,7 +1409,7 @@
       "title": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION NOTICE",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -1426,6 +1430,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/Phase_2_Corrective_Action_Notice_EN_Rambo4.pdf?v=1768561326"
         }
       ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
       "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
     },
     {
@@ -1503,7 +1509,7 @@
       "title": "RAMBO4 CRAMP-O-MATIC EVO: PRELIMINARY SAFETY RECALL",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -1524,6 +1530,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0030/4044/4451/files/G-01_ENG_Preliminary_Customer_Recall_Notice_with_Identification_Rambo4Evo.pdf?v=1768376898"
         }
       ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
       "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
     },
     {
@@ -1799,7 +1807,7 @@
       "title": "Deuter ruft Kinderschlafsack zurück – Achtung: Erstickungsgefahr",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -1820,7 +1828,8 @@
           "url": "https://www.alpenverein.de/artikel/deuter-rueckruf-kinderschlafsack_bdf27bc4-8f02-4efb-bf61-6de5df8ada33"
         }
       ],
-      "nutzungsstopp": "ja"
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium"
     },
     {
       "id": "CPSC:10308",
@@ -2200,6 +2209,45 @@
       "zuId": "CPSC:10200"
     },
     {
+      "id": "CPSC:10186",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2025-02-27",
+      "manufacturer": "Head Rush Technologies, of Louisville, Colorado",
+      "title": "Head Rush Technologies Recalls TRUBLUE iQ and TRUBLUE iQ+ Auto Belays Due to Fall Hazard",
+      "summary": "This recall involves TRUBLUE iQ Auto Belay Devices, which enable climbers to safely descend while climbing. The TRUBLUE iQ is gray with blue handles and a gray sash on the front cover. The TRUBLUE iQ+ has an added catch-and-hold brake on the front. The LT versions of the iQ and iQ+ have blue tags above the blue…",
+      "hazard": "The recalled auto belay device can fail to retract, posing a fall hazard and risk of serious injury or death.",
+      "severity": "high",
+      "category": "PSAgA",
+      "products": [
+        "TRUBLUE iQ and TRUBLUE iQ+ Auto Belays"
+      ],
+      "countries": [
+        "United States"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/trublu-1.jpg",
+        "https://www.cpsc.gov/s3fs-public/trublu-2.jpg",
+        "https://www.cpsc.gov/s3fs-public/trublu-3.jpg",
+        "https://www.cpsc.gov/s3fs-public/trublu-4.jpg"
+      ],
+      "nutzungsstopp": "ja",
+      "manufacturerName": "TRUBLUE",
+      "manufacturerUrl": "https://www.headrushtech.com",
+      "manufacturerHome": "https://www.headrushtech.com",
+      "brandKey": "trublue",
+      "sources": [
+        {
+          "id": "CPSC:10186",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard"
+        }
+      ],
+      "kurztitel": "Selbstsicherungsautomaten TRUBLUE iQ und iQ+: Einzug kann versagen"
+    },
+    {
       "id": "CPSC:10185",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -2269,45 +2317,6 @@
       ],
       "nutzungsstopp": "bis-pruefung",
       "stufeQuelle": "info"
-    },
-    {
-      "id": "CPSC:10186",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2025-02-27",
-      "manufacturer": "Head Rush Technologies, of Louisville, Colorado",
-      "title": "Head Rush Technologies Recalls TRUBLUE iQ and TRUBLUE iQ+ Auto Belays Due to Fall Hazard",
-      "summary": "This recall involves TRUBLUE iQ Auto Belay Devices, which enable climbers to safely descend while climbing. The TRUBLUE iQ is gray with blue handles and a gray sash on the front cover. The TRUBLUE iQ+ has an added catch-and-hold brake on the front. The LT versions of the iQ and iQ+ have blue tags above the blue…",
-      "hazard": "The recalled auto belay device can fail to retract, posing a fall hazard and risk of serious injury or death.",
-      "severity": "high",
-      "category": "PSAgA",
-      "products": [
-        "TRUBLUE iQ and TRUBLUE iQ+ Auto Belays"
-      ],
-      "countries": [
-        "United States"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/trublu-1.jpg",
-        "https://www.cpsc.gov/s3fs-public/trublu-2.jpg",
-        "https://www.cpsc.gov/s3fs-public/trublu-3.jpg",
-        "https://www.cpsc.gov/s3fs-public/trublu-4.jpg"
-      ],
-      "nutzungsstopp": "ja",
-      "manufacturerName": "TRUBLUE",
-      "manufacturerUrl": "https://www.headrushtech.com",
-      "manufacturerHome": "https://www.headrushtech.com",
-      "brandKey": "trublue",
-      "sources": [
-        {
-          "id": "CPSC:10186",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2025/Head-Rush-Technologies-Recalls-TRUBLUE-iQ-and-TRUBLUE-iQ-Auto-Belays-Due-to-Fall-Hazard"
-        }
-      ],
-      "kurztitel": "Selbstsicherungsautomaten TRUBLUE iQ und iQ+: Einzug kann versagen"
     },
     {
       "id": "DAV:06558d0b-3974-44ac-adde-6ccfe63043e5",
@@ -4282,7 +4291,7 @@
       "title": "Petzl Recalls PIRANA Descender Canyoneering Devices Due to Drowning Risk",
       "summary": "This recall involves the Petzl PIRANA descender, an aluminum adjustable friction descender device for canyoneering. The descender has three rope installation options that allow the user to select the degree of friction before initiating a descent. A friction spur allows the user to increase braking power during…",
       "hazard": "The user's rope can get caught or wedged in the PIRANA blocking slot and stop or suspend the climber, posing a drowning risk if they are under a waterfall or pool.",
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [
         "PIRANA descender canyoneering devices"
@@ -4306,7 +4315,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2022/Petzl-Recalls-PIRANA-Descender-Canyoneering-Devices-Due-to-Drowning-Risk"
         }
-      ]
+      ],
+      "kurztitel": "Abseilgerät PIRANA: Seil kann in der Blockierrille klemmen, unter Wasserfällen droht Ertrinken"
     },
     {
       "id": "CPSC:9224",
@@ -4385,7 +4395,7 @@
       "title": "Rückruf: Petzl ruft bestimmte „PIRANA-Abseilgeräte“ zurück",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "PSAgA",
       "products": [],
       "countries": [
@@ -4406,6 +4416,7 @@
         }
       ],
       "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
       "zuId": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df"
     },
     {
@@ -4417,7 +4428,7 @@
       "title": "Petzl PIRANA-Abseilgeräte – Rückruf",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "PSAgA",
       "products": [],
       "countries": [
@@ -4438,7 +4449,8 @@
           "url": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-pirana-abseilgeraete_5e94d9e4-cb04-4110-ac2f-8adf7fc314df"
         }
       ],
-      "nutzungsstopp": "ja"
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium"
     },
     {
       "id": "Pieps:https://www.pieps.com/safety-check-mode-failure/?lang=de",
@@ -4774,6 +4786,42 @@
       ]
     },
     {
+      "id": "CPSC:9024",
+      "source": "CPSC",
+      "sourceLabel": "US CPSC",
+      "date": "2021-03-24",
+      "manufacturer": "Beal Sas, of France",
+      "title": "Birdie Belay Devices Recalled Due to Risk of Injury; Made by Beal Sas",
+      "summary": "The Beal Birdie Belay Device is used by rock climbers. Belay devices are used with climbing ropes to protect the climber while climbing, to arrest a fall or while being lowered on the rope. The Beal Birdie Belay Device was sold in three colors: Orange handle, Blue handle or Green handle. This recall involves all…",
+      "hazard": "The device user can be unable to lower the climber, posing a risk of injury to the climber.",
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [
+        "Beal Birdie Belay Devices"
+      ],
+      "countries": [
+        "Taiwan"
+      ],
+      "sourceUrl": "https://www.cpsc.gov/Recalls/2021/Birdie-Belay-Devices-Recalled-Due-to-Risk-of-Injury-Made-by-Beal-Sas",
+      "images": [
+        "https://www.cpsc.gov/s3fs-public/Picture1-1_4.png"
+      ],
+      "nutzungsstopp": "ja",
+      "manufacturerName": "Beal",
+      "manufacturerUrl": "https://www.beal-planet.com",
+      "manufacturerHome": "https://www.beal-planet.com",
+      "brandKey": "beal",
+      "sources": [
+        {
+          "id": "CPSC:9024",
+          "source": "CPSC",
+          "sourceLabel": "US CPSC",
+          "url": "https://www.cpsc.gov/Recalls/2021/Birdie-Belay-Devices-Recalled-Due-to-Risk-of-Injury-Made-by-Beal-Sas"
+        }
+      ],
+      "kurztitel": "Sicherungsgerät Birdie: Kletterer lässt sich eventuell nicht ablassen"
+    },
+    {
       "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -4805,42 +4853,6 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium"
-    },
-    {
-      "id": "CPSC:9024",
-      "source": "CPSC",
-      "sourceLabel": "US CPSC",
-      "date": "2021-03-24",
-      "manufacturer": "Beal Sas, of France",
-      "title": "Birdie Belay Devices Recalled Due to Risk of Injury; Made by Beal Sas",
-      "summary": "The Beal Birdie Belay Device is used by rock climbers. Belay devices are used with climbing ropes to protect the climber while climbing, to arrest a fall or while being lowered on the rope. The Beal Birdie Belay Device was sold in three colors: Orange handle, Blue handle or Green handle. This recall involves all…",
-      "hazard": "The device user can be unable to lower the climber, posing a risk of injury to the climber.",
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [
-        "Beal Birdie Belay Devices"
-      ],
-      "countries": [
-        "Taiwan"
-      ],
-      "sourceUrl": "https://www.cpsc.gov/Recalls/2021/Birdie-Belay-Devices-Recalled-Due-to-Risk-of-Injury-Made-by-Beal-Sas",
-      "images": [
-        "https://www.cpsc.gov/s3fs-public/Picture1-1_4.png"
-      ],
-      "nutzungsstopp": "ja",
-      "manufacturerName": "Beal",
-      "manufacturerUrl": "https://www.beal-planet.com",
-      "manufacturerHome": "https://www.beal-planet.com",
-      "brandKey": "beal",
-      "sources": [
-        {
-          "id": "CPSC:9024",
-          "source": "CPSC",
-          "sourceLabel": "US CPSC",
-          "url": "https://www.cpsc.gov/Recalls/2021/Birdie-Belay-Devices-Recalled-Due-to-Risk-of-Injury-Made-by-Beal-Sas"
-        }
-      ],
-      "kurztitel": "Sicherungsgerät Birdie: Kletterer lässt sich eventuell nicht ablassen"
     },
     {
       "id": "DAV:8920f813-7228-4dc7-b9e1-906193c0f14e",
@@ -4977,7 +4989,7 @@
       "title": "BIRDIE appel à vérification Février 2021 (PDF)",
       "summary": "",
       "hazard": null,
-      "severity": "high",
+      "severity": "medium",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -8814,7 +8826,7 @@
       "title": "Avalung Backpacks Recalled by Black Diamond Equipment Due to Suffocation Hazard",
       "summary": "This recall involves the following Black Diamond 2010 Avalung backpacks (see chart below). These backpacks have an air intake system that the company states extracts air from the snow, allowing the victim of an avalanche to breathe while buried under the snow. The model name and color are printed on the side of the…",
       "hazard": "The air intake tubing can crack under cold temperatures, causing the unit not to function as intended, posing a suffocation hazard.",
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [
         "Avalung backpacks"
@@ -8877,7 +8889,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2010/LLBean-Recalls-Folding-Camp-Rockers-Due-to-Fall-Hazard"
         }
-      ]
+      ],
+      "fehltSeit": "2026-12-27T13:29:58.416Z"
     },
     {
       "id": "DMM:https://dmmwales.com/pages/dragon-6-recall-update-24-09-2010",
@@ -9014,7 +9027,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2008/Kong-Maxx-Ladder-Stands-Sold-at-Gander-Mountain-Recalled-Due-to-Fall-Hazard"
         }
-      ]
+      ],
+      "fehltSeit": "2026-12-27T13:29:58.416Z"
     },
     {
       "id": "CPSC:3466",
@@ -9140,7 +9154,7 @@
       "title": "CPSC, MSA Announce Recall of Climbing Wall Descenders",
       "summary": "Two types of descenders, which are used in recreational wall climbing, are included in this recall: Redpoint and Auto-Belay descenders. The descenders consist of a round metal housing into which a retractable red strap (Redpoint) or steel cable (Auto-Belay) is coiled. The front of each descender's round metal housing…",
       "hazard": "This product, which assists wall climbers during descent, has a faulty bearing that can cause the brakes to fail. When this occurs, wall climbers risk rapid descent, with no braking capability.",
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [
         "Redpoint™ and Auto-Belay Descenders"
