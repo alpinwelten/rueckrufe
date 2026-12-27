@@ -144,7 +144,7 @@ Die gesamte Klassifikation lebt in `scripts/lib/taxonomy.js` und wird von allen 
 
 **Schweregrad-Ampel.** `classifySeverity()`:
 
-- **`high`** (rot) – akute Gefahr / sofort stoppen (`fatal`, `death`, `stop using`, „stop use“ als ganze Wörter, `lebensgefahr`, `tödlich`, `schwere verletzung` …),
+- **`high`** (rot) – akute Gefahr / sofort stoppen (`fatal`, `death`, `suffocat`, `drown`, `no braking`, „die“ nur als englisches Verb, `stop using`, „stop use“ als ganze Wörter, `lebensgefahr`, `tödlich`, `schwere verletzung` …),
 - **`medium`** (gelb) – regulärer Rückruf (Wort `recall`/`rückruf`/`zurückgerufen`); auch der Default,
 - **`info`** (grün/neutral) – Prüfung/Sicherheitshinweis (`safety check`, `inspection`, `sicherheitshinweis`, `warnhinweis` …).
 
