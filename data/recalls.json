@@ -1,28 +1,27 @@
 {
   "meta": {
-    "generatedAt": "2026-12-27T13:31:47.960Z",
-    "total": 245,
-    "meldungen": 298,
-    "rawTotal": 242,
+    "generatedAt": "2026-12-27T13:45:46.807Z",
+    "total": 244,
+    "meldungen": 296,
+    "rawTotal": 325,
     "scope": "eu-relevant",
-    "droppedUsOnly": 2,
-    "uebernommen": 58,
+    "droppedUsOnly": 33,
+    "uebernommen": 4,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
-        "ok": false,
-        "ms": 126098,
-        "error": "US CPSC",
-        "fetched": 9
+        "ok": true,
+        "ms": 9598,
+        "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
-        "count": 81,
+        "count": 79,
         "ok": true,
-        "ms": 16853,
+        "ms": 28200,
         "fetched": 78
       },
       {
@@ -30,7 +29,7 @@
         "label": "DAV (alpenverein.de)",
         "count": 100,
         "ok": true,
-        "ms": 7323,
+        "ms": 7201,
         "fetched": 100
       },
       {
@@ -38,7 +37,7 @@
         "label": "produktwarnung.eu",
         "count": 56,
         "ok": true,
-        "ms": 7609,
+        "ms": 7203,
         "fetched": 55
       }
     ],
@@ -46,19 +45,17 @@
       {
         "key": "CPSC",
         "label": "US CPSC",
-        "ok": false,
-        "found": 18,
-        "error": "1 von 32 Abfragen fehlgeschlagen: Zeitlimit 30000 ms für https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=carabiner",
-        "lastOk": "2026-12-27T13:29:58.416Z",
-        "lastFound": 137,
-        "failSince": "2026-12-27T13:31:47.960Z"
+        "ok": true,
+        "found": 137,
+        "lastOk": "2026-12-27T13:45:46.807Z",
+        "lastFound": 137
       },
       {
         "key": "Edelrid",
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 16
       },
       {
@@ -66,7 +63,7 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 2
       },
       {
@@ -74,7 +71,7 @@
         "label": "Mammut",
         "ok": true,
         "found": 9,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 9
       },
       {
@@ -82,7 +79,7 @@
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 13
       },
       {
@@ -90,7 +87,7 @@
         "label": "Black Diamond",
         "ok": true,
         "found": 8,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 8
       },
       {
@@ -98,7 +95,7 @@
         "label": "Beal",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 2
       },
       {
@@ -106,7 +103,7 @@
         "label": "DMM",
         "ok": true,
         "found": 7,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 7
       },
       {
@@ -114,7 +111,7 @@
         "label": "Sterling Rope",
         "ok": true,
         "found": 1,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 1
       },
       {
@@ -122,7 +119,7 @@
         "label": "SKYLOTEC",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 2
       },
       {
@@ -130,7 +127,7 @@
         "label": "CAMP",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 3,
         "rollend": true
       },
@@ -139,7 +136,7 @@
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 5
       },
       {
@@ -147,7 +144,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 55
       },
       {
@@ -155,7 +152,7 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 2
       },
       {
@@ -163,7 +160,7 @@
         "label": "PIEPS",
         "ok": true,
         "found": 3,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 3
       },
       {
@@ -171,7 +168,7 @@
         "label": "DAV",
         "ok": true,
         "found": 100,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 100
       },
       {
@@ -179,14 +176,14 @@
         "label": "produktwarnung.eu",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-27T13:31:47.960Z",
+        "lastOk": "2026-12-27T13:45:46.807Z",
         "lastFound": 56
       }
     ],
     "bySource": {
       "DAV": 100,
       "MSA": 14,
-      "Grivel": 7,
+      "Grivel": 5,
       "Camp": 3,
       "Produktwarnung": 56,
       "CPSC": 61,
@@ -203,15 +200,15 @@
       "Sterling": 1
     },
     "byCategory": {
-      "Bergsport": 193,
+      "Bergsport": 192,
       "PSAgA": 55,
       "Arbeitssicherheit": 2,
       "Sonstiges": 4
     },
     "bySeverity": {
-      "high": 81,
-      "info": 40,
-      "medium": 124
+      "high": 83,
+      "info": 45,
+      "medium": 116
     },
     "abdeckung": {
       "direkt": [
@@ -447,7 +444,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Kletterseile Lynx 8,4 mm und Genius 8,4 mm: können schon nach wenigen Stürzen versagen"
     },
     {
       "id": "MSA:https://assetlibrary.msasafety.com/asset/6aa1605d-f5c3-4b14-9cd5-8c36ec69a715/Inspection-Advisory-MSA-V-SHOCK-and-V-SHOCK-EDGE-Single-and-Twin-Leg-PFLs.pdf",
@@ -578,7 +576,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Eisgeräte X-DREAM, X-DREAM TOTAL DRY, X-ALL MOUNTAIN, Schraubenset X-BOLT: Griff oder Haue kann sich lösen"
     },
     {
       "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3168",
@@ -707,70 +706,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
-    },
-    {
-      "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
-      "source": "Camp",
-      "sourceLabel": "CAMP",
-      "date": "2026-05-14",
-      "manufacturer": "CAMP",
-      "title": "PRODUCT RECALL - WIZARD PRO (ref. 3500) AND WIZARD PRO BLACK DESCENDERS (ref. 350003)",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.camp.it/d/ot/en/corporate/content/3098",
-      "images": [],
-      "manufacturerName": "CAMP",
-      "manufacturerUrl": "https://www.camp.it",
-      "manufacturerHome": "https://www.camp.it",
-      "brandKey": "camp",
-      "sources": [
-        {
-          "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
-          "source": "Camp",
-          "sourceLabel": "CAMP",
-          "url": "https://www.camp.it/d/ot/en/corporate/content/3098"
-        }
-      ],
-      "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "kurztitel": "Abseilgeräte WIZARD PRO und WIZARD PRO BLACK: Nocken kann offen klemmen, unkontrolliertes Abseilen möglich"
-    },
-    {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2026-05-14",
-      "manufacturer": "EDELRID",
-      "title": "Dringende Sicherheitsinformation zu EDELRID OHM II, OHMEGA und FUSE Auffanggeräten",
-      "summary": "",
-      "hazard": null,
-      "severity": "info",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "sources": [
-        {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
-        }
-      ]
+      "kurztitel": "Steigeisen RAMBO 4 CRAMP-O-MATIC EVO: hinterer Bügel kann sich zu leicht lösen"
     },
     {
       "id": "CPSC:10774",
@@ -845,6 +782,70 @@
         }
       ],
       "kurztitel": "Gurte ASTRO BOD FAST, ASTRO SIT FAST und CANYON GUIDE: D-Ring kann sich lösen"
+    },
+    {
+      "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
+      "source": "Camp",
+      "sourceLabel": "CAMP",
+      "date": "2026-05-14",
+      "manufacturer": "CAMP",
+      "title": "PRODUCT RECALL - WIZARD PRO (ref. 3500) AND WIZARD PRO BLACK DESCENDERS (ref. 350003)",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.camp.it/d/ot/en/corporate/content/3098",
+      "images": [],
+      "manufacturerName": "CAMP",
+      "manufacturerUrl": "https://www.camp.it",
+      "manufacturerHome": "https://www.camp.it",
+      "brandKey": "camp",
+      "sources": [
+        {
+          "id": "Camp:https://www.camp.it/d/ot/en/corporate/content/3098",
+          "source": "Camp",
+          "sourceLabel": "CAMP",
+          "url": "https://www.camp.it/d/ot/en/corporate/content/3098"
+        }
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "kurztitel": "Abseilgeräte WIZARD PRO und WIZARD PRO BLACK: Nocken kann offen klemmen, unkontrolliertes Abseilen möglich"
+    },
+    {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2026-05-14",
+      "manufacturer": "EDELRID",
+      "title": "Dringende Sicherheitsinformation zu EDELRID OHM II, OHMEGA und FUSE Auffanggeräten",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2026/05/14/dringende-sicherheitsinformation-zu-edelrid-ohm-ii-ohmega-und-fuse-auffanggeraeten/38009"
+        }
+      ],
+      "zuId": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/allgemeiner-sicherheitshinweis-ohm-ohmega-fuse"
     },
     {
       "id": "DAV:8ac6168a-b42d-4923-b5c6-fd7bf44b102f",
@@ -943,37 +944,6 @@
       "kurztitel": "Sitzgurt AIR RESCUE EVO SIT: Sicherheitsnaht am Hüftgurt kann fehlen, Gurt kann reißen"
     },
     {
-      "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2026-04-02",
-      "manufacturer": "Verschiedene Hersteller",
-      "title": "Risiko: Versagen von Bohrhaken – Klettern in maritimen Gebieten",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317",
-      "images": [],
-      "manufacturerName": "Verschiedene Hersteller",
-      "manufacturerUrl": null,
-      "manufacturerHome": null,
-      "brandKey": null,
-      "suchworte": "risiko versagen von bohrhaken in maritimen klettergebieten",
-      "sources": [
-        {
-          "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317"
-        }
-      ]
-    },
-    {
       "id": "CPSC:10684",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -1012,45 +982,12 @@
       "kurztitel": "Karabiner Condor HMS Triple: Schnapper schließt eventuell nicht von selbst"
     },
     {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2026-03-26",
-      "manufacturer": "Petzl",
-      "title": "Aufruf zur Überprüfung von Petzl SIMBA- und SWAN EASYFIT Klettergurten",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
-      "images": [],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "sources": [
-        {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521"
-        }
-      ],
-      "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "info",
-      "zuId": "DAV:f56edf3a-4907-460a-9ead-e14143fdf8fd"
-    },
-    {
-      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517",
-      "source": "Produktwarnung",
-      "sourceLabel": "produktwarnung.eu",
-      "date": "2026-03-26",
-      "manufacturer": "Petzl",
-      "title": "Rückruf: Petzl ruft Klettergurt Canyon Guide zurück",
+      "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2026-04-02",
+      "manufacturer": "Verschiedene Hersteller",
+      "title": "Risiko: Versagen von Bohrhaken – Klettern in maritimen Gebieten",
       "summary": "",
       "hazard": null,
       "severity": "medium",
@@ -1059,21 +996,21 @@
       "countries": [
         "EU"
       ],
-      "sourceUrl": "https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517",
+      "sourceUrl": "https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317",
       "images": [],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
+      "manufacturerName": "Verschiedene Hersteller",
+      "manufacturerUrl": null,
+      "manufacturerHome": null,
+      "brandKey": null,
+      "suchworte": "risiko versagen von bohrhaken in maritimen klettergebieten",
       "sources": [
         {
-          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517",
-          "source": "Produktwarnung",
-          "sourceLabel": "produktwarnung.eu",
-          "url": "https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517"
+          "id": "DAV:4399c30b-9f19-4076-9945-86d6d79fe317",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/risiko-versagen-von-bohrhaken-in-maritimen-klettergebieten_4399c30b-9f19-4076-9945-86d6d79fe317"
         }
-      ],
-      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
+      ]
     },
     {
       "id": "CPSC:10677",
@@ -1115,6 +1052,71 @@
       "kurztitel": "Eisgeräte Nomic und Ergonomic: Schaft kann am Griff brechen"
     },
     {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2026-03-26",
+      "manufacturer": "Petzl",
+      "title": "Aufruf zur Überprüfung von Petzl SIMBA- und SWAN EASYFIT Klettergurten",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
+      "images": [],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2026/03/26/aufruf-zur-ueberpruefung-von-petzl-simba-und-swan-easyfit-klettergurten/37521"
+        }
+      ],
+      "nutzungsstopp": "bis-pruefung",
+      "stufeQuelle": "info",
+      "zuId": "DAV:f56edf3a-4907-460a-9ead-e14143fdf8fd",
+      "kurztitel": "Gurte SIMBA und SWAN EASYFIT: Niete an der Schnalle kann fehlen, Schnalle kann sich öffnen"
+    },
+    {
+      "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517",
+      "source": "Produktwarnung",
+      "sourceLabel": "produktwarnung.eu",
+      "date": "2026-03-26",
+      "manufacturer": "Petzl",
+      "title": "Rückruf: Petzl ruft Klettergurt Canyon Guide zurück",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517",
+      "images": [],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "sources": [
+        {
+          "id": "Produktwarnung:https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517",
+          "source": "Produktwarnung",
+          "sourceLabel": "produktwarnung.eu",
+          "url": "https://www.produktwarnung.eu/2026/03/26/rueckruf-petzl-ruft-klettergurt-canyon-guide-zurueck/37517"
+        }
+      ],
+      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/astro-and-canyon-guide-harness-safety-alert--replacement-of-the-ventral-d-ring/2026-ASTRO-CANYON-PRO_PRO_a7CbK0000000cy9UAA.html"
+    },
+    {
       "id": "DAV:339636fc-46e4-4b3f-8571-7e8048dd34b5",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -1146,7 +1148,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:10684"
+      "zuId": "CPSC:10684",
+      "kurztitel": "Karabiner Condor HMS Triple (bestimmte Chargen): Fehler am Karabinerverschluss"
     },
     {
       "id": "DAV:f56edf3a-4907-460a-9ead-e14143fdf8fd",
@@ -1179,7 +1182,8 @@
         }
       ],
       "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Gurte SIMBA und SWAN EASYFIT: Niete an der Schnalle kann fehlen, Schnalle kann sich öffnen"
     },
     {
       "id": "DAV:c3a41e88-d6f4-40ab-9733-15862d38c4ac",
@@ -1213,7 +1217,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:10677"
+      "zuId": "CPSC:10677",
+      "kurztitel": "Eisgeräte NOMIC und ERGONOMIC: Schaft kann brechen"
     },
     {
       "id": "DAV:44a518a5-e6e3-4952-8af1-30d33e7ac71b",
@@ -1435,50 +1440,16 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
-    },
-    {
-      "id": "Grivel:https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
-      "source": "Grivel",
-      "sourceLabel": "Grivel",
-      "date": "2026-01-16",
-      "manufacturer": "Grivel",
-      "title": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION NOTICE",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
-      "images": [],
-      "manufacturerName": "Grivel",
-      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
-      "manufacturerHome": "https://www.grivel.com",
-      "brandKey": "grivel",
-      "ueberschrift": "RAMBO4 CRAMP-O-MATIC EVO",
-      "sources": [
-        {
-          "id": "Grivel:https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
-          "source": "Grivel",
-          "sourceLabel": "Grivel",
-          "url": "https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo"
-        }
-      ],
-      "fehltSeit": "2026-12-15T14:03:57.966Z",
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium",
-      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
+      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622",
+      "kurztitel": "Steigeisen RAMBO 4 CRAMP-O-MATIC EVO: hinterer Bügel kann sich zu leicht lösen"
     },
     {
       "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/3b/b3/a5/1768490926/Product_recall_BREASEY_20260115_DE_EN.pdf?ts=1768490926",
       "source": "Skylotec",
       "sourceLabel": "SKYLOTEC",
-      "date": "2026-01-15",
+      "date": "2026-01-14",
       "manufacturer": "SKYLOTEC",
-      "title": "Produktrückruf BREASEY (Meldung vom 15.01.2026)",
+      "title": "Produktrückruf BREASEY (Meldung vom 14.01.2026)",
       "summary": "",
       "hazard": null,
       "severity": "medium",
@@ -1535,42 +1506,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
-    },
-    {
-      "id": "Grivel:https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
-      "source": "Grivel",
-      "sourceLabel": "Grivel",
-      "date": "2026-01-13",
-      "manufacturer": "Grivel",
-      "title": "RAMBO4 CRAMP-O-MATIC EVO: PRELIMINARY SAFETY RECALL",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
-      "images": [],
-      "manufacturerName": "Grivel",
-      "manufacturerUrl": "https://grivel.com/pages/safety-alerts",
-      "manufacturerHome": "https://www.grivel.com",
-      "brandKey": "grivel",
-      "ueberschrift": "RAMBO4 CRAMP-O-MATIC EVO",
-      "sources": [
-        {
-          "id": "Grivel:https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
-          "source": "Grivel",
-          "sourceLabel": "Grivel",
-          "url": "https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo"
-        }
-      ],
-      "fehltSeit": "2026-12-15T14:03:57.966Z",
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium",
-      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622"
+      "zuId": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/IS_RBRA4HEEL_A_RAMBO_4_Hell_Lever_Replaced_kit.pdf?v=1769771622",
+      "kurztitel": "Steigeisen RAMBO 4 CRAMP-O-MATIC EVO: hinterer Bügel kann sich zu leicht lösen"
     },
     {
       "id": "DAV:25a4766d-cdd5-4f96-823c-45e1223927e5",
@@ -1799,7 +1736,8 @@
       ],
       "nutzungsstopp": "bis-pruefung",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:10389"
+      "zuId": "CPSC:10389",
+      "kurztitel": "Karabiner Nimbus Lock: Schließmechanik kann brechen, Schnapper bleibt dann offen"
     },
     {
       "id": "DAV:bdf27bc4-8f02-4efb-bf61-6de5df8ada33",
@@ -1832,7 +1770,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Kinderschlafsack Micro Star: Kinder können durch die Halsöffnung hineinrutschen, Erstickungsgefahr"
     },
     {
       "id": "CPSC:10308",
@@ -1904,7 +1843,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettersteigsets Skywalker Pro und Skywalker Pro Turn: Karabiner lässt sich ohne Entriegeln öffnen"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/28/rueckruf-mammut-ruft-klettersteigsets-skywalker-pro-via-ferrata-zurueck/33893",
@@ -1937,7 +1877,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "DAV:68ca104b-6cf7-49d0-bfba-07f5fa797fa9"
+      "zuId": "DAV:68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
+      "kurztitel": "Klettersteigsets Skywalker Pro und Skywalker Pro Turn: mögliches Problem am Karabinerverschluss"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/14/rueckruf-petzl-ruft-bestimmte-chargen-der-gurtreihe-swan-easyfit-zurueck/33804",
@@ -1969,7 +1910,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettergurt SWAN EASYFIT (Baujahr 2022): FAST-LT-Schnalle teils fehlerhaft, Sturzgefahr"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2025/03/14/rueckruf-petzl-ruft-bestimmte-chargen-der-gurtreihe-newton-zurueck/33795",
@@ -2002,41 +1944,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
-    },
-    {
-      "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2025-03-13",
-      "manufacturer": "Petzl",
-      "title": "Petzl Gurte Newton, Fast und Easyfit – Rückruf",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071",
-      "images": [],
-      "manufacturerName": "Petzl",
-      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
-      "manufacturerHome": "https://www.petzl.com",
-      "brandKey": "petzl",
-      "suchworte": "rueckruf der petzl gurtreihe newton",
-      "sources": [
-        {
-          "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071"
-        }
-      ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium",
-      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html"
+      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html",
+      "kurztitel": "Gurte NEWTON, NEWTON FAST und NEWTON EASYFIT (2022): FAST-LT-Schnalle teils fehlerhaft, Sturzgefahr"
     },
     {
       "id": "CPSC:10200",
@@ -2074,6 +1983,41 @@
         }
       ],
       "kurztitel": "Klettergurt Vision: kann sich mit der Zeit abnutzen und den Kletterer nicht mehr halten"
+    },
+    {
+      "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2025-03-13",
+      "manufacturer": "Petzl",
+      "title": "Petzl Gurte Newton, Fast und Easyfit – Rückruf",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071",
+      "images": [],
+      "manufacturerName": "Petzl",
+      "manufacturerUrl": "https://www.petzl.com/INT/en/Professional/safety-alerts",
+      "manufacturerHome": "https://www.petzl.com",
+      "brandKey": "petzl",
+      "suchworte": "rueckruf der petzl gurtreihe newton",
+      "sources": [
+        {
+          "id": "DAV:8419c8e6-ecc2-412f-9f5f-df7274449071",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/rueckruf-der-petzl-gurtreihe-newton_8419c8e6-ecc2-412f-9f5f-df7274449071"
+        }
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "zuId": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html",
+      "kurztitel": "Gurte NEWTON, NEWTON FAST und NEWTON EASYFIT (2022): FAST-LT-Schnalle teils fehlerhaft, Sturzgefahr"
     },
     {
       "id": "CPSC:10189",
@@ -2143,7 +2087,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Gurte NEWTON, NEWTON FAST und NEWTON EASYFIT (2022): FAST-LT-Schnalle teils fehlerhaft, Sturzgefahr"
     },
     {
       "id": "DAV:328e8e71-a497-42bb-a9bf-3f94532fd3ef",
@@ -2176,7 +2121,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettergurt Vision: Material und Konstruktion können vorzeitig verschleißen"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2025/02/28/rueckruf-verletzungsgefahr-black-diamond-equipment-ruft-vision-klettergurte-zurueck/33672",
@@ -2209,40 +2155,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:10200"
-    },
-    {
-      "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2025-02-27",
-      "manufacturer": "EDELRID",
-      "title": "Überprüfung: Klettersteigset von Edelrid – Technische Mängel",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "suchworte": "edelrid aufruf zur ueberpruefung des klettersteigsets cable comfort tri",
-      "sources": [
-        {
-          "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871"
-        }
-      ],
-      "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "info"
+      "zuId": "CPSC:10200",
+      "kurztitel": "Klettergurt Vision: Material und Konstruktion können vorzeitig verschleißen"
     },
     {
       "id": "CPSC:10186",
@@ -2322,6 +2236,40 @@
       "kurztitel": "LVS-Gerät NEO BT PRO: defekte Sicherung kann die Batterie entladen"
     },
     {
+      "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2025-02-27",
+      "manufacturer": "EDELRID",
+      "title": "Überprüfung: Klettersteigset von Edelrid – Technische Mängel",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "suchworte": "edelrid aufruf zur ueberpruefung des klettersteigsets cable comfort tri",
+      "sources": [
+        {
+          "id": "DAV:ddf6612d-e550-4ed1-8af7-bd34f8a93871",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/edelrid-aufruf-zur-ueberpruefung-des-klettersteigsets-cable-comfort-tri_ddf6612d-e550-4ed1-8af7-bd34f8a93871"
+        }
+      ],
+      "nutzungsstopp": "bis-pruefung",
+      "stufeQuelle": "info",
+      "kurztitel": "Klettersteigset CABLE COMFORT TRI: Festigkeitsschwankungen am Dreifachwirbel möglich"
+    },
+    {
       "id": "DAV:06558d0b-3974-44ac-adde-6ccfe63043e5",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -2353,7 +2301,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:10189"
+      "zuId": "CPSC:10189",
+      "kurztitel": "LVS-Gerät Recon LT: Schalterkontakt kann korrodieren, Gerät kann ausfallen"
     },
     {
       "id": "DAV:ed7a952c-0631-438f-a51c-f27e9520ca8d",
@@ -2387,7 +2336,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:10185"
+      "zuId": "CPSC:10185",
+      "kurztitel": "LVS-Gerät NEO BT PRO: defektes Bauteil kann Batterie entladen, Senden und Suchen fallen dann aus"
     },
     {
       "id": "DAV:14fb5bb0-80a8-4aa1-b445-c3337441b962",
@@ -2453,7 +2403,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "LVS-Gerät Recon LT: Schalterkontakt kann korrodieren, Gerät kann ausfallen"
     },
     {
       "id": "CPSC:10116",
@@ -2530,7 +2481,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "info"
+      "stufeQuelle": "info",
+      "kurztitel": "Selbstsicherungsautomaten TRUBLUE iQ und iQ+: Einzug kann versagen"
     },
     {
       "id": "DAV:082c840c-cb3f-4fa2-a343-20611b59749b",
@@ -2564,7 +2516,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/"
+      "zuId": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+      "kurztitel": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/22/rueckruf-bestimmter-lawinenverschuettetensuchgeraete-pieps-pro-ips/32778",
@@ -2597,7 +2550,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/"
+      "zuId": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
+      "kurztitel": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2024/11/14/rueckruf-edelrid-ruft-klettersteigsets-cable-comfort-tri-zurueck/32678",
@@ -2629,7 +2583,8 @@
         }
       ],
       "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettersteigset CABLE COMFORT TRI: Festigkeitsschwankungen am Dreifachwirbel möglich"
     },
     {
       "id": "DAV:7598cc37-5307-4d83-a814-832979e09326",
@@ -3020,7 +2975,8 @@
           "key": "pieps",
           "name": "PIEPS"
         }
-      ]
+      ],
+      "kurztitel": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
     },
     {
       "id": "Pieps:https://www.pieps.com/2024-pieps-pro-ips-recall/",
@@ -3053,7 +3009,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
     },
     {
       "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
@@ -3154,7 +3111,8 @@
       ],
       "nutzungsstopp": "bis-pruefung",
       "stufeQuelle": "medium",
-      "zuId": "DAV:e45c9997-b4d4-4bcb-8288-e9bb7a48c37e"
+      "zuId": "DAV:e45c9997-b4d4-4bcb-8288-e9bb7a48c37e",
+      "kurztitel": "Gurte ASTRO und CANYON GUIDE: ventrale Befestigungsöse kann sich unbeabsichtigt öffnen"
     },
     {
       "id": "DAV:54b16d70-0f45-4d54-bf57-9d64e34ec1a6",
@@ -3219,7 +3177,8 @@
         }
       ],
       "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "info"
+      "stufeQuelle": "info",
+      "kurztitel": "Gurte ASTRO BOD FAST, ASTRO SIT FAST und CANYON GUIDE: D-Ring kann sich lösen"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2023/10/17/rueckruf-vorzeitiger-verschleiss-decathlon-ruft-kletterseil-edge-zurueck/29867",
@@ -3350,7 +3309,8 @@
           "key": "salomon",
           "name": "Salomon"
         }
-      ]
+      ],
+      "kurztitel": "Skitourenbindungen Backland, MTN und Tracer: Achse am Vorderbacken kann brechen, Schuh kann sich lösen"
     },
     {
       "id": "CPSC:9670",
@@ -3655,7 +3615,8 @@
           "url": "https://www.alpenverein.de/artikel/wild-country-freiweilliger-ruckruf-von-superlight-rocks-nr-1-6-klemmkeile_882f323d-62b1-421d-b6ce-f89e1d660bc7"
         }
       ],
-      "nutzungsstopp": "ja"
+      "nutzungsstopp": "ja",
+      "kurztitel": "Klemmkeile Superlight Rocks Größe 1–6: Korrosion in der Klemmhülse, Keil kann beim Sturz versagen"
     },
     {
       "id": "DAV:7a4fad04-d5d4-4838-918c-715e49fff16e",
@@ -3689,7 +3650,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:9604"
+      "zuId": "CPSC:9604",
+      "kurztitel": "LVS-Gerät Recon LT: kann ungewollt in den Suchmodus wechseln"
     },
     {
       "id": "DAV:c0248998-a992-480a-bce7-3aac985a3f7f",
@@ -4217,7 +4179,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:9317"
+      "zuId": "CPSC:9317",
+      "kurztitel": "LVS-Gerät Tracker4: Schalter kann sich lösen, Gerät dann nicht mehr ein- oder ausschaltbar"
     },
     {
       "id": "DAV:83492699-ec0c-47cc-9243-87e4a6abdba0",
@@ -4250,7 +4213,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Seilrolle TRAC CLUB: kann an der hinteren Auflage brechen, Absturzgefahr"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2022/04/01/rueckruf-bruchrisiko-petzl-ruft-trac-club-seilrollen-fuer-den-einsatz-im-hochseilgarten-zurueck/25812",
@@ -4283,7 +4247,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "DAV:83492699-ec0c-47cc-9243-87e4a6abdba0"
+      "zuId": "DAV:83492699-ec0c-47cc-9243-87e4a6abdba0",
+      "kurztitel": "Seilrolle TRAC CLUB: kann an der hinteren Auflage brechen, Absturzgefahr"
     },
     {
       "id": "CPSC:9253",
@@ -4420,7 +4385,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df"
+      "zuId": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
+      "kurztitel": "Abseilgerät PIRANA: Seil kann in der Blockierrille klemmen, unter Wasserfällen droht Ertrinken"
     },
     {
       "id": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
@@ -4453,7 +4419,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Abseilgerät PIRANA: Seil kann in der Blockierrille klemmen, unter Wasserfällen droht Ertrinken"
     },
     {
       "id": "Pieps:https://www.pieps.com/safety-check-mode-failure/?lang=de",
@@ -4517,7 +4484,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "DAV:5d6c0258-3bea-4865-b372-81bf19c00dfb"
+      "zuId": "DAV:5d6c0258-3bea-4865-b372-81bf19c00dfb",
+      "kurztitel": "Klettersteigset Scorpio Eashook: Schließautomatik der Karabiner kann versagen"
     },
     {
       "id": "DAV:5d6c0258-3bea-4865-b372-81bf19c00dfb",
@@ -4550,7 +4518,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettersteigset Scorpio Eashook: Schließautomatik der Karabiner kann versagen"
     },
     {
       "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/02-november-2021-rollnlock",
@@ -4789,39 +4758,6 @@
       ]
     },
     {
-      "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2021-03-24",
-      "manufacturer": "PIEPS",
-      "title": "PIEPS DSP-Serie – Freiwilliger Austausch des Tragesystems",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198",
-      "images": [],
-      "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
-      "manufacturerHome": "https://www.pieps.com",
-      "brandKey": "pieps",
-      "suchworte": "pieps dsp serie freiwilliger austausch des tragesystems",
-      "sources": [
-        {
-          "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198"
-        }
-      ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
-    },
-    {
       "id": "CPSC:9024",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -4856,6 +4792,40 @@
         }
       ],
       "kurztitel": "Sicherungsgerät Birdie: Kletterer lässt sich eventuell nicht ablassen"
+    },
+    {
+      "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2021-03-24",
+      "manufacturer": "PIEPS",
+      "title": "PIEPS DSP-Serie – Freiwilliger Austausch des Tragesystems",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198",
+      "images": [],
+      "manufacturerName": "PIEPS",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
+      "manufacturerHome": "https://www.pieps.com",
+      "brandKey": "pieps",
+      "suchworte": "pieps dsp serie freiwilliger austausch des tragesystems",
+      "sources": [
+        {
+          "id": "DAV:8c0f32c9-79e6-4851-9c03-2bec28780198",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/pieps-dsp-serie-freiwilliger-austausch-des-tragesystems_8c0f32c9-79e6-4851-9c03-2bec28780198"
+        }
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "kurztitel": "LVS-Geräte PIEPS DSP Pro, DSP Pro Ice, DSP Sport: neues Tragesystem soll den Sendemodus sicher verriegeln"
     },
     {
       "id": "DAV:8920f813-7228-4dc7-b9e1-906193c0f14e",
@@ -5085,7 +5055,7 @@
       "title": "Rückruf: Unfallgefahr – Decathlon ruft Klettersteigsets Vitalink der Marke Simond zurück",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -5106,7 +5076,9 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "zuId": "DAV:d4e4328a-ad38-424c-81a5-2ff86da952a1"
+      "stufeQuelle": "medium",
+      "zuId": "DAV:d4e4328a-ad38-424c-81a5-2ff86da952a1",
+      "kurztitel": "Klettersteigset Vitalink: Schnapper am Karabiner kann offen bleiben"
     },
     {
       "id": "DAV:d4e4328a-ad38-424c-81a5-2ff86da952a1",
@@ -5117,7 +5089,7 @@
       "title": "Klettersteigset Vitalink von Simond – Decathlon Rückruf",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -5138,7 +5110,9 @@
           "url": "https://www.alpenverein.de/artikel/decathlon-ruft-klettersteigset-vitalink-von-simond-zurueck_d4e4328a-ad38-424c-81a5-2ff86da952a1"
         }
       ],
-      "nutzungsstopp": "ja"
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettersteigset Vitalink: Schnapper am Karabiner kann offen bleiben"
     },
     {
       "id": "CPSC:8913",
@@ -5268,7 +5242,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/vorsicht-bei-verwendung-von-koerbchen-steigeisen-mit-skischuhen_c04a816c-81a8-4461-ac07-cf82c183c402"
         }
-      ]
+      ],
+      "kurztitel": "Steigeisen mit genietetem Korbbügel: Skischuh-Inserts verschleißen die Nieten, Halt kann verloren gehen"
     },
     {
       "id": "DAV:927514e9-a839-423e-a966-9da31e61f02b",
@@ -5392,7 +5367,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/uiaa-warnt-vor-starkem-verschleiss-bei-canyoning-gurten_0a8e63dd-b2ac-4139-a9af-ce5374fa85e4"
         }
-      ]
+      ],
+      "kurztitel": "Canyoninggurte: aggressive Umgebung kann früh zu starkem Verschleiß und Festigkeitsverlust führen"
     },
     {
       "id": "CPSC:8776",
@@ -5462,6 +5438,37 @@
       ]
     },
     {
+      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung",
+      "source": "Edelrid",
+      "sourceLabel": "EDELRID",
+      "date": "2020-01-01",
+      "manufacturer": "EDELRID",
+      "title": "08.2020 - Überprüfung der Steigeisen-Softbindung",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung",
+          "source": "Edelrid",
+          "sourceLabel": "EDELRID",
+          "url": "https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung"
+        }
+      ]
+    },
+    {
       "id": "Pieps:https://www.pieps.com/dsp/",
       "source": "Pieps",
       "sourceLabel": "PIEPS",
@@ -5492,7 +5499,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "LVS-Geräte PIEPS DSP Pro, DSP Pro Ice, DSP Sport: neues Tragesystem soll den Sendemodus sicher verriegeln"
     },
     {
       "id": "DAV:9839a545-4c53-49da-9583-4bf5c64c2ed8",
@@ -5619,7 +5627,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Selbstsicherungsautomaten Perfect Descent 220 (auch Speed Drive, Direct Drive): Einziehfeder kann brechen"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/10/16/rueckruf-teufelberger-ruft-verschiedene-kletter-und-sicherungsseile-zurueck/15981",
@@ -5815,7 +5824,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/decathlon-rueckruf-sicherungsgeraet-toucan-light-simond_d6ad336d-4f15-46a5-8b73-074593d446d8"
         }
-      ]
+      ],
+      "kurztitel": "Sicherungsgerät Toucan Light: belastet ein Nachsteiger das Seil, wird beim Sichern zweier der andere blockiert"
     },
     {
       "id": "DAV:5617698e-52fa-4ffb-b429-3226ff6ea1d0",
@@ -5849,7 +5859,8 @@
       ],
       "nutzungsstopp": "bis-pruefung",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:8649"
+      "zuId": "CPSC:8649",
+      "kurztitel": "Schraubkarabiner Rocky: Fehlmontage, Verschluss kann sich im Gebrauch entriegeln"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/26/rueckruf-decathlon-ruft-sicherungsgeraet-toucan-light-von-simond-zurueck/14638",
@@ -5914,7 +5925,8 @@
       ],
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:8649"
+      "zuId": "CPSC:8649",
+      "kurztitel": "Schraubkarabiner Rocky: Fehlmontage, Verschluss kann sich im Gebrauch entriegeln"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/07/19/rueckruf-chrom-vi-globetrotter-ruft-scarpa-kletterschuh-feroce-zurueck/14538",
@@ -6313,7 +6325,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/warnung-nicht-normkonforme-kletterausruestung-im-online-handel_0f46ac43-f676-44dc-850e-ef7e0a0dd037"
         }
-      ]
+      ],
+      "kurztitel": "Bergsportprodukte aus dem Online-Handel: gefälschte CE-Kennzeichnung"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/01/11/rapex-meldung-warnung-vor-verschiedener-kletterausruestung/12246",
@@ -6324,7 +6337,7 @@
       "title": "Rapex-Meldung: Warnung vor verschiedener Kletterausrüstung",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "high",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -6344,7 +6357,9 @@
           "url": "https://www.produktwarnung.eu/2019/01/11/rapex-meldung-warnung-vor-verschiedener-kletterausruestung/12246"
         }
       ],
-      "nutzungsstopp": "ja"
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettergurte von NTR / Ropes & Belts und GHB, Kletterseil von AL-NASR: nicht normgerecht"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/01/11/rueckruf-rock-empire-ruft-klettersteig-set-dynamax-zurueck/12241",
@@ -6441,6 +6456,37 @@
       ]
     },
     {
+      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn",
+      "source": "Edelrid",
+      "sourceLabel": "EDELRID",
+      "date": "2019-01-01",
+      "manufacturer": "EDELRID",
+      "title": "03.2019 - Aufruf Sicherheitsüberprüfung TURN",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn",
+          "source": "Edelrid",
+          "sourceLabel": "EDELRID",
+          "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn"
+        }
+      ]
+    },
+    {
       "id": "DAV:17ea7ce2-0dd6-46d3-af95-5871c5a73ead",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -6469,7 +6515,8 @@
           "sourceLabel": "DAV",
           "url": "https://www.alpenverein.de/artikel/update-zum-sicherheitsproblem-bei-umlenkketten-von-fixe_17ea7ce2-0dd6-46d3-af95-5871c5a73ead"
         }
-      ]
+      ],
+      "kurztitel": "Umlenkketten von Fixe mit Markierung INOX: Kettenglieder können reißen"
     },
     {
       "id": "DAV:1879913f-8c7b-48cc-9a20-9c758d67f129",
@@ -6944,7 +6991,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Karabiner der Serie G-First von Omega Pacific: Karabiner kann eventuell brechen"
     },
     {
       "id": "CPSC:8187",
@@ -7611,7 +7659,8 @@
         }
       ],
       "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Black Diamond Easy Rider, Iron Cruiser, Index und Camalot: Herstellungsfehler möglich"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-black-diamond-ruft-camalots-wegen-moeglichem-herstellungsfehler-zurueck/2449",
@@ -7643,7 +7692,8 @@
         }
       ],
       "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Klemmgeräte Camalot und Camalot Ultralight: Achsen eventuell nicht richtig vernietet, Gerät kann versagen"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-sicherheitsueberpruefung-fuer-index-steigklemmen-aufgrund-moeglicher-herstellungsfehler/2444",
@@ -7676,7 +7726,8 @@
       ],
       "nutzungsstopp": "bis-pruefung",
       "stufeQuelle": "medium",
-      "zuId": "CPSC:6737"
+      "zuId": "CPSC:6737",
+      "kurztitel": "Steigklemme Index: Niete eventuell falsch eingesetzt, Klemme kann sich vom Seil lösen"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2016/04/14/rueckruf-black-diamond-ruft-easy-rider-und-iron-cruiser-klettersteigsets-zurueck/2439",
@@ -7708,7 +7759,8 @@
         }
       ],
       "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettersteigsets Easy Rider und Iron Cruiser: Sicherheitsnaht kann fehlen, Verbindungsmittel versagen dann"
     },
     {
       "id": "CPSC:6687",
@@ -7917,7 +7969,8 @@
         }
       ],
       "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Karabiner und Express-Sets von Black Diamond: Schnapper oder Verschlusshülse eventuell defekt"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2016/02/05/rueckruf-black-diamond-equipment-startet-sicherheitsu%cc%88berpru%cc%88fung-fuer-nylon-schlingen/1722",
@@ -8407,6 +8460,37 @@
       "nutzungsstopp": "ja"
     },
     {
+      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
+      "source": "Edelrid",
+      "sourceLabel": "EDELRID",
+      "date": "2015-01-01",
+      "manufacturer": "EDELRID",
+      "title": "11.2015 - Stellungnahme Strangulation",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
+          "source": "Edelrid",
+          "sourceLabel": "EDELRID",
+          "url": "https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation"
+        }
+      ]
+    },
+    {
       "id": "CPSC:1862",
       "source": "CPSC",
       "sourceLabel": "US CPSC",
@@ -8623,6 +8707,40 @@
       "kurztitel": "Klettersteigset Easy Go XP Lock: elastisches Band kann altern und reißen"
     },
     {
+      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
+      "source": "Edelrid",
+      "sourceLabel": "EDELRID",
+      "date": "2013-01-01",
+      "manufacturer": "EDELRID",
+      "title": "2013 - Vorsorglicher Rückruf von EDELRID Klettersteigsets mit Seilbremse",
+      "summary": "",
+      "hazard": null,
+      "severity": "high",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
+      "images": [],
+      "manufacturerName": "EDELRID",
+      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
+      "manufacturerHome": "https://edelrid.com/de-de",
+      "brandKey": "edelrid",
+      "nurJahr": true,
+      "sources": [
+        {
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
+          "source": "Edelrid",
+          "sourceLabel": "EDELRID",
+          "url": "https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse"
+        }
+      ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettersteigsets mit Seilbremse: gebrauchte Sets können beim Sturz versagen"
+    },
+    {
       "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/august-2012-via-ferrata",
       "source": "ClimbingTechnology",
       "sourceLabel": "Climbing Technology",
@@ -8660,7 +8778,7 @@
       "sourceLabel": "EDELRID",
       "date": "2012-01-01",
       "manufacturer": "EDELRID",
-      "title": "Klettersteigsets Edelrid 2012",
+      "title": "Klettersteigsets EDELRID 2012",
       "summary": "",
       "hazard": null,
       "severity": "high",
@@ -8685,7 +8803,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettersteigsets Cable und Brenta Comfort (2010–2012): Bänder der Karabineräste können zu schwach werden"
     },
     {
       "id": "CPSC:752",
@@ -8856,7 +8975,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2011/Avalung-Backpacks-Recalled-by-Black-Diamond-Equipment-Due-to-Suffocation-Hazard"
         }
-      ]
+      ],
+      "kurztitel": "Lawinenrucksäcke Avalung (Modelljahr 2010): Ansaugschlauch kann bei Kälte reißen, Erstickungsgefahr"
     },
     {
       "id": "CPSC:517",
@@ -9182,7 +9302,8 @@
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2005/CPSC-MSA-Announce-Recall-of-Climbing-Wall-Descenders-"
         }
-      ]
+      ],
+      "kurztitel": "Selbstsicherungsautomaten Redpoint und Auto-Belay (MSA): fehlerhaftes Lager, Bremse kann versagen"
     },
     {
       "id": "CPSC:3054",
@@ -9260,7 +9381,7 @@
       "source": "CPSC",
       "sourceLabel": "US CPSC",
       "date": "2004-09-21",
-      "manufacturer": "DMM Engineering, of Gwynedd, U.K.",
+      "manufacturer": "Wild Country",
       "title": "CPSC, Wild Country Ltd. Announce Recall of Helium Carabiners",
       "summary": "These are Wild Country-brand carabiners sold under the following model names: Helium Dyneema, Helium DYN QD 5 X 13, Helium Clean Wire, and Oxygen-Helium. They are marked with batch codes AAA, AAB, AAC, AAD, AAE, and AAF. \"Wild Country\" and the model name are written on the carabiners.",
       "hazard": "The carabiner gate may come open under a heavy load, which will significantly reduce the strength of the carabiner. The carabiner could break if the climber falls, posing a risk of serious injury or death to the climber.",
@@ -9276,22 +9397,16 @@
       "images": [
         "https://www.cpsc.gov/s3fs-public/helium-caribiner.jpg"
       ],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
+      "manufacturerName": "Wild Country",
+      "manufacturerUrl": "https://www.wildcountry.com",
+      "manufacturerHome": "https://www.wildcountry.com",
+      "brandKey": "wildcountry",
       "sources": [
         {
           "id": "CPSC:2688",
           "source": "CPSC",
           "sourceLabel": "US CPSC",
           "url": "https://www.cpsc.gov/Recalls/2004/CPSC-Wild-Country-Ltd-Announce-Recall-of-Helium-Carabiners-"
-        }
-      ],
-      "weitereMarken": [
-        {
-          "key": "wildcountry",
-          "name": "Wild Country"
         }
       ],
       "kurztitel": "Karabiner Wild Country Helium: Schnapper kann unter hoher Last aufgehen, Karabiner kann brechen"
@@ -9367,7 +9482,7 @@
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Allgemeiner Sicherheitshinweis Ohm Ohmega Fuse",
+      "title": "Allgemeiner Sicherheitshinweis für OHM II, OHMEGA und FUSE",
       "summary": "",
       "hazard": null,
       "severity": "info",
@@ -9397,10 +9512,10 @@
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Aufruf Sicherheitsueberpruefung Hms Bulletproof Triple Triple Fg",
+      "title": "Aufruf Sicherheitsüberprüfung HMS Bulletproof Triple/ Triple FG",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "info",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -9422,42 +9537,12 @@
       ]
     },
     {
-      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn",
-      "source": "Edelrid",
-      "sourceLabel": "EDELRID",
-      "date": null,
-      "manufacturer": "EDELRID",
-      "title": "Aufruf Sicherheitsueberpruefung Turn",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "sources": [
-        {
-          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn",
-          "source": "Edelrid",
-          "sourceLabel": "EDELRID",
-          "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn"
-        }
-      ]
-    },
-    {
       "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-ueberpruefung-conecto",
       "source": "Edelrid",
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Aufruf Ueberpruefung Conecto",
+      "title": "Aufruf Überprüfung CONECTO",
       "summary": "",
       "hazard": null,
       "severity": "high",
@@ -9481,7 +9566,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "info",
+      "kurztitel": "Conecto, Conecto Small und Conecto Swivel: Schrauben teils beschädigt oder zu schwach, Versagen möglich"
     },
     {
       "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zum-austausch-talon",
@@ -9489,7 +9575,7 @@
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Aufruf Zum Austausch Talon",
+      "title": "Aufruf zum Austausch TALON",
       "summary": "",
       "hazard": null,
       "severity": "medium",
@@ -9519,7 +9605,7 @@
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Aufruf Zur Nachruestung Von Baumpflegegurten",
+      "title": "Aufruf zur Nachrüstung von Baumpflegegurten",
       "summary": "",
       "hazard": null,
       "severity": "medium",
@@ -9549,7 +9635,7 @@
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Aufruf Zur Nachruestung Von Screw D Ring Schrauben",
+      "title": "Aufruf zur Nachrüstung von Screw D Ring Schrauben",
       "summary": "",
       "hazard": null,
       "severity": "medium",
@@ -9610,7 +9696,7 @@
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Aufruf Zur Ueberpruefung Cable Comfort Tri",
+      "title": "Aufruf zur Überprüfung des EDELRID CABLE COMFORT TRI",
       "summary": "",
       "hazard": null,
       "severity": "high",
@@ -9634,37 +9720,8 @@
         }
       ],
       "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "medium"
-    },
-    {
-      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul",
-      "source": "Edelrid",
-      "sourceLabel": "EDELRID",
-      "date": null,
-      "manufacturer": "EDELRID",
-      "title": "Aufruf Zur Ueberpruefung Mega Jul",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "sources": [
-        {
-          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul",
-          "source": "Edelrid",
-          "sourceLabel": "EDELRID",
-          "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul"
-        }
-      ]
+      "stufeQuelle": "info",
+      "kurztitel": "Klettersteigset CABLE COMFORT TRI: Festigkeitsschwankungen am Dreifachwirbel möglich"
     },
     {
       "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpr%C3%BCfung-von-steigeisen-mit-auto-bindung",
@@ -9672,10 +9729,10 @@
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Aufruf Zur UeberprüFung Von Steigeisen Mit Auto Bindung",
+      "title": "Aufruf zur Überprüfung von Steigeisen mit Auto-Bindung",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "info",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -9726,7 +9783,8 @@
         }
       ],
       "nutzungsstopp": "bis-pruefung",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "LVS-Geräte PIEPS und Black Diamond (mehrere Modelle): Umschalten von Senden auf Suchen kann versagen"
     },
     {
       "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/finch-instructions-for-use",
@@ -9795,10 +9853,10 @@
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Hinweis Aufruf Zur Sicherheitsueberpruefung Der Firma Peguet Maillon Rapide Sas",
+      "title": "Hinweis: Aufruf zur Sicherheitsüberprüfung der Firma Peguet Maillon Rapide SAS",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "info",
       "category": "Bergsport",
       "products": [],
       "countries": [
@@ -9855,7 +9913,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Lawinenairbags JetForce (1. Generation; Black Diamond, PIEPS, POC): Motorstörung kann Auslösen verhindern"
     },
     {
       "id": "ClimbingTechnology:https://www.climbingtechnology.com/en/alerts/mag-fluid-safety-recall",
@@ -9984,37 +10043,8 @@
           "key": "pieps",
           "name": "PIEPS"
         }
-      ]
-    },
-    {
-      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
-      "source": "Edelrid",
-      "sourceLabel": "EDELRID",
-      "date": null,
-      "manufacturer": "EDELRID",
-      "title": "Stellungnahme Strangulation",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
       ],
-      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "sources": [
-        {
-          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
-          "source": "Edelrid",
-          "sourceLabel": "EDELRID",
-          "url": "https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation"
-        }
-      ]
+      "kurztitel": "LVS-Geräte PIEPS DSP Pro, DSP Pro Ice und DSP Sport: ungewollter Moduswechsel kann das Senden stoppen"
     },
     {
       "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahmen-triple-lock-schnalle",
@@ -10047,21 +10077,21 @@
       ]
     },
     {
-      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung",
+      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul",
       "source": "Edelrid",
       "sourceLabel": "EDELRID",
       "date": null,
       "manufacturer": "EDELRID",
-      "title": "Ueberpruefung Der Steigeisen Softbindung",
+      "title": "UPDATE: Aufruf zur Überprüfung des EDELRID Mega Jul",
       "summary": "",
       "hazard": null,
-      "severity": "medium",
+      "severity": "info",
       "category": "Bergsport",
       "products": [],
       "countries": [
         "EU"
       ],
-      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung",
+      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul",
       "images": [],
       "manufacturerName": "EDELRID",
       "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
@@ -10069,10 +10099,10 @@
       "brandKey": "edelrid",
       "sources": [
         {
-          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung",
+          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul",
           "source": "Edelrid",
           "sourceLabel": "EDELRID",
-          "url": "https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung"
+          "url": "https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul"
         }
       ]
     },
@@ -10106,39 +10136,8 @@
         }
       ],
       "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
-    },
-    {
-      "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
-      "source": "Edelrid",
-      "sourceLabel": "EDELRID",
-      "date": null,
-      "manufacturer": "EDELRID",
-      "title": "Vorsorglicher Rueckruf Von Edelrid Klettersteigsets Mit Seilbremse",
-      "summary": "",
-      "hazard": null,
-      "severity": "high",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
-      "images": [],
-      "manufacturerName": "EDELRID",
-      "manufacturerUrl": "https://edelrid.com/de-de/service/warnhinweis",
-      "manufacturerHome": "https://edelrid.com/de-de",
-      "brandKey": "edelrid",
-      "sources": [
-        {
-          "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
-          "source": "Edelrid",
-          "sourceLabel": "EDELRID",
-          "url": "https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse"
-        }
-      ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium"
+      "stufeQuelle": "medium",
+      "kurztitel": "Klettergurt Vision: Material und Konstruktion können vorzeitig verschleißen"
     }
   ]
 }
