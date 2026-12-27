@@ -62,7 +62,7 @@
   },
   {
     "id": "Skylotec:https://cdn-dotcom-prod.skylotec.com/media/3b/b3/a5/1768490926/Product_recall_BREASEY_20260115_DE_EN.pdf?ts=1768490926",
-    "original": "Produktrückruf BREASEY (Meldung vom 15.01.2026)",
+    "original": "Produktrückruf BREASEY (Meldung vom 14.01.2026)",
     "stopp": "ja",
     "beleg": "Die Masken sollten ab sofort nicht mehr verwendet werden.",
     "lebensgefahr": false,
@@ -166,7 +166,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/klettersteigsets-edelrid-2012",
-    "original": "Klettersteigsets Edelrid 2012",
+    "original": "Klettersteigsets EDELRID 2012",
     "stopp": "ja",
     "beleg": "Bitte stellen Sie den Gebrauch der vom Rückruf betroffenen Klettersteigsets sofort ein.",
     "lebensgefahr": true,
@@ -174,7 +174,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/allgemeiner-sicherheitshinweis-ohm-ohmega-fuse",
-    "original": "Allgemeiner Sicherheitshinweis Ohm Ohmega Fuse",
+    "original": "Allgemeiner Sicherheitshinweis für OHM II, OHMEGA und FUSE",
     "stopp": "nein",
     "beleg": "EDELRID weist hiermit die Nutzer der Produkte OHM II, OHMEGA und FUSE darauf hin, die Informationen zur korrekten Montage der Schraubverbindung in den Gebrauchsanleitungen zu beachten",
     "lebensgefahr": false,
@@ -182,7 +182,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-hms-bulletproof-triple-triple-fg",
-    "original": "Aufruf Sicherheitsueberpruefung Hms Bulletproof Triple Triple Fg",
+    "original": "Aufruf Sicherheitsüberprüfung HMS Bulletproof Triple/ Triple FG",
     "stopp": "erst-pruefen",
     "beleg": "EDELRID ruft die Besitzer von HMS Bulletproof Triple und HMS Bulletproof Triple FG dazu auf, die Schnappernieten ihrer Karabiner zu überprüfen. … Ein betroffener Karabiner muss umgehend der Nutzung entzogen werden",
     "lebensgefahr": false,
@@ -190,7 +190,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-sicherheitsueberpruefung-turn",
-    "original": "Aufruf Sicherheitsueberpruefung Turn",
+    "original": "03.2019 - Aufruf Sicherheitsüberprüfung TURN",
     "stopp": "erst-pruefen",
     "beleg": "Eine betroffene Rolle muss umgehend der Nutzung entzogen und zum kostenlosen Austausch an EDELRID zurückgeschickt werden.",
     "lebensgefahr": false,
@@ -198,7 +198,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-ueberpruefung-conecto",
-    "original": "Aufruf Ueberpruefung Conecto",
+    "original": "Aufruf Überprüfung CONECTO",
     "stopp": "ja",
     "beleg": "dazu auf, diese dem Gebrauch sofort zu entziehen. … dürfen die Produkte wieder eingesetzt werden.",
     "lebensgefahr": true,
@@ -206,7 +206,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zum-austausch-talon",
-    "original": "Aufruf Zum Austausch Talon",
+    "original": "Aufruf zum Austausch TALON",
     "stopp": "erst-pruefen",
     "beleg": "Wir bitten Sie, das TALON auf mögliche Beschädigungen vor dem Klettereinsatz zu überprüfen und im Falle einer Beschädigung von der Nutzung abzusehen.",
     "lebensgefahr": false,
@@ -214,7 +214,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-baumpflegegurten",
-    "original": "Aufruf Zur Nachruestung Von Baumpflegegurten",
+    "original": "Aufruf zur Nachrüstung von Baumpflegegurten",
     "stopp": "nein",
     "beleg": "Die Nachrüstung ist einfach und kann von jedem Anwender selbst durchgeführt werden.",
     "lebensgefahr": false,
@@ -222,7 +222,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-nachruestung-von-screw-d-ring-schrauben",
-    "original": "Aufruf Zur Nachruestung Von Screw D Ring Schrauben",
+    "original": "Aufruf zur Nachrüstung von Screw D Ring Schrauben",
     "stopp": "ja",
     "beleg": "Besitzer betroffener Produkte werden dazu aufgerufen, diese umgehend dem Einsatz zu entziehen.",
     "lebensgefahr": false,
@@ -230,7 +230,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-cable-comfort-tri",
-    "original": "Aufruf Zur Ueberpruefung Cable Comfort Tri",
+    "original": "Aufruf zur Überprüfung des EDELRID CABLE COMFORT TRI",
     "stopp": "bis-pruefung",
     "beleg": "EDELRID ruft die Besitzer*innen eines Klettersteigsets CABLE COMFORT TRI dazu auf, die Verwendung des Produkts sofort einzustellen und es zur Überprüfung an EDELRID zurückzuschicken.",
     "lebensgefahr": true,
@@ -238,7 +238,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpruefung-mega-jul",
-    "original": "Aufruf Zur Ueberpruefung Mega Jul",
+    "original": "UPDATE: Aufruf zur Überprüfung des EDELRID Mega Jul",
     "stopp": "erst-pruefen",
     "beleg": "EDELRID ruft nun jede*n Besitzer*in eines MEGA JULs, unabhängig von der Charge, auf, das Gerät optisch auf Auffälligkeiten zu überprüfen. … Geräte, die vergleichbare Oberflächenveränderungen aufweisen, dürfen nicht verwendet werden.",
     "lebensgefahr": false,
@@ -246,7 +246,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/aufruf-zur-ueberpr%C3%BCfung-von-steigeisen-mit-auto-bindung",
-    "original": "Aufruf Zur UeberprüFung Von Steigeisen Mit Auto Bindung",
+    "original": "Aufruf zur Überprüfung von Steigeisen mit Auto-Bindung",
     "stopp": "erst-pruefen",
     "beleg": "Steigeisen mit falschem Drahtbügel dürfen nicht verwendet werden.",
     "lebensgefahr": false,
@@ -254,7 +254,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/hinweis-aufruf-zur-sicherheitsueberpruefung-der-firma-peguet-maillon-rapide-sas",
-    "original": "Hinweis Aufruf Zur Sicherheitsueberpruefung Der Firma Peguet Maillon Rapide Sas",
+    "original": "Hinweis: Aufruf zur Sicherheitsüberprüfung der Firma Peguet Maillon Rapide SAS",
     "stopp": "erst-pruefen",
     "beleg": "Ein Schraubglied mit einem Riss muss umgehend der Nutzung entzogen werden und an EDELRID oder Peguet gemeldet werden.",
     "lebensgefahr": false,
@@ -262,7 +262,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/stellungnahme-strangulation",
-    "original": "Stellungnahme Strangulation",
+    "original": "11.2015 - Stellungnahme Strangulation",
     "stopp": "nein",
     "beleg": "EDELRID empfiehlt dringend allen Kunden Ihr potentielles Strangulationsrisiko innerhalb der Anlage ausführlich und ganzheitlich zu bewerten.",
     "lebensgefahr": true,
@@ -278,7 +278,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/ueberpruefung-der-steigeisen-softbindung",
-    "original": "Ueberpruefung Der Steigeisen Softbindung",
+    "original": "08.2020 - Überprüfung der Steigeisen-Softbindung",
     "stopp": "erst-pruefen",
     "beleg": "Steigeisen mit falschen Bauteilkombinationen dürfen nicht verwendet werden.",
     "lebensgefahr": true,
@@ -286,7 +286,7 @@
   },
   {
     "id": "Edelrid:https://edelrid.com/de-de/service/warnhinweis/vorsorglicher-rueckruf-von-edelrid-klettersteigsets-mit-seilbremse",
-    "original": "Vorsorglicher Rueckruf Von Edelrid Klettersteigsets Mit Seilbremse",
+    "original": "2013 - Vorsorglicher Rückruf von EDELRID Klettersteigsets mit Seilbremse",
     "stopp": "ja",
     "beleg": "Bitte stellen Sie den Gebrauch der betroffenen Sets umgehend ein.",
     "lebensgefahr": true,
@@ -339,24 +339,6 @@
     "beleg": "",
     "lebensgefahr": false,
     "belegGefahr": ""
-  },
-  {
-    "id": "Grivel:https://grivel.com/blogs/communication/corrective-action-rambo-4-cramp-o-matic-evo",
-    "original": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION NOTICE",
-    "stopp": "ja",
-    "beleg": "Do not use the crampons until the corrective action has been completed.",
-    "lebensgefahr": true,
-    "belegGefahr": "Da der Defekt gegebenenfalls zu schweren oder tödlichen Verletzungen führen kann, ruft GRIVEL zur Einstellung der Verwendung der betroffenen Modelle auf.",
-    "gefahrAus": "DAV:c29c557f-020f-4148-8614-37df6df1ceee"
-  },
-  {
-    "id": "Grivel:https://grivel.com/blogs/communication/preliminary-safety-recall-rambo-4-cramp-o-matic-evo",
-    "original": "RAMBO4 CRAMP-O-MATIC EVO: PRELIMINARY SAFETY RECALL",
-    "stopp": "ja",
-    "beleg": "Please STOP USING the Rambo 4 cramp-o-matic Evo and Rambo 4 cramp-o-matic Evo America immediately until further notice.",
-    "lebensgefahr": true,
-    "belegGefahr": "Da der Defekt gegebenenfalls zu schweren oder tödlichen Verletzungen führen kann, ruft GRIVEL zur Einstellung der Verwendung der betroffenen Modelle auf.",
-    "gefahrAus": "DAV:c29c557f-020f-4148-8614-37df6df1ceee"
   },
   {
     "id": "Petzl:https://www.petzl.com/int/en/professional/safety-alerts/recall-of-newton-newton-fast-and-newton-easyfit-harnesses---european-versions/-2025--NEWTON_PRO_a7CTx0000000Ch7MAE.html",
@@ -1343,16 +1325,17 @@
     "original": "Rückruf: Unfallgefahr – Decathlon ruft Klettersteigsets Vitalink der Marke Simond zurück",
     "stopp": "ja",
     "beleg": "Von dem Rückruf betroffene Klettersteigsets sollten nicht mehr verwendet werden und können in jeder DECATHLON Filiale abgegeben werden.",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "Es besteht erhebliche Verletzungsgefahr, Kunden sollten betroffene Schraubkarabiner auf keinen Fall weiter nutzen."
   },
   {
     "id": "DAV:d4e4328a-ad38-424c-81a5-2ff86da952a1",
     "original": "Klettersteigset Vitalink von Simond – Decathlon Rückruf",
     "stopp": "ja",
     "beleg": "Decathlon bittet darum, das Produkt nicht weiter zu verwenden.",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "Es besteht erhebliche Verletzungsgefahr, Kunden sollten betroffene Schraubkarabiner auf keinen Fall weiter nutzen.",
+    "gefahrAus": "Produktwarnung:https://www.produktwarnung.eu/2020/11/04/rueckruf-unfallgefahr-decathlon-ruft-klettersteigsets-vitalink-der-marke-simond-zurueck/21289"
   },
   {
     "id": "DAV:8bcee458-91e2-4817-a6c1-ccbf789792db",
@@ -1545,8 +1528,8 @@
     "original": "Rapex-Meldung: Warnung vor verschiedener Kletterausrüstung",
     "stopp": "ja",
     "beleg": "Vorhandene Produkte sollten keinesfalls verwendet werden, es besteht unter Umständen erhebliche Verletzungsgefahr !",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "es besteht unter Umständen erhebliche Verletzungsgefahr !"
   },
   {
     "id": "Produktwarnung:https://www.produktwarnung.eu/2019/01/11/rueckruf-rock-empire-ruft-klettersteig-set-dynamax-zurueck/12241",

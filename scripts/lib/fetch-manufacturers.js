@@ -17,6 +17,8 @@ export const HUBS = [
     source: 'Edelrid', sourceLabel: 'EDELRID', brandKey: 'edelrid', via: 'direct', base: 'https://edelrid.com',
     url: 'https://edelrid.com/de-de/service/warnhinweis', hostMust: 'edelrid.com',
     linkRe: /\/de-de\/service\/warnhinweis\/[a-z0-9-]{6,}/i,
+    // Der Link heißt immer „Jetzt ansehen“, die Überschrift steht als eigene Zeile davor in derselben Kachel.
+    titelDavor: 'data-blog-article-grid-target="title"',
   },
   {
     // Direkt (seit 25.12.2026) – die Seite enthält die Liste, der Proxy ließ sie tagelang weg.
@@ -169,6 +171,16 @@ function dateAfterLink(content, url) {
   return month ? `${m[3]}-${pad(month)}-${pad(m[2])}` : null;
 }
 
+// Überschrift derselben Kachel: die letzte Marke zwischen dem vorigen Link und diesem.
+function titelVorLink(content, url, marke) {
+  const ende = content.indexOf(`href="${new URL(url).pathname}"`);
+  if (ende < 0) return '';
+  const davor = content.slice(Math.max(content.lastIndexOf('href="', ende - 1), ende - 20000, 0), ende);
+  const i = davor.lastIndexOf(marke);
+  const m = i < 0 ? null : davor.slice(i, i + 2000).match(/^[^<>]*>([^<>]*)</);
+  return m ? stripTags(m[1]).slice(0, 200) : '';
+}
+
 // Generische Call-to-Action-Texte, die kein Rückruf-Titel sind.
 const CTA = /^(jetzt ansehen|mehr( erfahren)?|weiterlesen|details?|hier( klicken)?|view( more)?|read more|learn more|more|zum produkt|download|pdf)$/i;
 const pad = (s) => String(s).padStart(2, '0');
@@ -257,12 +269,13 @@ function scrapeLinks(hub, content) {
   }
 
   const out = [];
-  for (const [url, text] of candidates) {
+  for (const [url, linktext] of candidates) {
     if (!hostOk(hub, url)) continue;
     if (!hub.linkRe.test(url)) continue;
     if (hub.slugMust && !hub.slugMust.test(url)) continue;
     if (hub.slugDeny && hub.slugDeny.test(url)) continue;
     if (out.length >= MAX_JE_HUB) throw new Error(`zu viele Einträge (über ${MAX_JE_HUB}), Seite verworfen`);
+    const text = (hub.titelDavor && titelVorLink(content, url, hub.titelDavor)) || linktext;
     let date = null;
     if (hub.dateFromUrl) {
       const m = url.match(hub.dateFromUrl);
@@ -281,6 +294,9 @@ function scrapeLinks(hub, content) {
   return out;
 }
 
+// Datum im Dokument, wenn der Dateiname davon abweicht (am PDF nachgelesen).
+const SKYLOTEC_TAG = { BREASEY_20260115: '20260114' };
+
 // Skylotec: PDF-Rückrufe (Product_recall_<Name>_<JJJJMMTT>) + /alerts/-Seiten.
 function scrapeSkylotec(hub, content) {
   const seen = new Set();
@@ -292,7 +308,7 @@ function scrapeSkylotec(hub, content) {
     let date = null;
     const pm = url.match(/Product_recall_([A-Za-z0-9-]+)_(\d{8})/i);
     if (pm) {
-      const d = pm[2];
+      const d = SKYLOTEC_TAG[`${pm[1]}_${pm[2]}`] || pm[2];
       // Datum im Titel: zum selben Produkt gibt es mehrere Meldungen
       title = `Produktrückruf ${pm[1].replace(/-/g, ' ')} (Meldung vom ${d.slice(6, 8)}.${d.slice(4, 6)}.${d.slice(0, 4)})`;
       date = `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`;

@@ -5,7 +5,7 @@
 // Wir kombinieren beides und deduplizieren über RecallID.
 import { fetchJson, sleep } from './http.js';
 import { einzeilig } from './log.js';
-import { classifyCategory, classifySeverity, summarize, attachManufacturer, isRelevant, SOURCE_LABELS } from './taxonomy.js';
+import { classifyCategory, classifySeverity, summarize, attachManufacturer, matchBrand, isRelevant, SOURCE_LABELS } from './taxonomy.js';
 
 const BASE = 'https://www.saferproducts.gov/RestWebServices/Recall?format=json';
 
@@ -50,7 +50,9 @@ export function normalizeCpsc(raw) {
   const title = String(raw.Title || '').slice(0, 500);
   const desc = String(raw.Description || '').slice(0, 10000);
   const products = pick(raw.Products, 'Name').filter((n) => n && n.length > 1);
-  const manufacturer = pick(raw.Manufacturers, 'Name')[0] || brandFromTitle(title) || 'Unbekannt';
+  // „Wild Country-brand Helium carabiners“: Die Marke am Produkt zählt, Manufacturers nennt den Auftragsfertiger (DMM).
+  const eigen = products.map((p) => p.match(/^(.{2,40}?)-brand\b/i)?.[1]).find((m) => m && matchBrand(m));
+  const manufacturer = eigen || pick(raw.Manufacturers, 'Name')[0] || brandFromTitle(title) || 'Unbekannt';
   const hazards = pick(raw.Hazards, 'Name', 'HazardType');
   const countries = pick(raw.ManufacturerCountries, 'Country');
   const images = pick(raw.Images, 'URL').map(nurCpsc).filter(Boolean);

@@ -148,7 +148,7 @@ Die gesamte Klassifikation lebt in `scripts/lib/taxonomy.js` und wird von allen 
 - **`medium`** (gelb) – regulärer Rückruf (Wort `recall`/`rückruf`/`zurückgerufen`); auch der Default,
 - **`info`** (grün/neutral) – Prüfung/Sicherheitshinweis (`safety check`, `inspection`, `sicherheitshinweis`, `warnhinweis` …).
 
-**Geprüfte Gefahrenstufen.** Bei Herstellern, DAV und produktwarnung.eu sieht `classifySeverity()` nur den Titel. `data/gefahrenstufen.json` hält je Meldung mit Zitat fest, ob der Text einen Nutzungsstopp verlangt und Lebensgefahr oder schwere Verletzung nennt; `setzeStufen()` (`scripts/lib/stufen.js`) wendet das bei jedem Lauf vor der Zuordnung an.
+**Geprüfte Gefahrenstufen.** Bei Herstellern, DAV und produktwarnung.eu sieht `classifySeverity()` nur den Titel. `data/gefahrenstufen.json` hält je Meldung mit Zitat fest, ob der Text einen Nutzungsstopp verlangt und Lebensgefahr oder schwere Verletzung nennt (auch „erhebliche Verletzungsgefahr“, nicht bloße „Verletzungsgefahr“); `setzeStufen()` (`scripts/lib/stufen.js`) wendet das bei jedem Lauf vor der Zuordnung an.
 
 - **Regel:** Stopp und Lebensgefahr zusammen ergeben `high`. Der bloße Stopp steht in fast jedem zweiten Rückruf, allein würde er Rot entwerten. Er erscheint deshalb als Satz in der aufgeklappten Zeile (`stoppHinweis()` in `karten.js`), auf der Karte auch dann, wenn er nur in einer zugeordneten Meldung steht.
 - **Nur anheben:** Die Liste senkt eine Stufe nie. CPSC-Meldungen brauchen keinen Eintrag: Ihr Text liegt dem Lauf vor. `nutzungsstopp` kommt dort aus dem Feld `Remedies`, ändert aber die Stufe nicht, weil fast jede Meldung den Stopp verlangt.
