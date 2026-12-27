@@ -18,14 +18,14 @@ export const BRANDS = [
   { key: 'mammut', name: 'Mammut', home: 'https://www.mammut.com', recall: 'https://www.mammut.com', aliases: ['mammut'] },
   { key: 'blackdiamond', name: 'Black Diamond', home: 'https://www.blackdiamondequipment.com', recall: 'https://www.blackdiamondequipment.com/pages/product-recalls', aliases: ['black diamond', 'blackdiamond', 'black diamond equipment'] },
   { key: 'beal', name: 'Beal', home: 'https://www.beal-planet.com', recall: 'https://www.beal-planet.com', aliases: ['beal'] },
-  { key: 'camp', name: 'CAMP', home: 'https://www.camp.it', recall: 'https://www.camp.it', aliases: ['camp', 'c a m p', 'camp safety'], ambiguous: true },
+  { key: 'camp', name: 'CAMP', home: 'https://www.camp.it', recall: 'https://www.camp.it', aliases: ['camp', 'c a m p', 'camp safety'], denies: ['camp rockers'], ambiguous: true },
   { key: 'skylotec', name: 'SKYLOTEC', home: 'https://www.skylotec.com', recall: 'https://www.skylotec.com/int_de/Retouren-und-Rueckrufe/', aliases: ['skylotec'] },
   { key: 'austrialpin', name: 'AustriAlpin', home: 'https://www.austrialpin.at', recall: 'https://www.austrialpin.at', aliases: ['austrialpin', 'austri alpin'] },
   { key: 'singingrock', name: 'Singing Rock', home: 'https://www.singingrock.com', recall: 'https://www.singingrock.com', aliases: ['singing rock', 'singingrock'] },
   { key: 'climbingtechnology', name: 'Climbing Technology', home: 'https://www.climbingtechnology.com', recall: 'https://www.climbingtechnology.com/en/alerts', aliases: ['climbing technology', 'aludesign'] },
   { key: 'dmm', name: 'DMM', home: 'https://dmmwales.com', recall: 'https://dmmwales.com/pages/recall-info', aliases: ['dmm', 'dmm wales', 'dmm climbing'] },
   { key: 'grivel', name: 'Grivel', home: 'https://www.grivel.com', recall: 'https://grivel.com/pages/safety-alerts', aliases: ['grivel'] },
-  { key: 'kong', name: 'KONG', home: 'https://www.kong.it', recall: 'https://www.kong.it', aliases: ['kong'], denies: ['hong kong'], ambiguous: true },
+  { key: 'kong', name: 'KONG', home: 'https://www.kong.it', recall: 'https://www.kong.it', aliases: ['kong'], denies: ['hong kong', 'kong maxx'], ambiguous: true },
   { key: 'salewa', name: 'Salewa', home: 'https://www.salewa.com', recall: 'https://www.salewa.com', aliases: ['salewa', 'oberalp'] },
   { key: 'ocun', name: 'Ocún', home: 'https://www.ocun.com', recall: 'https://www.ocun.com/de/service/recalls', aliases: ['ocun', 'ocún', 'rp climbing'] },
   { key: 'wildcountry', name: 'Wild Country', home: 'https://www.wildcountry.com', recall: 'https://www.wildcountry.com', aliases: ['wild country', 'wildcountry'] },
@@ -203,18 +203,20 @@ export function classifyCategory(...texts) {
 // ---------------------------------------------------------------------------
 // Schweregrad: high (akute Gefahr / sofort stoppen) | medium (Rückruf) | info (Prüfung)
 // ---------------------------------------------------------------------------
-const SEV_HIGH = ['fatal', 'death', 'die ', 'serious risk', 'stop using', 'serious injury',
+const SEV_HIGH = ['fatal', 'death', 'suffocat', 'drown', 'no braking', 'serious risk', 'stop using', 'serious injury',
   'lebensgefahr', 'tödlich', 'todesfolge', 'schwere verletzung', 'sofort', 'lebensgefährlich'];
 const SEV_INFO = ['safety check', 'call for inspection', 'user inspection', 'precautionary',
   'safety notice', 'sicherheitsüberprüfung', 'sicherheitshinweis', 'warnhinweis', 'überprüfung',
   'inspection', 'check your'];
 
 // „Stop Use“ als ganze Wörter: Als Teilwort träfe es auch „fail to stop users from sliding“.
+// „die“ nur als englisches Verb: Als Teilwort träfe es „Birdie “, als Wort jeden deutschen Artikel.
+const STERBEN = /\b(?:can|could|may|might|to|will|would) die\b|\bdie (?:from|if|in a)\b/;
 export const NUTZUNGSVERBOT = /\bstop[ -]use\b/i;
 
 export function classifySeverity(...texts) {
   const t = texts.join(' ').toLowerCase();
-  if (SEV_HIGH.some((k) => t.includes(k)) || NUTZUNGSVERBOT.test(t)) return 'high';
+  if (SEV_HIGH.some((k) => t.includes(k)) || STERBEN.test(t) || NUTZUNGSVERBOT.test(t)) return 'high';
   if (/\brecall\b|\brückruf\b|\bzurückgerufen\b/.test(t)) return 'medium';
   if (SEV_INFO.some((k) => t.includes(k))) return 'info';
   return 'medium';

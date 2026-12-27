@@ -1,5 +1,50 @@
 [
   {
+    "id": "DAV:9dc512dd-2582-4ef9-b542-1c187e1bf082",
+    "original": "Arctery-Rückruf: Lawinenairbag-Rucksäcken… – Sicherheitswarnung",
+    "stopp": "ja",
+    "beleg": "Betroffene Rucksäcke sollten ab sofort nicht mehr verwendet werden!",
+    "lebensgefahr": true,
+    "belegGefahr": "was zu schweren oder sogar tödlichen Verletzungen durch Verschüttung führen kann",
+    "gefahrAus": "DAV:af4225cd-0cf0-4aca-b63f-200dbf6dc38b",
+    "notiz": "Arc'teryx nennt nur „may prevent the airbag from deploying“ (arcteryx.com/de/en/help/recalls/micon-litric); gleiches Bauteil und gleicher Fehler wie bei ORTOVOX."
+  },
+  {
+    "id": "DAV:af4225cd-0cf0-4aca-b63f-200dbf6dc38b",
+    "original": "Ortovox-Lawinenairbags mit LiTRIC-System – Rückruf",
+    "stopp": "ja",
+    "beleg": "Betroffene Rucksäcke sollten ab sofort nicht mehr verwendet werden!",
+    "lebensgefahr": true,
+    "belegGefahr": "was zu schweren oder sogar tödlichen Verletzungen durch Verschüttung führen kann",
+    "notiz": "Gefahr aus der Rückrufseite von ORTOVOX (ortovox.com/de-de/litric-recall), auf die der DAV verweist."
+  },
+  {
+    "id": "MSA:https://assetlibrary.msasafety.com/asset/f54e8ad1-bcef-4f84-a56a-094f720c2833/Inspection-Notice-MSA-Latchways-Guided-Type-Fall-Arrester.pdf",
+    "original": "Inspection Notice - MSA Latchways Guided Type Fall Arrester",
+    "stopp": "erst-pruefen",
+    "beleg": "we are requesting that you perform the inspection outlined in this notice prior to next use.",
+    "lebensgefahr": false,
+    "belegGefahr": "there is potential for the connection to come loose during operation"
+  },
+  {
+    "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/Phase_2_Corrective_Action_Notice_EN_Rambo4.pdf?v=1768561326",
+    "original": "RAMBO4 CRAMP-O-MATIC EVO: CORRECTIVE ACTION NOTICE",
+    "stopp": "ja",
+    "beleg": "Do not use the crampons until the corrective action has been completed.",
+    "lebensgefahr": true,
+    "belegGefahr": "Da der Defekt gegebenenfalls zu schweren oder tödlichen Verletzungen führen kann, ruft GRIVEL zur Einstellung der Verwendung der betroffenen Modelle auf.",
+    "gefahrAus": "DAV:c29c557f-020f-4148-8614-37df6df1ceee"
+  },
+  {
+    "id": "Grivel:https://cdn.shopify.com/s/files/1/0030/4044/4451/files/G-01_ENG_Preliminary_Customer_Recall_Notice_with_Identification_Rambo4Evo.pdf?v=1768376898",
+    "original": "RAMBO4 CRAMP-O-MATIC EVO: PRELIMINARY SAFETY RECALL",
+    "stopp": "ja",
+    "beleg": "Please STOP USING the Rambo 4 cramp-o-matic Evo and Rambo 4 cramp-o-matic Evo America immediately until further notice.",
+    "lebensgefahr": true,
+    "belegGefahr": "Da der Defekt gegebenenfalls zu schweren oder tödlichen Verletzungen führen kann, ruft GRIVEL zur Einstellung der Verwendung der betroffenen Modelle auf.",
+    "gefahrAus": "DAV:c29c557f-020f-4148-8614-37df6df1ceee"
+  },
+  {
     "id": "MSA:https://assetlibrary.msasafety.com/asset/6aa1605d-f5c3-4b14-9cd5-8c36ec69a715/Inspection-Advisory-MSA-V-SHOCK-and-V-SHOCK-EDGE-Single-and-Twin-Leg-PFLs.pdf",
     "original": "Inspection Advisory - MSA V-SHOCK® and V-SHOCK® EDGE Single and Twin Leg PFLs",
     "stopp": "erst-pruefen",
@@ -802,8 +847,8 @@
     "original": "Deuter ruft Kinderschlafsack zurück – Achtung: Erstickungsgefahr",
     "stopp": "ja",
     "beleg": "Bitte den Schlafsack \"Micro Star\" nicht mehr verwenden.",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "was eine Erstickungsgefahr mit sich bringen könnte"
   },
   {
     "id": "DAV:68ca104b-6cf7-49d0-bfba-07f5fa797fa9",
@@ -1206,16 +1251,17 @@
     "original": "Rückruf: Petzl ruft bestimmte „PIRANA-Abseilgeräte“ zurück",
     "stopp": "ja",
     "beleg": "Verwenden Sie die von diesem Rückruf betroffenen Produkte keinesfalls weiter.",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "es besteht Ertrinkungsgefahr, insbesondere wenn die Blockierung unter einem Wasserfall oder in einem Wasserbecken passiert",
+    "gefahrAus": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df"
   },
   {
     "id": "DAV:5e94d9e4-cb04-4110-ac2f-8adf7fc314df",
     "original": "Petzl PIRANA-Abseilgeräte – Rückruf",
     "stopp": "ja",
     "beleg": "Die von diesem Rückruf betroffenen Abseilgeräte dürfen keinesfalls weiter verwendet werden.",
-    "lebensgefahr": false,
-    "belegGefahr": ""
+    "lebensgefahr": true,
+    "belegGefahr": "es besteht Ertrinkungsgefahr, insbesondere wenn die Blockierung unter einem Wasserfall oder in einem Wasserbecken passiert"
   },
   {
     "id": "Produktwarnung:https://www.produktwarnung.eu/2021/11/17/rueckruf-petzl-ruft-verbindungsmittel-fuer-klettersteige-scorpio-eashook-zurueck/24725",
