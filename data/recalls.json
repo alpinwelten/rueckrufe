@@ -1,46 +1,44 @@
 {
   "meta": {
-    "generatedAt": "2026-12-31T06:41:33.556Z",
+    "generatedAt": "2026-12-31T19:56:52.278Z",
     "total": 244,
     "meldungen": 296,
-    "rawTotal": 244,
+    "rawTotal": 325,
     "scope": "eu-relevant",
     "droppedUsOnly": 33,
-    "uebernommen": 85,
+    "uebernommen": 4,
     "sources": [
       {
         "key": "CPSC",
         "label": "US CPSC",
         "count": 61,
         "ok": true,
-        "ms": 18869,
+        "ms": 17280,
         "fetched": 92
       },
       {
         "key": "Hersteller",
         "label": "Hersteller-Seiten",
         "count": 79,
-        "ok": false,
-        "ms": 23874,
-        "error": "Mammut, Black Diamond, Beal, DMM, Sterling Rope, SKYLOTEC, CAMP, PIEPS",
-        "fetched": 52
+        "ok": true,
+        "ms": 45954,
+        "fetched": 78
       },
       {
         "key": "DAV",
         "label": "DAV (alpenverein.de)",
         "count": 100,
         "ok": true,
-        "ms": 62863,
+        "ms": 37614,
         "fetched": 100
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
         "count": 56,
-        "ok": false,
-        "ms": 21786,
-        "error": "produktwarnung.eu",
-        "fetched": 0
+        "ok": true,
+        "ms": 7165,
+        "fetched": 55
       }
     ],
     "checks": [
@@ -49,7 +47,7 @@
         "label": "US CPSC",
         "ok": true,
         "found": 137,
-        "lastOk": "2026-12-31T06:41:33.556Z",
+        "lastOk": "2026-12-31T19:56:52.278Z",
         "lastFound": 137
       },
       {
@@ -57,7 +55,7 @@
         "label": "EDELRID",
         "ok": true,
         "found": 16,
-        "lastOk": "2026-12-31T06:41:33.556Z",
+        "lastOk": "2026-12-31T19:56:52.278Z",
         "lastFound": 16
       },
       {
@@ -65,94 +63,80 @@
         "label": "Petzl",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-31T06:41:33.556Z",
+        "lastOk": "2026-12-31T19:56:52.278Z",
         "lastFound": 2
       },
       {
         "key": "Mammut",
         "label": "Mammut",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://pr.mammut.com/",
-        "lastOk": "2026-12-30T21:09:20.077Z",
-        "lastFound": 9,
-        "failSince": "2026-12-31T06:41:33.556Z"
+        "ok": true,
+        "found": 9,
+        "lastOk": "2026-12-31T19:56:52.278Z",
+        "lastFound": 9
       },
       {
         "key": "ClimbingTechnology",
         "label": "Climbing Technology",
         "ok": true,
         "found": 13,
-        "lastOk": "2026-12-31T06:41:33.556Z",
+        "lastOk": "2026-12-31T19:56:52.278Z",
         "lastFound": 13
       },
       {
         "key": "BlackDiamond",
         "label": "Black Diamond",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://www.blackdiamondequipment.com/pages/product-recalls",
-        "lastOk": "2026-12-30T21:09:20.077Z",
-        "lastFound": 8,
-        "failSince": "2026-12-31T06:41:33.556Z"
+        "ok": true,
+        "found": 8,
+        "lastOk": "2026-12-31T19:56:52.278Z",
+        "lastFound": 8
       },
       {
         "key": "Beal",
         "label": "Beal",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://www.beal-planet.com/en/pages/rappel-produits",
-        "lastOk": "2026-12-30T21:09:20.077Z",
-        "lastFound": 2,
-        "failSince": "2026-12-31T06:41:33.556Z"
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-31T19:56:52.278Z",
+        "lastFound": 2
       },
       {
         "key": "DMM",
         "label": "DMM",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://dmmwales.com/pages/recall-info",
-        "lastOk": "2026-12-30T21:09:20.077Z",
-        "lastFound": 7,
-        "failSince": "2026-12-31T06:41:33.556Z"
+        "ok": true,
+        "found": 7,
+        "lastOk": "2026-12-31T19:56:52.278Z",
+        "lastFound": 7
       },
       {
         "key": "Sterling",
         "label": "Sterling Rope",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://sterlingrope.com/sterling-solid/",
-        "lastOk": "2026-12-30T21:09:20.077Z",
-        "lastFound": 1,
-        "failSince": "2026-12-31T06:41:33.556Z"
+        "ok": true,
+        "found": 1,
+        "lastOk": "2026-12-31T19:56:52.278Z",
+        "lastFound": 1
       },
       {
         "key": "Skylotec",
         "label": "SKYLOTEC",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://www.skylotec.com/int_de/Retouren-und-Rueckrufe/",
-        "lastOk": "2026-12-30T21:09:20.077Z",
-        "lastFound": 2,
-        "failSince": "2026-12-31T06:41:33.556Z"
+        "ok": true,
+        "found": 2,
+        "lastOk": "2026-12-31T19:56:52.278Z",
+        "lastFound": 2
       },
       {
-        "rollend": true,
         "key": "Camp",
         "label": "CAMP",
-        "ok": false,
-        "found": 0,
-        "error": "HTTP 401 for https://r.jina.ai/https://www.camp.it/d/ot/en/corporate",
-        "lastOk": "2026-12-30T21:09:20.077Z",
+        "ok": true,
+        "found": 3,
+        "lastOk": "2026-12-31T19:56:52.278Z",
         "lastFound": 3,
-        "failSince": "2026-12-31T06:41:33.556Z"
+        "rollend": true
       },
       {
         "key": "Grivel",
         "label": "Grivel",
         "ok": true,
         "found": 5,
-        "lastOk": "2026-12-31T06:41:33.556Z",
+        "lastOk": "2026-12-31T19:56:52.278Z",
         "lastFound": 5
       },
       {
@@ -160,7 +144,7 @@
         "label": "MSA Safety",
         "ok": true,
         "found": 55,
-        "lastOk": "2026-12-31T06:41:33.556Z",
+        "lastOk": "2026-12-31T19:56:52.278Z",
         "lastFound": 55
       },
       {
@@ -168,36 +152,32 @@
         "label": "Blue Ice",
         "ok": true,
         "found": 2,
-        "lastOk": "2026-12-31T06:41:33.556Z",
+        "lastOk": "2026-12-31T19:56:52.278Z",
         "lastFound": 2
       },
       {
         "key": "Pieps",
         "label": "PIEPS",
-        "ok": false,
-        "found": 0,
-        "error": "keine Einträge gelesen (Seite umgebaut oder gesperrt)",
-        "lastOk": "2026-12-30T21:09:20.077Z",
-        "lastFound": 3,
-        "failSince": "2026-12-31T06:41:33.556Z"
+        "ok": true,
+        "found": 3,
+        "lastOk": "2026-12-31T19:56:52.278Z",
+        "lastFound": 3
       },
       {
         "key": "DAV",
         "label": "DAV",
         "ok": true,
         "found": 100,
-        "lastOk": "2026-12-31T06:41:33.556Z",
+        "lastOk": "2026-12-31T19:56:52.278Z",
         "lastFound": 100
       },
       {
         "key": "Produktwarnung",
         "label": "produktwarnung.eu",
-        "ok": false,
-        "found": 0,
-        "error": "Seite 1: fetch failed",
-        "lastOk": "2026-12-30T21:09:20.077Z",
-        "lastFound": 56,
-        "failSince": "2026-12-31T06:41:33.556Z"
+        "ok": true,
+        "found": 55,
+        "lastOk": "2026-12-31T19:56:52.278Z",
+        "lastFound": 56
       }
     ],
     "bySource": {
@@ -2959,43 +2939,6 @@
       ]
     },
     {
-      "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
-      "source": "DAV",
-      "sourceLabel": "DAV",
-      "date": "2024-01-01",
-      "manufacturer": "PIEPS",
-      "title": "Jetforce BT (Pieps, Black Diamond) – Wichtiges Firmwareupdate",
-      "summary": "",
-      "hazard": null,
-      "severity": "info",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://www.alpenverein.de/artikel/wichtiges-firmwareupdate-jetforce-bt-pieps-black-diamond_09f0e89a-666c-40e7-80c8-961346811c38",
-      "images": [],
-      "manufacturerName": "PIEPS",
-      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
-      "manufacturerHome": "https://www.pieps.com",
-      "brandKey": "pieps",
-      "suchworte": "wichtiges firmwareupdate jetforce bt pieps black diamond",
-      "sources": [
-        {
-          "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
-          "source": "DAV",
-          "sourceLabel": "DAV",
-          "url": "https://www.alpenverein.de/artikel/wichtiges-firmwareupdate-jetforce-bt-pieps-black-diamond_09f0e89a-666c-40e7-80c8-961346811c38"
-        }
-      ],
-      "weitereMarken": [
-        {
-          "key": "blackdiamond",
-          "name": "Black Diamond"
-        }
-      ]
-    },
-    {
       "id": "BlackDiamond:https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall",
       "source": "BlackDiamond",
       "sourceLabel": "Black Diamond",
@@ -3025,14 +2968,14 @@
           "url": "https://black-diamond-na.myshopify.com/pages/2024-pieps-pro-ips-recall"
         }
       ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
       "weitereMarken": [
         {
           "key": "pieps",
           "name": "PIEPS"
         }
       ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium",
       "kurztitel": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
     },
     {
@@ -3068,6 +3011,43 @@
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
       "kurztitel": "LVS-Gerät PIEPS Pro IPS: Batteriekontakt kann zu schwach sein, Gerät kann ausfallen"
+    },
+    {
+      "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
+      "source": "DAV",
+      "sourceLabel": "DAV",
+      "date": "2024-01-01",
+      "manufacturer": "PIEPS",
+      "title": "Jetforce BT (Pieps, Black Diamond) – Wichtiges Firmwareupdate",
+      "summary": "",
+      "hazard": null,
+      "severity": "info",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://www.alpenverein.de/artikel/wichtiges-firmwareupdate-jetforce-bt-pieps-black-diamond_09f0e89a-666c-40e7-80c8-961346811c38",
+      "images": [],
+      "manufacturerName": "PIEPS",
+      "manufacturerUrl": "https://www.pieps.com/produktrueckrufe/",
+      "manufacturerHome": "https://www.pieps.com",
+      "brandKey": "pieps",
+      "suchworte": "wichtiges firmwareupdate jetforce bt pieps black diamond",
+      "sources": [
+        {
+          "id": "DAV:09f0e89a-666c-40e7-80c8-961346811c38",
+          "source": "DAV",
+          "sourceLabel": "DAV",
+          "url": "https://www.alpenverein.de/artikel/wichtiges-firmwareupdate-jetforce-bt-pieps-black-diamond_09f0e89a-666c-40e7-80c8-961346811c38"
+        }
+      ],
+      "weitereMarken": [
+        {
+          "key": "blackdiamond",
+          "name": "Black Diamond"
+        }
+      ]
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2023/11/27/warnung-edelrid-ruft-zur-ueberpruefung-bestimmter-mega-jul-sicherungs-und-abseilgeraete-auf/30079",
@@ -5586,6 +5566,37 @@
       ]
     },
     {
+      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+      "source": "DMM",
+      "sourceLabel": "DMM",
+      "date": "2019-10-21",
+      "manufacturer": "DMM",
+      "title": "Important Safety Notice: Nexus recall for inspection – 21/10/2019",
+      "summary": "",
+      "hazard": null,
+      "severity": "medium",
+      "category": "Bergsport",
+      "products": [],
+      "countries": [
+        "EU"
+      ],
+      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+      "images": [],
+      "manufacturerName": "DMM",
+      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
+      "manufacturerHome": "https://dmmwales.com",
+      "brandKey": "dmm",
+      "sources": [
+        {
+          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
+          "source": "DMM",
+          "sourceLabel": "DMM",
+          "url": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
+        }
+      ],
+      "nutzungsstopp": "ja"
+    },
+    {
       "id": "DAV:0262e33b-c8f3-4335-a331-9037bbe802e3",
       "source": "DAV",
       "sourceLabel": "DAV",
@@ -5618,37 +5629,6 @@
       "nutzungsstopp": "ja",
       "stufeQuelle": "medium",
       "kurztitel": "Selbstsicherungsautomaten Perfect Descent 220 (auch Speed Drive, Direct Drive): Einziehfeder kann brechen"
-    },
-    {
-      "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-      "source": "DMM",
-      "sourceLabel": "DMM",
-      "date": "2019-10-21",
-      "manufacturer": "DMM",
-      "title": "Important Safety Notice: Nexus recall for inspection – 21/10/2019",
-      "summary": "",
-      "hazard": null,
-      "severity": "medium",
-      "category": "Bergsport",
-      "products": [],
-      "countries": [
-        "EU"
-      ],
-      "sourceUrl": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-      "images": [],
-      "manufacturerName": "DMM",
-      "manufacturerUrl": "https://dmmwales.com/pages/recall-info",
-      "manufacturerHome": "https://dmmwales.com",
-      "brandKey": "dmm",
-      "sources": [
-        {
-          "id": "DMM:https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection",
-          "source": "DMM",
-          "sourceLabel": "DMM",
-          "url": "https://dmmwales.com/pages/important-safety-notice-nexus-recall-for-inspection"
-        }
-      ],
-      "nutzungsstopp": "ja"
     },
     {
       "id": "Produktwarnung:https://www.produktwarnung.eu/2019/10/16/rueckruf-teufelberger-ruft-verschiedene-kletter-und-sicherungsseile-zurueck/15981",
@@ -10056,14 +10036,14 @@
           "url": "https://black-diamond-na.myshopify.com/pages/dsp-recall"
         }
       ],
+      "nutzungsstopp": "ja",
+      "stufeQuelle": "medium",
       "weitereMarken": [
         {
           "key": "pieps",
           "name": "PIEPS"
         }
       ],
-      "nutzungsstopp": "ja",
-      "stufeQuelle": "medium",
       "kurztitel": "LVS-Geräte PIEPS DSP Pro, DSP Pro Ice und DSP Sport: ungewollter Moduswechsel kann das Senden stoppen"
     },
     {
